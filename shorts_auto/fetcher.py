@@ -6,7 +6,9 @@ and faster-whisper only when a video has no usable captions.
 from __future__ import annotations
 
 import logging
+import os
 import re
+import tempfile
 import time
 from pathlib import Path
 from typing import Any
@@ -22,6 +24,21 @@ from .util import atomic_write_json, read_json
 log = logging.getLogger("shorts_auto.fetcher")
 
 UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124 Safari/537.36"
+
+
+def _make_cookie_jar() -> str | None:
+    """Write YT_COOKIES env var (Netscape format) to a temp file and return its path."""
+    raw = os.environ.get("YT_COOKIES")
+    if not raw:
+        return None
+    fd, path = tempfile.mkstemp(suffix=".txt", prefix="yt_cookies_", text=True)
+    try:
+        with os.fdopen(fd, "w", encoding="utf-8") as f:
+            f.write(raw)
+    except Exception:
+        os.unlink(path)
+        return None
+    return path
 
 
 class FetchError(Exception):
@@ -69,6 +86,7 @@ def fetch_video_info(video_id_or_url: str, cache_dir: Path | None = None, timeou
         data = read_json(cache_file)
         if data and data.get("title"):
             return data
+    cookie_file = _make_cookie_jar()
     opts = {
         "quiet": True,
         "no_warnings": True,
@@ -77,11 +95,19 @@ def fetch_video_info(video_id_or_url: str, cache_dir: Path | None = None, timeou
         "socket_timeout": timeout_sec,
         "extractor_retries": 2,
     }
+    if cookie_file:
+        opts["cookiefile"] = cookie_file
     try:
         with yt_dlp.YoutubeDL(opts) as ydl:
             info = ydl.extract_info(_watch_url(video_id_or_url), download=False)
     except Exception as exc:
         raise FetchError(f"yt-dlp metadata failed for {video_id_or_url}: {exc}") from exc
+    finally:
+        if cookie_file:
+            try:
+                os.unlink(cookie_file)
+            except Exception:
+                pass
     if not info:
         raise FetchError(f"No metadata returned for {video_id_or_url}")
     if info.get("_type") == "playlist":
@@ -200,6 +226,7 @@ def download_audio(video_id_or_url: str, cache_dir: Path) -> Path:
     wav = out_dir / f"{vid}.wav"
     if wav.exists() and wav.stat().st_size > 1024:
         return wav
+    cookie_file = _make_cookie_jar()
     opts = {
         "quiet": True,
         "no_warnings": True,
@@ -210,11 +237,19 @@ def download_audio(video_id_or_url: str, cache_dir: Path) -> Path:
         "retries": 3,
         "socket_timeout": 60,
     }
+    if cookie_file:
+        opts["cookiefile"] = cookie_file
     try:
         with yt_dlp.YoutubeDL(opts) as ydl:
             ydl.extract_info(_watch_url(video_id_or_url), download=True)
     except Exception as exc:
         raise FetchError(f"Audio download failed for {vid}: {exc}") from exc
+    finally:
+        if cookie_file:
+            try:
+                os.unlink(cookie_file)
+            except Exception:
+                pass
     src = next((p for p in out_dir.glob(f"{vid}.*") if p.suffix.lower() != ".wav"), None)
     if not src:
         raise FetchError(f"Audio file missing after download for {vid}")
@@ -308,10 +343,13 @@ def fetch_clip_video(
     if cache_sec.exists() and cache_sec.stat().st_size > 4096:
         return cache_sec, 0.0
     cache_sec.parent.mkdir(parents=True, exist_ok=True)
+    cookie_file = _make_cookie_jar()
     # 1) section download (fast: only the needed seconds)
     try:
         tmp_stem = cache_sec.with_suffix("")
         opts = _ydl_opts_section(str(tmp_stem) + ".%(ext)s", start, end, max_height)
+        if cookie_file:
+            opts["cookiefile"] = cookie_file
         with yt_dlp.YoutubeDL(opts) as ydl:
             ydl.extract_info(_watch_url(video_id_or_url), download=True)
         media = _find_media(tmp_stem)
@@ -336,11 +374,19 @@ def fetch_clip_video(
             "merge_output_format": "mp4",
             "outtmpl": str(base) + ".%(ext)s",
         }
+        if cookie_file:
+            opts["cookiefile"] = cookie_file
         try:
             with yt_dlp.YoutubeDL(opts) as ydl:
                 ydl.extract_info(_watch_url(video_id_or_url), download=True)
         except Exception as exc:
             raise FetchError(f"Video download failed for {vid}: {exc}") from exc
+        finally:
+            if cookie_file:
+                try:
+                    os.unlink(cookie_file)
+                except Exception:
+                    pass
         media = _find_media(base)
         if not media:
             raise FetchError(f"Downloaded file missing for {vid}")
