@@ -30,7 +30,8 @@ def _make_cookie_jar() -> str | None:
     """Write YT_COOKIES env var (Netscape format) to a temp file and return its path."""
     raw = os.environ.get("YT_COOKIES")
     if not raw:
-        log.info("YT_COOKIES not set in environment")
+        if _browser_cookie_spec() is None:
+            log.info("YT_COOKIES not set in environment")
         return None
     # Netscape cookie files use one cookie per line; strip CR and blank lines
     lines = [ln.strip() for ln in raw.replace("\r\n", "\n").replace("\r", "\n").split("\n")]
@@ -48,6 +49,26 @@ def _make_cookie_jar() -> str | None:
             pass
         return None
     return path
+
+
+def _browser_cookie_spec() -> tuple[str, str | None, str | None, str | None] | None:
+    """Parse YT_COOKIES_FROM_BROWSER, e.g. ``chromium`` or ``chromium:Default:basic``.
+
+    Lets yt-dlp read a real browser profile's YouTube session directly. A
+    cloud machine that a human logged into once can keep using that session
+    from its own IP without exporting cookie files.
+    """
+    raw = (os.environ.get("YT_COOKIES_FROM_BROWSER") or "").strip()
+    if not raw:
+        return None
+    parts = [p.strip() for p in raw.split(":")]
+    browser = parts[0].lower()
+    if not browser:
+        return None
+    profile = parts[1] if len(parts) > 1 and parts[1] else None
+    keyring = parts[2] if len(parts) > 2 and parts[2] else None
+    container = parts[3] if len(parts) > 3 and parts[3] else None
+    return (browser, profile, keyring, container)
 
 
 # yt-dlp player clients to try in order when YouTube bot-checks a datacenter IP.
@@ -82,10 +103,15 @@ def _extract_info_with_fallback(
     working response within a couple of attempts.
     """
     last_exc: Exception | None = None
+    browser_spec = None if cookie_file else _browser_cookie_spec()
+    if browser_spec:
+        log.info("Using browser cookies from %s profile=%s", browser_spec[0], browser_spec[1] or "default")
     for client in _PLAYER_CLIENT_FALLBACKS:
         opts = dict(base_opts)
         if cookie_file:
             opts["cookiefile"] = cookie_file
+        elif browser_spec:
+            opts["cookiesfrombrowser"] = browser_spec
         if client:
             opts["extractor_args"] = {"youtube": {"player_client": [client]}}
         try:
@@ -167,8 +193,10 @@ def fetch_video_info(video_id_or_url: str, cache_dir: Path | None = None, timeou
     }
     if cookie_file:
         log.info("Using cookie file: %s", cookie_file)
+    elif _browser_cookie_spec():
+        log.info("Using browser cookies from %s", _browser_cookie_spec()[0])
     else:
-        log.warning("No YT_COOKIES available, yt-dlp will run without cookies")
+        log.warning("No YT_COOKIES or YT_COOKIES_FROM_BROWSER available, yt-dlp will run without cookies")
     try:
         info = _extract_info_with_fallback(_watch_url(video_id_or_url), opts, cookie_file, download=False)
     except FetchError:

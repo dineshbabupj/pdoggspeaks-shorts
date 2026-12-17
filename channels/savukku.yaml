@@ -1,0 +1,75 @@
+# Source channel: @savukkumedianetwork (Savukku Media Network - Tamil news & politics)
+# Destination: the new upload channel shown in the owner's screenshot, currently
+# named "Dinesh Babu" (channel ID cannot be changed; rename it in YouTube Studio
+# / via scripts/update_channel.py).
+name: savukku
+display_name: "Dinesh"
+enabled: true
+language: ta
+
+source:
+  channel_id: UC3MiyqRMvE5GZm8mqmbOQBg
+  handle: "@savukkumedianetwork"
+  url: https://www.youtube.com/@savukkumedianetwork
+
+destination:
+  channel_id: UCDPrvNpzQQduk80bJdcI0cQ   # newly created "Dinesh Babu" channel
+  handle: "@DineshBabu-l8k"
+  refresh_token_secret: YT_REFRESH_TOKEN_SAVUKKU
+  client_id_secret: YT_CLIENT_ID
+  client_secret_secret: YT_CLIENT_SECRET
+  quota_project: youtube               # shares the existing Google Cloud project (watch daily quota)
+  category_id: "25"                    # News & Politics
+  made_for_kids: false
+
+schedule:
+  timezone: Asia/Kolkata
+  slots: ["12:00", "19:00"]            # 2 Shorts/day
+  publish_lead_minutes: 15
+
+limits:
+  max_shorts_per_day: 2
+  max_duration_sec: 60
+  max_clips_per_run: 2
+
+# Source videos are 16:9 news/interview footage; keep the full frame in a centred
+# panel over a blurred backdrop, hook card above and captions below.
+reframe:
+  layout: blur_frame
+
+captions:
+  languages: ["ta", "en"]              # auto Tamil captions first, English fallback
+  prefer: auto
+  whisper_model: small
+
+formats:
+  enabled: [hook_card, stat_card, question_hook, commentary_intro]
+
+metadata:
+  search_phrase_hints:
+    - "Savukku Shankar"
+    - "Savukku Media"
+    - "Tamil Nadu politics"
+    - "Vijay TVK"
+    - "DMK AIADMK"
+  credit: "Credit: @savukkumedianetwork (Savukku Media Network) - watch the full video on the main channel."
+  channel_handle: "@savukkumedianetwork"
+  hashtags_base: ["#shorts", "#savukkushankar", "#savukkumedia", "#tamilnews"]
+
+prompts:
+  extra_instructions: >-
+    Savukku Media Network is a Tamil-language news and political analysis channel
+    (Savukku Shankar and guests). The audience is Tamil-speaking viewers who type
+    queries like "Savukku Shankar latest", "Vijay TVK news", "DMK AIADMK politics".
+    Keep every name, place, party, case number, figure and quote exactly as spoken
+    in the clip/main video; never add facts that are not in the transcript.
+    Write the title, description and comment in Tamil, keeping names and search
+    terms in English where Tamil viewers actually search in English.
+  voice_profile: >-
+    Sharp, direct, factual Tamil news commentary. Short sentences, plain Tamil.
+    Attribute allegations and criticism to the speaker; no sensationalism the
+    clip does not support.
+  forbidden_claims: "Do not invent breaking-news details, court verdicts, allegations, party decisions, or figures that are not spoken in the clip or stated in the main video title; never present allegations as proven facts."
+
+policy:
+  disclose_synthetic_voice: true

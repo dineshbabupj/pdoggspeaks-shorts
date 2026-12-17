@@ -1,14 +1,23 @@
 name: Shorts pipeline
 
-# Runs on GitHub's servers only - nothing runs on the owner's PC.
+# GitHub Actions is only the scheduler. Each run asks the InstaBox API to
+# execute /data/shorts/run_pipeline.sh on the persistent cloud machine
+# (default name: shorts-probe), which keeps its logged-in YouTube browser
+# profile, repo clone, Python venv, caches and secrets on its own disk.
+# Nothing runs on the owner's PC, and a fresh GitHub runner never touches
+# YouTube.
 #
 # Schedule: every 4 hours (UTC). YouTube publishAt holds each Short until its
-# slot (12:00 / 19:00 IST by default), so the job only needs to upload ahead of
-# time. Runs with no new main-channel video exit in about a minute.
+# slot (12:00 / 19:00 IST by default), so the job only needs to upload ahead
+# of time. Runs with no new main-channel video exit in about a minute.
+#
+# Required repository secret: INSTABOX_API_KEY (InstaBox API key).
+# Optional repository variable: INSTABOX_MACHINE (machine name, default
+# shorts-probe).
 #
 # Manual run: Actions tab -> Shorts pipeline -> Run workflow.
 #   dry_run = true  renders Shorts + plans slots, does NOT upload and does NOT
-#                   commit state; downloads the preview as a workflow artifact.
+#                   commit state; artifacts: none (logs hold the summary).
 
 on:
   schedule:
@@ -29,7 +38,7 @@ on:
         default: ""
 
 permissions:
-  contents: write
+  contents: read
 
 # One state writer at a time (shared with keepalive.yml); never cancel a run midway.
 concurrency:
@@ -39,140 +48,24 @@ concurrency:
 jobs:
   run:
     runs-on: ubuntu-latest
-    timeout-minutes: 35
+    timeout-minutes: 30
     steps:
-      - name: Checkout repository (includes state/db.sqlite and docs/)
+      - name: Checkout dispatcher script
         uses: actions/checkout@v4
 
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-          cache: pip
-          cache-dependency-path: requirements.txt
 
-      # Every repository secret is exported as an environment variable, so adding
-      # a channel = add channels/<name>.yaml + add its refresh-token secret.
-      # No workflow or code edit is needed. Values stay masked in the logs.
-      - name: Load repository secrets into the environment
+      - name: Install requests
+        run: python -m pip install --quiet requests
+
+      - name: Run pipeline on InstaBox cloud machine
         env:
-          REPO_SECRETS_JSON: ${{ toJSON(secrets) }}
-        run: |
-          python - <<'PY'
-          import json, os, uuid
-          data = json.loads(os.environ.get("REPO_SECRETS_JSON") or "{}")
-          written = 0
-          with open(os.environ["GITHUB_ENV"], "a", encoding="utf-8") as fh:
-              for key, value in data.items():
-                  if key == "GITHUB_TOKEN" or not isinstance(value, str) or not value:
-                      continue
-                  if not (key.replace("_", "").isalnum() and key[0].isalpha()):
-                      continue
-                  delim = "EOF_" + uuid.uuid4().hex
-                  fh.write(f"{key}<<{delim}\n{value}\n{delim}\n")
-                  written += 1
-          print(f"Exported {written} secret(s) to the environment.")
-          PY
-
-      - name: Install FFmpeg and fonts
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y --no-install-recommends ffmpeg fonts-dejavu-core fonts-noto-core
-          sudo apt-get install -y --no-install-recommends fonts-lohit-taml || true
-          fc-cache -f
-          ffmpeg -version | head -n 1
-
-      - name: Cache Whisper model (used only when a video has no captions)
-        uses: actions/cache@v4
-        with:
-          path: cache/whisper
-          key: whisper-${{ runner.os }}-v1
-
-      - name: Install Python dependencies
-        run: |
-          python -m pip install --upgrade pip
-          pip install -r requirements.txt
-
-      - name: Check configuration (informational)
-        continue-on-error: true
-        run: python -m shorts_auto check-config
-
-      - name: Start POT provider server (bgutil)
-        run: |
-          docker run --name bgutil-provider -d --init \
-            -p 127.0.0.1:4416:4416 brainicism/bgutil-ytdlp-pot-provider:latest
-          # wait for it to be ready - check root endpoint
-          for i in {1..20}; do
-            if curl -sf http://127.0.0.1:4416/ >/dev/null; then break; fi
-            sleep 1
-          done
-          curl -sf http://127.0.0.1:4416/ && echo "POT provider ready"
-          # show container logs for debugging
-          docker logs bgutil-provider
-
-      - name: Install POT plugin for yt-dlp
-        run: |
-          pip install -U bgutil-ytdlp-pot-provider
-          yt-dlp -v "https://www.youtube.com/watch?v=dQw4w9WgXcQ" 2>&1 | grep -i "pot.*provider" || true
-
-      - name: Run pipeline
-        env:
+          INSTABOX_API_KEY: ${{ secrets.INSTABOX_API_KEY }}
+          INSTABOX_MACHINE: ${{ vars.INSTABOX_MACHINE || 'shorts-probe' }}
           DRY_RUN: ${{ inputs.dry_run }}
           CHANNEL: ${{ inputs.channel }}
           VIDEO: ${{ inputs.video }}
-        run: |
-          args=()
-          if [ "${DRY_RUN}" = "true" ]; then args+=(--dry-run); fi
-          if [ -n "${CHANNEL}" ]; then args+=(--channel "${CHANNEL}"); fi
-          if [ -n "${VIDEO}" ]; then args+=(--video "${VIDEO}"); fi
-          echo "python -m shorts_auto run ${args[*]}"
-          python -m shorts_auto run "${args[@]}"
-
-      - name: Upload preview (dry runs and failed runs)
-        if: ${{ always() && (inputs.dry_run || failure()) }}
-        uses: actions/upload-artifact@v4
-        with:
-          name: shorts-preview-${{ github.run_number }}
-          path: |
-            output/
-            docs/
-          retention-days: 7
-          if-no-files-found: ignore
-
-      - name: Commit state and dashboard (live runs only)
-        if: ${{ !inputs.dry_run }}
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A state docs
-          if git diff --cached --quiet; then
-            echo "No state changes to commit."
-            exit 0
-          fi
-          git commit -m "chore(state): update state and dashboard [skip ci]"
-          git pull --rebase --autostash origin "${GITHUB_REF_NAME}"
-          git push origin "HEAD:${GITHUB_REF_NAME}"
-
-      - name: Mirror dashboard to a public repo (optional)
-        if: ${{ !inputs.dry_run }}
-        env:
-          DASHBOARD_REPO: ${{ secrets.DASHBOARD_REPO }}
-          DASHBOARD_PAT: ${{ secrets.DASHBOARD_PAT }}
-        run: |
-          if [ -z "${DASHBOARD_REPO}" ] || [ -z "${DASHBOARD_PAT}" ]; then
-            echo "DASHBOARD_REPO / DASHBOARD_PAT not set - skipping the public dashboard mirror."
-            exit 0
-          fi
-          work="$(mktemp -d)"
-          git clone --depth 1 "https://x-access-token:${DASHBOARD_PAT}@github.com/${DASHBOARD_REPO}.git" "${work}"
-          cp docs/index.html docs/data.json docs/weekly-report.md docs/.nojekyll "${work}/"
-          cd "${work}"
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A
-          if git diff --cached --quiet; then
-            echo "Public dashboard already up to date."
-          else
-            git commit -m "chore(dashboard): update dashboard $(date -u +%Y-%m-%dT%H:%MZ)"
-            git push
-          fi
+        run: python scripts/instabox_dispatch.py

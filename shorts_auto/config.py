@@ -222,7 +222,10 @@ def validate_config(app: AppConfig) -> list[str]:
     if not app.channels:
         issues.append("No channels found in channels/*.yaml")
     seen_ids: dict[str, str] = {}
-    seen_projects: dict[str, str] = {}
+    projects: dict[str, dict[str, Any]] = {}
+    daily_quota = int(app.limits.get("daily_quota_units", 10000) or 10000)
+    upload_cost = int(app.limits.get("upload_quota_units", 1600) or 1600)
+    comment_cost = int(app.limits.get("comment_quota_units", 50) or 0)
     for name, ch in app.channels.items():
         if not ch.enabled:
             continue
@@ -247,12 +250,21 @@ def validate_config(app: AppConfig) -> list[str]:
         if len(slots_list) > ch.max_per_day:
             pass  # fine: extra slots just wait in line
         proj = ch.quota_project
-        if proj in seen_projects:
-            issues.append(
-                f"{name}: quota_project '{proj}' also used by {seen_projects[proj]} "
-                f"(10,000 units/day per Google Cloud project; give each channel its own project)"
-            )
-        seen_projects[proj] = name
+        # One Google Cloud project = 10,000 quota units/day shared by every
+        # channel that uploads through it. Sharing is fine while the worst-case
+        # daily spend (uploads + best-effort comments) fits inside the quota.
+        entry = projects.setdefault(proj, {"channels": [], "units": 0})
+        entry["channels"].append(name)
+        entry["units"] += max(0, ch.max_per_day) * (upload_cost + comment_cost)
+    for proj, entry in projects.items():
+        if len(entry["channels"]) > 1 and entry["units"] > daily_quota:
+            later = entry["channels"][1:]
+            for name in later:
+                issues.append(
+                    f"{name}: quota_project '{proj}' also used by {entry['channels'][0]} "
+                    f"(worst-case {entry['units']} units/day > {daily_quota}; "
+                    f"lower limits.max_shorts_per_day or give each channel its own Google Cloud project)"
+                )
     llm = app.llm
     if not llm.get("model"):
         issues.append("llm.model is empty")

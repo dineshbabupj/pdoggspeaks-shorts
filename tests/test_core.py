@@ -120,8 +120,8 @@ class ConfigTests(TempDirMixin, unittest.TestCase):
 
     def test_validate_detects_shared_quota_project_and_bad_source(self):
         root = make_project(self.tmp, channels={
-            "alpha.yaml": minimal_channel_yaml("alpha", "UCalpha00000000000000000"),
-            "beta.yaml": minimal_channel_yaml("beta", "UCbeta000000000000000000", quota_project="alpha"),
+            "alpha.yaml": minimal_channel_yaml("alpha", "UCalpha00000000000000000", max_per_day=4),
+            "beta.yaml": minimal_channel_yaml("beta", "UCbeta000000000000000000", quota_project="alpha", max_per_day=4),
             "gamma.yaml": minimal_channel_yaml("gamma", "not-a-channel-id"),
             "delta.yaml": minimal_channel_yaml("delta", "UCalpha00000000000000000", quota_project="d"),
         })
