@@ -13,7 +13,7 @@ source:
 
 destination:
   channel_id: UCyW8Dh8yICriRekbwvBGjqg   # "Pdoggspeaks Shorts" (formerly rapups)
-  handle: "@rapupst"                    # custom URL; YouTube keeps the original handle unless changed in Studio
+  handle: "@pdoggspeaksshorts"
   refresh_token_secret: YT_REFRESH_TOKEN_PDOGGSPEAKS
   client_id_secret: YT_CLIENT_ID
   client_secret_secret: YT_CLIENT_SECRET
