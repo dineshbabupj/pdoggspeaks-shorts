@@ -97,16 +97,21 @@ jobs:
         continue-on-error: true
         run: python -m shorts_auto check-config
 
-      - name: Probe yt-dlp access (dry runs)
-        if: ${{ inputs.dry_run }}
+      - name: Start POT provider server (bgutil)
         run: |
-          URL="https://www.youtube.com/watch?v=iiYEKPnGQpU"
-          yt-dlp --version
-          for c in default tv tv_simply web_embedded web_safari mweb ios android_vr web_music android; do
-            echo "=== client=$c"
-            timeout 75 yt-dlp --skip-download --no-warnings --print "%(title)s|%(duration)s|%(channel_id)s" \
-              --extractor-args "youtube:player_client=$c" "$URL" 2>&1 | tail -n 2
+          docker run --name bgutil-provider -d --init \
+            -p 127.0.0.1:4416:4416 brainicism/bgutil-ytdlp-pot-provider:latest
+          # wait for it to be ready
+          for i in {1..15}; do
+            if curl -sf http://127.0.0.1:4416/healthz >/dev/null; then break; fi
+            sleep 1
           done
+          curl -sf http://127.0.0.1:4416/healthz && echo "POT provider ready"
+
+      - name: Install POT plugin for yt-dlp
+        run: |
+          pip install -U bgutil-ytdlp-pot-provider
+          yt-dlp -v "https://www.youtube.com/watch?v=dQw4w9WgXcQ" 2>&1 | grep -i "pot.*provider" || true
 
       - name: Run pipeline
         env:
