@@ -1,0 +1,67 @@
+﻿# Source channel: @Pdoggspeaks (cricket analysis by Prasanna Agoram & guests)
+# Destination: the new Shorts channel (fill destination.channel_id after creating it).
+name: pdoggspeaks
+display_name: "Pdoggspeaks Shorts"
+enabled: true
+language: en
+
+source:
+  channel_id: UCDA9RcW2ftEWIh5wS6dkhJA
+  handle: "@Pdoggspeaks"
+  url: https://www.youtube.com/channel/UCDA9RcW2ftEWIh5wS6dkhJA
+
+destination:
+  channel_id: ""                       # optional: the Shorts channel ID, shown on the dashboard
+  handle: ""                           # e.g. "@PdoggspeaksShorts"
+  refresh_token_secret: YT_REFRESH_TOKEN_PDOGGSPEAKS
+  client_id_secret: YT_CLIENT_ID
+  client_secret_secret: YT_CLIENT_SECRET
+  quota_project: pdoggspeaks           # its own Google Cloud project = its own 10,000 units/day
+  category_id: "17"                    # Sports
+  made_for_kids: false
+
+schedule:
+  timezone: Asia/Kolkata
+  slots: ["12:00", "19:00"]            # 2 Shorts/day
+  publish_lead_minutes: 15
+
+limits:
+  max_shorts_per_day: 2
+  max_duration_sec: 60
+  max_clips_per_run: 2
+
+# Pdoggspeaks videos are 16:9 split-screen two-person podcasts. A plain 9:16
+# centre crop would land on the seam between the two speakers, so we keep the
+# full 16:9 panel in the middle of the vertical frame over a blurred backdrop,
+# with the hook card above it and word-by-word captions below it.
+reframe:
+  layout: blur_frame
+
+captions:
+  languages: ["en"]
+  prefer: auto                         # word-level auto captions first, manual subs second
+  whisper_model: small
+
+formats:
+  enabled: [hook_card, stat_card, question_hook, commentary_intro]
+
+metadata:
+  search_phrase_hints:
+    - "IND vs SL"
+    - "India cricket"
+    - "Pdoggspeaks"
+  credit: "Credit: @Pdoggspeaks (Prasanna Agoram) - full analysis on the main channel."
+  channel_handle: "@Pdoggspeaks"
+  hashtags_base: ["#shorts", "#cricket", "#INDvsSL", "#Pdoggspeaks"]
+
+prompts:
+  extra_instructions: >-
+    The show is an Indian cricket analysis podcast (host Prasanna Agoram with
+    guests). Keep player names, team names, series names and numbers exactly as
+    spoken; never invent statistics, results or quotes. The audience is Indian
+    cricket fans who type queries like "IND vs SL 2nd ODI review",
+    "Rohit Sharma century analysis" or "CSK IPL 2027 auction review".
+  voice_profile: >-
+    Direct, analytical, slightly punchy broadcaster tone. Short sentences.
+    Indian English. No clickbait that the clip does not pay off.
+  forbidden_claims: "Do not promise results, match outcomes that were not said, or unverifiable numbers."

@@ -1,0 +1,205 @@
+"""Command-line entry point: python -m shorts_auto <command>."""
+from __future__ import annotations
+
+import argparse
+import logging
+import os
+import sys
+from pathlib import Path
+
+from . import __version__, dashboard
+from .config import ConfigError, load_config, validate_config
+from .db import DB
+from .detect import detect_new_videos, fetch_rss
+from .pipeline import Pipeline, run_all
+from .util import iso, now_utc
+
+log = logging.getLogger("shorts_auto")
+
+
+def _setup_logging(verbose: bool = False) -> None:
+    logging.basicConfig(
+        level=logging.DEBUG if verbose else logging.INFO,
+        format="%(asctime)s %(levelname)-7s %(name)s: %(message)s",
+        datefmt="%H:%M:%S",
+    )
+    for noisy in ("urllib3", "youtube_dl", "yt_dlp", "faster_whisper", "httpx", "googleapiclient"):
+        logging.getLogger(noisy).setLevel(logging.WARNING)
+
+
+def _root(arg: str | None) -> Path:
+    return Path(arg or os.environ.get("SHORTS_ROOT") or ".").resolve()
+
+
+def cmd_run(args: argparse.Namespace) -> int:
+    app = load_config(_root(args.root))
+    issues = validate_config(app)
+    for issue in issues:
+        log.warning("config: %s", issue)
+    if not app.enabled_channels(args.channel):
+        log.error("No enabled channels selected.")
+        return 1
+    out = run_all(
+        app,
+        names=args.channel,
+        dry_run=args.dry_run,
+        force_video=args.video,
+        now=now_utc(),
+    )
+    print("")
+    print("=== Run summary ===")
+    for r in out["results"]:
+        print(
+            f"  {r['channel']}: {r['outcome']} | new videos: {r['new_videos']} | "
+            f"Shorts made: {r['shorts_made']} | uploaded: {r['shorts_uploaded']}"
+            + (f" | errors: {len(r['errors'])}" if r["errors"] else "")
+        )
+        for c in r.get("clips", []):
+            print(f"    - [{c.get('status')}] {c.get('format')}: {c.get('title')} (publish {c.get('publish_at')})")
+            if c.get("error"):
+                print(f"      error: {c['error']}")
+        for e in r.get("errors", [])[:5]:
+            print(f"    ! {e}")
+    if out.get("stats"):
+        print(f"  stats refresh: updated {out['stats']['updated']} uploads")
+    print(f"  dashboard: {app.docs_dir / 'data.json'}")
+    return 1 if any(r["outcome"] == "failed" for r in out["results"]) else 0
+
+
+def cmd_detect(args: argparse.Namespace) -> int:
+    app = load_config(_root(args.root))
+    db = DB(app.db_path)
+    try:
+        for ch in app.enabled_channels(args.channel):
+            entries = fetch_rss(ch["source"]["channel_id"])
+            det = detect_new_videos(db, ch, entries)
+            db.mark_checked(ch.name)
+            print(f"{ch.name}: {len(entries)} in feed, {det['new_videos']} new, {det['bootstrap_skipped']} bootstrap-skipped")
+            for e in entries:
+                row = db.get_video(ch.name, e["video_id"])
+                if row and row["status"] == "new":
+                    print(f"  NEW {e['video_id']} | {e['published_at']} | {e['title']}")
+    finally:
+        db.close()
+    return 0
+
+
+def cmd_dashboard(args: argparse.Namespace) -> int:
+    app = load_config(_root(args.root))
+    db = DB(app.db_path)
+    try:
+        dashboard.write_dashboard(app, db, now_utc())
+    finally:
+        db.close()
+    print(f"Wrote {app.docs_dir / 'data.json'}")
+    return 0
+
+
+def cmd_stats(args: argparse.Namespace) -> int:
+    app = load_config(_root(args.root))
+    db = DB(app.db_path)
+    try:
+        pipe = Pipeline(app, db)
+        res = pipe.refresh_stats(now=now_utc())
+        dashboard.write_dashboard(app, db, now_utc())
+    finally:
+        db.close()
+    print(f"Stats updated: {res['updated']} uploads")
+    for e in res["errors"]:
+        print(f"  ! {e}")
+    return 1 if res["errors"] else 0
+
+
+def cmd_check_config(args: argparse.Namespace) -> int:
+    app = load_config(_root(args.root))
+    problems = validate_config(app)
+    print(f"Root: {app.root}")
+    print(f"Channels: {', '.join(app.channels) or '(none)'}")
+    for name, ch in app.channels.items():
+        if not ch.enabled:
+            print(f"  - {name}: disabled")
+            continue
+        def present(key: str) -> str:
+            env_name = ch.get_path(key)
+            return "set" if env_name and os.environ.get(str(env_name)) else f"MISSING ({env_name})"
+        print(f"  - {name}: source={ch.get_path('source.channel_id')} slots={ch.slots} cap={ch.max_per_day}/day "
+              f"refresh_token={present('destination.refresh_token_secret')} "
+              f"client_id={present('destination.client_id_secret')} client_secret={present('destination.client_secret_secret')}")
+    key_env = app.llm.get("api_key_env", "OPENCODE_API_KEY")
+    print(f"LLM: {app.llm.get('model')} at {app.llm.get('base_url')} -> {key_env} {'set' if os.environ.get(str(key_env)) else 'MISSING'}")
+    import shutil
+    for binary in ("ffmpeg", "ffprobe"):
+        print(f"  {binary}: {'found' if shutil.which(binary) else 'MISSING'}")
+    try:
+        import edge_tts  # noqa: F401
+        print("  edge-tts: installed")
+    except Exception:
+        print("  edge-tts: not installed (voice formats will fall back to text cards)")
+    for p in problems:
+        print(f"  PROBLEM: {p}")
+    return 1 if problems else 0
+
+
+def cmd_list_channels(args: argparse.Namespace) -> int:
+    app = load_config(_root(args.root))
+    for name, ch in app.channels.items():
+        state = "enabled" if ch.enabled else "disabled"
+        print(f"{name:24} {state:8} lang={ch.language} src={ch.get_path('source.channel_id')} "
+              f"slots={','.join(ch.slots)} cap={ch.max_per_day}/day layout={ch.get_path('reframe.layout')}")
+    return 0
+
+
+def cmd_init_db(args: argparse.Namespace) -> int:
+    app = load_config(_root(args.root))
+    db = DB(app.db_path)
+    db.close()
+    print(f"Initialised {app.db_path}")
+    return 0
+
+
+def build_parser() -> argparse.ArgumentParser:
+    p = argparse.ArgumentParser(prog="shorts-auto", description="Multi-channel YouTube Shorts automation pipeline")
+    p.add_argument("--version", action="version", version=f"shorts-auto {__version__}")
+    p.add_argument("--root", default=None, help="Project root (default: current directory or SHORTS_ROOT)")
+    p.add_argument("-v", "--verbose", action="store_true")
+    sub = p.add_subparsers(dest="command", required=True)
+
+    r = sub.add_parser("run", help="Detect -> analyse -> render -> schedule/upload, then refresh the dashboard")
+    r.add_argument("--channel", action="append", help="Channel name from channels/*.yaml (repeatable; default: all enabled)")
+    r.add_argument("--dry-run", action="store_true", help="Render Shorts and plan slots without uploading")
+    r.add_argument("--video", default=None, help="Force-process one specific main-channel video (ID or URL); useful with --dry-run for a sample")
+    r.set_defaults(func=cmd_run)
+
+    d = sub.add_parser("detect", help="Poll RSS feeds and record new videos (no LLM, no rendering)")
+    d.add_argument("--channel", action="append")
+    d.set_defaults(func=cmd_detect)
+
+    dash = sub.add_parser("dashboard", help="Rebuild docs/data.json from the state DB")
+    dash.set_defaults(func=cmd_dashboard)
+
+    s = sub.add_parser("stats", help="Refresh views/likes for uploaded Shorts from the YouTube Data API")
+    s.set_defaults(func=cmd_stats)
+
+    c = sub.add_parser("check-config", help="Validate config and report missing env vars / binaries")
+    c.set_defaults(func=cmd_check_config)
+
+    sub.add_parser("list-channels", help="List configured channels").set_defaults(func=cmd_list_channels)
+    sub.add_parser("init-db", help="Create the SQLite state database").set_defaults(func=cmd_init_db)
+    return p
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = build_parser()
+    args = parser.parse_args(argv)
+    _setup_logging(getattr(args, "verbose", False))
+    try:
+        return int(args.func(args) or 0)
+    except ConfigError as exc:
+        log.error("Configuration error: %s", exc)
+        return 2
+    except KeyboardInterrupt:
+        return 130
+
+
+if __name__ == "__main__":
+    sys.exit(main())

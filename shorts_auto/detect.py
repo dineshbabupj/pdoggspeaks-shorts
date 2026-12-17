@@ -1,0 +1,98 @@
+"""Detect new uploads on a source channel via its public YouTube RSS feed."""
+from __future__ import annotations
+
+import urllib.request
+import xml.etree.ElementTree as ET
+from typing import Any
+
+from .db import DB
+
+RSS_URL = "https://www.youtube.com/feeds/videos.xml?channel_id={channel_id}"
+NS = {
+    "atom": "http://www.w3.org/2005/Atom",
+    "yt": "http://www.youtube.com/xml/schemas/2015",
+    "media": "http://search.yahoo.com/mrss/",
+}
+
+
+class DetectError(Exception):
+    pass
+
+
+def fetch_rss(channel_id: str, timeout: int = 20) -> list[dict[str, Any]]:
+    url = RSS_URL.format(channel_id=channel_id)
+    req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (compatible; shorts-auto/1.0)"})
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as resp:
+            raw = resp.read()
+    except Exception as exc:  # network / HTTP
+        raise DetectError(f"RSS fetch failed for {channel_id}: {exc}") from exc
+    return parse_rss(raw)
+
+
+def parse_rss(xml_bytes: bytes | str) -> list[dict[str, Any]]:
+    if isinstance(xml_bytes, str):
+        xml_bytes = xml_bytes.encode("utf-8")
+    try:
+        root = ET.fromstring(xml_bytes)
+    except ET.ParseError as exc:
+        raise DetectError(f"Invalid RSS XML: {exc}") from exc
+    entries: list[dict[str, Any]] = []
+    for entry in root.findall("atom:entry", NS):
+        vid = entry.findtext("yt:videoId", default="", namespaces=NS).strip()
+        if not vid:
+            continue
+        title = (entry.findtext("atom:title", default="", namespaces=NS) or "").strip()
+        published = (entry.findtext("atom:published", default="", namespaces=NS) or "").strip()
+        link_el = entry.find("atom:link[@rel='alternate']", NS)
+        link = link_el.get("href") if link_el is not None else f"https://www.youtube.com/watch?v={vid}"
+        group = entry.find("media:group", NS)
+        description = ""
+        if group is not None:
+            description = (group.findtext("media:description", default="", namespaces=NS) or "").strip()
+        entries.append(
+            {
+                "video_id": vid,
+                "title": title,
+                "published_at": published,
+                "link": link or f"https://www.youtube.com/watch?v={vid}",
+                "description": description,
+            }
+        )
+    return entries
+
+
+def detect_new_videos(db: DB, channel: dict, entries: list[dict[str, Any]] | None = None) -> dict[str, Any]:
+    """Store unseen RSS entries in the DB.
+
+    On the very first check of a channel, existing uploads are recorded as
+    `skipped` (unless process_backlog is true) so the pipeline starts from the
+    next new video instead of processing years of old uploads.
+    """
+    name = channel["name"]
+    if entries is None:
+        entries = fetch_rss(channel["source"]["channel_id"])
+    boot_key = f"bootstrapped:{name}"
+    first_time = db.get_kv(boot_key) is None
+    process_backlog = bool(channel.get("process_backlog", False))
+    new_count = 0
+    skipped = 0
+    for e in entries:
+        status = "new"
+        if first_time and not process_backlog:
+            status = "skipped"
+        added = db.add_seen(name, e["video_id"], e.get("title", ""), e.get("published_at"), status=status)
+        if added:
+            if status == "new":
+                new_count += 1
+            else:
+                skipped += 1
+    if first_time:
+        db.set_kv(boot_key, "1")
+    return {
+        "total_in_feed": len(entries),
+        "new_videos": new_count,
+        "bootstrap_skipped": skipped,
+        "first_check": first_time,
+        "entries": entries,
+    }

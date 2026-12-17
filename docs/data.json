@@ -1,0 +1,197 @@
+{
+  "generated_at": "2026-12-17T05:41:14Z",
+  "generated_at_local": "17 Dec 2026, 11:11 AM",
+  "timezone": "Asia/Kolkata",
+  "today": "2026-12-17",
+  "app": {
+    "name": "shorts-auto",
+    "llm_model": "deepseek-v4.1-flash-free",
+    "dry_run": false
+  },
+  "totals": {
+    "channels": 1,
+    "enabled_channels": 1,
+    "uploads": 0,
+    "clips": 0,
+    "clips_7d": 0,
+    "views": 0,
+    "likes": 0,
+    "short_today": 0,
+    "cap_today": 2,
+    "actions_minutes_month": 0.0,
+    "runs_today": 0
+  },
+  "channels": [
+    {
+      "name": "pdoggspeaks",
+      "display_name": "Pdoggspeaks Shorts",
+      "enabled": true,
+      "language": "en",
+      "source": {
+        "channel_id": "UCDA9RcW2ftEWIh5wS6dkhJA",
+        "handle": "@Pdoggspeaks",
+        "url": "https://www.youtube.com/channel/UCDA9RcW2ftEWIh5wS6dkhJA"
+      },
+      "destination": {
+        "channel_id": "",
+        "handle": "",
+        "url": ""
+      },
+      "shorts_today": 0,
+      "cap_today": 2,
+      "planned_today": [],
+      "slots": [
+        "12:00",
+        "19:00"
+      ],
+      "next_slots": [
+        {
+          "at": "2026-12-17T06:30:00Z",
+          "local": "2026-12-17 12:00",
+          "state": "free"
+        },
+        {
+          "at": "2026-12-17T13:30:00Z",
+          "local": "2026-12-17 19:00",
+          "state": "free"
+        },
+        {
+          "at": "2026-12-18T06:30:00Z",
+          "local": "2026-12-18 12:00",
+          "state": "free"
+        },
+        {
+          "at": "2026-12-18T13:30:00Z",
+          "local": "2026-12-18 19:00",
+          "state": "free"
+        }
+      ],
+      "totals": {
+        "uploads": 0,
+        "clips": 0,
+        "clips_7d": 0,
+        "views": 0,
+        "likes": 0
+      },
+      "quota": {
+        "day": "2026-12-16",
+        "project": "pdoggspeaks",
+        "used": 0,
+        "limit": 10000,
+        "remaining": 10000
+      },
+      "last_checked": null,
+      "last_checked_local": "",
+      "last_run_local": "",
+      "recent": [],
+      "failures": []
+    }
+  ],
+  "chart_7d": [
+    {
+      "date": "2026-12-11",
+      "label": "Fri",
+      "uploads": 0,
+      "views": 0
+    },
+    {
+      "date": "2026-12-12",
+      "label": "Sat",
+      "uploads": 0,
+      "views": 0
+    },
+    {
+      "date": "2026-12-13",
+      "label": "Sun",
+      "uploads": 0,
+      "views": 0
+    },
+    {
+      "date": "2026-12-14",
+      "label": "Mon",
+      "uploads": 0,
+      "views": 0
+    },
+    {
+      "date": "2026-12-15",
+      "label": "Tue",
+      "uploads": 0,
+      "views": 0
+    },
+    {
+      "date": "2026-12-16",
+      "label": "Wed",
+      "uploads": 0,
+      "views": 0
+    },
+    {
+      "date": "2026-12-17",
+      "label": "Thu",
+      "uploads": 0,
+      "views": 0
+    }
+  ],
+  "runs": [],
+  "failures": [],
+  "quota": [
+    {
+      "day": "2026-12-16",
+      "project": "pdoggspeaks",
+      "used": 0,
+      "limit": 10000,
+      "remaining": 10000
+    }
+  ],
+  "next_slots": [
+    {
+      "at": "2026-12-17T06:30:00Z",
+      "local": "2026-12-17 12:00",
+      "state": "free"
+    },
+    {
+      "at": "2026-12-17T13:30:00Z",
+      "local": "2026-12-17 19:00",
+      "state": "free"
+    },
+    {
+      "at": "2026-12-18T06:30:00Z",
+      "local": "2026-12-18 12:00",
+      "state": "free"
+    },
+    {
+      "at": "2026-12-18T13:30:00Z",
+      "local": "2026-12-18 19:00",
+      "state": "free"
+    }
+  ],
+  "latest_run": null,
+  "weekly": {
+    "period_start": "2026-12-10T05:41:14Z",
+    "period_end": "2026-12-17T05:41:14Z",
+    "uploads": 0,
+    "views": 0,
+    "likes": 0,
+    "failures": 0,
+    "runs": 0,
+    "actions_minutes": 0.0,
+    "channels": [
+      {
+        "name": "pdoggspeaks",
+        "display_name": "Pdoggspeaks Shorts",
+        "uploads": 0,
+        "views": 0,
+        "likes": 0,
+        "failures": 0,
+        "runs": 0,
+        "actions_minutes": 0.0,
+        "top": []
+      }
+    ],
+    "failure_items": []
+  },
+  "policy": {
+    "source": "Only the owner's own channels are clipped; every Short adds a new hook, captions, edits and (for some formats) an AI voice.",
+    "max_per_day": "Daily cap is enforced per channel in code (default 2).",
+    "ai_disclosure": "Formats that use an AI voice carry a synthetic-voice disclosure line in the description; the dashboard badges those Shorts as AI voice."
+  }
+}

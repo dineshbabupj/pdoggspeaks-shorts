@@ -1,0 +1,32 @@
+# Local caches and rendered videos (state/db.sqlite and docs/ ARE tracked on purpose)
+cache/
+output/
+build/
+.venv/
+venv/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Secrets / local-only files
+.env
+.env.*
+client_secret*.json
+token*.json
+
+# SQLite side files (the main state/db.sqlite is committed by the workflow)
+state/*.sqlite-journal
+state/*.sqlite-wal
+state/*.sqlite-shm
+state/*.db-journal
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

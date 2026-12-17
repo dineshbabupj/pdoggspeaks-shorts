@@ -1,0 +1,138 @@
+﻿# Auto Shorts Channel - root configuration
+# Per-channel settings live in channels/<name>.yaml and override these values
+# (including anything under `channel_defaults`).
+
+app:
+  name: shorts-auto
+  timezone: Asia/Kolkata
+  channels_dir: channels
+  db_path: state/db.sqlite
+  cache_dir: cache
+  output_dir: output
+  docs_dir: docs
+
+limits:
+  max_shorts_per_day: 2          # hard daily cap per channel
+  max_duration_sec: 60           # Shorts stay well inside the 3-minute limit
+  min_duration_sec: 10
+  max_clips_per_run: 2           # keeps every GitHub Actions run under ~10 min
+  max_moments_candidates: 12     # LLM is asked for 8-12 candidate moments
+  daily_quota_units: 10000       # YouTube Data API default per Google Cloud project
+  upload_quota_units: 1600       # videos.insert cost
+  comment_quota_units: 50        # commentThreads.insert cost
+  stats_quota_units: 1           # videos.list cost
+
+# LLM: OpenCode Console key (oc_sk_...), OpenAI-compatible endpoint.
+# Keep model IDs here so they can be swapped when a free model is retired.
+llm:
+  base_url: https://opencode.ai/inference/openai/v1
+  api_key_env: OPENCODE_API_KEY
+  model: deepseek-v4.1-flash-free
+  fallback_model: big-pickle
+  timeout_sec: 180
+  max_retries: 2
+  temperature: 0.4
+  max_tokens: 4000
+  # Optional second provider used only if the primary fails completely.
+  fallback:
+    base_url: https://generativelanguage.googleapis.com/v1beta/openai
+    api_key_env: GEMINI_API_KEY
+    model: gemini-2.0-flash
+
+# Text-to-speech for hooks / commentary intros. edge-tts is free and keyless.
+tts:
+  provider: edge
+  voices:
+    en: en-IN-PrabhatNeural
+    ta: ta-IN-ValluvarNeural
+    hi: hi-IN-MadhurNeural
+  rate: "+8%"
+  pitch: "+0Hz"
+
+render:
+  width: 1080
+  height: 1920
+  fps: 30
+  crf: 20
+  preset: veryfast
+  audio_bitrate: 160k
+  max_duration_sec: 60
+  min_duration_sec: 10
+  loudness_lufs: -14
+  true_peak_db: -1.5
+  # Fonts installed in the workflow: fonts-dejavu-core, fonts-noto-core, fonts-lohit-taml
+  caption_font_latin: DejaVu Sans
+  caption_font_tamil: Noto Sans Tamil
+  accent_colors: ["0xFFC107", "0x00E5FF", "0xFF4D6D", "0x7CFF6B"]
+  # Vertical position of the caption block when the full 9:16 frame is used.
+  caption_margin_v: 430
+  # Layout for blur_frame: 16:9 panel centred in the frame.
+  panel_height: 608
+  panel_y: 596
+
+# Default reframe mode for channels that do not set one:
+#   blur_frame - full 16:9 video in a centred panel over a blurred backdrop
+#                (keeps split-screen podcasts intact, leaves room for hook + captions)
+#   cover      - centre-crop the source to fill 1080x1920 (single-speaker videos)
+reframe:
+  default_layout: blur_frame
+
+formats:
+  rotation: [hook_card, stat_card, question_hook, commentary_intro]
+  # how many recent uploads to look at when balancing the weekly mix
+  mix_window_days: 7
+
+alerts:
+  telegram_token_env: TELEGRAM_BOT_TOKEN
+  telegram_chat_env: TELEGRAM_CHAT_ID
+  smtp_host_env: SMTP_HOST
+  smtp_port_env: SMTP_PORT
+  smtp_user_env: SMTP_USER
+  smtp_pass_env: SMTP_PASS
+  email_to_env: ALERT_EMAIL_TO
+
+# Defaults merged into every channels/<name>.yaml.
+channel_defaults:
+  enabled: true
+  language: en
+  process_backlog: false          # first sight of a channel marks old videos as skipped
+  source:
+    handle: ""
+    url: ""
+  destination:
+    channel_id: ""
+    handle: ""
+    refresh_token_secret: ""
+    client_id_secret: YT_CLIENT_ID
+    client_secret_secret: YT_CLIENT_SECRET
+    category_id: "24"             # Entertainment; use 17 for Sports
+    made_for_kids: false
+    privacy_when_not_scheduled: private
+  schedule:
+    timezone: Asia/Kolkata
+    slots: ["12:00", "19:00"]
+    publish_lead_minutes: 15
+  limits:
+    max_shorts_per_day: 2
+    max_duration_sec: 60
+    max_clips_per_run: 2
+  reframe:
+    layout: blur_frame
+  captions:
+    # Languages tried, in order, for YouTube captions (auto first, then manual).
+    languages: ["en"]
+    prefer: auto                  # auto | manual
+    whisper_model: small          # faster-whisper fallback if no captions exist
+  formats:
+    enabled: [hook_card, stat_card, question_hook, commentary_intro]
+  metadata:
+    search_phrase_hints: []
+    credit: ""
+    channel_handle: ""
+    hashtags_base: ["#shorts"]
+  prompts:
+    extra_instructions: ""
+    voice_profile: ""
+    forbidden_claims: ""
+  policy:
+    disclose_synthetic_voice: true

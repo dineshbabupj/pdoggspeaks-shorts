@@ -1,0 +1,61 @@
+﻿# Copy this file to channels/<new-channel-name>.yaml, fill it in, and add the
+# matching GitHub Secrets. Files starting with "_" are ignored by the loader.
+# Adding a channel needs NO code changes.
+name: my-new-channel
+display_name: "My New Shorts Channel"
+enabled: false                 # flip to true when the secrets are in place
+language: ta                   # ISO code of the spoken language: en | ta | hi ...
+
+source:
+  channel_id: UCxxxxxxxxxxxxxxxxxxxxxx        # your own main channel ID
+  handle: "@YourMainChannel"
+  url: https://www.youtube.com/channel/UCxxxxxxxxxxxxxxxxxxxxxx
+
+destination:
+  channel_id: ""                             # the Shorts channel ID (for the dashboard)
+  handle: ""
+  # Each destination channel needs its own OAuth refresh token stored in its own secret.
+  refresh_token_secret: YT_REFRESH_TOKEN_MYNEWCHANNEL
+  client_id_secret: YT_CLIENT_ID              # or a per-channel client id secret
+  client_secret_secret: YT_CLIENT_SECRET
+  # One Google Cloud project per channel = 10,000 quota units/day each.
+  quota_project: my-new-channel
+  category_id: "24"
+  made_for_kids: false
+
+schedule:
+  timezone: Asia/Kolkata
+  slots: ["12:00", "19:00"]
+  publish_lead_minutes: 15
+
+limits:
+  max_shorts_per_day: 2
+  max_duration_sec: 60
+  max_clips_per_run: 2
+
+reframe:
+  layout: blur_frame            # blur_frame for 16:9/podcast sources, cover for single-speaker
+
+captions:
+  languages: ["ta", "en"]
+  prefer: auto
+  whisper_model: small
+
+formats:
+  enabled: [hook_card, stat_card, question_hook, commentary_intro]
+
+metadata:
+  search_phrase_hints: []
+  credit: "Credit: @YourMainChannel - watch the full video."
+  channel_handle: "@YourMainChannel"
+  hashtags_base: ["#shorts"]
+
+# Optional per-language voice override:
+# tts:
+#   voices:
+#     ta: ta-IN-ValluvarNeural
+
+prompts:
+  extra_instructions: ""
+  voice_profile: ""
+  forbidden_claims: ""

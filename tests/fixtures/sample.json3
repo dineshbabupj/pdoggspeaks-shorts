@@ -1,0 +1,365 @@
+{
+ "wireMagic": "pb3",
+ "events": [
+  {
+   "tStartMs": 0,
+   "dDurationMs": 7000,
+   "segs": [
+    {
+     "utf8": "[Intro Music]"
+    }
+   ]
+  },
+  {
+   "tStartMs": 7350,
+   "dDurationMs": 3849,
+   "segs": [
+    {
+     "utf8": "Hello, welcome to the review of the second\nODI,"
+    }
+   ]
+  },
+  {
+   "tStartMs": 11199,
+   "dDurationMs": 1711,
+   "segs": [
+    {
+     "utf8": "India versus Sri Lanka."
+    }
+   ]
+  },
+  {
+   "tStartMs": 12910,
+   "dDurationMs": 2885,
+   "segs": [
+    {
+     "utf8": "Yes, they have squared this series."
+    }
+   ]
+  },
+  {
+   "tStartMs": 15795,
+   "dDurationMs": 2815,
+   "segs": [
+    {
+     "utf8": "Welcome to the show, PDogg."
+    }
+   ]
+  },
+  {
+   "tStartMs": 18610,
+   "dDurationMs": 2166,
+   "segs": [
+    {
+     "utf8": "Exactly what we expected has happened."
+    }
+   ]
+  },
+  {
+   "tStartMs": 20776,
+   "dDurationMs": 2526,
+   "segs": [
+    {
+     "utf8": "They have squared the series, hundred\npercent."
+    }
+   ]
+  },
+  {
+   "tStartMs": 23302,
+   "dDurationMs": 2458,
+   "segs": [
+    {
+     "utf8": "I think both of us got it right."
+    }
+   ]
+  },
+  {
+   "tStartMs": 25760,
+   "dDurationMs": 2513,
+   "segs": [
+    {
+     "utf8": "We wanted to give the edge to India."
+    }
+   ]
+  },
+  {
+   "tStartMs": 28273,
+   "dDurationMs": 1277,
+   "segs": [
+    {
+     "utf8": "What an incredible innings."
+    }
+   ]
+  },
+  {
+   "tStartMs": 29550,
+   "dDurationMs": 3192,
+   "segs": [
+    {
+     "utf8": "This time too, he missed out on a double\nhundred."
+    }
+   ]
+  },
+  {
+   "tStartMs": 32742,
+   "dDurationMs": 4859,
+   "segs": [
+    {
+     "utf8": "My opening thought, PDogg: I am very disappointed\nthat Periyappa missed the double hundred."
+    }
+   ]
+  },
+  {
+   "tStartMs": 37601,
+   "dDurationMs": 1200,
+   "segs": [
+    {
+     "utf8": "That is..."
+    }
+   ]
+  },
+  {
+   "tStartMs": 38160,
+   "dDurationMs": 5618,
+   "segs": [
+    {
+     "utf8": "That is exactly what I am saying, and I will say it again,\nbecause this is everyone's favourite dialogue."
+    }
+   ]
+  },
+  {
+   "tStartMs": 43778,
+   "dDurationMs": 4022,
+   "segs": [
+    {
+     "utf8": "There has to be a batsman at number eight,\nand there also has to be depth."
+    }
+   ]
+  },
+  {
+   "tStartMs": 47800,
+   "dDurationMs": 4010,
+   "segs": [
+    {
+     "utf8": "If all six bowlers also need depth, then there is\na big chance the match itself will"
+    }
+   ]
+  },
+  {
+   "tStartMs": 51810,
+   "dDurationMs": 3066,
+   "segs": [
+    {
+     "utf8": "drift away while chasing that balance, but\neveryone seems to love that idea."
+    }
+   ]
+  },
+  {
+   "tStartMs": 54876,
+   "dDurationMs": 4285,
+   "segs": [
+    {
+     "utf8": "I am saying this because you will come\nhere late at night and laugh about it too,"
+    }
+   ]
+  },
+  {
+   "tStartMs": 59161,
+   "dDurationMs": 2269,
+   "segs": [
+    {
+     "utf8": "but when exactly are you all going to\nlearn?"
+    }
+   ]
+  },
+  {
+   "tStartMs": 61430,
+   "dDurationMs": 6054,
+   "segs": [
+    {
+     "utf8": "Now you are giving Washington Sundar two overs,\nokay, then he is playing as a batsman."
+    }
+   ]
+  },
+  {
+   "tStartMs": 67484,
+   "dDurationMs": 2169,
+   "segs": [
+    {
+     "utf8": "I have always rated Washington Sundar."
+    }
+   ]
+  },
+  {
+   "tStartMs": 69653,
+   "dDurationMs": 6147,
+   "segs": [
+    {
+     "utf8": "Even in GT, I voiced my opinion that he\nshould bat at the top of the order."
+    }
+   ]
+  },
+  {
+   "tStartMs": 75800,
+   "dDurationMs": 5235,
+   "segs": [
+    {
+     "utf8": "When you are using him as a batsman, you\nare giving him two overs for 21 runs."
+    }
+   ]
+  },
+  {
+   "tStartMs": 81035,
+   "dDurationMs": 1847,
+   "segs": [
+    {
+     "utf8": "What happened to you even today?"
+    }
+   ]
+  },
+  {
+   "tStartMs": 82882,
+   "dDurationMs": 3147,
+   "segs": [
+    {
+     "utf8": "You do know that today they should have\ngot 430, right?"
+    }
+   ]
+  },
+  {
+   "tStartMs": 86029,
+   "dDurationMs": 1200,
+   "segs": [
+    {
+     "utf8": "Correct."
+    }
+   ]
+  },
+  {
+   "tStartMs": 86513,
+   "dDurationMs": 2179,
+   "segs": [
+    {
+     "utf8": "Today they were short by 40 runs."
+    }
+   ]
+  },
+  {
+   "tStartMs": 88692,
+   "dDurationMs": 2240,
+   "segs": [
+    {
+     "utf8": "Why is it that you people just do not\nunderstand that?"
+    }
+   ]
+  },
+  {
+   "tStartMs": 90932,
+   "dDurationMs": 2179,
+   "segs": [
+    {
+     "utf8": "Did you see someone come in just now?"
+    }
+   ]
+  },
+  {
+   "tStartMs": 93111,
+   "dDurationMs": 2239,
+   "segs": [
+    {
+     "utf8": "'Where is your boss Ekambaram?' like that."
+    }
+   ]
+  },
+  {
+   "tStartMs": 95350,
+   "dDurationMs": 2750,
+   "segs": [
+    {
+     "utf8": "The moment he came, did everyone pile onto\nhim?"
+    }
+   ]
+  },
+  {
+   "tStartMs": 98100,
+   "dDurationMs": 1441,
+   "segs": [
+    {
+     "utf8": "Did he take three wickets?"
+    }
+   ]
+  },
+  {
+   "tStartMs": 99541,
+   "dDurationMs": 1375,
+   "segs": [
+    {
+     "utf8": "He was looking rusty."
+    }
+   ]
+  },
+  {
+   "tStartMs": 100916,
+   "dDurationMs": 4452,
+   "segs": [
+    {
+     "utf8": "He bowled the first two overs well, and\nafter that he too got hit."
+    }
+   ]
+  },
+  {
+   "tStartMs": 105368,
+   "dDurationMs": 4911,
+   "segs": [
+    {
+     "utf8": "That one bit of tension, that one bit of\nfear, you can see it in all of them."
+    }
+   ]
+  },
+  {
+   "tStartMs": 110279,
+   "dDurationMs": 1637,
+   "segs": [
+    {
+     "utf8": "That is what I said."
+    }
+   ]
+  },
+  {
+   "tStartMs": 111916,
+   "dDurationMs": 3274,
+   "segs": [
+    {
+     "utf8": "Over there, Virat Kohli is not someone\naveraging 100 anymore."
+    }
+   ]
+  },
+  {
+   "tStartMs": 115190,
+   "dDurationMs": 4581,
+   "segs": [
+    {
+     "utf8": "Here, when I said Periyappa was averaging\n100, while he was batting I was actually"
+    }
+   ]
+  },
+  {
+   "tStartMs": 119771,
+   "dDurationMs": 2138,
+   "segs": [
+    {
+     "utf8": "thinking this could become a 264 threat."
+    }
+   ]
+  },
+  {
+   "tStartMs": 121909,
+   "dDurationMs": 4975,
+   "segs": [
+    {
+     "utf8": "Okay, I probably should not say this, but after\ngetting to around 100, he looked a little tired,"
+    }
+   ]
+  }
+ ]
+}

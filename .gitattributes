@@ -1,0 +1,8 @@
+# Keep text files LF everywhere (workflow run scripts are bash and need LF on Linux)
+* text=auto eol=lf
+*.sqlite binary
+*.mp4 binary
+*.mp3 binary
+*.wav binary
+*.png binary
+*.jpg binary

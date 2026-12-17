@@ -1,0 +1,160 @@
+name: Shorts pipeline
+
+# Runs on GitHub's servers only - nothing runs on the owner's PC.
+#
+# Schedule: every 4 hours (UTC). YouTube publishAt holds each Short until its
+# slot (12:00 / 19:00 IST by default), so the job only needs to upload ahead of
+# time. Runs with no new main-channel video exit in about a minute.
+#
+# Manual run: Actions tab -> Shorts pipeline -> Run workflow.
+#   dry_run = true  renders Shorts + plans slots, does NOT upload and does NOT
+#                   commit state; downloads the preview as a workflow artifact.
+
+on:
+  schedule:
+    - cron: "0 */4 * * *"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Dry run: render Shorts and plan slots, do not upload or commit state"
+        type: boolean
+        default: false
+      channel:
+        description: "Optional: only run this channel (name from channels/*.yaml)"
+        type: string
+        default: ""
+      video:
+        description: "Optional: force one main-channel video (ID or URL), e.g. for a sample"
+        type: string
+        default: ""
+
+permissions:
+  contents: write
+
+# One state writer at a time (shared with keepalive.yml); never cancel a run midway.
+concurrency:
+  group: shorts-state
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - name: Checkout repository (includes state/db.sqlite and docs/)
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements.txt
+
+      # Every repository secret is exported as an environment variable, so adding
+      # a channel = add channels/<name>.yaml + add its refresh-token secret.
+      # No workflow or code edit is needed. Values stay masked in the logs.
+      - name: Load repository secrets into the environment
+        env:
+          REPO_SECRETS_JSON: ${{ toJSON(secrets) }}
+        run: |
+          python - <<'PY'
+          import json, os, uuid
+          data = json.loads(os.environ.get("REPO_SECRETS_JSON") or "{}")
+          written = 0
+          with open(os.environ["GITHUB_ENV"], "a", encoding="utf-8") as fh:
+              for key, value in data.items():
+                  if key == "GITHUB_TOKEN" or not isinstance(value, str) or not value:
+                      continue
+                  if not (key.replace("_", "").isalnum() and key[0].isalpha()):
+                      continue
+                  delim = "EOF_" + uuid.uuid4().hex
+                  fh.write(f"{key}<<{delim}\n{value}\n{delim}\n")
+                  written += 1
+          print(f"Exported {written} secret(s) to the environment.")
+          PY
+
+      - name: Install FFmpeg and fonts
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends ffmpeg fonts-dejavu-core fonts-noto-core
+          sudo apt-get install -y --no-install-recommends fonts-lohit-taml || true
+          fc-cache -f
+          ffmpeg -version | head -n 1
+
+      - name: Cache Whisper model (used only when a video has no captions)
+        uses: actions/cache@v4
+        with:
+          path: cache/whisper
+          key: whisper-${{ runner.os }}-v1
+
+      - name: Install Python dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Check configuration (informational)
+        continue-on-error: true
+        run: python -m shorts_auto check-config
+
+      - name: Run pipeline
+        env:
+          DRY_RUN: ${{ inputs.dry_run }}
+          CHANNEL: ${{ inputs.channel }}
+          VIDEO: ${{ inputs.video }}
+        run: |
+          args=()
+          if [ "${DRY_RUN}" = "true" ]; then args+=(--dry-run); fi
+          if [ -n "${CHANNEL}" ]; then args+=(--channel "${CHANNEL}"); fi
+          if [ -n "${VIDEO}" ]; then args+=(--video "${VIDEO}"); fi
+          echo "python -m shorts_auto run ${args[*]}"
+          python -m shorts_auto run "${args[@]}"
+
+      - name: Upload preview (dry runs and failed runs)
+        if: ${{ always() && (inputs.dry_run || failure()) }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: shorts-preview-${{ github.run_number }}
+          path: |
+            output/
+            docs/
+          retention-days: 7
+          if-no-files-found: ignore
+
+      - name: Commit state and dashboard (live runs only)
+        if: ${{ !inputs.dry_run }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A state docs
+          if git diff --cached --quiet; then
+            echo "No state changes to commit."
+            exit 0
+          fi
+          git commit -m "chore(state): update state and dashboard [skip ci]"
+          git pull --rebase --autostash origin "${GITHUB_REF_NAME}"
+          git push origin "HEAD:${GITHUB_REF_NAME}"
+
+      - name: Mirror dashboard to a public repo (optional)
+        if: ${{ !inputs.dry_run }}
+        env:
+          DASHBOARD_REPO: ${{ secrets.DASHBOARD_REPO }}
+          DASHBOARD_PAT: ${{ secrets.DASHBOARD_PAT }}
+        run: |
+          if [ -z "${DASHBOARD_REPO}" ] || [ -z "${DASHBOARD_PAT}" ]; then
+            echo "DASHBOARD_REPO / DASHBOARD_PAT not set - skipping the public dashboard mirror."
+            exit 0
+          fi
+          work="$(mktemp -d)"
+          git clone --depth 1 "https://x-access-token:${DASHBOARD_PAT}@github.com/${DASHBOARD_REPO}.git" "${work}"
+          cp docs/index.html docs/data.json docs/weekly-report.md docs/.nojekyll "${work}/"
+          cd "${work}"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "Public dashboard already up to date."
+          else
+            git commit -m "chore(dashboard): update dashboard $(date -u +%Y-%m-%dT%H:%MZ)"
+            git push
+          fi
