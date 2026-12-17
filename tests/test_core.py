@@ -85,7 +85,9 @@ class ConfigTests(TempDirMixin, unittest.TestCase):
         self.assertNotIn("_template", app.channels)
         ch = app.channels["pdoggspeaks"]
         self.assertEqual(ch.get_path("source.channel_id"), "UCDA9RcW2ftEWIh5wS6dkhJA")
-        self.assertEqual(ch.quota_project, "pdoggspeaks")
+        self.assertEqual(ch.quota_project, "youtube")
+        self.assertEqual(ch.get_path("destination.channel_id"), "UCyW8Dh8yICriRekbwvBGjqg")
+        self.assertEqual(ch.get_path("destination.handle"), "@pdoggspeaksshorts")
         self.assertEqual(ch.slots, ["12:00", "19:00"])
         self.assertEqual(ch.max_per_day, 2)
         self.assertEqual(ch.timezone, "Asia/Kolkata")
