@@ -1,0 +1,144 @@
+"""Tests for the GitHub Actions -> InstaBox dispatcher (no network)."""
+from __future__ import annotations
+
+import importlib.util
+import io
+import os
+import unittest
+from contextlib import redirect_stdout
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+from unittest import mock
+
+ROOT = Path(__file__).resolve().parent.parent
+
+
+def _load_dispatch():
+    spec = importlib.util.spec_from_file_location("instabox_dispatch", ROOT / "scripts" / "instabox_dispatch.py")
+    mod = importlib.util.module_from_spec(spec)
+    assert spec.loader is not None
+    spec.loader.exec_module(mod)
+    return mod
+
+
+dispatch = _load_dispatch()
+
+
+class BuildArgsTests(unittest.TestCase):
+    def test_defaults_are_empty(self):
+        with mock.patch.dict(os.environ, {}, clear=True):
+            self.assertEqual(dispatch.build_args(), [])
+
+    def test_dry_run_channel_video(self):
+        env = {"DRY_RUN": "True", "CHANNEL": "savukku", "VIDEO": "c_DcqxX0NVg"}
+        with mock.patch.dict(os.environ, env, clear=True):
+            self.assertEqual(dispatch.build_args(), ["--dry-run", "--channel", "savukku", "--video", "c_DcqxX0NVg"])
+
+    def test_video_url_allowed(self):
+        with mock.patch.dict(os.environ, {"VIDEO": "https://www.youtube.com/watch?v=c_DcqxX0NVg"}, clear=True):
+            self.assertEqual(dispatch.build_args(), ["--video", "https://www.youtube.com/watch?v=c_DcqxX0NVg"])
+
+    def test_invalid_channel_rejected(self):
+        with mock.patch.dict(os.environ, {"CHANNEL": "bad name;rm"}, clear=True):
+            with self.assertRaises(SystemExit):
+                dispatch.build_args()
+
+    def test_invalid_video_rejected(self):
+        with mock.patch.dict(os.environ, {"VIDEO": "not a video!"}, clear=True):
+            with self.assertRaises(SystemExit):
+                dispatch.build_args()
+
+    def test_remote_command_quotes_arguments(self):
+        cmd = dispatch.build_remote_command("--start", ["--channel", "savukku", "--video", "a b"])
+        self.assertEqual(cmd, "/data/shorts/run_pipeline.sh --start --channel savukku --video 'a b'")
+
+
+class RunTests(unittest.TestCase):
+    def setUp(self):
+        self.ib = dispatch.Instabox("test-key", "shorts-probe")
+        self.ib.wake = mock.Mock()
+
+    def test_run_streams_log_and_returns_pipeline_exit_code(self):
+        self.ib.exec_cmd = mock.Mock(side_effect=[
+            {"exitCode": 0, "stdout": "STARTED pid=42", "stderr": ""},
+            {"exitCode": 0, "stdout": "line 1\nline 2\n", "stderr": "STATE=RUNNING"},
+            {"exitCode": 0, "stdout": "line 1\nline 2\nline 3\n", "stderr": "STATE=DONE EXIT=3"},
+        ])
+        buf = io.StringIO()
+        with mock.patch.object(dispatch.time, "sleep", lambda *_: None), redirect_stdout(buf):
+            code = self.ib.run(["--channel", "savukku"])
+        self.assertEqual(code, 3)
+        out = buf.getvalue()
+        self.assertIn("STARTED pid=42", out)
+        self.assertEqual(out.count("line 1"), 1)
+        self.assertIn("line 3", out)
+        self.assertEqual(self.ib.exec_cmd.call_args_list[0].args[0],
+                         "/data/shorts/run_pipeline.sh --start --channel savukku")
+        self.assertEqual(self.ib.exec_cmd.call_args_list[1].args[0], "/data/shorts/run_pipeline.sh --status")
+
+    def test_start_failure_returns_1(self):
+        self.ib.exec_cmd = mock.Mock(return_value={"exitCode": 9, "stdout": "BUSY", "stderr": ""})
+        buf = io.StringIO()
+        with redirect_stdout(buf):
+            self.assertEqual(self.ib.run([]), 1)
+        self.assertIn("BUSY", buf.getvalue())
+
+    def test_start_exec_error_returns_1(self):
+        self.ib.exec_cmd = mock.Mock(side_effect=dispatch.ExecError("machine_cooldown", "nope", 409))
+        buf = io.StringIO()
+        with redirect_stdout(buf):
+            self.assertEqual(self.ib.run([]), 1)
+        self.assertIn("machine_cooldown", buf.getvalue())
+
+    def test_unknown_state_gives_up_after_three_polls(self):
+        self.ib.exec_cmd = mock.Mock(side_effect=[
+            {"exitCode": 0, "stdout": "STARTED", "stderr": ""},
+            {"exitCode": 0, "stdout": "", "stderr": "STATE=UNKNOWN"},
+            {"exitCode": 0, "stdout": "", "stderr": "STATE=UNKNOWN"},
+            {"exitCode": 0, "stdout": "", "stderr": "STATE=UNKNOWN"},
+        ])
+        buf = io.StringIO()
+        with mock.patch.object(dispatch.time, "sleep", lambda *_: None), redirect_stdout(buf):
+            self.assertEqual(self.ib.run([]), 1)
+        self.assertIn("state unknown", buf.getvalue())
+
+    def test_status_exec_error_returns_1(self):
+        self.ib.exec_cmd = mock.Mock(side_effect=[
+            {"exitCode": 0, "stdout": "STARTED", "stderr": ""},
+            dispatch.ExecError("network_error", "down", 0),
+        ])
+        buf = io.StringIO()
+        with redirect_stdout(buf):
+            self.assertEqual(self.ib.run([]), 1)
+        self.assertIn("status check failed", buf.getvalue())
+
+
+class CooldownTests(unittest.TestCase):
+    def test_short_cooldown_waits(self):
+        ib = dispatch.Instabox("k", "m")
+        wake_at = datetime.now(timezone.utc) + timedelta(seconds=30)
+        msg = f"cooling down; it can wake again at {wake_at.strftime('%Y-%m-%dT%H:%M:%SZ')}"
+        slept: list[float] = []
+        with mock.patch.object(dispatch.time, "sleep", lambda s: slept.append(s)):
+            self.assertTrue(ib._handle_cooldown(msg))
+        self.assertEqual(len(slept), 1)
+        self.assertGreater(slept[0], 0)
+        self.assertLess(slept[0], 60)
+
+    def test_long_cooldown_gives_up(self):
+        ib = dispatch.Instabox("k", "m")
+        wake_at = datetime.now(timezone.utc) + timedelta(hours=2)
+        msg = f"it can wake again at {wake_at.strftime('%Y-%m-%dT%H:%M:%SZ')}"
+        self.assertFalse(ib._handle_cooldown(msg))
+
+    def test_unparseable_cooldown_gives_up(self):
+        ib = dispatch.Instabox("k", "m")
+        self.assertFalse(ib._handle_cooldown("machine_cooldown"))
+
+    def test_main_requires_api_key(self):
+        with mock.patch.dict(os.environ, {}, clear=True):
+            self.assertEqual(dispatch.main(), 2)
+
+
+if __name__ == "__main__":
+    unittest.main()

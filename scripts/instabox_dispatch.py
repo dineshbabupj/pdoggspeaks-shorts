@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
 """Dispatch the Shorts pipeline to the persistent InstaBox cloud machine.
 
-GitHub Actions is only the scheduler: this script asks the InstaBox API to run
-``/data/shorts/run_pipeline.sh`` on the always-available cloud machine, prints
-its output into the Actions log, and exits with the pipeline's exit code.
+GitHub Actions is only the scheduler: this script asks the InstaBox API to start
+``/data/shorts/run_pipeline.sh --start`` on the cloud machine, then polls its
+``--status`` endpoint (InstaBox caps a single exec call at 10 minutes, while a
+multi-channel pipeline run can take longer) and streams the log into the Actions
+log. It exits with the pipeline's exit code.
 
 The machine keeps the repo clone, Python venv, caches, logged-in YouTube
 browser profile and pipeline secrets on its persistent disk, so neither the
@@ -21,19 +23,25 @@ import re
 import shlex
 import sys
 import time
+from datetime import datetime, timezone
 
 import requests
 
 BASE = "https://api.instabox.sh"
-EXEC_TIMEOUT_SEC = 600  # InstaBox caps one exec call at 10 minutes
 REMOTE_SCRIPT = "/data/shorts/run_pipeline.sh"
+POLL_INTERVAL_SEC = 15
+EXEC_TIMEOUT_SEC = 120          # start/status calls are quick
+JOB_BUDGET_SEC = 55 * 60        # stay inside the 60-minute Actions timeout
+MAX_COOLDOWN_WAIT_SEC = 25 * 60  # idle/runtime cooldown: wait if it ends soon
+STATE_RE = re.compile(r"STATE=(RUNNING|DONE|UNKNOWN)(?:\s+EXIT=(-?\d+))?")
+COOLDOWN_RE = re.compile(r"can wake again at (\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z)")
 
 
 def log(msg: str) -> None:
     print(msg, flush=True)
 
 
-def build_remote_command() -> str:
+def build_args() -> list[str]:
     args: list[str] = []
     if os.environ.get("DRY_RUN", "").strip().lower() == "true":
         args.append("--dry-run")
@@ -47,21 +55,38 @@ def build_remote_command() -> str:
         if not (re.fullmatch(r"[A-Za-z0-9_-]{11}", video) or re.match(r"^https?://\S+$", video)):
             raise SystemExit(f"invalid video id/url: {video!r}")
         args += ["--video", video]
-    return " ".join([REMOTE_SCRIPT] + [shlex.quote(a) for a in args])
+    return args
+
+
+def build_remote_command(flag: str, args: list[str]) -> str:
+    return " ".join([REMOTE_SCRIPT, flag] + [shlex.quote(a) for a in args])
+
+
+class ExecError(Exception):
+    def __init__(self, code: str, message: str, status: int):
+        super().__init__(f"{code}: {message}")
+        self.code = code
+        self.message = message
+        self.status = status
 
 
 class Instabox:
     def __init__(self, api_key: str, machine: str):
         self.base = f"{BASE}/v1/machines/{machine}"
         self.headers = {"X-API-Key": api_key, "Content-Type": "application/json"}
-        self.needs_start = False
+        self.deadline = time.time() + JOB_BUDGET_SEC
 
     @staticmethod
     def _error(resp: requests.Response) -> dict:
         try:
-            return resp.json().get("error") or {}
+            data = resp.json()
+            err = data.get("error") if isinstance(data, dict) else None
+            return err if isinstance(err, dict) else {}
         except ValueError:
             return {"code": f"http_{resp.status_code}", "message": resp.text[:300]}
+
+    def _remaining(self) -> float:
+        return self.deadline - time.time()
 
     def wake(self) -> None:
         try:
@@ -71,9 +96,9 @@ class Instabox:
             return
         if resp.status_code >= 400:
             err = self._error(resp)
-            log(f"wake: HTTP {resp.status_code} {err.get('code')} ({err.get('message', '')[:120]}); trying exec anyway")
+            log(f"wake: HTTP {resp.status_code} {err.get('code')} ({str(err.get('message', ''))[:160]})")
 
-    def start(self) -> bool:
+    def start_machine(self) -> bool:
         try:
             resp = requests.post(f"{self.base}/start", headers=self.headers, json={}, timeout=60)
         except requests.RequestException as exc:
@@ -81,11 +106,11 @@ class Instabox:
             return False
         if resp.status_code >= 400:
             err = self._error(resp)
-            log(f"start: HTTP {resp.status_code} {err.get('code')}: {err.get('message', '')[:160]}")
+            log(f"start: HTTP {resp.status_code} {err.get('code')}: {str(err.get('message', ''))[:200]}")
             return False
         return True
 
-    def wait_running(self, timeout_sec: int = 180) -> bool:
+    def wait_running(self, timeout_sec: int = 240) -> bool:
         deadline = time.time() + timeout_sec
         while time.time() < deadline:
             try:
@@ -99,18 +124,45 @@ class Instabox:
             time.sleep(5)
         return False
 
-    def _exec_once(self, cmd: str) -> dict | None:
-        """POST the command once (with retries for transient errors)."""
+    def _handle_cooldown(self, message: str) -> bool:
+        """Wait for a short InstaBox cooldown; return True if waking should be retried."""
+        m = COOLDOWN_RE.search(message or "")
+        if not m:
+            log("instabox cooldown active and no wake time in message; giving up")
+            return False
+        try:
+            wake_at = datetime.strptime(m.group(1), "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc).timestamp()
+        except ValueError:
+            log("instabox cooldown: could not parse wake time; giving up")
+            return False
+        wait = wake_at - time.time() + 5
+        if wait <= 0:
+            return True
+        if wait > MAX_COOLDOWN_WAIT_SEC or wait > self._remaining():
+            log(f"instabox cooldown lasts {int(wait)}s (wakes {m.group(1)}); too long for this run")
+            return False
+        log(f"instabox cooldown: sleeping {int(wait)}s until {m.group(1)}")
+        time.sleep(wait)
+        return True
+
+    def exec_cmd(self, cmd: str) -> dict:
+        """Run one short remote command, handling wake/start/cooldown/retries."""
         headers = dict(self.headers)
         headers["X-Instabox-Exec-Keepalive"] = "1"
         body = {"cmd": cmd, "timeoutSeconds": EXEC_TIMEOUT_SEC}
-        for attempt in range(1, 4):
+        transient_left = 4
+        while True:
+            if self._remaining() <= 0:
+                raise ExecError("job_timeout", "job time budget exhausted", 0)
             try:
                 resp = requests.post(
-                    f"{self.base}/exec", headers=headers, json=body, timeout=EXEC_TIMEOUT_SEC + 90
+                    f"{self.base}/exec", headers=headers, json=body, timeout=EXEC_TIMEOUT_SEC + 60
                 )
             except requests.RequestException as exc:
-                log(f"exec attempt {attempt}: network error: {exc}")
+                transient_left -= 1
+                if transient_left <= 0:
+                    raise ExecError("network_error", str(exc), 0)
+                log(f"exec network error ({exc}); retrying in 10s")
                 time.sleep(10)
                 continue
             try:
@@ -121,52 +173,86 @@ class Instabox:
                 return data
             err = data.get("error") if isinstance(data, dict) else None
             err = err if isinstance(err, dict) else {}
-            code = err.get("code") or f"http_{resp.status_code}"
-            message = err.get("message") or ""
+            code = str(err.get("code") or f"http_{resp.status_code}")
+            message = str(err.get("message") or "")
             if code == "machine_not_running":
-                self.needs_start = True
-                return None
-            retryable = bool(err.get("retryable")) or resp.status_code == 503
-            if retryable and attempt < 3:
-                log(f"exec attempt {attempt}: {code} (retryable); retrying in 10s")
+                log("instabox: machine is not running; waking/starting it")
+                self.wake()
+                if not self.start_machine() or not self.wait_running():
+                    # It may have auto-resumed from wake; try exec once more regardless.
+                    log("instabox: start/wait_running did not confirm ready; retrying exec")
+                continue
+            if code == "machine_cooldown":
+                if self._handle_cooldown(message):
+                    continue
+                raise ExecError(code, message, resp.status_code)
+            retryable = bool(err.get("retryable")) or resp.status_code in (429, 502, 503, 504)
+            if retryable and transient_left > 0:
+                transient_left -= 1
+                log(f"exec: {code} (retryable); retrying in 10s")
                 time.sleep(10)
                 continue
-            if code != "machine_not_running":
-                log(f"exec failed: HTTP {resp.status_code} {code}: {message[:300]}")
-            return None
-        return None
+            raise ExecError(code, message, resp.status_code)
 
-    def run(self, cmd: str) -> int:
+    def run(self, args: list[str]) -> int:
+        log("instabox: waking cloud machine")
         self.wake()
-        result = self._exec_once(cmd)
-        if result is None and self.needs_start:
-            log("instabox: machine is not running; starting it")
-            if not self.start() or not self.wait_running():
-                log("instabox: machine did not become ready in time")
-                return 1
-            result = self._exec_once(cmd)
-        if result is None:
+        start_cmd = build_remote_command("--start", args)
+        log(f"instabox: dispatching {start_cmd}")
+        try:
+            res = self.exec_cmd(start_cmd)
+        except ExecError as exc:
+            log(f"instabox: could not start pipeline: {exc.code} ({exc.message[:300]})")
             return 1
-        stdout = result.get("stdout") or ""
-        stderr = result.get("stderr") or ""
-        if stdout:
-            sys.stdout.write(stdout)
-            if not stdout.endswith("\n"):
-                sys.stdout.write("\n")
-        if stderr:
-            sys.stderr.write(stderr)
-            if not stderr.endswith("\n"):
-                sys.stderr.write("\n")
-        sys.stdout.flush()
-        sys.stderr.flush()
-        if result.get("truncated"):
-            log("[instabox] command output was truncated at 1 MiB")
-        code = int(result.get("exitCode", 1))
-        if result.get("timedOut"):
-            log(f"[instabox] command timed out after {EXEC_TIMEOUT_SEC}s")
-            code = code or 124
-        log(f"[instabox] pipeline exited with code {code}")
-        return code
+        out = (res.get("stdout") or "").strip()
+        err = (res.get("stderr") or "").strip()
+        if err:
+            sys.stderr.write(err + "\n")
+        if out:
+            log(out)
+        if int(res.get("exitCode", 1)) != 0:
+            log(f"instabox: start failed with exit code {res.get('exitCode')}")
+            return 1
+
+        status_cmd = build_remote_command("--status", [])
+        printed = 0
+        unknown_polls = 0
+        final_code: int | None = None
+        while final_code is None:
+            if self._remaining() <= 0:
+                log("instabox: pipeline still running when the job time budget ran out")
+                return 124
+            try:
+                res = self.exec_cmd(status_cmd)
+            except ExecError as exc:
+                log(f"instabox: status check failed: {exc.code} ({exc.message[:200]})")
+                return 1
+            state_text = res.get("stderr") or ""
+            m = STATE_RE.search(state_text)
+            state = m.group(1) if m else "UNKNOWN"
+            code = int(m.group(2)) if (m and m.group(2) is not None) else None
+            lines = (res.get("stdout") or "").splitlines()
+            if len(lines) < printed:
+                printed = 0  # log rotated/restarted
+            if len(lines) > printed:
+                sys.stdout.write("\n".join(lines[printed:]) + "\n")
+                sys.stdout.flush()
+                printed = len(lines)
+            if state == "DONE":
+                final_code = code if code is not None else 1
+                break
+            if state == "UNKNOWN":
+                unknown_polls += 1
+                if unknown_polls >= 3:
+                    log("instabox: worker state unknown (vanished before writing an exit code)")
+                    return 1
+            else:
+                unknown_polls = 0
+            time.sleep(POLL_INTERVAL_SEC)
+        if res.get("truncated"):
+            log("[instabox] status output was truncated at 1 MiB")
+        log(f"[instabox] pipeline exited with code {final_code}")
+        return final_code
 
 
 def main() -> int:
@@ -175,9 +261,8 @@ def main() -> int:
         log("INSTABOX_API_KEY repository secret is not set")
         return 2
     machine = os.environ.get("INSTABOX_MACHINE", "").strip() or "shorts-probe"
-    cmd = build_remote_command()
-    log(f"dispatching to InstaBox machine '{machine}': {cmd}")
-    return Instabox(api_key, machine).run(cmd)
+    args = build_args()
+    return Instabox(api_key, machine).run(args)
 
 
 if __name__ == "__main__":
