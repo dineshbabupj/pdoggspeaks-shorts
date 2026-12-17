@@ -8,7 +8,7 @@ Configured out of the box for **@Pdoggspeaks** → a new Shorts channel. Adding 
 channels needs one YAML file + one GitHub secret, no code changes.
 
 - **Source channel:** `@Pdoggspeaks` (`UCDA9RcW2ftEWIh5wS6dkhJA`)
-- **Destination:** your new Shorts channel (set its ID in `channels/pdoggspeaks.yaml`)
+- **Destination:** the Shorts channel **Pdoggspeaks Shorts** (`UCyW8Dh8yICriRekbwvBGjqg`, configured in `channels/pdoggspeaks.yaml`)
 - **Daily cap:** 2 Shorts per channel, publish slots 12:00 and 19:00 IST
 - **Length:** 10–60 seconds, 1080×1920, H.264/AAC, −14 LUFS
 - **LLM:** OpenCode Console key (`oc_sk_...`) → `deepseek-v4.1-flash-free`, fallback
@@ -421,7 +421,7 @@ views in 90 days). Start with one channel, prove it, then add more.
 | `limits.max_moments_candidates` | candidate moments requested from the LLM (8–12) |
 | `limits.daily_quota_units`, `upload_quota_units`, `comment_quota_units`, `stats_quota_units` | quota accounting (10,000 / 1,600 / 50 / 1) |
 | `llm.base_url`, `llm.api_key_env`, `llm.model`, `llm.fallback_model` | OpenCode Console endpoint (`https://opencode.ai/inference/openai/v1`), `OPENCODE_API_KEY`, `deepseek-v4.1-flash-free`, `big-pickle` |
-| `llm.fallback.*` | optional secondary OpenAI-compatible provider (`GEMINI_API_KEY`, `gemini-2.0-flash`) used only if the primary path fails |
+| `llm.fallback.*` | optional secondary OpenAI-compatible provider (`GEMINI_API_KEY`, `gemini-3.5-flash-lite`) used only if the primary path fails; account-level limits (free-tier 429, empty balance) skip to the next provider immediately |
 | `tts.voices` | `en-IN-PrabhatNeural`, `ta-IN-ValluvarNeural`, `hi-IN-MadhurNeural`; `rate`, `pitch` |
 | `render.*` | 1080×1920, 30 fps, x264 CRF 20 `veryfast`, AAC 160k, loudness target −14 LUFS / −1.5 dBFS true peak, fonts, accent colours, panel geometry |
 | `reframe.default_layout` | `blur_frame` or `cover` |

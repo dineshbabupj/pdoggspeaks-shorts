@@ -308,7 +308,22 @@ class LLMClientTests(unittest.TestCase):
         self.assertEqual(client.base_url, "https://opencode.ai/inference/openai/v1")
         self.assertEqual(client.model, "deepseek-v4.1-flash-free")
         self.assertEqual(client.fallback_model, "big-pickle")
-        self.assertEqual(client.fallback.get("model"), "gemini-2.0-flash")
+        self.assertEqual(client.fallback.get("model"), "gemini-3.5-flash-lite")
+
+    def test_hard_usage_limit_moves_to_next_provider_without_retrying(self):
+        limit_body = '{"type":"error","error":{"type":"FreeUsageLimitError","message":"Free usage limit reached."}}'
+        session = FakeSession([
+            FakeResponse(429, text=limit_body),
+            FakeResponse(429, text=limit_body),
+            _ok("recovered"),
+        ])
+        client = self._client(session)
+        with mock.patch("time.sleep", side_effect=AssertionError("hard limits must not sleep/retry")), \
+                mock.patch("shorts_auto.llm.log.warning"):
+            out = client.chat([{"role": "user", "content": "hi"}])
+        self.assertEqual(out, "recovered")
+        models = [p["json"]["model"] for p in session.posts]
+        self.assertEqual(models, ["primary", "backup", "gemini"])
 
 
 class AlertTests(unittest.TestCase):

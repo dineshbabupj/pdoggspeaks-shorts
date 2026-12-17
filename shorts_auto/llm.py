@@ -69,6 +69,14 @@ def extract_json(text: str) -> Any:
     raise LLMError(f"LLM reply is not valid JSON: {s[:200]!r}")
 
 
+_HARD_LIMIT_MARKERS = (
+    "FreeUsageLimitError",
+    "Free usage limit reached",
+    "balance is empty",
+    "insufficient_quota",
+)
+
+
 class LLMClient:
     def __init__(
         self,
@@ -190,6 +198,10 @@ class LLMClient:
                         transient = (status is not None and (status == 429 or status >= 500)) or "HTTP 429" in msg or "HTTP 5" in msg
                         retryable = bool(transient)
                         # HTTP 4xx (other than 429): bad model/key/request - try the next model instead.
+                        # Account-level limits (daily free quota, empty balance) will not clear
+                        # in a few seconds either, so move on to the next model/provider at once.
+                        if any(marker in msg for marker in _HARD_LIMIT_MARKERS):
+                            retryable = False
                     else:
                         retryable = False
                     self.calls.append({"model": model, "ok": False, "error": str(exc)[:200]})

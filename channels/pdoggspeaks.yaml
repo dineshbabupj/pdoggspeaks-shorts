@@ -1,5 +1,6 @@
 ﻿# Source channel: @Pdoggspeaks (cricket analysis by Prasanna Agoram & guests)
-# Destination: the new Shorts channel (fill destination.channel_id after creating it).
+# Destination: the Shorts channel "Pdoggspeaks Shorts" (rebranded from the old
+# "rapups" channel in Dinesh's Brand Account; the channel ID cannot be changed).
 name: pdoggspeaks
 display_name: "Pdoggspeaks Shorts"
 enabled: true
@@ -11,12 +12,12 @@ source:
   url: https://www.youtube.com/channel/UCDA9RcW2ftEWIh5wS6dkhJA
 
 destination:
-  channel_id: ""                       # optional: the Shorts channel ID, shown on the dashboard
-  handle: ""                           # e.g. "@PdoggspeaksShorts"
+  channel_id: UCyW8Dh8yICriRekbwvBGjqg   # "Pdoggspeaks Shorts" (formerly rapups)
+  handle: "@rapupst"                    # custom URL; YouTube keeps the original handle unless changed in Studio
   refresh_token_secret: YT_REFRESH_TOKEN_PDOGGSPEAKS
   client_id_secret: YT_CLIENT_ID
   client_secret_secret: YT_CLIENT_SECRET
-  quota_project: pdoggspeaks           # its own Google Cloud project = its own 10,000 units/day
+  quota_project: youtube               # Google Cloud project arcane-incline-372317 (1 project = 10,000 units/day)
   category_id: "17"                    # Sports
   made_for_kids: false
 

@@ -34,10 +34,12 @@ llm:
   temperature: 0.4
   max_tokens: 4000
   # Optional second provider used only if the primary fails completely.
+  # Google AI Studio key (GEMINI_API_KEY); gemini-2.0-flash was retired for new
+  # users, so this uses the current free-tier Flash Lite model.
   fallback:
     base_url: https://generativelanguage.googleapis.com/v1beta/openai
     api_key_env: GEMINI_API_KEY
-    model: gemini-2.0-flash
+    model: gemini-3.5-flash-lite
 
 # Text-to-speech for hooks / commentary intros. edge-tts is free and keyless.
 tts:
