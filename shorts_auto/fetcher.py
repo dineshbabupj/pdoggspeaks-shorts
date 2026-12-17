@@ -100,6 +100,9 @@ def fetch_video_info(video_id_or_url: str, cache_dir: Path | None = None, timeou
         "noplaylist": True,
         "socket_timeout": timeout_sec,
         "extractor_retries": 2,
+        # On GitHub runners, default format selection may fail; pick a format
+        # that is widely available (mp4 1080p or best available).
+        "format": "bestvideo[height<=1080][ext=mp4]+bestaudio[ext=m4a]/best[height<=1080]/best",
     }
     if cookie_file:
         opts["cookiefile"] = cookie_file
@@ -110,7 +113,27 @@ def fetch_video_info(video_id_or_url: str, cache_dir: Path | None = None, timeou
         with yt_dlp.YoutubeDL(opts) as ydl:
             info = ydl.extract_info(_watch_url(video_id_or_url), download=False)
     except Exception as exc:
-        raise FetchError(f"yt-dlp metadata failed for {video_id_or_url}: {exc}") from exc
+        # If format selection failed, retry without format restriction
+        # (yt-dlp may auto-detect a working format on retry)
+        if "Requested format is not available" in str(exc):
+            log.warning("Initial format selection failed, retrying without format restriction")
+            opts2 = {
+                "quiet": True,
+                "no_warnings": True,
+                "skip_download": True,
+                "noplaylist": True,
+                "socket_timeout": timeout_sec,
+                "extractor_retries": 2,
+            }
+            if cookie_file:
+                opts2["cookiefile"] = cookie_file
+            try:
+                with yt_dlp.YoutubeDL(opts2) as ydl:
+                    info = ydl.extract_info(_watch_url(video_id_or_url), download=False)
+            except Exception as exc2:
+                raise FetchError(f"yt-dlp metadata failed for {video_id_or_url}: {exc2}") from exc2
+        else:
+            raise FetchError(f"yt-dlp metadata failed for {video_id_or_url}: {exc}") from exc
     finally:
         if cookie_file:
             try:
