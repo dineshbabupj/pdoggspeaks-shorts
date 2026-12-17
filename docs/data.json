@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-17T05:41:14Z",
-  "generated_at_local": "17 Dec 2026, 11:11 AM",
+  "generated_at": "2026-12-17T09:50:05Z",
+  "generated_at_local": "17 Dec 2026, 3:20 PM",
   "timezone": "Asia/Kolkata",
   "today": "2026-12-17",
   "app": {
@@ -11,15 +11,15 @@
   "totals": {
     "channels": 1,
     "enabled_channels": 1,
-    "uploads": 0,
-    "clips": 0,
-    "clips_7d": 0,
+    "uploads": 2,
+    "clips": 2,
+    "clips_7d": 2,
     "views": 0,
     "likes": 0,
-    "short_today": 0,
+    "short_today": 1,
     "cap_today": 2,
-    "actions_minutes_month": 0.0,
-    "runs_today": 0
+    "actions_minutes_month": 4.6,
+    "runs_today": 2
   },
   "channels": [
     {
@@ -33,11 +33,11 @@
         "url": "https://www.youtube.com/channel/UCDA9RcW2ftEWIh5wS6dkhJA"
       },
       "destination": {
-        "channel_id": "",
-        "handle": "",
-        "url": ""
+        "channel_id": "UCyW8Dh8yICriRekbwvBGjqg",
+        "handle": "@pdoggspeaksshorts",
+        "url": "https://www.youtube.com/channel/UCyW8Dh8yICriRekbwvBGjqg"
       },
-      "shorts_today": 0,
+      "shorts_today": 1,
       "cap_today": 2,
       "planned_today": [],
       "slots": [
@@ -46,44 +46,91 @@
       ],
       "next_slots": [
         {
-          "at": "2026-12-17T06:30:00Z",
-          "local": "2026-12-17 12:00",
-          "state": "free"
-        },
-        {
           "at": "2026-12-17T13:30:00Z",
           "local": "2026-12-17 19:00",
-          "state": "free"
+          "state": "booked"
         },
         {
           "at": "2026-12-18T06:30:00Z",
           "local": "2026-12-18 12:00",
-          "state": "free"
+          "state": "booked"
         },
         {
           "at": "2026-12-18T13:30:00Z",
           "local": "2026-12-18 19:00",
           "state": "free"
+        },
+        {
+          "at": "2026-12-19T06:30:00Z",
+          "local": "2026-12-19 12:00",
+          "state": "free"
         }
       ],
       "totals": {
-        "uploads": 0,
-        "clips": 0,
-        "clips_7d": 0,
+        "uploads": 2,
+        "clips": 2,
+        "clips_7d": 2,
         "views": 0,
         "likes": 0
       },
       "quota": {
-        "day": "2026-12-16",
-        "project": "pdoggspeaks",
-        "used": 0,
+        "day": "2026-12-17",
+        "project": "youtube",
+        "used": 3201,
         "limit": 10000,
-        "remaining": 10000
+        "remaining": 6799
       },
-      "last_checked": null,
-      "last_checked_local": "",
-      "last_run_local": "",
-      "recent": [],
+      "last_checked": "2026-12-17T09:50:06Z",
+      "last_checked_local": "17 Dec 2026, 3:20 PM",
+      "last_run_local": "17 Dec 2026, 3:20 PM",
+      "recent": [
+        {
+          "id": 4,
+          "title": "CSK IPL 2027 auction review: Did they miss key bids?",
+          "youtube_video_id": "QwnZGby84Ec",
+          "youtube_url": "https://youtube.com/shorts/QwnZGby84Ec",
+          "status": "scheduled",
+          "status_label": "Scheduled",
+          "publish_at": "2026-12-18T06:30:00Z",
+          "publish_at_local": "18 Dec 2026, 12:00 PM",
+          "uploaded_at_local": "17 Dec 2026, 3:23 PM",
+          "format": "stat_card",
+          "source_title": "DID CSK UPGRADE OR MISS A TRICK? | CSK IPL 2027 Post-Auction Review: ₹19 Cr Mystery | Pdoggspeaks",
+          "source_video_id": "3lWEsC3rpQ0",
+          "source_url": "https://www.youtube.com/watch?v=3lWEsC3rpQ0",
+          "quote": "போட்டேன் ஓகே. It is not about the price, it's about where you fit the player inன்னு. அந்த பிளேயர ரிலீஸ் பண்ணி அதே பிளேயர 30 லட்சத்துக்கு எடுத்துருக்காங்க. தி சேம் லாஜிக் வுட் அப்ளை டு கார்த்திக் சர்மா. ஆனா 19 கோடி ரூபா வீட்டுக்கு எடுத்துட்டு போயிருக்காங்க. அதுக்கப்புறம் கார்த்திக் சர்மாவ ரிலீஸ் பண்ணி என்ன பிரயோஜனம்? ஓகே. இங்க அவங்க என்ன பண்ணி இருக்கணும்? என்ன பொறுத்தவரைக்கும் நான் எப்படி யோசிச்சிருப்பேன் உங்களுக்கு இந்த லெப்ட் ஹேண்டர் கான்ட்ரம்கான் தான் அவங்க பேசிட்டே இருந்தாங்க. ரெண்டு கோடிக்கு தூக்கிட்டு போனான் சிம்ரன் எட்மயர் எஸ்ஆர்ஹ்ச். பிட்டு போடுவாங்க போடுவாங்கன்னு பாக்குறேன். அவங்க பிட்டே போடல. பிரஷாந்த் வீர உள்ள வச்சிருக்காங்க. அவர் உள்ள ஆடுவாரா? ஆட மாட்டாரு. ஓகே",
+          "hook": "Why take 19 Crore back?",
+          "search_phrase": "CSK IPL 2027 auction review",
+          "views": 0,
+          "likes": 0,
+          "error": null,
+          "has_synthetic_voice": false,
+          "main_url": "https://www.youtube.com/watch?v=3lWEsC3rpQ0"
+        },
+        {
+          "id": 3,
+          "title": "CSK IPL 2027 auction review: Can they make playoffs?",
+          "youtube_video_id": "5AGlysCr1qg",
+          "youtube_url": "https://youtube.com/shorts/5AGlysCr1qg",
+          "status": "scheduled",
+          "status_label": "Scheduled",
+          "publish_at": "2026-12-17T13:30:00Z",
+          "publish_at_local": "17 Dec 2026, 7:00 PM",
+          "uploaded_at_local": "17 Dec 2026, 3:22 PM",
+          "format": "hook_card",
+          "source_title": "DID CSK UPGRADE OR MISS A TRICK? | CSK IPL 2027 Post-Auction Review: ₹19 Cr Mystery | Pdoggspeaks",
+          "source_video_id": "3lWEsC3rpQ0",
+          "source_url": "https://www.youtube.com/watch?v=3lWEsC3rpQ0",
+          "quote": "us wish very very good for CSK, Zaheer Khan and his talent scout ஆக்ஷன்ல உட்கார்ந்தவங்க எல்லாம் பண்ணிருக்காங்க. Also to the captain Ruturaj Gaikwad for them to really turn it around and qualify for the playoffs. Again big shout out to GoodShift. goodshift.help ல பீடா கோட் யூஸ் பண்ணி ஸ்பெஷல் டிஸ்கவுண்ட் அண்ட் ஃப்ரீ ஷேக்கர் கிளைம் பண்ணுங்க. லிங்க் டிஸ்கிரிப்ஷன்லயும் இருக்கு. பின்டு கமெண்ட்லயும் இருக்கு. The next team is இந்த குட் ஷிப்ட் இந்த ஷிப்ட் [clears throat] தான் வரணும் CSK க்கு. ஓகே. இந்த குட் ஷிப்ட் தான் CSK க்கு எதிர்பார்க்கிறோம். அதனாலதான் இதை கொண்டு வந்திருக்கோம். Our next team is none other than ஒன்னு ரெண்டு மூணுன்னு எண்ணுறதுக்குள்ள மூணு ரெண்டு ஒன்னு அப்படின்ற மாதிரி மூணாம் தர அடிப்போமா? கோத்திலாலே டீம் ஏகதேந்தனோடானா அண்ட் வி கம் பேக் அண்ட் என்டர்டைன் யூ பார் தி நெக்ஸ்ட் டீம் ராயல் சேலஞ்சர்ஸ் பெங்களூர். டூ டைம் டிபண்டிங் சாம்பியன்ஸ். Good luck for CSK. Thanks a",
+          "hook": "Can CSK make the playoffs?",
+          "search_phrase": "CSK IPL 2027 auction review",
+          "views": 0,
+          "likes": 0,
+          "error": null,
+          "has_synthetic_voice": true,
+          "main_url": "https://www.youtube.com/watch?v=3lWEsC3rpQ0"
+        }
+      ],
       "failures": []
     }
   ],
@@ -127,53 +174,141 @@
     {
       "date": "2026-12-17",
       "label": "Thu",
-      "uploads": 0,
+      "uploads": 1,
       "views": 0
     }
   ],
-  "runs": [],
+  "runs": [
+    {
+      "id": 3,
+      "channel": "pdoggspeaks",
+      "dry_run": false,
+      "started_at": "2026-12-17T09:50:05Z",
+      "started_local": "17 Dec 2026, 3:20 PM",
+      "duration_sec": 244.0,
+      "outcome": "ok",
+      "new_videos": 0,
+      "shorts_made": 2,
+      "shorts_uploaded": 2,
+      "error": null,
+      "clips": [
+        {
+          "clip_id": 3,
+          "video_id": "3lWEsC3rpQ0",
+          "format": "hook_card",
+          "title": "CSK IPL 2027 auction review: Can they make playoffs?",
+          "publish_at": "2026-12-17T13:30:00Z",
+          "file": "F:\\freebuff\\youtube automation\\opencode\\output\\pdoggspeaks\\2026-12-17\\3lWEsC3rpQ0_1656_hook_card.mp4",
+          "status": "scheduled",
+          "youtube_video_id": "5AGlysCr1qg",
+          "error": null
+        },
+        {
+          "clip_id": 4,
+          "video_id": "3lWEsC3rpQ0",
+          "format": "stat_card",
+          "title": "CSK IPL 2027 auction review: Did they miss key bids?",
+          "publish_at": "2026-12-18T06:30:00Z",
+          "file": "F:\\freebuff\\youtube automation\\opencode\\output\\pdoggspeaks\\2026-12-17\\3lWEsC3rpQ0_319_stat_card.mp4",
+          "status": "scheduled",
+          "youtube_video_id": "QwnZGby84Ec",
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "channel": "pdoggspeaks",
+      "dry_run": false,
+      "started_at": "2026-12-17T09:48:23Z",
+      "started_local": "17 Dec 2026, 3:18 PM",
+      "duration_sec": 34.0,
+      "outcome": "failed",
+      "new_videos": 0,
+      "shorts_made": 0,
+      "shorts_uploaded": 0,
+      "error": "3lWEsC3rpQ0: LLMError: LLM reply is not valid JSON: '{\\n  \"moments\": [\\n    {\\n      \"start\": 182.8,\\n      \"end\": 217.5,\\n      \"first_line\": \"ஜீரோ அப்கிரேட் ஃரம் லாஸ்ட் இயர். ஜீரோ அப்கிரேட் என்ன பொறுத்தவரைக்கும்.\",\\n      \"quote\": \"ஜீரோ அப்கிரேட் ஃரம் லாஸ்ட'",
+      "clips": []
+    }
+  ],
   "failures": [],
   "quota": [
     {
-      "day": "2026-12-16",
-      "project": "pdoggspeaks",
-      "used": 0,
+      "day": "2026-12-17",
+      "project": "youtube",
+      "used": 3201,
       "limit": 10000,
-      "remaining": 10000
+      "remaining": 6799
     }
   ],
   "next_slots": [
     {
-      "at": "2026-12-17T06:30:00Z",
-      "local": "2026-12-17 12:00",
-      "state": "free"
-    },
-    {
       "at": "2026-12-17T13:30:00Z",
       "local": "2026-12-17 19:00",
-      "state": "free"
+      "state": "booked"
     },
     {
       "at": "2026-12-18T06:30:00Z",
       "local": "2026-12-18 12:00",
-      "state": "free"
+      "state": "booked"
     },
     {
       "at": "2026-12-18T13:30:00Z",
       "local": "2026-12-18 19:00",
       "state": "free"
+    },
+    {
+      "at": "2026-12-19T06:30:00Z",
+      "local": "2026-12-19 12:00",
+      "state": "free"
     }
   ],
-  "latest_run": null,
+  "latest_run": {
+    "id": 3,
+    "channel": "pdoggspeaks",
+    "dry_run": false,
+    "started_at": "2026-12-17T09:50:05Z",
+    "started_local": "17 Dec 2026, 3:20 PM",
+    "duration_sec": 244.0,
+    "outcome": "ok",
+    "new_videos": 0,
+    "shorts_made": 2,
+    "shorts_uploaded": 2,
+    "error": null,
+    "clips": [
+      {
+        "clip_id": 3,
+        "video_id": "3lWEsC3rpQ0",
+        "format": "hook_card",
+        "title": "CSK IPL 2027 auction review: Can they make playoffs?",
+        "publish_at": "2026-12-17T13:30:00Z",
+        "file": "F:\\freebuff\\youtube automation\\opencode\\output\\pdoggspeaks\\2026-12-17\\3lWEsC3rpQ0_1656_hook_card.mp4",
+        "status": "scheduled",
+        "youtube_video_id": "5AGlysCr1qg",
+        "error": null
+      },
+      {
+        "clip_id": 4,
+        "video_id": "3lWEsC3rpQ0",
+        "format": "stat_card",
+        "title": "CSK IPL 2027 auction review: Did they miss key bids?",
+        "publish_at": "2026-12-18T06:30:00Z",
+        "file": "F:\\freebuff\\youtube automation\\opencode\\output\\pdoggspeaks\\2026-12-17\\3lWEsC3rpQ0_319_stat_card.mp4",
+        "status": "scheduled",
+        "youtube_video_id": "QwnZGby84Ec",
+        "error": null
+      }
+    ]
+  },
   "weekly": {
-    "period_start": "2026-12-10T05:41:14Z",
-    "period_end": "2026-12-17T05:41:14Z",
+    "period_start": "2026-12-10T09:50:05Z",
+    "period_end": "2026-12-17T09:50:05Z",
     "uploads": 0,
     "views": 0,
     "likes": 0,
     "failures": 0,
-    "runs": 0,
-    "actions_minutes": 0.0,
+    "runs": 2,
+    "actions_minutes": 4.6,
     "channels": [
       {
         "name": "pdoggspeaks",
@@ -182,8 +317,8 @@
         "views": 0,
         "likes": 0,
         "failures": 0,
-        "runs": 0,
-        "actions_minutes": 0.0,
+        "runs": 2,
+        "actions_minutes": 4.6,
         "top": []
       }
     ],
