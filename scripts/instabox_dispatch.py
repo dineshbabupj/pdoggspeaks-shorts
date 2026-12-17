@@ -23,6 +23,7 @@ import re
 import shlex
 import sys
 import time
+import uuid
 from datetime import datetime, timezone
 
 import requests
@@ -72,6 +73,9 @@ class ExecError(Exception):
 
 class Instabox:
     def __init__(self, api_key: str, machine: str):
+        self.machine = machine
+        # Lifecycle endpoints (wake/start) only resolve the immutable machine id,
+        # not the display name, so resolve once via GET and use the id everywhere.
         self.base = f"{BASE}/v1/machines/{machine}"
         self.headers = {"X-API-Key": api_key, "Content-Type": "application/json"}
         self.deadline = time.time() + JOB_BUDGET_SEC
@@ -88,6 +92,22 @@ class Instabox:
     def _remaining(self) -> float:
         return self.deadline - time.time()
 
+    def resolve(self) -> bool:
+        """Resolve machine name/id -> canonical machine id for the API base URL."""
+        try:
+            resp = requests.get(self.base, headers=self.headers, timeout=30)
+        except requests.RequestException as exc:
+            log(f"instabox: machine lookup failed ({exc})")
+            return False
+        if resp.status_code != 200:
+            err = self._error(resp)
+            log(f"instabox: machine lookup failed: HTTP {resp.status_code} {err.get('code')} ({str(err.get('message', ''))[:160]})")
+            return False
+        machine_id = str(resp.json().get("id") or "")
+        if machine_id:
+            self.base = f"{BASE}/v1/machines/{machine_id}"
+        return True
+
     def wake(self) -> None:
         try:
             resp = requests.post(f"{self.base}/wake", headers=self.headers, json={}, timeout=60)
@@ -99,8 +119,9 @@ class Instabox:
             log(f"wake: HTTP {resp.status_code} {err.get('code')} ({str(err.get('message', ''))[:160]})")
 
     def start_machine(self) -> bool:
+        headers = dict(self.headers, **{"Idempotency-Key": f"actions-start-{uuid.uuid4().hex}"})
         try:
-            resp = requests.post(f"{self.base}/start", headers=self.headers, json={}, timeout=60)
+            resp = requests.post(f"{self.base}/start", headers=headers, json={}, timeout=60)
         except requests.RequestException as exc:
             log(f"start request failed: {exc}")
             return False
@@ -195,7 +216,9 @@ class Instabox:
             raise ExecError(code, message, resp.status_code)
 
     def run(self, args: list[str]) -> int:
-        log("instabox: waking cloud machine")
+        if not self.resolve():
+            return 1
+        log(f"instabox: waking cloud machine ({self.machine})")
         self.wake()
         start_cmd = build_remote_command("--start", args)
         log(f"instabox: dispatching {start_cmd}")

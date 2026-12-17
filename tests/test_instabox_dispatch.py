@@ -56,7 +56,30 @@ class BuildArgsTests(unittest.TestCase):
 class RunTests(unittest.TestCase):
     def setUp(self):
         self.ib = dispatch.Instabox("test-key", "shorts-probe")
+        self.ib.resolve = mock.Mock(return_value=True)
         self.ib.wake = mock.Mock()
+
+    def test_run_stops_when_machine_cannot_be_resolved(self):
+        self.ib.resolve = mock.Mock(return_value=False)
+        self.assertEqual(self.ib.run([]), 1)
+        self.ib.wake.assert_not_called()
+
+    def test_resolve_switches_to_machine_id(self):
+        ib = dispatch.Instabox("test-key", "shorts-probe")
+        resp = mock.Mock(status_code=200)
+        resp.json.return_value = {"id": "m_abc123", "name": "shorts-probe"}
+        with mock.patch.object(dispatch.requests, "get", return_value=resp) as get:
+            self.assertTrue(ib.resolve())
+        self.assertEqual(ib.base, f"{dispatch.BASE}/v1/machines/m_abc123")
+        self.assertEqual(get.call_args.args[0], f"{dispatch.BASE}/v1/machines/shorts-probe")
+
+    def test_start_sends_idempotency_key(self):
+        resp = mock.Mock(status_code=202)
+        with mock.patch.object(dispatch.requests, "post", return_value=resp) as post:
+            self.assertTrue(self.ib.start_machine())
+        headers = post.call_args.kwargs["headers"]
+        self.assertTrue(headers.get("Idempotency-Key"))
+        self.assertEqual(post.call_args.args[0], f"{self.ib.base}/start")
 
     def test_run_streams_log_and_returns_pipeline_exit_code(self):
         self.ib.exec_cmd = mock.Mock(side_effect=[

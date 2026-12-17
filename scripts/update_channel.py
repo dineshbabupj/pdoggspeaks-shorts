@@ -138,9 +138,9 @@ def update_channel(
         with banner.open("rb") as fh:
             up = requests.post(
                 f"{UPLOAD_API}/channelBanners/insert",
-                headers=headers,
+                headers={**headers, "Content-Type": "image/png"},
                 params={"uploadType": "media"},
-                files={"file": (banner.name, fh, "image/png")},
+                data=fh.read(),
                 timeout=60,
             )
         if up.status_code not in (200, 201):

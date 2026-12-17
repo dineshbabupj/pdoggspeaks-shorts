@@ -2,6 +2,7 @@
 PyYAML>=6.0
 requests>=2.31
 yt-dlp>=2025.1.1
+yt-dlp-ejs>=0.9.0
 edge-tts>=7.0.0
 google-api-python-client>=2.120
 google-auth>=2.30
