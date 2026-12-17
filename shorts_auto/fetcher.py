@@ -32,11 +32,14 @@ def _make_cookie_jar() -> str | None:
     if not raw:
         log.info("YT_COOKIES not set in environment")
         return None
+    # Netscape cookie files use one cookie per line; strip CR and blank lines
+    lines = [ln.strip() for ln in raw.replace("\r\n", "\n").replace("\r", "\n").split("\n")]
+    clean = "\n".join(ln for ln in lines if ln) + "\n"
     fd, path = tempfile.mkstemp(suffix=".txt", prefix="yt_cookies_", text=True)
     try:
-        with os.fdopen(fd, "w", encoding="utf-8") as f:
-            f.write(raw)
-        log.info("Created cookie jar at %s (len=%d chars, %d lines)", path, len(raw), raw.count("\n") + 1)
+        with os.fdopen(fd, "w", encoding="utf-8", newline="\n") as f:
+            f.write(clean)
+        log.info("Created cookie jar at %s (len=%d chars, %d lines)", path, len(clean), clean.count("\n"))
     except Exception as exc:
         log.warning("Failed to write cookie jar: %s", exc)
         try:
@@ -45,6 +48,67 @@ def _make_cookie_jar() -> str | None:
             pass
         return None
     return path
+
+
+# yt-dlp player clients to try in order when YouTube bot-checks a datacenter IP.
+# The bgutil POT provider (if running) supplies PO tokens for these.
+_PLAYER_CLIENT_FALLBACKS = (
+    None,             # yt-dlp default clients
+    "web_embedded",   # embedded player: usually no bot check
+    "tv",             # TV app client
+    "mweb",           # mobile web
+    "android_vr",     # VR client
+    "ios",            # iOS client
+)
+
+_BOT_CHECK_MARKERS = (
+    "Sign in to confirm you",
+    "Requested format is not available",
+    "Video unavailable",
+    "not a bot",
+)
+
+
+def _extract_info_with_fallback(
+    url: str,
+    base_opts: dict[str, Any],
+    cookie_file: str | None,
+    download: bool = False,
+) -> dict[str, Any]:
+    """Run yt-dlp extract_info trying several player clients until one works.
+
+    YouTube's bot check on datacenter IPs is probabilistic; different player
+    clients are challenged differently, so rotating clients usually gets a
+    working response within a couple of attempts.
+    """
+    last_exc: Exception | None = None
+    for client in _PLAYER_CLIENT_FALLBACKS:
+        opts = dict(base_opts)
+        if cookie_file:
+            opts["cookiefile"] = cookie_file
+        if client:
+            opts["extractor_args"] = {"youtube": {"player_client": [client]}}
+        try:
+            with yt_dlp.YoutubeDL(opts) as ydl:
+                info = ydl.extract_info(url, download=download)
+            if info:
+                if client:
+                    log.info("yt-dlp succeeded with player_client=%s", client)
+                return info
+            raise FetchError("yt-dlp returned no info")
+        except Exception as exc:  # noqa: BLE001 - classify then retry/raise
+            msg = str(exc)
+            if any(marker in msg for marker in _BOT_CHECK_MARKERS):
+                last_exc = exc
+                log.warning(
+                    "yt-dlp client=%s blocked (%s), trying next client",
+                    client or "default",
+                    msg[:120].replace("\n", " "),
+                )
+                time.sleep(2)
+                continue
+            raise
+    raise FetchError(f"All yt-dlp player clients failed: {last_exc}")
 
 
 class FetchError(Exception):
@@ -100,40 +164,17 @@ def fetch_video_info(video_id_or_url: str, cache_dir: Path | None = None, timeou
         "noplaylist": True,
         "socket_timeout": timeout_sec,
         "extractor_retries": 2,
-        # On GitHub runners, default format selection may fail; pick a format
-        # that is widely available (mp4 1080p or best available).
-        "format": "bestvideo[height<=1080][ext=mp4]+bestaudio[ext=m4a]/best[height<=1080]/best",
     }
     if cookie_file:
-        opts["cookiefile"] = cookie_file
         log.info("Using cookie file: %s", cookie_file)
     else:
         log.warning("No YT_COOKIES available, yt-dlp will run without cookies")
     try:
-        with yt_dlp.YoutubeDL(opts) as ydl:
-            info = ydl.extract_info(_watch_url(video_id_or_url), download=False)
+        info = _extract_info_with_fallback(_watch_url(video_id_or_url), opts, cookie_file, download=False)
+    except FetchError:
+        raise
     except Exception as exc:
-        # If format selection failed, retry without format restriction
-        # (yt-dlp may auto-detect a working format on retry)
-        if "Requested format is not available" in str(exc):
-            log.warning("Initial format selection failed, retrying without format restriction")
-            opts2 = {
-                "quiet": True,
-                "no_warnings": True,
-                "skip_download": True,
-                "noplaylist": True,
-                "socket_timeout": timeout_sec,
-                "extractor_retries": 2,
-            }
-            if cookie_file:
-                opts2["cookiefile"] = cookie_file
-            try:
-                with yt_dlp.YoutubeDL(opts2) as ydl:
-                    info = ydl.extract_info(_watch_url(video_id_or_url), download=False)
-            except Exception as exc2:
-                raise FetchError(f"yt-dlp metadata failed for {video_id_or_url}: {exc2}") from exc2
-        else:
-            raise FetchError(f"yt-dlp metadata failed for {video_id_or_url}: {exc}") from exc
+        raise FetchError(f"yt-dlp metadata failed for {video_id_or_url}: {exc}") from exc
     finally:
         if cookie_file:
             try:
@@ -269,11 +310,8 @@ def download_audio(video_id_or_url: str, cache_dir: Path) -> Path:
         "retries": 3,
         "socket_timeout": 60,
     }
-    if cookie_file:
-        opts["cookiefile"] = cookie_file
     try:
-        with yt_dlp.YoutubeDL(opts) as ydl:
-            ydl.extract_info(_watch_url(video_id_or_url), download=True)
+        _extract_info_with_fallback(_watch_url(video_id_or_url), opts, cookie_file, download=True)
     except Exception as exc:
         raise FetchError(f"Audio download failed for {vid}: {exc}") from exc
     finally:
@@ -380,10 +418,7 @@ def fetch_clip_video(
     try:
         tmp_stem = cache_sec.with_suffix("")
         opts = _ydl_opts_section(str(tmp_stem) + ".%(ext)s", start, end, max_height)
-        if cookie_file:
-            opts["cookiefile"] = cookie_file
-        with yt_dlp.YoutubeDL(opts) as ydl:
-            ydl.extract_info(_watch_url(video_id_or_url), download=True)
+        _extract_info_with_fallback(_watch_url(video_id_or_url), opts, cookie_file, download=True)
         media = _find_media(tmp_stem)
         if media and media.suffix != ".mp4":
             media = media.rename(cache_sec)
@@ -406,11 +441,8 @@ def fetch_clip_video(
             "merge_output_format": "mp4",
             "outtmpl": str(base) + ".%(ext)s",
         }
-        if cookie_file:
-            opts["cookiefile"] = cookie_file
         try:
-            with yt_dlp.YoutubeDL(opts) as ydl:
-                ydl.extract_info(_watch_url(video_id_or_url), download=True)
+            _extract_info_with_fallback(_watch_url(video_id_or_url), opts, cookie_file, download=True)
         except Exception as exc:
             raise FetchError(f"Video download failed for {vid}: {exc}") from exc
         finally:
