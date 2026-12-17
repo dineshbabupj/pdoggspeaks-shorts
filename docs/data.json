@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-17T09:50:05Z",
-  "generated_at_local": "17 Dec 2026, 3:20 PM",
+  "generated_at": "2026-12-17T16:55:54Z",
+  "generated_at_local": "17 Dec 2026, 10:25 PM",
   "timezone": "Asia/Kolkata",
   "today": "2026-12-17",
   "app": {
@@ -9,17 +9,17 @@
     "dry_run": false
   },
   "totals": {
-    "channels": 1,
-    "enabled_channels": 1,
-    "uploads": 2,
-    "clips": 2,
-    "clips_7d": 2,
+    "channels": 2,
+    "enabled_channels": 2,
+    "uploads": 4,
+    "clips": 4,
+    "clips_7d": 4,
     "views": 0,
     "likes": 0,
     "short_today": 1,
-    "cap_today": 2,
-    "actions_minutes_month": 4.6,
-    "runs_today": 2
+    "cap_today": 4,
+    "actions_minutes_month": 6.2,
+    "runs_today": 3
   },
   "channels": [
     {
@@ -46,11 +46,6 @@
       ],
       "next_slots": [
         {
-          "at": "2026-12-17T13:30:00Z",
-          "local": "2026-12-17 19:00",
-          "state": "booked"
-        },
-        {
           "at": "2026-12-18T06:30:00Z",
           "local": "2026-12-18 12:00",
           "state": "booked"
@@ -64,6 +59,11 @@
           "at": "2026-12-19T06:30:00Z",
           "local": "2026-12-19 12:00",
           "state": "free"
+        },
+        {
+          "at": "2026-12-19T13:30:00Z",
+          "local": "2026-12-19 19:00",
+          "state": "free"
         }
       ],
       "totals": {
@@ -76,9 +76,9 @@
       "quota": {
         "day": "2026-12-17",
         "project": "youtube",
-        "used": 3201,
+        "used": 6402,
         "limit": 10000,
-        "remaining": 6799
+        "remaining": 3598
       },
       "last_checked": "2026-12-17T09:50:06Z",
       "last_checked_local": "17 Dec 2026, 3:20 PM",
@@ -112,8 +112,8 @@
           "title": "CSK IPL 2027 auction review: Can they make playoffs?",
           "youtube_video_id": "5AGlysCr1qg",
           "youtube_url": "https://youtube.com/shorts/5AGlysCr1qg",
-          "status": "scheduled",
-          "status_label": "Scheduled",
+          "status": "uploaded",
+          "status_label": "Published",
           "publish_at": "2026-12-17T13:30:00Z",
           "publish_at_local": "17 Dec 2026, 7:00 PM",
           "uploaded_at_local": "17 Dec 2026, 3:22 PM",
@@ -129,6 +129,117 @@
           "error": null,
           "has_synthetic_voice": true,
           "main_url": "https://www.youtube.com/watch?v=3lWEsC3rpQ0"
+        }
+      ],
+      "failures": []
+    },
+    {
+      "name": "savukku",
+      "display_name": "Dinesh",
+      "enabled": true,
+      "language": "ta",
+      "source": {
+        "channel_id": "UC3MiyqRMvE5GZm8mqmbOQBg",
+        "handle": "@savukkumedianetwork",
+        "url": "https://www.youtube.com/@savukkumedianetwork"
+      },
+      "destination": {
+        "channel_id": "UCDPrvNpzQQduk80bJdcI0cQ",
+        "handle": "@dineshbabu-l8k",
+        "url": "https://www.youtube.com/channel/UCDPrvNpzQQduk80bJdcI0cQ"
+      },
+      "shorts_today": 0,
+      "cap_today": 2,
+      "planned_today": [],
+      "slots": [
+        "12:00",
+        "19:00"
+      ],
+      "next_slots": [
+        {
+          "at": "2026-12-18T06:30:00Z",
+          "local": "2026-12-18 12:00",
+          "state": "booked"
+        },
+        {
+          "at": "2026-12-18T13:30:00Z",
+          "local": "2026-12-18 19:00",
+          "state": "booked"
+        },
+        {
+          "at": "2026-12-19T06:30:00Z",
+          "local": "2026-12-19 12:00",
+          "state": "free"
+        },
+        {
+          "at": "2026-12-19T13:30:00Z",
+          "local": "2026-12-19 19:00",
+          "state": "free"
+        }
+      ],
+      "totals": {
+        "uploads": 2,
+        "clips": 2,
+        "clips_7d": 2,
+        "views": 0,
+        "likes": 0
+      },
+      "quota": {
+        "day": "2026-12-17",
+        "project": "youtube",
+        "used": 6402,
+        "limit": 10000,
+        "remaining": 3598
+      },
+      "last_checked": "2026-12-17T16:55:54Z",
+      "last_checked_local": "17 Dec 2026, 10:25 PM",
+      "last_run_local": "17 Dec 2026, 10:25 PM",
+      "recent": [
+        {
+          "id": 6,
+          "title": "Savukku Shankar கேள்வி: அரசுக்கு பெயரைக் கூற ஏன் கசக்கிறது?",
+          "youtube_video_id": "RHQGuPcevB0",
+          "youtube_url": "https://youtube.com/shorts/RHQGuPcevB0",
+          "status": "scheduled",
+          "status_label": "Scheduled",
+          "publish_at": "2026-12-18T13:30:00Z",
+          "publish_at_local": "18 Dec 2026, 7:00 PM",
+          "uploaded_at_local": "17 Dec 2026, 10:27 PM",
+          "format": "question_hook",
+          "source_title": "அதிகாரிகளின் பெயரைக் கூட சொல்லத் தயங்கும் அரசு... #savukkushankar #veeramanicase",
+          "source_video_id": "ApswYwkZKD8",
+          "source_url": "https://www.youtube.com/watch?v=ApswYwkZKD8",
+          "quote": ">> ஆமா. ஏழு காவல்துறை அதிகாரிகள் எந்த அளவுக்கு டிபார்ட்மென்ட் மேல பாசத்தோட இருக்கறாங்க. எப்படி இந்த விசாரணை ஒழுங்கா நடக்கும்? அந்த அதிகாரிகளோட பேரை கூட சொல்லக்கூடாதுன்னு அமல்ராஜுக்கு அப்படி அழுத்தம் தருவது யார்? பேரு சொல்றதுக்கே இப்படி கசக்குது உங்களுக்கு. அரசு எப்படியா பண்ணுவீங்க நீங்க? இந்த பேரை வழக்கில் சேர்ப்பதற்கு இரண்டு",
+          "hook": "அதிகாரிகள் மீது இவ்வளவு பாசமா?",
+          "search_phrase": "Savukku Shankar latest",
+          "views": 0,
+          "likes": 0,
+          "error": null,
+          "has_synthetic_voice": false,
+          "main_url": "https://www.youtube.com/watch?v=ApswYwkZKD8"
+        },
+        {
+          "id": 5,
+          "title": "Veeramani case-ல் நீதிமன்றம் கேள்வி கேட்கலாமா?",
+          "youtube_video_id": "KyIVn7GhShw",
+          "youtube_url": "https://youtube.com/shorts/KyIVn7GhShw",
+          "status": "scheduled",
+          "status_label": "Scheduled",
+          "publish_at": "2026-12-18T06:30:00Z",
+          "publish_at_local": "18 Dec 2026, 12:00 PM",
+          "uploaded_at_local": "17 Dec 2026, 10:26 PM",
+          "format": "hook_card",
+          "source_title": "அதிகாரிகளின் பெயரைக் கூட சொல்லத் தயங்கும் அரசு... #savukkushankar #veeramanicase",
+          "source_video_id": "ApswYwkZKD8",
+          "source_url": "https://www.youtube.com/watch?v=ApswYwkZKD8",
+          "quote": ">> குறைஞ்சபட்சம் சஸ்பெண்டாவது பண்றீங்களா? காத்துல பொறுப்பு பட்டியல்ல. >> சம்பளம் கொடுத்துட்டு இருக்கீங்களே நீங்க. மக்கள் வரிப்பணம் சம்பளமா போகுது. யாஸ்மினுக்கு, அருணுக்கு எல்லாருக்கும். எப்படி உங்களை நம்புறது? நீதிமன்றம் கேள்வி கேட்காவிட்டால் அருண் பேர்ல எஃப்ஐஆர் போட்டு இருப்பாங்கன்னு நம்புறியா நீ? >> அதான் முன்னாடி நாள் தான போடுறாங்க. >> ஆ",
+          "hook": "அரசின் தயக்கம் ஏன்?",
+          "search_phrase": "Veeramani case Savukku Shankar",
+          "views": 0,
+          "likes": 0,
+          "error": null,
+          "has_synthetic_voice": true,
+          "main_url": "https://www.youtube.com/watch?v=ApswYwkZKD8"
         }
       ],
       "failures": []
@@ -179,6 +290,43 @@
     }
   ],
   "runs": [
+    {
+      "id": 4,
+      "channel": "savukku",
+      "dry_run": false,
+      "started_at": "2026-12-17T16:55:54Z",
+      "started_local": "17 Dec 2026, 10:25 PM",
+      "duration_sec": 92.0,
+      "outcome": "ok",
+      "new_videos": 15,
+      "shorts_made": 2,
+      "shorts_uploaded": 2,
+      "error": null,
+      "clips": [
+        {
+          "clip_id": 5,
+          "video_id": "ApswYwkZKD8",
+          "format": "hook_card",
+          "title": "Veeramani case-ல் நீதிமன்றம் கேள்வி கேட்கலாமா?",
+          "publish_at": "2026-12-18T06:30:00Z",
+          "file": "/data/shorts/repo/output/savukku/2026-12-17/ApswYwkZKD8_79_hook_card.mp4",
+          "status": "scheduled",
+          "youtube_video_id": "KyIVn7GhShw",
+          "error": null
+        },
+        {
+          "clip_id": 6,
+          "video_id": "ApswYwkZKD8",
+          "format": "question_hook",
+          "title": "Savukku Shankar கேள்வி: அரசுக்கு பெயரைக் கூற ஏன் கசக்கிறது?",
+          "publish_at": "2026-12-18T13:30:00Z",
+          "file": "/data/shorts/repo/output/savukku/2026-12-17/ApswYwkZKD8_42_question_hook.mp4",
+          "status": "scheduled",
+          "youtube_video_id": "RHQGuPcevB0",
+          "error": null
+        }
+      ]
+    },
     {
       "id": 3,
       "channel": "pdoggspeaks",
@@ -236,17 +384,19 @@
     {
       "day": "2026-12-17",
       "project": "youtube",
-      "used": 3201,
+      "used": 6402,
       "limit": 10000,
-      "remaining": 6799
+      "remaining": 3598
+    },
+    {
+      "day": "2026-12-17",
+      "project": "youtube",
+      "used": 6402,
+      "limit": 10000,
+      "remaining": 3598
     }
   ],
   "next_slots": [
-    {
-      "at": "2026-12-17T13:30:00Z",
-      "local": "2026-12-17 19:00",
-      "state": "booked"
-    },
     {
       "at": "2026-12-18T06:30:00Z",
       "local": "2026-12-18 12:00",
@@ -261,64 +411,87 @@
       "at": "2026-12-19T06:30:00Z",
       "local": "2026-12-19 12:00",
       "state": "free"
+    },
+    {
+      "at": "2026-12-19T13:30:00Z",
+      "local": "2026-12-19 19:00",
+      "state": "free"
     }
   ],
   "latest_run": {
-    "id": 3,
-    "channel": "pdoggspeaks",
+    "id": 4,
+    "channel": "savukku",
     "dry_run": false,
-    "started_at": "2026-12-17T09:50:05Z",
-    "started_local": "17 Dec 2026, 3:20 PM",
-    "duration_sec": 244.0,
+    "started_at": "2026-12-17T16:55:54Z",
+    "started_local": "17 Dec 2026, 10:25 PM",
+    "duration_sec": 92.0,
     "outcome": "ok",
-    "new_videos": 0,
+    "new_videos": 15,
     "shorts_made": 2,
     "shorts_uploaded": 2,
     "error": null,
     "clips": [
       {
-        "clip_id": 3,
-        "video_id": "3lWEsC3rpQ0",
+        "clip_id": 5,
+        "video_id": "ApswYwkZKD8",
         "format": "hook_card",
-        "title": "CSK IPL 2027 auction review: Can they make playoffs?",
-        "publish_at": "2026-12-17T13:30:00Z",
-        "file": "F:\\freebuff\\youtube automation\\opencode\\output\\pdoggspeaks\\2026-12-17\\3lWEsC3rpQ0_1656_hook_card.mp4",
+        "title": "Veeramani case-ல் நீதிமன்றம் கேள்வி கேட்கலாமா?",
+        "publish_at": "2026-12-18T06:30:00Z",
+        "file": "/data/shorts/repo/output/savukku/2026-12-17/ApswYwkZKD8_79_hook_card.mp4",
         "status": "scheduled",
-        "youtube_video_id": "5AGlysCr1qg",
+        "youtube_video_id": "KyIVn7GhShw",
         "error": null
       },
       {
-        "clip_id": 4,
-        "video_id": "3lWEsC3rpQ0",
-        "format": "stat_card",
-        "title": "CSK IPL 2027 auction review: Did they miss key bids?",
-        "publish_at": "2026-12-18T06:30:00Z",
-        "file": "F:\\freebuff\\youtube automation\\opencode\\output\\pdoggspeaks\\2026-12-17\\3lWEsC3rpQ0_319_stat_card.mp4",
+        "clip_id": 6,
+        "video_id": "ApswYwkZKD8",
+        "format": "question_hook",
+        "title": "Savukku Shankar கேள்வி: அரசுக்கு பெயரைக் கூற ஏன் கசக்கிறது?",
+        "publish_at": "2026-12-18T13:30:00Z",
+        "file": "/data/shorts/repo/output/savukku/2026-12-17/ApswYwkZKD8_42_question_hook.mp4",
         "status": "scheduled",
-        "youtube_video_id": "QwnZGby84Ec",
+        "youtube_video_id": "RHQGuPcevB0",
         "error": null
       }
     ]
   },
   "weekly": {
-    "period_start": "2026-12-10T09:50:05Z",
-    "period_end": "2026-12-17T09:50:05Z",
-    "uploads": 0,
+    "period_start": "2026-12-10T16:55:54Z",
+    "period_end": "2026-12-17T16:55:54Z",
+    "uploads": 1,
     "views": 0,
     "likes": 0,
     "failures": 0,
-    "runs": 2,
-    "actions_minutes": 4.6,
+    "runs": 3,
+    "actions_minutes": 6.2,
     "channels": [
       {
         "name": "pdoggspeaks",
         "display_name": "Pdoggspeaks Shorts",
-        "uploads": 0,
+        "uploads": 1,
         "views": 0,
         "likes": 0,
         "failures": 0,
         "runs": 2,
         "actions_minutes": 4.6,
+        "top": [
+          {
+            "title": "CSK IPL 2027 auction review: Can they make playoffs?",
+            "views": 0,
+            "youtube_url": "https://youtube.com/shorts/5AGlysCr1qg",
+            "publish_at": "2026-12-17T13:30:00Z"
+          }
+        ]
+      },
+      {
+        "name": "savukku",
+        "display_name": "Dinesh",
+        "uploads": 0,
+        "views": 0,
+        "likes": 0,
+        "failures": 0,
+        "runs": 1,
+        "actions_minutes": 1.5,
         "top": []
       }
     ],
