@@ -1,11 +1,17 @@
 # Source channel: @savukkumedianetwork (Savukku Media Network - Tamil news & politics)
-# Destination: the new upload channel shown in the owner's screenshot, currently
-# named "Dinesh Babu" (channel ID cannot be changed; rename it in YouTube Studio
-# / via scripts/update_channel.py).
+# Destination: the new upload channel UCDPrvNpzQQduk80bJdcI0cQ (currently titled
+# "Dinesh Babu" / @dineshbabu-l8k). The YouTube Data API cannot rename a channel
+# or change its avatar; do that in YouTube Studio (Customization -> Basic info /
+# Branding). Description, keywords, country and banner are set via
+# scripts/update_channel.py.
 name: savukku
 display_name: "Dinesh"
 enabled: true
 language: ta
+# First launch: clip the uploads currently in the source channel's RSS feed
+# instead of waiting for the next new upload. Turn off after the first run if
+# you only want brand-new uploads.
+process_backlog: true
 
 source:
   channel_id: UC3MiyqRMvE5GZm8mqmbOQBg
@@ -14,7 +20,7 @@ source:
 
 destination:
   channel_id: UCDPrvNpzQQduk80bJdcI0cQ   # newly created "Dinesh Babu" channel
-  handle: "@DineshBabu-l8k"
+  handle: "@dineshbabu-l8k"
   refresh_token_secret: YT_REFRESH_TOKEN_SAVUKKU
   client_id_secret: YT_CLIENT_ID
   client_secret_secret: YT_CLIENT_SECRET
