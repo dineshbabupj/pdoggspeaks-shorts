@@ -1,8 +1,8 @@
 {
-  "generated_at": "2026-12-17T16:55:54Z",
-  "generated_at_local": "17 Dec 2026, 10:25 PM",
+  "generated_at": "2026-12-17T20:15:49Z",
+  "generated_at_local": "18 Dec 2026, 1:45 AM",
   "timezone": "Asia/Kolkata",
-  "today": "2026-12-17",
+  "today": "2026-12-18",
   "app": {
     "name": "shorts-auto",
     "llm_model": "deepseek-v4.1-flash-free",
@@ -11,15 +11,15 @@
   "totals": {
     "channels": 2,
     "enabled_channels": 2,
-    "uploads": 4,
-    "clips": 4,
-    "clips_7d": 4,
+    "uploads": 5,
+    "clips": 5,
+    "clips_7d": 5,
     "views": 0,
     "likes": 0,
-    "short_today": 1,
+    "short_today": 4,
     "cap_today": 4,
-    "actions_minutes_month": 6.2,
-    "runs_today": 3
+    "actions_minutes_month": 7.6,
+    "runs_today": 2
   },
   "channels": [
     {
@@ -37,7 +37,7 @@
         "handle": "@pdoggspeaksshorts",
         "url": "https://www.youtube.com/channel/UCyW8Dh8yICriRekbwvBGjqg"
       },
-      "shorts_today": 1,
+      "shorts_today": 2,
       "cap_today": 2,
       "planned_today": [],
       "slots": [
@@ -53,7 +53,7 @@
         {
           "at": "2026-12-18T13:30:00Z",
           "local": "2026-12-18 19:00",
-          "state": "free"
+          "state": "booked"
         },
         {
           "at": "2026-12-19T06:30:00Z",
@@ -67,23 +67,46 @@
         }
       ],
       "totals": {
-        "uploads": 2,
-        "clips": 2,
-        "clips_7d": 2,
+        "uploads": 3,
+        "clips": 3,
+        "clips_7d": 3,
         "views": 0,
         "likes": 0
       },
       "quota": {
         "day": "2026-12-17",
         "project": "youtube",
-        "used": 6402,
+        "used": 8002,
         "limit": 10000,
-        "remaining": 3598
+        "remaining": 1998
       },
-      "last_checked": "2026-12-17T09:50:06Z",
-      "last_checked_local": "17 Dec 2026, 3:20 PM",
-      "last_run_local": "17 Dec 2026, 3:20 PM",
+      "last_checked": "2026-12-17T20:15:49Z",
+      "last_checked_local": "18 Dec 2026, 1:45 AM",
+      "last_run_local": "18 Dec 2026, 1:45 AM",
       "recent": [
+        {
+          "id": 7,
+          "title": "RCB IPL 2027 post auction review: Can they win 3-peat?",
+          "youtube_video_id": "lRnKyTt2E1g",
+          "youtube_url": "https://youtube.com/shorts/lRnKyTt2E1g",
+          "status": "scheduled",
+          "status_label": "Scheduled",
+          "publish_at": "2026-12-18T13:30:00Z",
+          "publish_at_local": "18 Dec 2026, 7:00 PM",
+          "uploaded_at_local": "18 Dec 2026, 1:47 AM",
+          "format": "question_hook",
+          "source_title": "CAN RCB PULL OFF A HISTORIC THREE-PEAT? | RCB IPL 2027 Post-Auction Review | Pdoggspeaks",
+          "source_video_id": "e-9T5lPSP1Y",
+          "source_url": "https://www.youtube.com/watch?v=e-9T5lPSP1Y",
+          "quote": "அப்படின்னா ஜோஷ் ஹேசில்வுட் இருக்கும்போதே போல்ட்டுக்கு அவங்க போயிருக்கணும் அப்படின்னு சொன்னேன் நானு. போல்ட் 5.2 கிரோர்ஸ்க்கு போனாரு பிபிகேஎஸ்க்கு. இப்ப ஏன் வந்துட்டு அவங்க வந்து ஹார்டா பிட் பண்ணல அப்படின்னு தெரியல. இதுல ஒன்னே ஒன்னு இருக்கு. சீ யூ ஷுட் ஒன்லி பி பாதர்ட் வென் யூ பினிஷ் இன் தி பாட்டம் த்ரீ. நீ ரெண்டு தடவை ஜெயிச்சிருக்க கன்வின்சிங்கா ஜெயிச்சிருக்க இந்த காம்பினேஷன் வொர்க் அவுட் ஆயிருக்கு மெகா ஆக்ஷன்ல நீ சீல் பண்ணிட்ட அப்படிங்கும் போது இதுல பிரச்சனைன்னு யோசிக்கிறதுக்கு எதுவுமே",
+          "hook": "Did RCB make a mega auction mistake?",
+          "search_phrase": "RCB IPL 2027 post auction review",
+          "views": null,
+          "likes": null,
+          "error": null,
+          "has_synthetic_voice": false,
+          "main_url": "https://www.youtube.com/watch?v=e-9T5lPSP1Y"
+        },
         {
           "id": 4,
           "title": "CSK IPL 2027 auction review: Did they miss key bids?",
@@ -148,7 +171,7 @@
         "handle": "@dineshbabu-l8k",
         "url": "https://www.youtube.com/channel/UCDPrvNpzQQduk80bJdcI0cQ"
       },
-      "shorts_today": 0,
+      "shorts_today": 2,
       "cap_today": 2,
       "planned_today": [],
       "slots": [
@@ -187,13 +210,13 @@
       "quota": {
         "day": "2026-12-17",
         "project": "youtube",
-        "used": 6402,
+        "used": 8002,
         "limit": 10000,
-        "remaining": 3598
+        "remaining": 1998
       },
-      "last_checked": "2026-12-17T16:55:54Z",
-      "last_checked_local": "17 Dec 2026, 10:25 PM",
-      "last_run_local": "17 Dec 2026, 10:25 PM",
+      "last_checked": "2026-12-17T20:17:17Z",
+      "last_checked_local": "18 Dec 2026, 1:47 AM",
+      "last_run_local": "18 Dec 2026, 1:47 AM",
       "recent": [
         {
           "id": 6,
@@ -247,12 +270,6 @@
   ],
   "chart_7d": [
     {
-      "date": "2026-12-11",
-      "label": "Fri",
-      "uploads": 0,
-      "views": 0
-    },
-    {
       "date": "2026-12-12",
       "label": "Sat",
       "uploads": 0,
@@ -287,9 +304,55 @@
       "label": "Thu",
       "uploads": 1,
       "views": 0
+    },
+    {
+      "date": "2026-12-18",
+      "label": "Fri",
+      "uploads": 4,
+      "views": 0
     }
   ],
   "runs": [
+    {
+      "id": 6,
+      "channel": "savukku",
+      "dry_run": false,
+      "started_at": "2026-12-17T20:17:17Z",
+      "started_local": "18 Dec 2026, 1:47 AM",
+      "duration_sec": 0.0,
+      "outcome": "daily_cap_reached",
+      "new_videos": 0,
+      "shorts_made": 0,
+      "shorts_uploaded": 0,
+      "error": null,
+      "clips": []
+    },
+    {
+      "id": 5,
+      "channel": "pdoggspeaks",
+      "dry_run": false,
+      "started_at": "2026-12-17T20:15:49Z",
+      "started_local": "18 Dec 2026, 1:45 AM",
+      "duration_sec": 88.0,
+      "outcome": "ok",
+      "new_videos": 2,
+      "shorts_made": 1,
+      "shorts_uploaded": 1,
+      "error": null,
+      "clips": [
+        {
+          "clip_id": 7,
+          "video_id": "e-9T5lPSP1Y",
+          "format": "question_hook",
+          "title": "RCB IPL 2027 post auction review: Can they win 3-peat?",
+          "publish_at": "2026-12-18T13:30:00Z",
+          "file": "/data/shorts/repo/output/pdoggspeaks/2026-12-18/e-9T5lPSP1Y_276_question_hook.mp4",
+          "status": "scheduled",
+          "youtube_video_id": "lRnKyTt2E1g",
+          "error": null
+        }
+      ]
+    },
     {
       "id": 4,
       "channel": "savukku",
@@ -384,16 +447,16 @@
     {
       "day": "2026-12-17",
       "project": "youtube",
-      "used": 6402,
+      "used": 8002,
       "limit": 10000,
-      "remaining": 3598
+      "remaining": 1998
     },
     {
       "day": "2026-12-17",
       "project": "youtube",
-      "used": 6402,
+      "used": 8002,
       "limit": 10000,
-      "remaining": 3598
+      "remaining": 1998
     }
   ],
   "next_slots": [
@@ -405,7 +468,7 @@
     {
       "at": "2026-12-18T13:30:00Z",
       "local": "2026-12-18 19:00",
-      "state": "free"
+      "state": "booked"
     },
     {
       "at": "2026-12-19T06:30:00Z",
@@ -419,51 +482,28 @@
     }
   ],
   "latest_run": {
-    "id": 4,
+    "id": 6,
     "channel": "savukku",
     "dry_run": false,
-    "started_at": "2026-12-17T16:55:54Z",
-    "started_local": "17 Dec 2026, 10:25 PM",
-    "duration_sec": 92.0,
-    "outcome": "ok",
-    "new_videos": 15,
-    "shorts_made": 2,
-    "shorts_uploaded": 2,
+    "started_at": "2026-12-17T20:17:17Z",
+    "started_local": "18 Dec 2026, 1:47 AM",
+    "duration_sec": 0.0,
+    "outcome": "daily_cap_reached",
+    "new_videos": 0,
+    "shorts_made": 0,
+    "shorts_uploaded": 0,
     "error": null,
-    "clips": [
-      {
-        "clip_id": 5,
-        "video_id": "ApswYwkZKD8",
-        "format": "hook_card",
-        "title": "Veeramani case-ல் நீதிமன்றம் கேள்வி கேட்கலாமா?",
-        "publish_at": "2026-12-18T06:30:00Z",
-        "file": "/data/shorts/repo/output/savukku/2026-12-17/ApswYwkZKD8_79_hook_card.mp4",
-        "status": "scheduled",
-        "youtube_video_id": "KyIVn7GhShw",
-        "error": null
-      },
-      {
-        "clip_id": 6,
-        "video_id": "ApswYwkZKD8",
-        "format": "question_hook",
-        "title": "Savukku Shankar கேள்வி: அரசுக்கு பெயரைக் கூற ஏன் கசக்கிறது?",
-        "publish_at": "2026-12-18T13:30:00Z",
-        "file": "/data/shorts/repo/output/savukku/2026-12-17/ApswYwkZKD8_42_question_hook.mp4",
-        "status": "scheduled",
-        "youtube_video_id": "RHQGuPcevB0",
-        "error": null
-      }
-    ]
+    "clips": []
   },
   "weekly": {
-    "period_start": "2026-12-10T16:55:54Z",
-    "period_end": "2026-12-17T16:55:54Z",
+    "period_start": "2026-12-10T20:15:49Z",
+    "period_end": "2026-12-17T20:15:49Z",
     "uploads": 1,
     "views": 0,
     "likes": 0,
     "failures": 0,
-    "runs": 3,
-    "actions_minutes": 6.2,
+    "runs": 5,
+    "actions_minutes": 7.6,
     "channels": [
       {
         "name": "pdoggspeaks",
@@ -472,8 +512,8 @@
         "views": 0,
         "likes": 0,
         "failures": 0,
-        "runs": 2,
-        "actions_minutes": 4.6,
+        "runs": 3,
+        "actions_minutes": 6.1,
         "top": [
           {
             "title": "CSK IPL 2027 auction review: Can they make playoffs?",
@@ -490,7 +530,7 @@
         "views": 0,
         "likes": 0,
         "failures": 0,
-        "runs": 1,
+        "runs": 2,
         "actions_minutes": 1.5,
         "top": []
       }
