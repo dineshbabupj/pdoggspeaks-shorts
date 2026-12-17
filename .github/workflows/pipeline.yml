@@ -101,12 +101,14 @@ jobs:
         run: |
           docker run --name bgutil-provider -d --init \
             -p 127.0.0.1:4416:4416 brainicism/bgutil-ytdlp-pot-provider:latest
-          # wait for it to be ready
-          for i in {1..15}; do
-            if curl -sf http://127.0.0.1:4416/healthz >/dev/null; then break; fi
+          # wait for it to be ready - check root endpoint
+          for i in {1..20}; do
+            if curl -sf http://127.0.0.1:4416/ >/dev/null; then break; fi
             sleep 1
           done
-          curl -sf http://127.0.0.1:4416/healthz && echo "POT provider ready"
+          curl -sf http://127.0.0.1:4416/ && echo "POT provider ready"
+          # show container logs for debugging
+          docker logs bgutil-provider
 
       - name: Install POT plugin for yt-dlp
         run: |
