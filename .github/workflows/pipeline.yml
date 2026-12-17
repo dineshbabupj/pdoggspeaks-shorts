@@ -97,6 +97,17 @@ jobs:
         continue-on-error: true
         run: python -m shorts_auto check-config
 
+      - name: Probe yt-dlp access (dry runs)
+        if: ${{ inputs.dry_run }}
+        run: |
+          URL="https://www.youtube.com/watch?v=iiYEKPnGQpU"
+          yt-dlp --version
+          for c in default tv tv_simply web_embedded web_safari mweb ios android_vr web_music android; do
+            echo "=== client=$c"
+            timeout 75 yt-dlp --skip-download --no-warnings --print "%(title)s|%(duration)s|%(channel_id)s" \
+              --extractor-args "youtube:player_client=$c" "$URL" 2>&1 | tail -n 2
+          done
+
       - name: Run pipeline
         env:
           DRY_RUN: ${{ inputs.dry_run }}
