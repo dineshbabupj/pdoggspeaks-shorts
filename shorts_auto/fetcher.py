@@ -30,13 +30,13 @@ def _make_cookie_jar() -> str | None:
     """Write YT_COOKIES env var (Netscape format) to a temp file and return its path."""
     raw = os.environ.get("YT_COOKIES")
     if not raw:
-        log.debug("YT_COOKIES not set in environment")
+        log.info("YT_COOKIES not set in environment")
         return None
     fd, path = tempfile.mkstemp(suffix=".txt", prefix="yt_cookies_", text=True)
     try:
         with os.fdopen(fd, "w", encoding="utf-8") as f:
             f.write(raw)
-        log.debug("Created cookie jar at %s (len=%d)", path, len(raw))
+        log.info("Created cookie jar at %s (len=%d chars, %d lines)", path, len(raw), raw.count("\n") + 1)
     except Exception as exc:
         log.warning("Failed to write cookie jar: %s", exc)
         try:
@@ -103,7 +103,7 @@ def fetch_video_info(video_id_or_url: str, cache_dir: Path | None = None, timeou
     }
     if cookie_file:
         opts["cookiefile"] = cookie_file
-        log.debug("Using cookie file: %s", cookie_file)
+        log.info("Using cookie file: %s", cookie_file)
     else:
         log.warning("No YT_COOKIES available, yt-dlp will run without cookies")
     try:
