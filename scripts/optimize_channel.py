@@ -158,8 +158,32 @@ def fetch_uploads(headers: dict[str, str], channel: dict[str, Any]) -> list[str]
 
 
 def fetch_playlist_video_ids(headers: dict[str, str], playlist_id: str) -> list[str]:
-    data = _get(headers, "playlistItems", {"part": "contentDetails", "playlistId": playlist_id, "maxResults": 50})
+    data = _get(
+        headers,
+        "playlistItems",
+        {"part": "contentDetails", "playlistId": playlist_id, "maxResults": 50},
+        allow_404=True,
+    )
+    if not data:
+        return []
     return [str((it.get("contentDetails") or {}).get("videoId") or "") for it in (data.get("items") or []) if (it.get("contentDetails") or {}).get("videoId")]
+
+
+def relevant_playlist_video_ids(
+    headers: dict[str, str], playlists: list[dict[str, Any]], opt: dict[str, Any]
+) -> dict[str, list[str]]:
+    """Fetch items only for playlists referenced by optimization.playlists.
+
+    Owned channel playlists can include special/system playlists whose
+    playlistItems.list returns 404; unrelated playlists must not break a run.
+    """
+    wanted = {" ".join(str(spec.get("title") or "").split()).casefold() for spec in (opt.get("playlists") or [])}
+    out: dict[str, list[str]] = {}
+    for pl in playlists:
+        title = " ".join(str((pl.get("snippet") or {}).get("title") or "").split()).casefold()
+        if title in wanted:
+            out[str(pl.get("id") or "")] = fetch_playlist_video_ids(headers, str(pl.get("id") or ""))
+    return out
 
 
 # --------------------------------------------------------------------------- #
@@ -546,7 +570,7 @@ def run(args: argparse.Namespace) -> int:
     playlists = fetch_playlists(headers, cid)
     sections = fetch_sections(headers, cid)
     uploads = fetch_uploads(headers, channel)
-    playlist_video_ids = {str(p["id"]): fetch_playlist_video_ids(headers, str(p["id"])) for p in playlists}
+    playlist_video_ids = relevant_playlist_video_ids(headers, playlists, opt)
 
     state = {"channel": channel, "watermark": watermark, "playlists": playlists, "sections": sections, "uploads": uploads}
     report: dict[str, Any] = {"check": audit_report(state, opt, playlist_video_ids)}
@@ -584,7 +608,7 @@ def run(args: argparse.Namespace) -> int:
         playlists2 = fetch_playlists(headers, cid)
         sections2 = fetch_sections(headers, cid)
         uploads2 = fetch_uploads(headers, channel2)
-        pv2 = {str(p["id"]): fetch_playlist_video_ids(headers, str(p["id"])) for p in playlists2}
+        pv2 = relevant_playlist_video_ids(headers, playlists2, opt)
         state2 = {"channel": channel2, "watermark": watermark2, "playlists": playlists2, "sections": sections2, "uploads": uploads2}
         report["verified"] = audit_report(state2, opt, pv2)
         print(json.dumps(report, ensure_ascii=False, indent=2))
