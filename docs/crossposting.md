@@ -44,100 +44,204 @@ never posted by surprise when credentials are added later).
 
 ---
 
-## 1. One-time prerequisites (do for EACH channel)
+## 1. Owner setup — Facebook Page + Instagram (one channel at a time, Savukku first)
 
-Use the channel's own Google/brand identity, logo and name. Do **not** put `Dinesh` or
-`@DineshTamilNews` on the Facebook Page or Instagram profile.
+The pipeline machine has **no Facebook, Instagram or Meta login** (its Chromium only has
+`dineshbabupj.work@gmail.com` for Google/YouTube). These account-creation steps must be done
+by the **owner** in Chrome on their own PC, signed in with each channel's own account,
+one channel at a time — **Savukku Vagayara first**, then **Pdoggspeaks Shorts**.
 
-1. **Facebook Page** — one Page per channel, named exactly as in the table above:
-   - `Savukku Vagayara` — profile/logo: `assets/branding/savukku/avatar.png` (same as the
-     YouTube avatar); cover: `assets/branding/savukku/cover-facebook-820x312.png` (crop of
-     the same banner already on YouTube) or `banner.png`.
-   - `Pdoggspeaks Shorts` — use the Pdoggspeaks Shorts channel's own logo/banner
-     (`assets/branding/pdoggspeaks/` if generated; `scripts/make_branding.py` can create one).
-   Note the numeric Page ID (Page → About → Page transparency, or from the Graph call in
-   Section 2). Reels are published to this Page, not to a personal profile.
-2. **Instagram Professional account** (Business or Creator) — one per channel, owned by
-   the channel's own Google/Gmail account:
-   - `@savukkuvagayara` (claim only if free) with `assets/branding/savukku/avatar.png`.
-   - `@pdoggspeaksshorts` (claim only if free) with the Pdoggspeaks Shorts logo.
-   Convert to Professional in the Instagram app → Settings → Account type → *Switch to
-   professional account*, then **link it to the matching Facebook Page** via Facebook
-   Page Settings → **Linked accounts → Instagram** (or Meta Business Suite → Settings →
-   Linked accounts → Instagram). A personal IG account cannot use the Content Publishing
-   API, and `crosspost --check` must report `professional=True` and `linked=True`.
-3. **Meta developer app** (one app can serve both Pages if the same Meta admin manages both):
-   - Go to <https://developers.facebook.com/apps/> → **Create App** → type **Business**
-     (or "Other" → Business). Name it e.g. `shorts-crosspost`.
-   - In **App Dashboard → Add products**, add:
-     - **Facebook Login for Business**
-     - **Instagram** → *Instagram API setup with Facebook login*
-   - Add your Facebook account and both Pages as app **Admin/Developer**. Development mode
-     with Standard Access is enough when the app only posts to your own Pages/IG accounts.
-     App Review / Business Verification is only needed to serve other people's accounts.
-   - Copy the **App ID** and **App Secret** (App Settings → Basic → App secret → Show). The
-     App Secret is used once to exchange tokens.
+Rules for both channels:
 
-> Current machine status (2026-12-18): no `META_*` values exist in
-> `/data/shorts/secrets.env` yet, and the machine Chromium has no logged-in
-> Facebook/Instagram/Meta session (only Google). Creating the Pages/IG accounts,
-> accepting any login/OTP/captcha/confirmation prompts, and generating the tokens are owner
-> actions; do them yourself on your own device (the temporary noVNC desktop used for the
-> Google verification has been unpublished and stopped). Never share passwords or OTPs in
-> chat, and never bypass a verification challenge. Then add the six values in Section 3.
+- **Never send passwords, OTPs or verification codes in chat.** If a page asks for a phone,
+  OTP, captcha, 2FA or identity check, stop and complete it yourself on your device; never
+  bypass a verification challenge.
+- Use **only the exact names and handles below**. If a name/username is already taken (and
+  not already yours) or Meta blocks the step, **stop and tell the agent** — do not pick an
+  alternative name, handle, logo or account.
+- Use the channel's own identity and assets (never Dinesh / `@DineshTamilNews` branding on
+  these Pages/Instagram accounts).
+- After each channel, verify the Page ↔ Instagram link before moving on.
 
-## 2. Get a long-lived Page token + Instagram user ID (per channel)
+| | `savukku` | `pdoggspeaks` |
+|---|---|---|
+| Channel | Savukku Vagayara | Pdoggspeaks Shorts |
+| Account used on Facebook/Instagram | `dineshbabupj.work@gmail.com` | `ashmusicasti@gmail.com` |
+| Facebook Page exact name | **Savukku Vagayara** | **Pdoggspeaks Shorts** |
+| Page profile picture | `assets/branding/savukku/avatar.png` | `assets/branding/pdoggspeaks/avatar.png` |
+| Page cover photo | `assets/branding/savukku/cover-facebook-820x312.png` | `assets/branding/pdoggspeaks/cover-facebook-820x312.png` |
+| Instagram username (claim only if free) | `@savukkuvagayara` | `@pdoggspeaksshorts` |
+| Instagram account type | **Professional → Business** | **Professional → Business** |
+| Secret suffix | `_SAVUKKU` | `_PDOGGSPEAKS` |
 
-The quickest way is the **Graph API Explorer** (<https://developers.facebook.com/tools/explorer/>):
+> Pdoggspeaks: creating its Facebook Page/Instagram with `ashmusicasti@gmail.com` is only
+> for these social accounts. It does **not** change the YouTube channel's owner, OAuth
+> token or the owner's decision to skip the YouTube ownership transfer; do not touch those.
 
-1. Select your app, then **Add permissions**:
-   `pages_show_list`, `pages_read_engagement`, `pages_manage_posts`,
-   `instagram_basic`, `instagram_content_publish`, `business_management`.
-2. Click **Generate Access Token**, sign in, select the target **Facebook Page** (repeat
-   separately for Savukku Vagayara and Pdoggspeaks Shorts), and grant the permissions.
-   Copy the short-lived **User token**.
-3. Exchange it for a long-lived user token (60 days) and then get the Page token
-   (a long-lived Page token obtained this way does not expire unless the user token is
-   revoked, the password changes or the app loses access):
+### 1.1 Savukku Vagayara — Facebook Page (desktop Chrome, your own PC)
+
+1. Open <https://www.facebook.com/> in Chrome and log in (or create a Facebook login) with
+   **`dineshbabupj.work@gmail.com`**. Complete any phone/OTP/2FA prompt yourself. If Meta
+   asks to switch to a personal profile, use a profile tied to this email — the Page must be
+   created by this account so it stays with the channel.
+2. Go to <https://www.facebook.com/pages/create> (or menu → **Pages → Create new Page**).
+3. Page name: enter exactly **`Savukku Vagayara`** — no extra words, no "Dinesh", no
+   "Official". If the exact name is rejected/taken, stop and tell the agent.
+4. Category: choose **News & Media Website** (or *Media/News Company*). Description/bio:
+   use the Savukku Vagayara YouTube channel description.
+5. Click **Create Page**. When the Page opens, under **Profile picture** upload
+   `assets/branding/savukku/avatar.png` from your repo checkout; under **Cover photo**
+   upload `assets/branding/savukku/cover-facebook-820x312.png` (820×312; the same banner as
+   YouTube).
+6. Open **Page → Settings → Page setup / About**: confirm the Page name is exactly
+   **Savukku Vagayara** and the category is right. Note the Page's numeric **Page ID**:
+   **Page → About → Page transparency → Page ID** (or read it from the Graph API call in
+   Section 2).
+7. If any Meta identity/phone/OTP/captcha check appears, finish it yourself on your device;
+   never paste codes or passwords in chat. Do not create a second Page.
+
+### 1.2 Savukku Vagayara — Instagram Professional account + link
+
+1. In the Instagram app (or <https://www.instagram.com/> on your PC), sign up/log in using
+   the same account email **`dineshbabupj.work@gmail.com`**.
+2. Choose username **`@savukkuvagayara`**. If it is already taken by someone else, **stop**
+   — do not pick `@savukkuvagayara_…` or any other handle; tell the agent.
+3. Profile photo: upload `assets/branding/savukku/avatar.png` (same as the Page/YouTube).
+   Display name: **Savukku Vagayara**; bio: copy the Savukku Vagayara channel description.
+4. Switch to Professional: Instagram **Settings and activity → Account type and tools →
+   Switch to professional account → Business** (not Personal/Creator) → choose the
+   News/Media or Publisher category. Complete any verification code yourself.
+5. Link Instagram to the Facebook Page: on facebook.com open the **Savukku Vagayara** Page →
+   **Settings → Linked accounts → Instagram → Connect account** → sign in as
+   `@savukkuvagayara` and approve (or Meta Business Suite → **Settings → Linked
+   accounts → Instagram → Add**). Complete any 2FA/confirmation yourself.
+6. **Verify the link:** Page → Settings → Linked accounts lists `@savukkuvagayara`;
+   Instagram → Settings → Account type shows **Professional / Business**. Later,
+   `crosspost --check` must print `page_id_matches=True`, `linked=True` and
+   `professional=True` for this channel (Section 4).
+
+### 1.3 Pdoggspeaks Shorts — Facebook Page + Instagram (do after Savukku)
+
+Do this only after Savukku's Page/Instagram are created and linked (or after reporting
+Savukku blocked). Use a **separate** Facebook login and Instagram account owned by
+**`ashmusicasti@gmail.com`** — never reuse Savukku's login for this Page.
+
+1. In Chrome, log in to Facebook as **`ashmusicasti@gmail.com`** (create the login if
+   needed; complete phone/OTP yourself).
+2. **Pages → Create new Page** → enter the exact name **`Pdoggspeaks Shorts`**. Category:
+   **Sports & Recreation / Sports** or **Media/News Company** as appropriate. If the exact
+   name is taken/rejected or Meta blocks creation: **stop and tell the agent**; do not
+   choose another name.
+3. Profile picture: `assets/branding/pdoggspeaks/avatar.png`; cover photo:
+   `assets/branding/pdoggspeaks/cover-facebook-820x312.png` (both freshly generated by
+   `scripts/make_branding.py` to match the Pdoggspeaks Shorts channel). Do not use any
+   Savukku or Dinesh asset.
+4. Instagram: sign up/log in with the same **`ashmusicasti@gmail.com`** account; claim
+   **`@pdoggspeaksshorts`** only if it is free. If taken, **stop and tell the agent** — do
+   not pick another handle. Upload the same Pdoggspeaks avatar; display name
+   **Pdoggspeaks Shorts**; bio copy from the channel.
+5. Instagram **Settings → Account type and tools → Switch to professional account →
+   Business**. Then link via the **Pdoggspeaks Shorts** Page → **Settings → Linked accounts
+   → Instagram → Connect account** (or Meta Business Suite → Settings → Linked accounts).
+6. **Verify the link** exactly as in 1.2 step 6. If Meta blocks any step (Page creation,
+   handle claim, link), do not work around it; stop and report it.
+
+One channel being blocked does not block the other: the pipeline keeps each channel's
+Meta credentials, queue and errors separate.
+
+---
+
+## 2. Owner setup — Meta developer app + six long-lived Page tokens
+
+Still **owner-only** on your own PC: the machine has no Meta login. Use the same Facebook
+account(s) that manage the Pages; one Meta app can serve both channels if the app admin can
+act for both Pages, otherwise create one app per channel with the same clicks. Never send
+the App Secret or any token in chat, GitHub, commits or screenshots.
+
+### 2.1 Create the Meta app (exact clicks)
+
+1. Open <https://developers.facebook.com/apps/> in Chrome and log in with the Facebook
+   account that manages the Page(s). Complete 2FA / developer registration yourself if
+   prompted.
+2. **Create App** → choose use case **Other** → app type **Business** → **Next**.
+3. App name: e.g. `shorts-crosspost`; contact email: yours; select/create the Business
+   portfolio if asked → **Create app**. Complete any captcha/password prompt yourself.
+4. On the App Dashboard → **Add products**:
+   - **Facebook Login for Business** → **Set up**.
+   - **Instagram** → **API setup with Facebook login** → **Set up**.
+5. **App Settings → Basic**: copy the **App ID** and **App Secret** (**Show**, confirm your
+   password). These are used only in the one-time token exchange below.
+6. **App roles → Roles** (or Business Settings → Users): make sure the Facebook account(s)
+   that manage **Savukku Vagayara** and **Pdoggspeaks Shorts** have a role (Admin/Developer)
+   on the app/Pages. Development mode with Standard Access is enough for posting to your
+   own Pages/Instagram accounts; App Review and Business Verification are only needed to
+   serve other people's accounts.
+
+### 2.2 Obtain the three values for one channel (repeat separately for the other)
+
+Do the following for **Savukku** first (Facebook login = `dineshbabupj.work@gmail.com`),
+then repeat with **Pdoggspeaks** (`ashmusicasti@gmail.com`). Do not reuse one channel's
+token for the other.
+
+1. Open **Graph API Explorer**: <https://developers.facebook.com/tools/explorer/>.
+2. Top-right: select your app (`shorts-crosspost`) → **User or Page** token → **Add a
+   permission** and add all six:
+   `pages_show_list`, `pages_read_engagement`, `pages_manage_posts`, `instagram_basic`,
+   `instagram_content_publish`, `business_management`.
+3. Click **Generate Access Token** → sign in with the channel's Facebook account → select
+   the exact target Page (**Savukku Vagayara** or **Pdoggspeaks Shorts**) → **Allow**.
+   Complete any 2FA/captcha yourself. Copy the short-lived **User token**.
+4. Exchange it for a long-lived User token from a terminal on your own PC (the response
+   contains a token — keep it private):
 
    ```bash
-   # long-lived user token
    curl -s "https://graph.facebook.com/v23.0/oauth/access_token?grant_type=fb_exchange_token&client_id=<APP_ID>&client_secret=<APP_SECRET>&fb_exchange_token=<SHORT_LIVED_USER_TOKEN>"
+   ```
 
-   # pages you manage -> the Page's "id" and "access_token"
+5. List the Pages managed by that token and copy the matching Page's `id` and
+   `access_token` (check the exact `name`; do not mix up channels):
+
+   ```bash
    curl -s "https://graph.facebook.com/v23.0/me/accounts?access_token=<LONG_LIVED_USER_TOKEN>"
+   ```
 
-   # linked Instagram professional account
+   The Page `access_token` obtained this way from a long-lived user token is long-lived
+   (it stays valid unless the user token is revoked, the password changes or the app loses
+   access).
+6. Get the linked Instagram professional account (its numeric ID and username):
+
+   ```bash
    curl -s "https://graph.facebook.com/v23.0/<PAGE_ID>?fields=instagram_business_account{id,username}&access_token=<PAGE_TOKEN>"
    ```
 
-   You now have the three values for that channel (use the matching suffix from the top
-   table: `_SAVUKKU` or `_PDOGGSPEAKS`):
-
-   | Value | Use |
-   |---|---|
-   | Page `id` | `META_PAGE_ID_<SUFFIX>` |
-   | Page `access_token` | `META_PAGE_ACCESS_TOKEN_<SUFFIX>` (used for both Facebook and Instagram calls) |
-   | `instagram_business_account.id` | `META_IG_USER_ID_<SUFFIX>` |
-
-   Sanity check the Instagram side (should print `username` and
-   `"account_type": "BUSINESS"` or `"CREATOR"`):
+   Copy `instagram_business_account.id` and confirm `username` is `savukkuvagayara` /
+   `pdoggspeaksshorts`. If `instagram_business_account` is absent, the Instagram account is
+   not linked to this Page — go back to Section 1 and link it.
+7. Sanity check the Instagram side (`username` and `account_type` must be `BUSINESS` or
+   `CREATOR`):
 
    ```bash
    curl -s "https://graph.facebook.com/v23.0/<IG_USER_ID>?fields=username,account_type&access_token=<PAGE_TOKEN>"
    ```
 
-   Repeat for the other channel — do not reuse one channel's Page token for the other.
+8. Map the three values to the channel's exact machine variable names:
 
-## 3. Add the six secrets to the cloud machine
+   | Value from Graph API | Savukku variable | Pdoggspeaks variable |
+   |---|---|---|
+   | Page `id` | `META_PAGE_ID_SAVUKKU` | `META_PAGE_ID_PDOGGSPEAKS` |
+   | Page `access_token` | `META_PAGE_ACCESS_TOKEN_SAVUKKU` | `META_PAGE_ACCESS_TOKEN_PDOGGSPEAKS` |
+   | `instagram_business_account.id` | `META_IG_USER_ID_SAVUKKU` | `META_IG_USER_ID_PDOGGSPEAKS` |
 
-The pipeline runs on the persistent InstaBox machine, so its secrets live in
-`/data/shorts/secrets.env` — **not** in this public repository and not in GitHub Actions.
-Keep the file mode `600`. Append the six lines (replace placeholders; never commit or paste
-values into logs/issues/chat):
+---
+
+## 3. Owner adds the six secrets to the cloud machine
+
+Secrets live only in **`/data/shorts/secrets.env`** on the InstaBox machine — never in this
+public repository, GitHub Actions secrets, chat or logs. Keep the file mode `600`. On the
+machine (through your InstaBox access), append/replace the six lines with the real values
+(never paste them in chat), either all at once or one channel's three first:
 
 ```bash
-# on the machine, via InstaBox exec
 cat >> /data/shorts/secrets.env <<'EOF'
 META_PAGE_ID_SAVUKKU=<savukku page id>
 META_PAGE_ACCESS_TOKEN_SAVUKKU=<savukku page access token>
@@ -149,14 +253,17 @@ EOF
 chmod 600 /data/shorts/secrets.env
 ```
 
-You can add one channel's three values first; that channel becomes ready while the other
-continues to show as waiting. If you run the pipeline locally on your PC instead, set the
-same variables in that shell.
+If you add only one channel first, that channel becomes ready while the other continues to
+show as waiting. If you run the pipeline locally on your PC instead, export the same
+variable names in that shell.
 
-## 4. Verify (read-only, no post is created)
+---
+
+## 4. Verify with `crosspost --check` (read-only; no post is created)
+
+After adding the values, on the machine:
 
 ```bash
-# on the machine: load the secrets into this shell, then run the read-only check
 set -a; . /data/shorts/secrets.env; set +a
 cd /data/shorts/repo
 /data/shorts/venv/bin/python -m shorts_auto crosspost --check
@@ -164,29 +271,48 @@ cd /data/shorts/repo
 /data/shorts/venv/bin/python -m shorts_auto crosspost --check --channel savukku
 ```
 
-(From your PC: set the six `META_*` variables in the shell and run
+(From your PC: export the six `META_*` variables in your shell and run
 `python -m shorts_auto crosspost --check` in the repo.)
 
-`crosspost --check` loops each enabled channel independently and prints one line per
-channel, including the secret names that channel uses. Expected output once both are set up:
+`crosspost --check` loops over each enabled channel **independently**, calls only
+`GET /me` and `GET /{ig-user-id}` (no upload or publish), and prints one line per channel
+including the variable names that channel uses. **Expected output once both channels are
+set up (exit code 0):**
 
 ```
 savukku: Page 'Savukku Vagayara' (1234567890) page_id_matches=True | IG @savukkuvagayara (1789...) type=BUSINESS linked=True professional=True [secrets: META_PAGE_ID_SAVUKKU, META_PAGE_ACCESS_TOKEN_SAVUKKU, META_IG_USER_ID_SAVUKKU]
 pdoggspeaks: Page 'Pdoggspeaks Shorts' (0987654321) page_id_matches=True | IG @pdoggspeaksshorts (1789...) type=BUSINESS linked=True professional=True [secrets: META_PAGE_ID_PDOGGSPEAKS, META_PAGE_ACCESS_TOKEN_PDOGGSPEAKS, META_IG_USER_ID_PDOGGSPEAKS]
 ```
 
-When one channel is not configured yet, its line names only its own missing variables and
-the other channel is still checked and reported:
+The three pass flags mean:
+
+- `page_id_matches=True` — `/me` with the Page token is the Page whose ID is in
+  `META_PAGE_ID_<SUFFIX>` (and its name is shown).
+- `linked=True` — that Page's `instagram_business_account.id` equals
+  `META_IG_USER_ID_<SUFFIX>`.
+- `professional=True` — the Instagram account type is `BUSINESS` or `CREATOR` (not
+  `PERSONAL`). `type=BUSINESS` is the expected value.
+
+**Per-channel independence when one channel is missing secrets:** the check continues and
+reports the other channel normally, naming only the missing channel's own variables; exit
+code is `1` until every enabled channel is configured. Expected with, e.g., Pdoggspeaks
+configured and Savukku missing:
 
 ```
-savukku: missing secrets: META_PAGE_ID_SAVUKKU, META_PAGE_ACCESS_TOKEN_SAVUKKU, META_IG_USER_ID_SAVUKKU (channel env names: ...; set them in /data/shorts/secrets.env)
-pdoggspeaks: Page 'Pdoggspeaks Shorts' (...) page_id_matches=True | IG @pdoggspeaksshorts (...) type=BUSINESS linked=True professional=True [secrets: ...]
+savukku: missing secrets: META_PAGE_ID_SAVUKKU, META_PAGE_ACCESS_TOKEN_SAVUKKU, META_IG_USER_ID_SAVUKKU (channel env names: META_PAGE_ID_SAVUKKU, META_PAGE_ACCESS_TOKEN_SAVUKKU, META_IG_USER_ID_SAVUKKU; set them in /data/shorts/secrets.env)
+pdoggspeaks: Page 'Pdoggspeaks Shorts' (...) page_id_matches=True | IG @pdoggspeaksshorts (...) type=BUSINESS linked=True professional=True [secrets: META_PAGE_ID_PDOGGSPEAKS, META_PAGE_ACCESS_TOKEN_PDOGGSPEAKS, META_IG_USER_ID_PDOGGSPEAKS]
 ```
 
-**Machine verification on 2026-12-18 (before owner adds any Meta values).**
+The same independence applies at runtime: a channel with missing/failing Meta secrets
+skips only its own cross-post; its YouTube upload still succeeds and the other channel's
+queue/posts are unaffected. `python -m shorts_auto check-config` shows the same state per
+channel (`crosspost=ready (facebook,instagram)` vs
+`crosspost=waiting for META_PAGE_ID_SAVUKKU,META_PAGE_ACCESS_TOKEN_SAVUKKU,META_IG_USER_ID_SAVUKKU`).
+
+**Live machine state on 2026-12-18 (before the owner adds any Meta values):**
 `/data/shorts/secrets.env` contains only `OPENCODE_API_KEY`, `GEMINI_API_KEY`,
 `YT_CLIENT_ID`, `YT_CLIENT_SECRET`, `YT_REFRESH_TOKEN_PDOGGSPEAKS` and
-`YT_REFRESH_TOKEN_SAVUKKU` — no `META_*` keys. `check-config` shows each channel's own
+`YT_REFRESH_TOKEN_SAVUKKU` — **no `META_*` keys**. `check-config` shows each channel's own
 waiting list independently:
 
 ```
@@ -194,8 +320,8 @@ waiting list independently:
   - savukku: source=UC3MiyqRMvE5GZm8mqmbOQBg slots=['12:00', '19:00'] cap=2/day refresh_token=set client_id=set client_secret=set crosspost=waiting for META_PAGE_ID_SAVUKKU,META_PAGE_ACCESS_TOKEN_SAVUKKU,META_IG_USER_ID_SAVUKKU
 ```
 
-`/data/shorts/venv/bin/python -m shorts_auto crosspost --check` checks both channels
-independently even though both are missing values, and reports only each channel's own
+`/data/shorts/venv/bin/python -m shorts_auto crosspost --check` checked both enabled
+channels independently even though both lacked values and reported only each channel's own
 three variable names:
 
 ```
@@ -203,19 +329,13 @@ pdoggspeaks: missing secrets: META_PAGE_ID_PDOGGSPEAKS, META_PAGE_ACCESS_TOKEN_P
 savukku: missing secrets: META_PAGE_ID_SAVUKKU, META_PAGE_ACCESS_TOKEN_SAVUKKU, META_IG_USER_ID_SAVUKKU (channel env names: META_PAGE_ID_SAVUKKU, META_PAGE_ACCESS_TOKEN_SAVUKKU, META_IG_USER_ID_SAVUKKU; set them in /data/shorts/secrets.env)
 ```
 
-Both `--channel savukku` and `--channel pdoggspeaks` also report their own names alone; the
+Both `--channel savukku` and `--channel pdoggspeaks` also report their own names alone. The
 exit code is `1` until each channel's values are added. No `META_*` secret was present and
-no Facebook/Instagram post or credential change was made.
+no Facebook/Instagram post or credential change was made. Once the owner has added the six
+values and `crosspost --check` prints the expected both-channel output above, update this
+section with that verified output.
 
-The command exits `1` if any enabled channel is missing secrets, fails the Graph check, or
-reports `page_id_matches=False`, `professional=False`, or `linked=False`. It only calls
-`GET /me` and `GET /{ig-user-id}`; it does not upload or publish anything.
-`python -m shorts_auto check-config` also shows each channel's status, e.g.
-`crosspost=ready (facebook,instagram)` once all three values for that channel are set, or
-`crosspost=waiting for META_PAGE_ID_SAVUKKU,META_PAGE_ACCESS_TOKEN_SAVUKKU,META_IG_USER_ID_SAVUKKU`
-until then. A missing token for one channel does not change the other channel's status.
-The dashboard (`docs/data.json` + `docs/index.html`) shows the same per-channel
-`missing_secrets` list and `ready` flag.
+---
 
 ## 5. How the automatic posting works
 
