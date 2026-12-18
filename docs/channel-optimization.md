@@ -98,6 +98,7 @@ The Studio work was completed in the machine Chromium after the owner passed Goo
 verification prompt. Proof screenshots (no account email or secrets):
 
 - Profile after brand rename (avatar, banner, name): [`screenshots/savukku-profile-after.png`](screenshots/savukku-profile-after.png)
+- Public channel page with owner logo/banner and new name: [`screenshots/savukku-public-after-owner-branding.jpg`](screenshots/savukku-public-after-owner-branding.jpg)
 - Links saved (`Savukku Media Network` → `@savukkumedianetwork`), contact email still empty: [`screenshots/savukku-link-saved.png`](screenshots/savukku-link-saved.png)
 - Home tab ON with the 4 sections: [`screenshots/savukku-home-tab-on.png`](screenshots/savukku-home-tab-on.png)
 - Default uploads — Basic info (description + tags + Private): [`screenshots/savukku-upload-defaults-basic.png`](screenshots/savukku-upload-defaults-basic.png)

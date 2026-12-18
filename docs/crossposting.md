@@ -183,6 +183,30 @@ savukku: missing secrets: META_PAGE_ID_SAVUKKU, META_PAGE_ACCESS_TOKEN_SAVUKKU, 
 pdoggspeaks: Page 'Pdoggspeaks Shorts' (...) page_id_matches=True | IG @pdoggspeaksshorts (...) type=BUSINESS linked=True professional=True [secrets: ...]
 ```
 
+**Machine verification on 2026-12-18 (before owner adds any Meta values).**
+`/data/shorts/secrets.env` contains only `OPENCODE_API_KEY`, `GEMINI_API_KEY`,
+`YT_CLIENT_ID`, `YT_CLIENT_SECRET`, `YT_REFRESH_TOKEN_PDOGGSPEAKS` and
+`YT_REFRESH_TOKEN_SAVUKKU` — no `META_*` keys. `check-config` shows each channel's own
+waiting list independently:
+
+```
+  - pdoggspeaks: source=UCDA9RcW2ftEWIh5wS6dkhJA slots=['12:00', '19:00'] cap=2/day refresh_token=set client_id=set client_secret=set crosspost=waiting for META_PAGE_ID_PDOGGSPEAKS,META_PAGE_ACCESS_TOKEN_PDOGGSPEAKS,META_IG_USER_ID_PDOGGSPEAKS
+  - savukku: source=UC3MiyqRMvE5GZm8mqmbOQBg slots=['12:00', '19:00'] cap=2/day refresh_token=set client_id=set client_secret=set crosspost=waiting for META_PAGE_ID_SAVUKKU,META_PAGE_ACCESS_TOKEN_SAVUKKU,META_IG_USER_ID_SAVUKKU
+```
+
+`/data/shorts/venv/bin/python -m shorts_auto crosspost --check` checks both channels
+independently even though both are missing values, and reports only each channel's own
+three variable names:
+
+```
+pdoggspeaks: missing secrets: META_PAGE_ID_PDOGGSPEAKS, META_PAGE_ACCESS_TOKEN_PDOGGSPEAKS, META_IG_USER_ID_PDOGGSPEAKS (channel env names: META_PAGE_ID_PDOGGSPEAKS, META_PAGE_ACCESS_TOKEN_PDOGGSPEAKS, META_IG_USER_ID_PDOGGSPEAKS; set them in /data/shorts/secrets.env)
+savukku: missing secrets: META_PAGE_ID_SAVUKKU, META_PAGE_ACCESS_TOKEN_SAVUKKU, META_IG_USER_ID_SAVUKKU (channel env names: META_PAGE_ID_SAVUKKU, META_PAGE_ACCESS_TOKEN_SAVUKKU, META_IG_USER_ID_SAVUKKU; set them in /data/shorts/secrets.env)
+```
+
+Both `--channel savukku` and `--channel pdoggspeaks` also report their own names alone; the
+exit code is `1` until each channel's values are added. No `META_*` secret was present and
+no Facebook/Instagram post or credential change was made.
+
 The command exits `1` if any enabled channel is missing secrets, fails the Graph check, or
 reports `page_id_matches=False`, `professional=False`, or `linked=False`. It only calls
 `GET /me` and `GET /{ig-user-id}`; it does not upload or publish anything.

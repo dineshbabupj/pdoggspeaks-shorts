@@ -1,24 +1,24 @@
 {
   "check": {
     "channel_id": "UCDPrvNpzQQduk80bJdcI0cQ",
-    "title": "Dinesh",
+    "title": "Savukku Vagayara (சவுக்கு வகையறா)",
     "handle": "@dineshtamilnews",
     "description": "சவுக்கு சங்கர் | Savukku Shankar | Savukku Media Network — Tamil news, Tamil Nadu politics, DMK, AIADMK, TVK and breaking news Shorts, 60 வினாடிகளில்.\n\nஒவ்வொரு Short-லும் மூலச் செய்தியை credit செய்து, முழு வீடியோவை link செய்கிறோம். Full episodes: https://www.youtube.com/@savukkumedianetwork\n\nAI voice-over பயன்படுத்தப்பட்டால் விவரத்தில் தெளிவாகத் தெரிவிக்கப்படும்.",
     "keywords": "\"Savukku Shankar\" \"Savukku Media\" \"Savukku Media Network\" Savukku \"Tamil news\" \"Tamil Nadu news\" \"Tamil Nadu politics\" \"Tamil news shorts\" \"Tamil shorts\" \"breaking news Tamil\" DMK AIADMK TVK Vijay Stalin \"MK Stalin\" \"Udhayanidhi Stalin\" \"Tamil politics\" \"news shorts\" Shorts",
     "country": "IN",
     "default_language": "ta",
-    "banner_url": "https://yt3.googleusercontent.com/in8mqUm3PFoSw2HP_2gbR3j-QelQV89DXj-pNCtrmLZl_cCRGef7MeeXAVDAT723o2tUHAHx",
-    "avatar_url": "https://yt3.ggpht.com/3nVA9uicm5mYqvNO5vxln7H8eGO24Mcm1IvOGMgAHXcWdARbuljQXfOhlGPXjd3QTD8zcz-b=s800-c-k-c0x00ffffff-no-rj",
+    "banner_url": "https://yt3.googleusercontent.com/VyaKIIlOrxtUbgNUk4Dac5ISFad1iSVYkTrt_ui4RK8LJh3JDIjakRgspEIj-s8mURlo5tT1FQ",
+    "avatar_url": "https://yt3.ggpht.com/3q159Cw8KP3NLBy4HEgWc76YbpMjWnJlIwtsN9-2l9MEqoLkjA69dDzEr4axffjXBJdIwYVcAw=s800-c-k-c0x00ffffff-no-rj",
     "featured_video": "",
     "watermark": {
-      "tracked": true,
+      "tracked": false,
       "sha256": "71ecdb744ba1b94822796c7610a93cbf43129a31162b79a966fc38afb50128e0",
       "uploaded_at": "2026-12-18T03:50:49Z"
     },
     "upload_count": 2,
     "uploads": [
-      "RHQGuPcevB0",
-      "KyIVn7GhShw"
+      "KyIVn7GhShw",
+      "RHQGuPcevB0"
     ],
     "playlists": [
       {
@@ -83,40 +83,44 @@
         ]
       }
     ],
-    "pending": []
+    "pending": [
+      "featured_video",
+      "watermark"
+    ]
   },
   "applied": {
-    "metadata_updated": false,
-    "changed": [],
+    "metadata_updated": true,
+    "changed": [
+      "featured_video"
+    ],
     "banner_updated": false,
-    "watermark_updated": false,
-    "watermark_skipped": "already tracked (sha256 match)",
+    "warnings": [],
+    "watermark_updated": true,
     "playlists_created": [],
     "playlist_items_added": {},
-    "sections_created": [],
-    "warnings": []
+    "sections_created": []
   },
   "dry_run": false,
   "verified": {
     "channel_id": "UCDPrvNpzQQduk80bJdcI0cQ",
-    "title": "Dinesh",
+    "title": "Savukku Vagayara (சவுக்கு வகையறா)",
     "handle": "@dineshtamilnews",
     "description": "சவுக்கு சங்கர் | Savukku Shankar | Savukku Media Network — Tamil news, Tamil Nadu politics, DMK, AIADMK, TVK and breaking news Shorts, 60 வினாடிகளில்.\n\nஒவ்வொரு Short-லும் மூலச் செய்தியை credit செய்து, முழு வீடியோவை link செய்கிறோம். Full episodes: https://www.youtube.com/@savukkumedianetwork\n\nAI voice-over பயன்படுத்தப்பட்டால் விவரத்தில் தெளிவாகத் தெரிவிக்கப்படும்.",
     "keywords": "\"Savukku Shankar\" \"Savukku Media\" \"Savukku Media Network\" Savukku \"Tamil news\" \"Tamil Nadu news\" \"Tamil Nadu politics\" \"Tamil news shorts\" \"Tamil shorts\" \"breaking news Tamil\" DMK AIADMK TVK Vijay Stalin \"MK Stalin\" \"Udhayanidhi Stalin\" \"Tamil politics\" \"news shorts\" Shorts",
     "country": "IN",
     "default_language": "ta",
-    "banner_url": "https://yt3.googleusercontent.com/in8mqUm3PFoSw2HP_2gbR3j-QelQV89DXj-pNCtrmLZl_cCRGef7MeeXAVDAT723o2tUHAHx",
-    "avatar_url": "https://yt3.ggpht.com/3nVA9uicm5mYqvNO5vxln7H8eGO24Mcm1IvOGMgAHXcWdARbuljQXfOhlGPXjd3QTD8zcz-b=s800-c-k-c0x00ffffff-no-rj",
-    "featured_video": "",
+    "banner_url": "https://yt3.googleusercontent.com/VyaKIIlOrxtUbgNUk4Dac5ISFad1iSVYkTrt_ui4RK8LJh3JDIjakRgspEIj-s8mURlo5tT1FQ",
+    "avatar_url": "https://yt3.ggpht.com/3q159Cw8KP3NLBy4HEgWc76YbpMjWnJlIwtsN9-2l9MEqoLkjA69dDzEr4axffjXBJdIwYVcAw=s800-c-k-c0x00ffffff-no-rj",
+    "featured_video": "KyIVn7GhShw",
     "watermark": {
       "tracked": true,
-      "sha256": "71ecdb744ba1b94822796c7610a93cbf43129a31162b79a966fc38afb50128e0",
-      "uploaded_at": "2026-12-18T03:50:49Z"
+      "sha256": "58732d8c7d0b68f82017f12753df7f2d3d4706cdbfdc6163113d3d8bd3296b46",
+      "uploaded_at": "2026-12-18T08:03:38Z"
     },
     "upload_count": 2,
     "uploads": [
-      "RHQGuPcevB0",
-      "KyIVn7GhShw"
+      "KyIVn7GhShw",
+      "RHQGuPcevB0"
     ],
     "playlists": [
       {
