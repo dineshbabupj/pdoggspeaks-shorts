@@ -98,9 +98,10 @@ class PlaylistAndSectionTests(unittest.TestCase):
         self.assertIsNone(find_playlist(pls, "Tamil Nadu Politics"))
 
     def test_section_exists(self):
+        # The API returns lowercase section types regardless of insert casing.
         sections = [
-            {"snippet": {"type": "recentUploads"}, "contentDetails": {}},
-            {"snippet": {"type": "singlePlaylist"}, "contentDetails": {"playlists": ["PL1"]}},
+            {"snippet": {"type": "recentuploads"}, "contentDetails": {}},
+            {"snippet": {"type": "singleplaylist"}, "contentDetails": {"playlists": ["PL1"]}},
         ]
         self.assertTrue(section_exists(sections, {"type": "recentUploads"}))
         self.assertFalse(section_exists(sections, {"type": "popularUploads"}))

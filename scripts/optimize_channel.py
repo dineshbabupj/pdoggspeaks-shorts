@@ -4,7 +4,9 @@
 What this script manages (and verifies):
   * brandingSettings.channel: description, keywords, country, defaultLanguage
   * banner image: upload via channelBanners.insert (--with-banner / --banner)
-  * video watermark: upload via watermarks.set when missing (or --with-watermark)
+  * video watermark: uploaded via watermarks.set on first run / file change (or
+    --with-watermark); tracked by sha256 in state/optimization/<channel>.json
+    because the Data API has no watermarks.list method
   * topical playlists + adding the channel's uploads to them
   * channel sections: recentUploads / popularUploads / singlePlaylist
 
@@ -32,11 +34,13 @@ Never prints tokens or client secrets.
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import os
 import struct
 import sys
 import uuid
+from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
@@ -124,17 +128,49 @@ def fetch_channel(headers: dict[str, str], channel_id: str) -> dict[str, Any]:
     return items[0]
 
 
-def fetch_watermark(headers: dict[str, str], channel_id: str) -> dict[str, Any] | None:
-    data = _get(headers, "watermarks", {"channelId": channel_id}, allow_404=True)
-    if not data:
-        return None
-    items = data.get("items") if isinstance(data, dict) else None
-    if items:
-        return data
-    # Some responses include timing/imageUrl at the top level.
-    if data.get("timing") or data.get("imageUrl"):
-        return data
-    return None
+def marker_path(channel_name: str) -> Path:
+    return ROOT / "state" / "optimization" / f"{channel_name}.json"
+
+
+def load_marker(channel_name: str) -> dict[str, Any]:
+    """Local record of API actions that YouTube does not expose for reading.
+
+    The Data API has no watermarks.list method, so a marker keyed by the
+    watermark file's sha256 prevents uploading the same watermark on every run.
+    """
+    path = marker_path(channel_name)
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+        return data if isinstance(data, dict) else {}
+    except (OSError, ValueError):
+        return {}
+
+
+def save_marker(channel_name: str, data: dict[str, Any]) -> Path:
+    path = marker_path(channel_name)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp = path.with_suffix(".json.tmp")
+    tmp.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    tmp.replace(path)
+    return path
+
+
+def sha256_file(path: Path) -> str:
+    h = hashlib.sha256()
+    with path.open("rb") as fh:
+        for chunk in iter(lambda: fh.read(65536), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def watermark_tracked(opt: dict[str, Any], marker: dict[str, Any]) -> bool:
+    rel = opt.get("watermark")
+    if not rel:
+        return True
+    path = _resolve_path(str(rel))
+    if path is None or not path.is_file():
+        return False
+    return marker.get("watermark_sha256") == sha256_file(path)
 
 
 def fetch_playlists(headers: dict[str, str], channel_id: str) -> list[dict[str, Any]]:
@@ -215,7 +251,9 @@ def audit_report(state: dict[str, Any], opt: dict[str, Any], playlist_video_ids:
         pending.append("default_language")
     if desired_trailer and str(bch.get("unsubscribedTrailer") or "") != desired_trailer:
         pending.append("featured_video")
-    if not state.get("watermark"):
+    wm = state.get("watermark") or {}
+    wm_tracked = watermark_tracked(opt, wm)
+    if not wm_tracked:
         pending.append("watermark")
     for spec in opt.get("playlists") or []:
         title = str(spec.get("title") or "")
@@ -229,7 +267,6 @@ def audit_report(state: dict[str, Any], opt: dict[str, Any], playlist_video_ids:
         if not section_exists(sections, spec, playlist_ids):
             pending.append(f"section:{spec.get('type')}:{spec.get('playlist') or spec.get('title') or ''}")
 
-    wm = state.get("watermark") or {}
     return {
         "channel_id": ch.get("id"),
         "title": snippet.get("title"),
@@ -241,7 +278,11 @@ def audit_report(state: dict[str, Any], opt: dict[str, Any], playlist_video_ids:
         "banner_url": (branding.get("image") or {}).get("bannerExternalUrl", ""),
         "avatar_url": ((snippet.get("thumbnails") or {}).get("high") or {}).get("url", ""),
         "featured_video": bch.get("unsubscribedTrailer", ""),
-        "watermark": {"present": bool(state.get("watermark")), "image_url": wm.get("imageUrl", ""), "timing": wm.get("timing")},
+        "watermark": {
+            "tracked": wm_tracked,
+            "sha256": wm.get("watermark_sha256", ""),
+            "uploaded_at": wm.get("uploaded_at", ""),
+        },
         "upload_count": len(state.get("uploads") or []),
         "uploads": state.get("uploads") or [],
         "playlists": [
@@ -566,13 +607,13 @@ def run(args: argparse.Namespace) -> int:
     headers = {"Authorization": "Bearer " + _access_token(ch)}
 
     channel = fetch_channel(headers, cid)
-    watermark = fetch_watermark(headers, cid)
+    marker = load_marker(args.channel)
     playlists = fetch_playlists(headers, cid)
     sections = fetch_sections(headers, cid)
     uploads = fetch_uploads(headers, channel)
     playlist_video_ids = relevant_playlist_video_ids(headers, playlists, opt)
 
-    state = {"channel": channel, "watermark": watermark, "playlists": playlists, "sections": sections, "uploads": uploads}
+    state = {"channel": channel, "watermark": marker, "playlists": playlists, "sections": sections, "uploads": uploads}
     report: dict[str, Any] = {"check": audit_report(state, opt, playlist_video_ids)}
 
     if args.check:
@@ -590,10 +631,25 @@ def run(args: argparse.Namespace) -> int:
     result: dict[str, Any] = {}
     if not args.no_metadata:
         result.update(apply_metadata(headers, channel, opt, banner_path=banner_path, dry_run=args.dry_run))
-    if not args.no_watermark:
-        if wm_path is None:
-            raise OptimizeError("No watermark path in optimization.watermark (or pass --watermark)")
-        result.update(apply_watermark(headers, cid, wm_path, force=force_wm, current=watermark, dry_run=args.dry_run))
+    if not args.no_watermark and wm_path is not None:
+        if not wm_path.is_file():
+            raise OptimizeError(f"Watermark file not found: {wm_path}")
+        wm_sha = sha256_file(wm_path)
+        need_wm = force_wm or marker.get("watermark_sha256") != wm_sha
+        if need_wm:
+            res = apply_watermark(headers, cid, wm_path, force=True, current=None, dry_run=args.dry_run)
+            result.update(res)
+            if res.get("watermark_updated") and not args.dry_run:
+                marker = {
+                    "watermark_sha256": wm_sha,
+                    "watermark_file": str(opt.get("watermark") or wm_path.name),
+                    "uploaded_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+                    "timing": {"type": "offsetFromStart", "offsetMs": "0"},
+                }
+                save_marker(args.channel, marker)
+        else:
+            result["watermark_updated"] = False
+            result["watermark_skipped"] = "already tracked (sha256 match)"
     if not args.no_playlists:
         result.update(apply_playlists(headers, cid, opt, playlists, uploads, dry_run=args.dry_run))
     if not args.no_sections:
@@ -604,12 +660,12 @@ def run(args: argparse.Namespace) -> int:
     # Re-read and verify (skipped on dry-run since nothing changed).
     if not args.dry_run:
         channel2 = fetch_channel(headers, cid)
-        watermark2 = fetch_watermark(headers, cid)
+        marker2 = load_marker(args.channel)
         playlists2 = fetch_playlists(headers, cid)
         sections2 = fetch_sections(headers, cid)
         uploads2 = fetch_uploads(headers, channel2)
         pv2 = relevant_playlist_video_ids(headers, playlists2, opt)
-        state2 = {"channel": channel2, "watermark": watermark2, "playlists": playlists2, "sections": sections2, "uploads": uploads2}
+        state2 = {"channel": channel2, "watermark": marker2, "playlists": playlists2, "sections": sections2, "uploads": uploads2}
         report["verified"] = audit_report(state2, opt, pv2)
         print(json.dumps(report, ensure_ascii=False, indent=2))
         pending = report["verified"].get("pending") or []
@@ -629,8 +685,8 @@ def build_parser() -> argparse.ArgumentParser:
     ap.add_argument("--dry-run", action="store_true", help="Show what would change without writing")
     ap.add_argument("--with-banner", action="store_true", help="Upload the banner from optimization.banner")
     ap.add_argument("--banner", default=None, help="Banner image path (implies upload; default: optimization.banner)")
-    ap.add_argument("--with-watermark", action="store_true", help="Re-upload the watermark even if one already exists")
-    ap.add_argument("--watermark", default=None, help="Watermark image path (implies upload even if one exists)")
+    ap.add_argument("--with-watermark", action="store_true", help="Re-upload the watermark even if the marker matches")
+    ap.add_argument("--watermark", default=None, help="Watermark image path (implies upload even if already tracked)")
     ap.add_argument("--featured-video", default=None, help="Public video ID to use as channel trailer/featured video")
     ap.add_argument("--no-metadata", action="store_true", help="Skip brandingSettings metadata update")
     ap.add_argument("--no-watermark", action="store_true", help="Skip watermark step")

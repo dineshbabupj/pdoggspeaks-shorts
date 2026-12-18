@@ -104,13 +104,15 @@ def section_exists(
     * ``singlePlaylist`` / ``multiplePlaylists`` match on the referenced
       playlist IDs (looked up in ``playlist_ids`` by title).
     """
-    wtype = str(want.get("type") or "")
+    wtype = str(want.get("type") or "").casefold()
     playlist_ids = playlist_ids or {}
     for sec in sections:
         snippet = sec.get("snippet") or {}
-        if snippet.get("type") != wtype:
+        # The API returns section types in lowercase (recentuploads,
+        # singleplaylist, ...) even though insert accepts camelCase.
+        if str(snippet.get("type") or "").casefold() != wtype:
             continue
-        if wtype in ("singlePlaylist", "multiplePlaylists"):
+        if wtype in ("singleplaylist", "multipleplaylists"):
             wanted_title = str(want.get("playlist") or "")
             pid = playlist_ids.get(wanted_title)
             existing = set((sec.get("contentDetails") or {}).get("playlists") or [])
