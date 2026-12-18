@@ -82,9 +82,9 @@ Use the channel's own Google/brand identity, logo and name. Do **not** put `Dine
 > `/data/shorts/secrets.env` yet, and the machine Chromium has no logged-in
 > Facebook/Instagram/Meta session (only Google). Creating the Pages/IG accounts,
 > accepting any login/OTP/captcha/confirmation prompts, and generating the tokens are owner
-> actions; do them yourself on your own device or through the temporary desktop if you
-> choose. Never share passwords or OTPs in chat, and never bypass a verification challenge.
-> Then add the six values in Section 3.
+> actions; do them yourself on your own device (the temporary noVNC desktop used for the
+> Google verification has been unpublished and stopped). Never share passwords or OTPs in
+> chat, and never bypass a verification challenge. Then add the six values in Section 3.
 
 ## 2. Get a long-lived Page token + Instagram user ID (per channel)
 
