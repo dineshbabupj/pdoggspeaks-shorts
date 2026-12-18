@@ -68,6 +68,20 @@ original Python/FFmpeg code written for this project.
 Each project remains the property of its respective authors under its own
 licence; consult the linked repositories before reusing their material.
 
+## Bundled font (SIL Open Font License 1.1)
+
+- **Noto Sans Tamil Bold** (`NotoSansTamil-Bold.ttf`) is bundled in
+  [`shorts_auto/styles/fonts/`](shorts_auto/styles/fonts/) for the bold Tamil
+  captions and headline strips used by the opt-in edit styles.
+  - Copyright 2022 The Noto Project Authors (https://github.com/notofonts/tamil);
+    Noto is a trademark of Google LLC.
+  - Licensed under the **SIL Open Font License, Version 1.1**. The full licence
+    text is included beside the font as
+    [`shorts_auto/styles/fonts/OFL.txt`](shorts_auto/styles/fonts/OFL.txt).
+  - Copies are placed in each render's working directory (`fonts/`) only so
+    FFmpeg/libass can resolve the family via `fontsdir`; the font is not sold
+    and is used solely to render captions.
+
 ## Runtime dependencies
 
 Installed from PyPI or the operating system, under their own licences:
@@ -83,4 +97,5 @@ Installed from PyPI or the operating system, under their own licences:
 
 Fonts installed in CI (`fonts-dejavu-core`, `fonts-noto-core`,
 `fonts-lohit-taml`) are distributed under their respective open font licences
-(DejaVu, SIL OFL, Lohit).
+(DejaVu, SIL OFL, Lohit). The bundled `NotoSansTamil-Bold.ttf` is covered by
+the SIL OFL 1.1 section above.

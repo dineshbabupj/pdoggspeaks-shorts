@@ -22,6 +22,11 @@ Configured channels (adding a channel = one YAML file + one machine secret, no c
 
 - **Daily cap:** 2 Shorts per channel, publish slots 12:00 and 19:00 IST
 - **Length:** 10–60 seconds, 1080×1920, H.264/AAC, −14 LUFS
+- **Edit styles:** template library in `shorts_auto/styles/` (`news_clean` default,
+  `behindwoods_quote`, `gallata_headline`, optional `podcast_highlight`), per-slot style
+  rotation in each channel YAML, bundled Noto Sans Tamil Bold (OFL) with safe fallback,
+  `run --style` override; see [`docs/styles.md`](docs/styles.md). Rotation stays disabled
+  in the channel YAMLs until the owner approves the demo clips.
 - **LLM:** OpenCode Console key (`oc_sk_...`) → `deepseek-v4.1-flash-free`, fallback
   `big-pickle`, then optional Gemini fallback — all configurable in `config.yaml`
 - **TTS:** `edge-tts` (free, keyless) for hook / commentary voices; automatic text-only
@@ -32,7 +37,7 @@ Configured channels (adding a channel = one YAML file + one machine secret, no c
   account per channel, each with separate machine secret names)
 - **Dashboard:** GitHub Pages (`https://dineshbabupj.github.io/pdoggspeaks-shorts/`),
   rebuilt from the state DB and committed after every live run
-- **Tests:** 201 passing unit/integration tests (`python -m unittest discover -s tests -t .`)
+- **Tests:** 234 passing unit/integration tests (`python -m unittest discover -s tests -t .`)
 
 ---
 
@@ -75,6 +80,21 @@ description.
 
 Set per channel under `reframe.layout`.
 
+### Edit styles (visual templates)
+
+Independent of the format, a channel can pick a visual template from
+`shorts_auto/styles/`: caption font/size/colours, headline strip, framing bars,
+zoom plan, overlays (pull-quote, arrow, stickers), shot transitions and audio
+normalisation. Styles: `news_clean` (default = unchanged look),
+`behindwoods_quote`, `gallata_headline` and optional `podcast_highlight`. The
+bundled bold Tamil font is copied into each render's `fonts/` folder for
+FFmpeg/libass, with a safe fallback to the config/system font if missing.
+Pick per slot via `styles.slot_rotation` (12:00 / 19:00 IST), override once with
+`run --style <name>`, and see [`docs/styles.md`](docs/styles.md) for config,
+persistence (DB `clips.style`, metadata, sidecar, dashboard) and demo clips.
+Rotation is `enabled: false` in both channel YAMLs until the owner approves the
+demos; `news_clean` stays default and byte-for-byte compatible.
+
 ---
 
 ## 2. Repository layout
@@ -90,6 +110,7 @@ shorts_auto/                    the pipeline package (CLI: python -m shorts_auto
   formats.py                    four Short formats + weekly mix rotation
   metadata.py                   title/description/tags composer and lints
   render.py, ass.py, tts.py     FFmpeg filtergraph, ASS cards/captions, edge-tts
+  styles/                       edit-style template registry, rotation, validation, bundled Noto Sans Tamil Bold + OFL.txt
   probe.py                      ffprobe + loudness delivery gate
   scheduling.py                 slots (per-channel timezone), daily cap, quota tracker
   youtube_api.py                OAuth refresh, resumable upload, comment, stats
@@ -105,15 +126,18 @@ scripts/optimize_channel.py     idempotent channel optimisation (metadata, banne
 scripts/make_branding.py        generate a square avatar + banner image set
 scripts/make_branding_news.py   legacy first-pass news avatar/banner generator (current owner assets under assets/branding/savukku/)
 scripts/make_demo.py            real end-to-end demo Short using a sample clip (no keys needed)
-tests/                          201 unit + integration tests (unittest, fakes for LLM/YouTube/Meta)
+tests/                          234 unit + integration tests (unittest, fakes for LLM/YouTube/Meta)
 docs/index.html                 static dashboard (vanilla HTML/CSS/JS, reads data.json)
 docs/data.json                  dashboard data, rewritten after every run
 docs/weekly-report.md           weekly report, rewritten after every run
-docs/crossposting.md            one-time Meta setup + cross-posting operations guide
+docs/styles.md                  edit-style library, rotation, bundled font, CLI/persistence and demo clips
+docs/crossposting.md            one-time Meta setup (FB Pages/IG, Meta app, tokens) + cross-posting operations guide
 docs/pdoggspeaks-ownership.md   Pdoggspeaks Shorts current owner, transfer steps and re-OAuth checklist
 docs/channel-optimization.md    Savukku Vagayara channel audit, optimisation script guide, before/after and Studio checklist
 assets/branding/savukku/        owner-provided logo.jpg + avatar.png (800×800), banner.jpg/banner.png (2560×1440),
                                 cover-facebook-820x312.png, watermark.png (150×150); legacy dinesh/ generated set kept only for history
+assets/branding/pdoggspeaks/    generated avatar.png (800×800), banner.png (2048×1152), cover-facebook-820x312.png
+                                (from `scripts/make_branding.py`) for the Pdoggspeaks Shorts Facebook Page/Instagram
 state/db.sqlite                 persistent state (videos, clips, uploads, crossposts, runs, quota) — committed
 .github/workflows/pipeline.yml  scheduler: every 4 h + 06:35/13:35 UTC, manual run with dry-run switch
 .github/workflows/keepalive.yml monthly commit so GitHub never disables the schedule
@@ -132,12 +156,17 @@ python -m venv .venv
 .\.venv\Scripts\Activate.ps1
 pip install -r requirements.txt
 
-# 1) Test suite (201 tests, ~45 s)
+# 1) Test suite (234 tests, ~55 s)
 python -m unittest discover -s tests -t .
 
 # 2) Real end-to-end demo Short: real clip section, real captions, real FFmpeg,
 #    real QC gate, real metadata composer, real SQLite state, real dashboard JSON.
 python scripts/make_demo.py
+
+# 3) One demo per edit style (see docs/styles.md; real clip section + real pipeline)
+foreach ($s in @("news_clean","behindwoods_quote","gallata_headline","podcast_highlight")) {
+  python scripts/make_demo.py --style $s --out "output/demo/styles/$s"
+}
 ```
 
 `make_demo.py` produces:
@@ -163,6 +192,7 @@ python scripts/make_demo.py --tts edge                  # fail if edge-tts is un
 python scripts/make_demo.py --format question_hook      # force one format
 python scripts/make_demo.py --format commentary_intro   # AI voice intro card
 python scripts/make_demo.py --format stat_card          # no-voice text-only variant
+python scripts/make_demo.py --style behindwoods_quote --out output/demo/styles/behindwoods_quote
 python scripts/make_demo.py --clip path\to\section.mp4 --clip-origin 43.8
 ```
 
@@ -174,7 +204,7 @@ during the build.
 ### CLI
 
 ```text
-python -m shorts_auto run [--channel NAME] [--dry-run] [--video ID_OR_URL]
+python -m shorts_auto run [--channel NAME] [--dry-run] [--video ID_OR_URL] [--style STYLE]
 python -m shorts_auto detect            # poll RSS only, record new videos
 python -m shorts_auto stats             # refresh views/likes now
 python -m shorts_auto dashboard         # rebuild docs/data.json + docs/weekly-report.md
@@ -545,6 +575,7 @@ views in 90 days). Start with one channel, prove it, then add more.
 | `alerts.*` | env-var names for Telegram/SMTP |
 | `channel_defaults.*` | defaults merged into every `channels/<name>.yaml` (including captions, formats, metadata, prompts, policy, crosspost) |
 | `channel_defaults.crosspost.*` | Facebook/Instagram cross-posting: `enabled`, `platforms`, `retry_limit`, `caption_suffix`, `facebook.{page_id_secret,token_secret,graph_version}`, `instagram.{user_id_secret,token_secret,share_to_feed,graph_version}` — see [`docs/crossposting.md`](docs/crossposting.md) |
+| per-channel `styles.*` | Edit-style template selection: `enabled` (false = default only), `default`, `slot_rotation` (local `HH:MM` → style), `weights` — see [`docs/styles.md`](docs/styles.md) and `channel_defaults.styles` in `config.yaml` |
 
 Per-channel YAML overrides any of these (same keys). `prompts.extra_instructions`,
 `prompts.voice_profile` and `prompts.forbidden_claims` are appended to the LLM system
@@ -632,7 +663,7 @@ consistent across hosts.
 
 ## 13. What was validated
 
-- **201 automated tests** (`tests/`): config + validation, captions parsing (json3, srv3,
+- **234 automated tests** (`tests/`): config + validation, captions parsing (json3, srv3,
   VTT, SRT, overlapping events), transcript, hook scoring (21 formulas), moment
   selection + dedupe + grounding, format rotation, metadata lints and byte limits, slot
   picking / daily cap / quota (including Pacific reset), YouTube upload + comment + stats
@@ -641,7 +672,10 @@ consistent across hosts.
   mismatch refusal, failures + alerts, multi-channel), cross-posting (Facebook Reel
   start/upload/finish, Instagram container/poll/publish + errors/timeouts, Graph rate
   limit retry, Range-supporting media server, credential check, queue/retry/failed
-  transitions), dashboard and CLI.
+  transitions), dashboard and CLI, edit styles (registry, rotation disabled/enabled,
+  weights, CLI `--style`, bundled Tamil font + fallback, style ASS overlays, filter-graph
+  transitions/framing/fontsdir, style persistence in DB/meta/sidecar/dashboard, real
+  FFmpeg renders for the styled templates and unchanged `news_clean` output).
 - **Real sample video:** a 15 s section of @Pdoggspeaks' "INDIA SQUARE THE SERIES | 2nd ODI
   Review" (`iiYEKPnGQpU`) with real manual captions; all four formats rendered with real
   FFmpeg/edge-tts and passed the delivery QC gate. `output/demo/` (git-ignored) holds the
@@ -687,8 +721,10 @@ kajisho5/ffmpeg-skill, AgriciDaniel/claude-youtube, nateherkai/herk-edit-kit,
 RajkumarDake/clipwise, social-media-skills/youtube-skill, ravsau/youtuber-skills,
 ahmedsakri/youtube-agent-pro, and others). Claude Code is **not** called in GitHub Actions.
 The hook scorer and the 21 hook formulas come from Jakeschincariol/youtube-agent-skill
-(MIT); its licence text is included as `LICENSE-youtube-agent-skill.txt`. Full details and
-the list of runtime dependencies are in [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md).
+(MIT); its licence text is included as `LICENSE-youtube-agent-skill.txt`. The bundled
+`NotoSansTamil-Bold.ttf` is under the SIL Open Font License 1.1 with its full text at
+`shorts_auto/styles/fonts/OFL.txt`. Full details and the list of runtime dependencies are
+in [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md).
 
 This project's own code is provided as-is for the owner's personal use. You are responsible
 for the content you publish and for complying with the YouTube API Services Terms and
