@@ -1,15 +1,22 @@
 #!/usr/bin/env python3
-"""Update the YouTube channel title / description / keywords / country (and optional banner).
+"""Update the YouTube channel description / keywords / country / language (and optional banner).
 
 Uses the same OAuth client + per-channel refresh token as the uploader. Reads
 values from the environment variables named in channels/<name>.yaml (so it works
 both locally with env vars and on the InstaBox machine after sourcing secrets.env).
 
 Usage:
-  python scripts/update_channel.py --channel savukku \
-      --title "Dinesh" --description-file channel_description.txt --country IN
+  python scripts/update_channel.py --channel savukku \\
+      --title "Dinesh" --description-file channel_description.txt --country IN \\
+      --default-language ta --keywords-file channel_keywords.txt
 
-  python scripts/update_channel.py --channel savukku --banner output/branding/banner.png
+  python scripts/update_channel.py --channel savukku --banner output/branding_dinesh/banner.png
+
+For the full idempotent optimisation (metadata + banner + watermark + playlists
++ channel sections) use scripts/optimize_channel.py instead.
+
+Note: YouTube's Data API ignores snippet.title on channels.update; the channel
+name, handle, avatar, links and default upload settings are Studio-only.
 
 Never prints tokens or client secrets.
 """
@@ -26,6 +33,7 @@ import requests
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
+from shorts_auto.channel_optimization import keywords_too_long, merge_branding_channel, normalize_keywords  # noqa: E402
 from shorts_auto.config import load_config  # noqa: E402
 
 TOKEN_URL = "https://oauth2.googleapis.com/token"
@@ -70,13 +78,7 @@ def _my_channel(headers: dict[str, str]) -> dict[str, Any]:
 
 def _normalize_keywords(raw: str) -> str:
     """YouTube expects a space-separated list; quote multi-word keywords."""
-    raw = raw.strip()
-    if not raw:
-        return ""
-    if raw.startswith('"') and raw.endswith('"'):
-        return raw  # already in API format
-    parts = [p.strip() for p in raw.replace(",", " ").split() if p.strip()]
-    return " ".join(f'"{p}"' if " " in p else p for p in parts)
+    return normalize_keywords(raw)
 
 
 def update_channel(
@@ -86,6 +88,7 @@ def update_channel(
     description: str | None = None,
     keywords: str | None = None,
     country: str | None = None,
+    default_language: str | None = None,
     banner: Path | None = None,
 ) -> dict[str, Any]:
     app = load_config(ROOT)
@@ -107,15 +110,15 @@ def update_channel(
         )
 
     branding = current.get("brandingSettings") or {}
-    channel_branding = dict(branding.get("channel") or {})
-    if title is not None:
-        channel_branding["title"] = title.strip()
-    if description is not None:
-        channel_branding["description"] = description.strip()
-    if keywords is not None:
-        channel_branding["keywords"] = _normalize_keywords(keywords)
-    if country is not None:
-        channel_branding["country"] = country.strip().upper()
+    channel_branding = merge_branding_channel(
+        branding.get("channel") or {},
+        description=description,
+        keywords=keywords,
+        country=country,
+        default_language=default_language,
+    )
+    if keywords_too_long(str(channel_branding.get("keywords") or "")):
+        raise ChannelUpdateError("Keywords exceed YouTube's 500-byte channel keyword limit")
 
     body = {"id": cid, "brandingSettings": {"channel": channel_branding}}
     if "image" in branding:
@@ -183,19 +186,25 @@ def main() -> int:
     ap.add_argument("--description", default=None)
     ap.add_argument("--description-file", default=None, help="Read description from a UTF-8 text file")
     ap.add_argument("--keywords", default=None, help="Comma or space separated keywords")
+    ap.add_argument("--keywords-file", default=None, help="Read keywords from a UTF-8 text file (one per line or comma separated)")
     ap.add_argument("--country", default=None, help="Two-letter country code, e.g. IN")
-    ap.add_argument("--banner", default=None, help="Path to a 2048x1152 (or larger, 16:9) PNG/JPG banner")
+    ap.add_argument("--default-language", default=None, help="Channel default language code, e.g. ta")
+    ap.add_argument("--banner", default=None, help="Path to a 2560x1440 (min 2048x1152, 16:9) PNG/JPG banner")
     args = ap.parse_args()
     description = args.description
     if args.description_file:
         description = Path(args.description_file).read_text(encoding="utf-8")
+    keywords = args.keywords
+    if args.keywords_file:
+        keywords = Path(args.keywords_file).read_text(encoding="utf-8").replace("\n", ",")
     try:
         res = update_channel(
             channel_name=args.channel,
             title=args.title,
             description=description,
-            keywords=args.keywords,
+            keywords=keywords,
             country=args.country,
+            default_language=args.default_language,
             banner=Path(args.banner) if args.banner else None,
         )
     except ChannelUpdateError as exc:

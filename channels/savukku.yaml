@@ -1,9 +1,11 @@
 # Source channel: @savukkumedianetwork (Savukku Media Network - Tamil news & politics)
-# Destination: the new upload channel UCDPrvNpzQQduk80bJdcI0cQ (currently titled
-# "Dinesh Babu" / @dineshbabu-l8k). The YouTube Data API cannot rename a channel
-# or change its avatar; do that in YouTube Studio (Customization -> Basic info /
-# Branding). Description, keywords, country and banner are set via
-# scripts/update_channel.py.
+# Destination: the Shorts channel UCDPrvNpzQQduk80bJdcI0cQ titled "Dinesh" with the
+# clean brand handle @DineshTamilNews (changed from the auto-generated
+# @dineshbabu-l8k in Studio). Channel name, handle, avatar, links, contact email,
+# Home-tab layout and default upload settings are Studio-only; description,
+# keywords, country, default language, banner, watermark, playlists and channel
+# sections are managed idempotently by scripts/optimize_channel.py. See
+# docs/channel-optimization.md.
 name: savukku
 display_name: "Dinesh"
 enabled: true
@@ -19,8 +21,8 @@ source:
   url: https://www.youtube.com/@savukkumedianetwork
 
 destination:
-  channel_id: UCDPrvNpzQQduk80bJdcI0cQ   # newly created "Dinesh Babu" channel
-  handle: "@dineshbabu-l8k"
+  channel_id: UCDPrvNpzQQduk80bJdcI0cQ   # "Dinesh" Shorts channel
+  handle: "@DineshTamilNews"
   refresh_token_secret: YT_REFRESH_TOKEN_SAVUKKU
   client_id_secret: YT_CLIENT_ID
   client_secret_secret: YT_CLIENT_SECRET
@@ -87,3 +89,55 @@ policy:
 # cross-posting stays in "waiting for credentials" mode. See docs/crossposting.md.
 crosspost:
   enabled: true
+
+# Applied by scripts/optimize_channel.py (Data API) - idempotent, verified by re-read.
+optimization:
+  description: |
+    சவுக்கு சங்கர் | Savukku Shankar | Savukku Media Network — Tamil news, Tamil Nadu politics, DMK, AIADMK, TVK and breaking news Shorts, 60 வினாடிகளில்.
+
+    ஒவ்வொரு Short-லும் மூலச் செய்தியை credit செய்து, முழு வீடியோவை link செய்கிறோம். Full episodes: https://www.youtube.com/@savukkumedianetwork
+
+    AI voice-over பயன்படுத்தப்பட்டால் விவரத்தில் தெளிவாகத் தெரிவிக்கப்படும்.
+  keywords:
+    - Savukku Shankar
+    - Savukku Media
+    - Savukku Media Network
+    - Savukku
+    - Tamil news
+    - Tamil Nadu news
+    - Tamil Nadu politics
+    - Tamil news shorts
+    - Tamil shorts
+    - breaking news Tamil
+    - DMK
+    - AIADMK
+    - TVK
+    - Vijay
+    - Stalin
+    - MK Stalin
+    - Udhayanidhi Stalin
+    - Tamil politics
+    - news shorts
+    - Shorts
+  country: IN
+  default_language: ta
+  banner: assets/branding/dinesh/banner.png
+  watermark: assets/branding/dinesh/watermark.png
+  # Featured video for non-subscribers (Studio: Channel trailer). The API only
+  # accepts a public video; first Short publishes at 06:30Z, set it then with
+  #   python scripts/optimize_channel.py --channel savukku --featured-video <id>
+  featured_video: ""
+  playlists:
+    - title: "Savukku Shankar"
+      description: "சவுக்கு சங்கர் பேட்டிகள், பகுப்பாய்வு மற்றும் செய்தி Shorts | Savukku Shankar clips, interviews and Tamil news analysis from Savukku Media Network."
+      include_uploads: true
+    - title: "Tamil Nadu Politics"
+      description: "Tamil Nadu politics, DMK, AIADMK, TVK and current affairs Shorts | தமிழ்நாடு அரசியல் செய்திகள் 60 வினாடிகளில்."
+      include_uploads: true
+  sections:
+    - type: recentUploads
+    - type: popularUploads
+    - type: singlePlaylist
+      playlist: "Savukku Shankar"
+    - type: singlePlaylist
+      playlist: "Tamil Nadu Politics"
