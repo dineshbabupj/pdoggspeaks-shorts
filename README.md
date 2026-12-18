@@ -37,7 +37,7 @@ Configured channels (adding a channel = one YAML file + one machine secret, no c
   account per channel, each with separate machine secret names)
 - **Dashboard:** GitHub Pages (`https://dineshbabupj.github.io/pdoggspeaks-shorts/`),
   rebuilt from the state DB and committed after every live run
-- **Tests:** 234 passing unit/integration tests (`python -m unittest discover -s tests -t .`)
+- **Tests:** 236 passing unit/integration tests (`python -m unittest discover -s tests -t .`)
 
 ---
 
@@ -126,7 +126,7 @@ scripts/optimize_channel.py     idempotent channel optimisation (metadata, banne
 scripts/make_branding.py        generate a square avatar + banner image set
 scripts/make_branding_news.py   legacy first-pass news avatar/banner generator (current owner assets under assets/branding/savukku/)
 scripts/make_demo.py            real end-to-end demo Short using a sample clip (no keys needed)
-tests/                          234 unit + integration tests (unittest, fakes for LLM/YouTube/Meta)
+tests/                          236 unit + integration tests (unittest, fakes for LLM/YouTube/Meta)
 docs/index.html                 static dashboard (vanilla HTML/CSS/JS, reads data.json)
 docs/data.json                  dashboard data, rewritten after every run
 docs/weekly-report.md           weekly report, rewritten after every run
@@ -156,7 +156,7 @@ python -m venv .venv
 .\.venv\Scripts\Activate.ps1
 pip install -r requirements.txt
 
-# 1) Test suite (234 tests, ~55 s)
+# 1) Test suite (236 tests, ~55 s)
 python -m unittest discover -s tests -t .
 
 # 2) Real end-to-end demo Short: real clip section, real captions, real FFmpeg,
@@ -663,7 +663,7 @@ consistent across hosts.
 
 ## 13. What was validated
 
-- **234 automated tests** (`tests/`): config + validation, captions parsing (json3, srv3,
+- **236 automated tests** (`tests/`): config + validation, captions parsing (json3, srv3,
   VTT, SRT, overlapping events), transcript, hook scoring (21 formulas), moment
   selection + dedupe + grounding, format rotation, metadata lints and byte limits, slot
   picking / daily cap / quota (including Pacific reset), YouTube upload + comment + stats

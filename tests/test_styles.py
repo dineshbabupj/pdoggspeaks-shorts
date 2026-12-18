@@ -549,6 +549,64 @@ class DashboardStyleTests(TempDirMixin, unittest.TestCase):
         finally:
             db.close()
 
+    def test_legacy_db_without_style_column_is_migrated(self):
+        import sqlite3
+
+        legacy = self.tmp / "legacy.sqlite"
+        conn = sqlite3.connect(legacy)
+        conn.execute(
+            "CREATE TABLE clips (id INTEGER PRIMARY KEY AUTOINCREMENT, channel TEXT NOT NULL, "
+            "video_id TEXT NOT NULL, start_sec REAL NOT NULL, end_sec REAL NOT NULL, "
+            "duration_sec REAL NOT NULL, quote TEXT, hook_text TEXT, hook_voice TEXT, "
+            "on_screen_hook TEXT, format TEXT, score REAL, dedupe_hash TEXT NOT NULL, "
+            "file_path TEXT, status TEXT NOT NULL DEFAULT 'rendered', meta_json TEXT, "
+            "created_at TEXT NOT NULL, UNIQUE(channel, dedupe_hash))"
+        )
+        conn.execute(
+            "INSERT INTO clips(channel, video_id, start_sec, end_sec, duration_sec, quote, "
+            "format, score, dedupe_hash, created_at) VALUES ('alpha', 'oldvid', 0, 12, 12, "
+            "'Old quote', 'hook_card', 1.0, 'oldhash', '2026-12-01T00:00:00Z')"
+        )
+        conn.commit()
+        conn.close()
+        db = DB(legacy)
+        try:
+            cols = {r[1] for r in db.conn.execute("PRAGMA table_info(clips)")}
+            self.assertIn("style", cols)
+            old = db.conn.execute("SELECT style FROM clips WHERE dedupe_hash='oldhash'").fetchone()
+            self.assertIsNone(old["style"])
+            cid = db.add_clip(
+                channel="alpha", video_id="newvid", start_sec=0.0, end_sec=12.0, duration_sec=12.0,
+                quote="New quote", format="hook_card", score=1.0, dedupe_hash="newhash",
+                style="behindwoods_quote",
+            )
+            self.assertEqual(db.get_clip(cid)["style"], "behindwoods_quote")
+        finally:
+            db.close()
+
+    def test_unknown_persisted_style_falls_back_to_news_clean(self):
+        root = make_project(self.tmp / "proj_bad", channels={"alpha.yaml": minimal_channel_yaml("alpha")})
+        app = load_config(root)
+        db = DB(app.db_path)
+        now = datetime(2026, 12, 17, 14, 0, tzinfo=UTC)
+        try:
+            cid = db.add_clip(
+                channel="alpha", video_id="vb", start_sec=0.0, end_sec=12.0, duration_sec=12.0,
+                quote="Bad style clip", format="hook_card", score=1.0, dedupe_hash="hb",
+                style="removed_style",
+            )
+            db.add_upload(
+                clip_id=cid, channel="alpha", video_id="vb", title="Bad style row",
+                youtube_video_id="YTBAD1", publish_at="2026-12-17T13:30:00Z", status="scheduled",
+                quota_units=1600, uploaded_at="2026-12-17T09:00:00Z",
+            )
+            data = dashboard.build_dashboard_data(app, db, now)
+            recent = data["channels"][0]["recent"][0]
+            self.assertEqual(recent["style"], "news_clean")
+            self.assertEqual(recent["style_label"], "News clean (default)")
+        finally:
+            db.close()
+
 
 class CliStyleFlagTests(TempDirMixin, unittest.TestCase):
     def test_parser_accepts_style_and_cmd_run_forwards_override(self):
