@@ -199,8 +199,10 @@ Each output folder contains `demo_short.mp4`, `demo_<style>.mp4`,
 | `podcast_highlight` | `output/demo/styles/podcast_highlight/demo_podcast_highlight.mp4` | `output/demo/styles/podcast_highlight/demo_podcast_highlight.mp4` |
 
 Each render's `report.txt` lists the ffprobe summary (1080×1920, 30 fps,
-h264/aac, 48 kHz stereo, ~14.7 s), EBU R128 loudness (~−14.4 LUFS, TP −1.5 dBFS)
-and all passing QC rows.
+h264/yuv420p + aac 48 kHz stereo, 14.73 s), EBU R128 loudness (−14.10 LUFS
+integrated, true peak −1.20 dBFS for `news_clean`/`−1.50 dBFS` for the styled
+demos on the cloud machine) and all passing QC rows; the sidecar records
+`"style": "<name>"` and `"qc_passed": true`.
 
 ---
 
