@@ -59,3 +59,10 @@ prompts:
   extra_instructions: ""
   voice_profile: ""
   forbidden_claims: ""
+
+# Optional: cross-post each Short to Facebook Page Reels + Instagram Reels when
+# it goes live (needs META_PAGE_ID, META_PAGE_ACCESS_TOKEN, META_IG_USER_ID).
+# Setup guide: docs/crossposting.md
+# crosspost:
+#   enabled: true
+#   platforms: [facebook, instagram]

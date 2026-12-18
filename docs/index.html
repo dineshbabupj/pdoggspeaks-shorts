@@ -507,6 +507,17 @@
       var subHtml = sub.length ? '<div class="t-sub">' + sub.join(" · ") + (srcUrl ? " · " + a(srcUrl, "full video") : "") + "</div>" : "";
       var quote = r.quote ? '<div class="t-quote" title="' + esc(r.quote) + '">“' + esc(r.quote) + '”</div>' : "";
       var badges = r.has_synthetic_voice ? ' <span class="pill gold" title="Disclosed: AI voice used for the hook">AI voice</span>' : "";
+      var cp = r.crossposts || {};
+      ["facebook", "instagram"].forEach(function (p) {
+        var info = cp[p];
+        if (!info) return;
+        var label = p === "facebook" ? "FB" : "IG";
+        var st = info.status || "pending";
+        var cls = st === "posted" ? "blue" : st === "failed" ? "red" : "purple";
+        var mark = st === "posted" ? " ✓" : st === "failed" ? " ✕" : "";
+        var tip = label + " Reel: " + st + (info.remote_id ? " · id " + info.remote_id : "") + (info.error ? " · " + info.error : "");
+        badges += ' <span class="pill ' + cls + '" title="' + esc(tip) + '">' + label + mark + "</span>";
+      });
       var err = r.error ? '<div class="err-text">' + esc(r.error) + "</div>" : "";
       var when = r.status === "uploaded" ? (r.uploaded_at_local || r.publish_at_local) : r.publish_at_local;
       var whenLabel = r.status === "uploaded" ? "Published " + when : when;
@@ -552,6 +563,18 @@
       ["Clips produced", num(tot.clips) + ' <small>· ' + num(tot.clips_7d) + " in 7 days</small>"],
       ["Last checked main channel", ch.last_checked_local ? esc(ch.last_checked_local) : '<small>not yet</small>']
     ];
+    var cpCh = ch.crosspost || {};
+    if (cpCh.enabled) {
+      var cpSum = cpCh.summary || {};
+      var cpText;
+      if (cpCh.ready) {
+        cpText = "FB + IG · " + num(cpSum.posted || 0) + " posted · " + num(cpSum.pending || 0) + " pending" +
+          ((cpSum.failed || 0) ? " · " + num(cpSum.failed) + " failed" : "");
+      } else {
+        cpText = '<small>waiting for ' + esc((cpCh.missing_secrets || []).join(", ") || "Meta credentials") + "</small>";
+      }
+      facts.push(["Cross-post", cpText]);
+    }
     var factsHtml = '<div class="facts">' + facts.map(function (f) {
       return '<div class="fact"><div class="k">' + esc(f[0]) + '</div><div class="v">' + f[1] + "</div></div>";
     }).join("") + "</div>";

@@ -7,7 +7,7 @@ from datetime import datetime
 from pathlib import Path
 from typing import Any, Callable
 
-from . import alerts, analyse, dashboard, fetcher, formats, metadata, render
+from . import alerts, analyse, crosspost, dashboard, fetcher, formats, metadata, render
 from .config import AppConfig, ChannelConfig
 from .db import DB, REAL_UPLOAD_STATUSES
 from .detect import detect_new_videos, fetch_rss
@@ -520,6 +520,17 @@ class Pipeline:
             self.db.update_clip(clip_id, status="failed")
             result["status"] = "failed"
             result["error"] = f"{type(exc).__name__}: {exc}"
+        if result["status"] == "scheduled":
+            # Best-effort queue: the Short is already uploaded, so a cross-post
+            # bookkeeping problem must never mark the YouTube upload as failed.
+            try:
+                queued = crosspost.queue_crossposts(
+                    self.db, channel, clip_id=clip_id, upload_id=upload_id, publish_at=slot
+                )
+                if queued:
+                    log.info("Queued %s cross-post(s) for %s at %s", queued, name, iso(slot))
+            except Exception as exc:
+                log.warning("Cross-post queue failed for clip %s: %s", clip_id, exc)
         return result
 
     # ------------------------------------------------------------------ stats refresh
@@ -562,6 +573,13 @@ class Pipeline:
             return None
         return self.refresh_stats(due, now)
 
+    # ------------------------------------------------------------------ cross-posts
+    def process_due_crossposts(
+        self, names: list[str] | None = None, now: datetime | None = None, **kwargs: Any
+    ) -> dict[str, Any]:
+        """Post queued Facebook/Instagram Reels whose publish time has arrived."""
+        return crosspost.run_due(self.app, self.db, names=names, now=to_utc(now or now_utc()), **kwargs)
+
 
 def run_all(
     app: AppConfig,
@@ -577,6 +595,12 @@ def run_all(
     db = db or DB(app.db_path)
     try:
         pipe = Pipeline(app, db, **(pipeline_kwargs or {}))
+        cross = None
+        if not dry_run:
+            try:
+                cross = pipe.process_due_crossposts(names, now)
+            except Exception as exc:
+                log.warning("Cross-post step skipped: %s", exc)
         results = []
         for ch in app.enabled_channels(names):
             log.info("=== Channel %s (%s) ===", ch.name, "dry-run" if dry_run else "live")
@@ -588,7 +612,7 @@ def run_all(
             except Exception as exc:
                 log.warning("Stats refresh skipped: %s", exc)
         data = dashboard.write_dashboard(app, db, now)
-        return {"results": results, "stats": stats, "dashboard": data}
+        return {"results": results, "stats": stats, "dashboard": data, "crossposts": cross}
     finally:
         if own_db:
             db.close()

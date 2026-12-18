@@ -5,6 +5,7 @@ import json
 from datetime import datetime, timedelta
 from typing import Any
 
+from . import crosspost as crosspost_mod
 from .db import DB, REAL_UPLOAD_STATUSES
 from .scheduling import QuotaTracker, upcoming_slots
 from .util import (
@@ -27,7 +28,13 @@ def fmt_local(dt: datetime | str | None, tz_name: str) -> str:
     return to_utc(dt).astimezone(get_tz(tz_name)).strftime("%d %b %Y, %I:%M %p").replace(" 0", " ")
 
 
-def _public_upload(row: dict[str, Any], now: datetime, tz_name: str, main_handle: str = "") -> dict[str, Any]:
+def _public_upload(
+    row: dict[str, Any],
+    now: datetime,
+    tz_name: str,
+    main_handle: str = "",
+    crossposts: dict[str, Any] | None = None,
+) -> dict[str, Any]:
     meta = {}
     try:
         meta = json.loads(row.get("meta_json") or "{}")
@@ -71,6 +78,7 @@ def _public_upload(row: dict[str, Any], now: datetime, tz_name: str, main_handle
         "error": row.get("error"),
         "has_synthetic_voice": bool(meta.get("has_synthetic_voice")),
         "main_url": meta.get("main_url") or (f"https://www.youtube.com/watch?v={src_id}" if src_id else ""),
+        "crossposts": crossposts or {},
     }
 
 
@@ -224,6 +232,10 @@ def build_dashboard_data(app: Any, db: DB, now: datetime | None = None) -> dict[
         ]
         since_7d = now - timedelta(days=7)
         clips_7d = db.clips_since(name, since_7d)
+        cp_map = db.crossposts_for_clips([int(r["clip_id"]) for r in all_uploads if r.get("clip_id")])
+        cp_cfg_on = crosspost_mod.crosspost_enabled(ch)
+        cp_missing = crosspost_mod.missing_secrets(ch) if cp_cfg_on else []
+        cp_counts = db.crosspost_summary(name)
         quota = QuotaTracker(db, ch.quota_project, int(app.limits.get("daily_quota_units", 10000)))
         q_snap = quota.snapshot(now)
         quota_out.append(q_snap)
@@ -244,7 +256,21 @@ def build_dashboard_data(app: Any, db: DB, now: datetime | None = None) -> dict[
                 }
             )
         # uploads that failed are not in REAL; include them in recent list for visibility
-        recent_public = [_public_upload(r, now, tz) for r in all_uploads[:12]]
+        recent_public = [
+            _public_upload(
+                r, now, tz,
+                crossposts={
+                    platform: {
+                        "status": info.get("status"),
+                        "remote_id": info.get("remote_id"),
+                        "error": info.get("error"),
+                        "posted_at": info.get("posted_at"),
+                    }
+                    for platform, info in cp_map.get(int(r.get("clip_id") or 0), {}).items()
+                },
+            )
+            for r in all_uploads[:12]
+        ]
         totals_uploads = len(real_rows)
         totals_views = sum(int(r.get("views") or 0) for r in real_rows)
         totals_likes = sum(int(r.get("likes") or 0) for r in real_rows)
@@ -284,6 +310,17 @@ def build_dashboard_data(app: Any, db: DB, now: datetime | None = None) -> dict[
                 "last_checked_local": fmt_local(db.last_checked(name), tz),
                 "last_run_local": fmt_local(runs[0].get("started_at"), tz) if runs else "",
                 "recent": recent_public,
+                "crosspost": {
+                    "enabled": cp_cfg_on,
+                    "platforms": crosspost_mod.crosspost_platforms(ch) if cp_cfg_on else [],
+                    "ready": cp_cfg_on and not cp_missing,
+                    "missing_secrets": cp_missing,
+                    "summary": {
+                        "posted": cp_counts.get("posted", 0),
+                        "pending": cp_counts.get("pending", 0),
+                        "failed": cp_counts.get("failed", 0),
+                    },
+                },
                 "failures": [
                     {"kind": f.get("kind"), "subject": f.get("subject") or "", "error": f.get("error") or "", "at_local": fmt_local(f.get("at"), tz)}
                     for f in fails

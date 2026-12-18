@@ -10,6 +10,9 @@ name: Shorts pipeline
 # Schedule: every 4 hours (UTC). YouTube publishAt holds each Short until its
 # slot (12:00 / 19:00 IST by default), so the job only needs to upload ahead
 # of time. Runs with no new main-channel video exit in about a minute.
+# Two extra runs 5 minutes after the slots (06:35 / 13:35 UTC = 12:05 / 19:05
+# IST) post the due Facebook/Instagram cross-posts shortly after the Short
+# goes live instead of waiting for the next 4-hour run.
 #
 # Required repository secret: INSTABOX_API_KEY (InstaBox API key).
 # Optional repository variable: INSTABOX_MACHINE (machine name, default
@@ -22,6 +25,7 @@ name: Shorts pipeline
 on:
   schedule:
     - cron: "0 */4 * * *"
+    - cron: "35 6,13 * * *"   # cross-post due queue right after the 12:00/19:00 IST slots
   workflow_dispatch:
     inputs:
       dry_run:
@@ -48,7 +52,7 @@ concurrency:
 jobs:
   run:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 60
     steps:
       - name: Checkout dispatcher script
         uses: actions/checkout@v4

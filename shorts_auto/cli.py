@@ -7,7 +7,7 @@ import os
 import sys
 from pathlib import Path
 
-from . import __version__, dashboard
+from . import __version__, crosspost, dashboard
 from .config import ConfigError, load_config, validate_config
 from .db import DB
 from .detect import detect_new_videos, fetch_rss
@@ -62,8 +62,61 @@ def cmd_run(args: argparse.Namespace) -> int:
             print(f"    ! {e}")
     if out.get("stats"):
         print(f"  stats refresh: updated {out['stats']['updated']} uploads")
+    if out.get("crossposts"):
+        cp = out["crossposts"]
+        print(
+            f"  cross-posts: posted {cp.get('posted', 0)} | pending {cp.get('pending', 0)} | "
+            f"failed {cp.get('failed', 0)}"
+        )
+        for e in cp.get("errors", [])[:5]:
+            print(f"    ! {e}")
     print(f"  dashboard: {app.docs_dir / 'data.json'}")
     return 1 if any(r["outcome"] == "failed" for r in out["results"]) else 0
+
+
+def cmd_crosspost(args: argparse.Namespace) -> int:
+    app = load_config(_root(args.root))
+    if getattr(args, "check", False):
+        rc = 0
+        for ch in app.enabled_channels(args.channel):
+            if not crosspost.crosspost_enabled(ch):
+                print(f"{ch.name}: cross-post disabled")
+                continue
+            missing = crosspost.missing_secrets(ch)
+            if missing:
+                print(f"{ch.name}: missing secrets: {', '.join(missing)}")
+                rc = 1
+                continue
+            try:
+                info = crosspost.verify_credentials(ch)
+            except Exception as exc:
+                print(f"{ch.name}: check FAILED: {exc}")
+                rc = 1
+                continue
+            print(
+                f"{ch.name}: Page '{info.get('page_name')}' ({info.get('page_id')}) "
+                f"page_id_matches={info.get('page_id_matches')} | "
+                f"IG @{info.get('ig_username') or '?'} ({info.get('ig_id')}) "
+                f"type={info.get('ig_account_type')} linked={info.get('linked')} professional={info.get('professional')}"
+            )
+            if not (info.get("page_id_matches") and info.get("professional") and info.get("linked") is not False):
+                rc = 1
+        return rc
+    db = DB(app.db_path)
+    try:
+        if args.retry_failed:
+            names = args.channel or list(app.channels)
+            reset = sum(db.reset_failed_crossposts(name) for name in names)
+            print(f"Reset {reset} failed cross-post(s) to pending")
+        res = crosspost.run_due(app, db, names=args.channel, now=now_utc())
+        for ch in res["channels"]:
+            print(f"{ch['channel']}: posted={ch['posted']} failed={ch['failed']} pending={ch['pending']}")
+            for e in ch["errors"]:
+                print(f"  ! {e}")
+        dashboard.write_dashboard(app, db, now_utc())
+        return 1 if res["failed"] else 0
+    finally:
+        db.close()
 
 
 def cmd_detect(args: argparse.Namespace) -> int:
@@ -122,9 +175,14 @@ def cmd_check_config(args: argparse.Namespace) -> int:
         def present(key: str) -> str:
             env_name = ch.get_path(key)
             return "set" if env_name and os.environ.get(str(env_name)) else f"MISSING ({env_name})"
+        cp_status = "off"
+        if crosspost.crosspost_enabled(ch):
+            missing = crosspost.missing_secrets(ch)
+            cp_status = "ready (" + ",".join(crosspost.crosspost_platforms(ch)) + ")" if not missing else "waiting for " + ",".join(missing)
         print(f"  - {name}: source={ch.get_path('source.channel_id')} slots={ch.slots} cap={ch.max_per_day}/day "
               f"refresh_token={present('destination.refresh_token_secret')} "
-              f"client_id={present('destination.client_id_secret')} client_secret={present('destination.client_secret_secret')}")
+              f"client_id={present('destination.client_id_secret')} client_secret={present('destination.client_secret_secret')} "
+              f"crosspost={cp_status}")
     key_env = app.llm.get("api_key_env", "OPENCODE_API_KEY")
     print(f"LLM: {app.llm.get('model')} at {app.llm.get('base_url')} -> {key_env} {'set' if os.environ.get(str(key_env)) else 'MISSING'}")
     import shutil
@@ -179,6 +237,12 @@ def build_parser() -> argparse.ArgumentParser:
 
     s = sub.add_parser("stats", help="Refresh views/likes for uploaded Shorts from the YouTube Data API")
     s.set_defaults(func=cmd_stats)
+
+    cp = sub.add_parser("crosspost", help="Post due Facebook/Instagram cross-posts from the state DB")
+    cp.add_argument("--channel", action="append", help="Channel name from channels/*.yaml (repeatable; default: all enabled)")
+    cp.add_argument("--retry-failed", action="store_true", help="Reset failed cross-posts to pending before processing")
+    cp.add_argument("--check", action="store_true", help="Only verify the Meta Page token and linked Instagram account (read-only)")
+    cp.set_defaults(func=cmd_crosspost)
 
     c = sub.add_parser("check-config", help="Validate config and report missing env vars / binaries")
     c.set_defaults(func=cmd_check_config)

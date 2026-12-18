@@ -69,6 +69,25 @@ CREATE TABLE IF NOT EXISTS uploads (
 );
 CREATE INDEX IF NOT EXISTS idx_uploads_channel_publish ON uploads(channel, publish_at);
 
+CREATE TABLE IF NOT EXISTS crossposts (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    channel TEXT NOT NULL,
+    clip_id INTEGER NOT NULL,
+    upload_id INTEGER,
+    platform TEXT NOT NULL,                 -- facebook|instagram
+    status TEXT NOT NULL DEFAULT 'pending', -- pending|posted|failed
+    due_at TEXT,
+    remote_id TEXT,
+    attempts INTEGER NOT NULL DEFAULT 0,
+    error TEXT,
+    created_at TEXT NOT NULL,
+    updated_at TEXT,
+    posted_at TEXT,
+    UNIQUE(channel, clip_id, platform),
+    FOREIGN KEY(clip_id) REFERENCES clips(id)
+);
+CREATE INDEX IF NOT EXISTS idx_crossposts_due ON crossposts(channel, status, due_at);
+
 CREATE TABLE IF NOT EXISTS quota (
     day TEXT NOT NULL,
     project TEXT NOT NULL,
@@ -341,6 +360,79 @@ class DB:
             sql += " AND channel=?"
             params.append(channel)
         return [dict(r) for r in self.conn.execute(sql, params).fetchall()]
+
+    # ------------------------------------------------------------ crossposts
+    def add_crosspost(self, **kw: Any) -> int | None:
+        """Insert a queued cross-post; returns id, or None if it already exists."""
+        kw.setdefault("created_at", iso(now_utc()))
+        kw.setdefault("updated_at", kw["created_at"])
+        cols = ", ".join(kw.keys())
+        qs = ", ".join("?" for _ in kw)
+        cur = self.conn.execute(f"INSERT OR IGNORE INTO crossposts ({cols}) VALUES ({qs})", list(kw.values()))
+        self.conn.commit()
+        return int(cur.lastrowid) if cur.rowcount else None
+
+    def update_crosspost(self, crosspost_id: int, **fields: Any) -> None:
+        if not fields:
+            return
+        fields.setdefault("updated_at", iso(now_utc()))
+        cols = ", ".join(f"{k}=?" for k in fields)
+        self.conn.execute(f"UPDATE crossposts SET {cols} WHERE id=?", list(fields.values()) + [crosspost_id])
+        self.conn.commit()
+
+    def due_crossposts(
+        self, channel: str, now: datetime | None = None, limit: int = 4, max_attempts: int = 3
+    ) -> list[dict]:
+        rows = self.conn.execute(
+            """SELECT * FROM crossposts
+               WHERE channel=? AND status='pending' AND due_at IS NOT NULL AND due_at <= ?
+                 AND attempts < ?
+               ORDER BY due_at, id LIMIT ?""",
+            (channel, iso(now or now_utc()), int(max_attempts), int(limit)),
+        ).fetchall()
+        return [dict(r) for r in rows]
+
+    def crossposts_for_clips(self, clip_ids: Iterable[int]) -> dict[int, dict[str, dict]]:
+        ids = [int(x) for x in clip_ids]
+        if not ids:
+            return {}
+        marks = ",".join("?" for _ in ids)
+        rows = self.conn.execute(
+            f"SELECT * FROM crossposts WHERE clip_id IN ({marks}) ORDER BY id", ids
+        ).fetchall()
+        out: dict[int, dict[str, dict]] = {}
+        for r in rows:
+            out.setdefault(int(r["clip_id"]), {})[r["platform"]] = dict(r)
+        return out
+
+    def crossposts_recent(self, channel: str | None = None, limit: int = 100) -> list[dict]:
+        sql = "SELECT * FROM crossposts"
+        params: list[Any] = []
+        if channel:
+            sql += " WHERE channel=?"
+            params.append(channel)
+        sql += " ORDER BY COALESCE(posted_at, due_at, created_at) DESC, id DESC LIMIT ?"
+        params.append(int(limit))
+        return [dict(r) for r in self.conn.execute(sql, params).fetchall()]
+
+    def crosspost_summary(self, channel: str | None = None) -> dict[str, int]:
+        sql = "SELECT status, COUNT(*) AS n FROM crossposts"
+        params: list[Any] = []
+        if channel:
+            sql += " WHERE channel=?"
+            params.append(channel)
+        sql += " GROUP BY status"
+        return {r["status"]: int(r["n"]) for r in self.conn.execute(sql, params).fetchall()}
+
+    def reset_failed_crossposts(self, channel: str | None = None) -> int:
+        sql = "UPDATE crossposts SET status='pending', attempts=0, error=NULL, updated_at=? WHERE status='failed'"
+        params: list[Any] = [iso(now_utc())]
+        if channel:
+            sql += " AND channel=?"
+            params.append(channel)
+        cur = self.conn.execute(sql, params)
+        self.conn.commit()
+        return cur.rowcount
 
     def failures(self, limit: int = 20) -> list[dict]:
         rows = self.conn.execute(

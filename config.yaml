@@ -138,3 +138,20 @@ channel_defaults:
     forbidden_claims: ""
   policy:
     disclose_synthetic_voice: true
+  # Cross-post the same Short to Facebook Page Reels + Instagram Reels at the
+  # YouTube publish slot (Meta Graph API). Needs the META_* secrets in the
+  # machine's secrets file; see docs/crossposting.md for the one-time setup.
+  crosspost:
+    enabled: false
+    platforms: [facebook, instagram]
+    retry_limit: 3
+    caption_suffix: ""
+    facebook:
+      page_id_secret: META_PAGE_ID
+      token_secret: META_PAGE_ACCESS_TOKEN
+      graph_version: v23.0
+    instagram:
+      user_id_secret: META_IG_USER_ID
+      token_secret: META_PAGE_ACCESS_TOKEN
+      share_to_feed: true          # also show the Reel in the main Instagram feed
+      graph_version: v23.0

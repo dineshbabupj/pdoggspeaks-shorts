@@ -79,3 +79,11 @@ prompts:
 
 policy:
   disclose_synthetic_voice: true
+
+# Cross-post every Short to the Facebook Page Reel + Instagram Reel when it goes
+# live on YouTube (same rendered file and caption, same publish slot). Needs
+# META_PAGE_ID, META_PAGE_ACCESS_TOKEN and META_IG_USER_ID in
+# /data/shorts/secrets.env; until they exist uploads still succeed and
+# cross-posting stays in "waiting for credentials" mode. See docs/crossposting.md.
+crosspost:
+  enabled: true
