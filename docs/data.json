@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-18T09:47:40Z",
-  "generated_at_local": "18 Dec 2026, 3:17 PM",
+  "generated_at": "2026-12-18T10:17:14Z",
+  "generated_at_local": "18 Dec 2026, 3:47 PM",
   "timezone": "Asia/Kolkata",
   "today": "2026-12-18",
   "app": {
@@ -18,8 +18,8 @@
     "likes": 0,
     "short_today": 4,
     "cap_today": 4,
-    "actions_minutes_month": 7.6,
-    "runs_today": 4
+    "actions_minutes_month": 7.7,
+    "runs_today": 6
   },
   "channels": [
     {
@@ -92,9 +92,9 @@
         "limit": 10000,
         "remaining": 10000
       },
-      "last_checked": "2026-12-18T03:46:13Z",
-      "last_checked_local": "18 Dec 2026, 9:16 AM",
-      "last_run_local": "18 Dec 2026, 9:16 AM",
+      "last_checked": "2026-12-18T10:17:15Z",
+      "last_checked_local": "18 Dec 2026, 3:47 PM",
+      "last_run_local": "18 Dec 2026, 3:47 PM",
       "recent": [
         {
           "id": 7,
@@ -127,8 +127,8 @@
           "title": "CSK IPL 2027 auction review: Did they miss key bids?",
           "youtube_video_id": "QwnZGby84Ec",
           "youtube_url": "https://youtube.com/shorts/QwnZGby84Ec",
-          "status": "scheduled",
-          "status_label": "Publishing now",
+          "status": "uploaded",
+          "status_label": "Published",
           "publish_at": "2026-12-18T06:30:00Z",
           "publish_at_local": "18 Dec 2026, 12:00 PM",
           "uploaded_at_local": "17 Dec 2026, 3:23 PM",
@@ -270,9 +270,9 @@
         "limit": 10000,
         "remaining": 10000
       },
-      "last_checked": "2026-12-18T03:46:13Z",
-      "last_checked_local": "18 Dec 2026, 9:16 AM",
-      "last_run_local": "18 Dec 2026, 9:16 AM",
+      "last_checked": "2026-12-18T10:17:15Z",
+      "last_checked_local": "18 Dec 2026, 3:47 PM",
+      "last_run_local": "18 Dec 2026, 3:47 PM",
       "recent": [
         {
           "id": 6,
@@ -305,8 +305,8 @@
           "title": "Veeramani case-ல் நீதிமன்றம் கேள்வி கேட்கலாமா?",
           "youtube_video_id": "KyIVn7GhShw",
           "youtube_url": "https://youtube.com/shorts/KyIVn7GhShw",
-          "status": "scheduled",
-          "status_label": "Publishing now",
+          "status": "uploaded",
+          "status_label": "Published",
           "publish_at": "2026-12-18T06:30:00Z",
           "publish_at_local": "18 Dec 2026, 12:00 PM",
           "uploaded_at_local": "17 Dec 2026, 10:26 PM",
@@ -398,6 +398,34 @@
     }
   ],
   "runs": [
+    {
+      "id": 10,
+      "channel": "savukku",
+      "dry_run": false,
+      "started_at": "2026-12-18T10:17:15Z",
+      "started_local": "18 Dec 2026, 3:47 PM",
+      "duration_sec": 0.0,
+      "outcome": "daily_cap_reached",
+      "new_videos": 6,
+      "shorts_made": 0,
+      "shorts_uploaded": 0,
+      "error": null,
+      "clips": []
+    },
+    {
+      "id": 9,
+      "channel": "pdoggspeaks",
+      "dry_run": false,
+      "started_at": "2026-12-18T10:17:14Z",
+      "started_local": "18 Dec 2026, 3:47 PM",
+      "duration_sec": 1.0,
+      "outcome": "daily_cap_reached",
+      "new_videos": 2,
+      "shorts_made": 0,
+      "shorts_uploaded": 0,
+      "error": null,
+      "clips": []
+    },
     {
       "id": 8,
       "channel": "savukku",
@@ -595,28 +623,28 @@
     }
   ],
   "latest_run": {
-    "id": 8,
+    "id": 10,
     "channel": "savukku",
     "dry_run": false,
-    "started_at": "2026-12-18T03:46:13Z",
-    "started_local": "18 Dec 2026, 9:16 AM",
+    "started_at": "2026-12-18T10:17:15Z",
+    "started_local": "18 Dec 2026, 3:47 PM",
     "duration_sec": 0.0,
     "outcome": "daily_cap_reached",
-    "new_videos": 0,
+    "new_videos": 6,
     "shorts_made": 0,
     "shorts_uploaded": 0,
     "error": null,
     "clips": []
   },
   "weekly": {
-    "period_start": "2026-12-11T09:47:40Z",
-    "period_end": "2026-12-18T09:47:40Z",
+    "period_start": "2026-12-11T10:17:14Z",
+    "period_end": "2026-12-18T10:17:14Z",
     "uploads": 3,
     "views": 4,
     "likes": 0,
     "failures": 0,
-    "runs": 7,
-    "actions_minutes": 7.6,
+    "runs": 9,
+    "actions_minutes": 7.7,
     "channels": [
       {
         "name": "pdoggspeaks",
@@ -625,7 +653,7 @@
         "views": 4,
         "likes": 0,
         "failures": 0,
-        "runs": 4,
+        "runs": 5,
         "actions_minutes": 6.1,
         "top": [
           {
@@ -649,7 +677,7 @@
         "views": 0,
         "likes": 0,
         "failures": 0,
-        "runs": 3,
+        "runs": 4,
         "actions_minutes": 1.5,
         "top": [
           {
