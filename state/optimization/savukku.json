@@ -1,0 +1,10 @@
+{
+  "watermark_sha256": "71ecdb744ba1b94822796c7610a93cbf43129a31162b79a966fc38afb50128e0",
+  "watermark_file": "assets/branding/dinesh/watermark.png",
+  "uploaded_at": "2026-12-18T03:50:49Z",
+  "timing": {
+    "type": "offsetFromStart",
+    "offsetMs": "0"
+  },
+  "note": "watermark uploaded by optimize_channel.py run 50220115564"
+}
