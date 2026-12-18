@@ -66,3 +66,17 @@ prompts:
     Direct, analytical, slightly punchy broadcaster tone. Short sentences.
     Indian English. No clickbait that the clip does not pay off.
   forbidden_claims: "Do not promise results, match outcomes that were not said, or unverifiable numbers."
+
+# Cross-post every Short to this channel's own Facebook Page Reel + Instagram
+# Reel at the YouTube publish slot. Uses separate *_PDOGGSPEAKS Meta secrets so
+# a missing/failed Savukku credential never blocks Pdoggspeaks and vice versa.
+# Values live only in /data/shorts/secrets.env on the machine; see
+# docs/crossposting.md.
+crosspost:
+  enabled: true
+  facebook:
+    page_id_secret: META_PAGE_ID_PDOGGSPEAKS
+    token_secret: META_PAGE_ACCESS_TOKEN_PDOGGSPEAKS
+  instagram:
+    user_id_secret: META_IG_USER_ID_PDOGGSPEAKS
+    token_secret: META_PAGE_ACCESS_TOKEN_PDOGGSPEAKS

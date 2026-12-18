@@ -83,21 +83,26 @@ def cmd_crosspost(args: argparse.Namespace) -> int:
                 print(f"{ch.name}: cross-post disabled")
                 continue
             missing = crosspost.missing_secrets(ch)
+            secret_names = crosspost.required_secrets(ch)
             if missing:
-                print(f"{ch.name}: missing secrets: {', '.join(missing)}")
+                print(
+                    f"{ch.name}: missing secrets: {', '.join(missing)} "
+                    f"(channel env names: {', '.join(secret_names)}; set them in /data/shorts/secrets.env)"
+                )
                 rc = 1
                 continue
             try:
                 info = crosspost.verify_credentials(ch)
             except Exception as exc:
-                print(f"{ch.name}: check FAILED: {exc}")
+                print(f"{ch.name}: check FAILED: {exc} (channel env names: {', '.join(secret_names)})")
                 rc = 1
                 continue
             print(
                 f"{ch.name}: Page '{info.get('page_name')}' ({info.get('page_id')}) "
                 f"page_id_matches={info.get('page_id_matches')} | "
                 f"IG @{info.get('ig_username') or '?'} ({info.get('ig_id')}) "
-                f"type={info.get('ig_account_type')} linked={info.get('linked')} professional={info.get('professional')}"
+                f"type={info.get('ig_account_type')} linked={info.get('linked')} professional={info.get('professional')} "
+                f"[secrets: {', '.join(secret_names)}]"
             )
             if not (info.get("page_id_matches") and info.get("professional") and info.get("linked") is not False):
                 rc = 1

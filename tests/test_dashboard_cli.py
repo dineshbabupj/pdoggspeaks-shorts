@@ -259,5 +259,110 @@ class CliTests(TempDirMixin, unittest.TestCase):
         self.assertIn("NEW vid3", out)
 
 
+class CrosspostCliCheckTests(TempDirMixin, unittest.TestCase):
+    def _yaml(self, name: str, suffix: str) -> str:
+        return minimal_channel_yaml(
+            name,
+            source_id=f"UCsrc{name}",
+            extra=(
+                "crosspost:\n"
+                "  enabled: true\n"
+                "  facebook:\n"
+                f"    page_id_secret: META_PAGE_ID_{suffix}\n"
+                f"    token_secret: META_PAGE_ACCESS_TOKEN_{suffix}\n"
+                "  instagram:\n"
+                f"    user_id_secret: META_IG_USER_ID_{suffix}\n"
+                f"    token_secret: META_PAGE_ACCESS_TOKEN_{suffix}\n"
+            ),
+        )
+
+    def _info(self, suffix: str) -> dict:
+        return {
+            "page_name": f"Page {suffix}", "page_id": f"page{suffix}", "page_id_matches": True,
+            "ig_username": f"ig_{suffix.lower()}", "ig_id": f"ig{suffix}", "ig_account_type": "BUSINESS",
+            "linked": True, "professional": True,
+        }
+
+    def test_check_reports_each_channels_secret_names_and_missing_does_not_block_other(self):
+        root = make_project(self.tmp / "proj", channels={
+            "alpha_missing.yaml": self._yaml("alpha_missing", "ALPHA"),
+            "beta_ready.yaml": self._yaml("beta_ready", "BETA"),
+        })
+        env = {
+            "META_PAGE_ID_BETA": "pageBETA",
+            "META_PAGE_ACCESS_TOKEN_BETA": "tokBETA",
+            "META_IG_USER_ID_BETA": "igBETA",
+        }
+        buf = io.StringIO()
+        with mock.patch.dict(os.environ, env, clear=True), \
+                mock.patch.object(cli.crosspost, "verify_credentials", return_value=self._info("BETA")) as verify:
+            with redirect_stdout(buf):
+                code = cli.main(["--root", str(root), "crosspost", "--check"])
+        out = buf.getvalue()
+        self.assertEqual(code, 1)
+        self.assertIn(
+            "alpha_missing: missing secrets: META_PAGE_ID_ALPHA, META_PAGE_ACCESS_TOKEN_ALPHA, META_IG_USER_ID_ALPHA",
+            out,
+        )
+        self.assertIn("/data/shorts/secrets.env", out)
+        self.assertIn(
+            "beta_ready: Page 'Page BETA' (pageBETA) page_id_matches=True | "
+            "IG @ig_beta (igBETA) type=BUSINESS linked=True professional=True "
+            "[secrets: META_PAGE_ID_BETA, META_PAGE_ACCESS_TOKEN_BETA, META_IG_USER_ID_BETA]",
+            out,
+        )
+        verify.assert_called_once()
+        self.assertEqual(verify.call_args.args[0].name, "beta_ready")
+
+    def test_check_passes_when_both_channels_ready(self):
+        root = make_project(self.tmp / "proj", channels={
+            "alpha.yaml": self._yaml("alpha", "ALPHA"),
+            "beta.yaml": self._yaml("beta", "BETA"),
+        })
+        env = {}
+        for suffix in ("ALPHA", "BETA"):
+            env[f"META_PAGE_ID_{suffix}"] = f"page{suffix}"
+            env[f"META_PAGE_ACCESS_TOKEN_{suffix}"] = f"tok{suffix}"
+            env[f"META_IG_USER_ID_{suffix}"] = f"ig{suffix}"
+        infos = [self._info("ALPHA"), self._info("BETA")]
+        buf = io.StringIO()
+        with mock.patch.dict(os.environ, env, clear=True), \
+                mock.patch.object(cli.crosspost, "verify_credentials", side_effect=infos) as verify:
+            with redirect_stdout(buf):
+                code = cli.main(["--root", str(root), "crosspost", "--check"])
+        out = buf.getvalue()
+        self.assertEqual(code, 0)
+        self.assertEqual(verify.call_count, 2)
+        self.assertIn("alpha: Page 'Page ALPHA'", out)
+        self.assertIn("beta: Page 'Page BETA'", out)
+
+    def test_dashboard_uses_per_channel_secret_names(self):
+        root = make_project(self.tmp / "proj", channels={
+            "savukku.yaml": self._yaml("savukku", "SAVUKKU"),
+            "pdoggspeaks.yaml": self._yaml("pdoggspeaks", "PDOGGSPEAKS"),
+        })
+        app = load_config(root)
+        db = DB(":memory:")
+        try:
+            with mock.patch.dict(os.environ, {"META_PAGE_ID_SAVUKKU": "pS"}, clear=True):
+                data = dashboard.build_dashboard_data(app, db, datetime(2026, 12, 18, 7, 0, tzinfo=UTC))
+        finally:
+            db.close()
+        by_name = {c["name"]: c["crosspost"] for c in data["channels"]}
+        self.assertEqual(
+            by_name["savukku"]["missing_secrets"],
+            ["META_PAGE_ACCESS_TOKEN_SAVUKKU", "META_IG_USER_ID_SAVUKKU"],
+        )
+        self.assertEqual(
+            by_name["savukku"]["required_secrets"],
+            ["META_PAGE_ID_SAVUKKU", "META_PAGE_ACCESS_TOKEN_SAVUKKU", "META_IG_USER_ID_SAVUKKU"],
+        )
+        self.assertEqual(
+            by_name["pdoggspeaks"]["required_secrets"],
+            ["META_PAGE_ID_PDOGGSPEAKS", "META_PAGE_ACCESS_TOKEN_PDOGGSPEAKS", "META_IG_USER_ID_PDOGGSPEAKS"],
+        )
+        self.assertEqual(len(by_name["pdoggspeaks"]["missing_secrets"]), 3)
+
+
 if __name__ == "__main__":
     unittest.main()

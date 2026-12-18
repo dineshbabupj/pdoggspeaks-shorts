@@ -1,13 +1,15 @@
 # Source channel: @savukkumedianetwork (Savukku Media Network - Tamil news & politics)
-# Destination: the Shorts channel UCDPrvNpzQQduk80bJdcI0cQ titled "Dinesh" with the
-# clean brand handle @DineshTamilNews (changed from the auto-generated
-# @dineshbabu-l8k in Studio). Channel name, handle, avatar, links, contact email,
+# Destination: the Shorts channel UCDPrvNpzQQduk80bJdcI0cQ, rebranded to
+# "Savukku Vagayara" (சவுக்கு வகையறா). Target handle @SavukkuVagayara was checked
+# as available in Studio on 2026-12-18, but YouTube enforces a 14-day wait after
+# the previous change (currently @DineshTamilNews), so re-apply the handle in
+# Studio after 2027-01-01. Channel name, handle, avatar, links, contact email,
 # Home-tab layout and default upload settings are Studio-only; description,
 # keywords, country, default language, banner, watermark, playlists and channel
 # sections are managed idempotently by scripts/optimize_channel.py. See
 # docs/channel-optimization.md.
 name: savukku
-display_name: "Dinesh"
+display_name: "Savukku Vagayara"
 enabled: true
 language: ta
 # First launch: clip the uploads currently in the source channel's RSS feed
@@ -21,8 +23,8 @@ source:
   url: https://www.youtube.com/@savukkumedianetwork
 
 destination:
-  channel_id: UCDPrvNpzQQduk80bJdcI0cQ   # "Dinesh" Shorts channel
-  handle: "@DineshTamilNews"
+  channel_id: UCDPrvNpzQQduk80bJdcI0cQ   # "Savukku Vagayara" Shorts channel
+  handle: "@SavukkuVagayara"            # target (Studio still @DineshTamilNews until the 14-day wait ends)
   refresh_token_secret: YT_REFRESH_TOKEN_SAVUKKU
   client_id_secret: YT_CLIENT_ID
   client_secret_secret: YT_CLIENT_SECRET
@@ -82,13 +84,20 @@ prompts:
 policy:
   disclose_synthetic_voice: true
 
-# Cross-post every Short to the Facebook Page Reel + Instagram Reel when it goes
-# live on YouTube (same rendered file and caption, same publish slot). Needs
-# META_PAGE_ID, META_PAGE_ACCESS_TOKEN and META_IG_USER_ID in
-# /data/shorts/secrets.env; until they exist uploads still succeed and
-# cross-posting stays in "waiting for credentials" mode. See docs/crossposting.md.
+# Cross-post every Short to this channel's own Facebook Page Reel + Instagram
+# Reel when it goes live on YouTube (same rendered file and caption, same publish
+# slot). Each channel has its own Meta credentials so one channel's missing or
+# failed secrets never blocks the other. Until the three *_SAVUKKU values exist
+# in /data/shorts/secrets.env uploads still succeed and cross-posting stays in
+# "waiting for credentials" mode. See docs/crossposting.md.
 crosspost:
   enabled: true
+  facebook:
+    page_id_secret: META_PAGE_ID_SAVUKKU
+    token_secret: META_PAGE_ACCESS_TOKEN_SAVUKKU
+  instagram:
+    user_id_secret: META_IG_USER_ID_SAVUKKU
+    token_secret: META_PAGE_ACCESS_TOKEN_SAVUKKU
 
 # Applied by scripts/optimize_channel.py (Data API) - idempotent, verified by re-read.
 optimization:
@@ -121,12 +130,12 @@ optimization:
     - Shorts
   country: IN
   default_language: ta
-  banner: assets/branding/dinesh/banner.png
-  watermark: assets/branding/dinesh/watermark.png
+  banner: assets/branding/savukku/banner.png
+  watermark: assets/branding/savukku/watermark.png
   # Featured video for non-subscribers (Studio: Channel trailer). The API only
-  # accepts a public video; first Short publishes at 06:30Z, set it then with
-  #   python scripts/optimize_channel.py --channel savukku --featured-video <id>
-  featured_video: ""
+  # accepts a public video; first Short KyIVn7GhShw went public at 06:30Z on
+  # 2026-12-18. RHQGuPcevB0 publishes at 13:30Z as the alternate.
+  featured_video: "KyIVn7GhShw"
   playlists:
     - title: "Savukku Shankar"
       description: "சவுக்கு சங்கர் பேட்டிகள், பகுப்பாய்வு மற்றும் செய்தி Shorts | Savukku Shankar clips, interviews and Tamil news analysis from Savukku Media Network."

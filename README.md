@@ -13,11 +13,12 @@ Nothing runs on your PC, and a fresh GitHub runner never touches YouTube.
 
 Configured channels (adding a channel = one YAML file + one machine secret, no code):
 
-- **Savukku Media Network** (`UC3MiyqRMvE5GZm8mqmbOQBg`) → **Dinesh**
+- **Savukku Media Network** (`UC3MiyqRMvE5GZm8mqmbOQBg`) → **Savukku Vagayara**
   (`UCDPrvNpzQQduk80bJdcI0cQ`), Tamil news & politics Shorts — `channels/savukku.yaml`
-  (cross-posting enabled once Meta credentials are added)
+  (cross-posting enabled with its own `*_SAVUKKU` Meta secrets)
 - **@Pdoggspeaks** (`UCDA9RcW2ftEWIh5wS6dkhJA`) → **Pdoggspeaks Shorts**
   (`UCyW8Dh8yICriRekbwvBGjqg`), English cricket Shorts — `channels/pdoggspeaks.yaml`
+  (cross-posting enabled with its own `*_PDOGGSPEAKS` Meta secrets)
 
 - **Daily cap:** 2 Shorts per channel, publish slots 12:00 and 19:00 IST
 - **Length:** 10–60 seconds, 1080×1920, H.264/AAC, −14 LUFS
@@ -27,10 +28,11 @@ Configured channels (adding a channel = one YAML file + one machine secret, no c
   fallback if the voice service is unavailable
 - **Cross-posting:** Facebook Page Reels (direct upload) + Instagram Reels (temporary
   public `video_url` via an InstaBox port), same MP4 and caption; one-time Meta setup
-  in [`docs/crossposting.md`](docs/crossposting.md)
+  in [`docs/crossposting.md`](docs/crossposting.md) (one Facebook Page + Instagram Professional
+  account per channel, each with separate machine secret names)
 - **Dashboard:** GitHub Pages (`https://dineshbabupj.github.io/pdoggspeaks-shorts/`),
   rebuilt from the state DB and committed after every live run
-- **Tests:** 179 passing unit/integration tests (`python -m unittest discover -s tests -t .`)
+- **Tests:** 201 passing unit/integration tests (`python -m unittest discover -s tests -t .`)
 
 ---
 
@@ -79,7 +81,7 @@ Set per channel under `reframe.layout`.
 
 ```
 config.yaml                     root settings: LLM, TTS, render, quota, formats, channel defaults (incl. crosspost)
-channels/savukku.yaml           Savukku Media Network → "Dinesh" (Tamil news/politics, cross-posting on)
+channels/savukku.yaml           Savukku Media Network → "Savukku Vagayara" (Tamil news/politics, cross-posting on)
 channels/pdoggspeaks.yaml       @Pdoggspeaks → "Pdoggspeaks Shorts" (English cricket)
 channels/_template.yaml         copy this to add a channel (no code changes)
 shorts_auto/                    the pipeline package (CLI: python -m shorts_auto ...)
@@ -101,15 +103,17 @@ scripts/oauth_setup.py          one-time OAuth helper for the owner's laptop (pr
 scripts/update_channel.py       channel description/keywords/country/banner via YouTube Data API
 scripts/optimize_channel.py     idempotent channel optimisation (metadata, banner, watermark, playlists, sections)
 scripts/make_branding.py        generate a square avatar + banner image set
-scripts/make_branding_news.py   news/politics avatar (800×800) + banner (2560×1440, safe area) + watermark (150×150)
+scripts/make_branding_news.py   legacy first-pass news avatar/banner generator (current owner assets under assets/branding/savukku/)
 scripts/make_demo.py            real end-to-end demo Short using a sample clip (no keys needed)
-tests/                          194 unit + integration tests (unittest, fakes for LLM/YouTube/Meta)
+tests/                          201 unit + integration tests (unittest, fakes for LLM/YouTube/Meta)
 docs/index.html                 static dashboard (vanilla HTML/CSS/JS, reads data.json)
 docs/data.json                  dashboard data, rewritten after every run
 docs/weekly-report.md           weekly report, rewritten after every run
 docs/crossposting.md            one-time Meta setup + cross-posting operations guide
-docs/channel-optimization.md    Dinesh channel audit, optimisation script guide, before/after and Studio checklist
-assets/branding/dinesh/         avatar.png (800×800), banner.png (2560×1440, 1546×423 safe area), watermark.png (150×150)
+docs/pdoggspeaks-ownership.md   Pdoggspeaks Shorts current owner, transfer steps and re-OAuth checklist
+docs/channel-optimization.md    Savukku Vagayara channel audit, optimisation script guide, before/after and Studio checklist
+assets/branding/savukku/        owner-provided logo.jpg + avatar.png (800×800), banner.jpg/banner.png (2560×1440),
+                                cover-facebook-820x312.png, watermark.png (150×150); legacy dinesh/ generated set kept only for history
 state/db.sqlite                 persistent state (videos, clips, uploads, crossposts, runs, quota) — committed
 .github/workflows/pipeline.yml  scheduler: every 4 h + 06:35/13:35 UTC, manual run with dry-run switch
 .github/workflows/keepalive.yml monthly commit so GitHub never disables the schedule
@@ -128,7 +132,7 @@ python -m venv .venv
 .\.venv\Scripts\Activate.ps1
 pip install -r requirements.txt
 
-# 1) Test suite (179 tests, ~45 s)
+# 1) Test suite (201 tests, ~45 s)
 python -m unittest discover -s tests -t .
 
 # 2) Real end-to-end demo Short: real clip section, real captions, real FFmpeg,
@@ -213,13 +217,13 @@ the pipeline runs on the persistent **InstaBox cloud machine** (section 4.7).
 
 ### 4.2 Create the destination channel and brand it
 
-Create the second YouTube channel (e.g. "Dinesh" or "Pdoggspeaks Shorts") linked to your
+Create the destination YouTube channel (e.g. "Savukku Vagayara" or "Pdoggspeaks Shorts") linked to your
 Google account. Copy its channel ID (`UC...`) from YouTube Studio → Settings → Channel →
 Advanced settings, and put it in `channels/<name>.yaml`:
 
 ```yaml
 name: savukku                # must match the YAML filename
-display_name: "Dinesh"
+display_name: "Savukku Vagayara"
 destination:
   channel_id: "UCxxxxxxxxxxxxxxxxxxxxxx"   # for the dashboard link
   handle: "@YourHandle"                    # optional, shown on the dashboard
@@ -235,13 +239,15 @@ handle until you pick one.
 Helpers included:
 
 ```powershell
-# generate avatar.png (800×800) + banner.png (2560×1440, content inside 1546×423 safe area)
-# + watermark.png (150×150) with the brand handle
-python scripts/make_branding_news.py --out assets/branding/dinesh --title "DINESH" --handle DineshTamilNews
+# Owner-provided Savukku Vagayara assets are already under assets/branding/savukku/:
+# logo.jpg + avatar.png (800×800) + banner.jpg/banner.png (2560×1440) +
+# cover-facebook-820x312.png + watermark.png (150×150). See docs/channel-optimization.md.
+# Legacy generated-design helper (first pass only; not the current brand assets):
+python scripts/make_branding_news.py --out output/branding_legacy --title "SAVUKKU VAGAYARA" --handle SavukkuVagayara
 python scripts/make_branding.py      --out output/branding_other
 
-# set metadata/keywords/country/description and banner (one-off)
-python scripts/update_channel.py --channel savukku --description-file desc.txt --keywords-file keywords.txt --country IN --default-language ta --banner assets\branding\dinesh\banner.png
+# set metadata/keywords/country/description and banner (one-off; banner is already live)
+python scripts/update_channel.py --channel savukku --description-file desc.txt --keywords-file keywords.txt --country IN --default-language ta --banner assets\branding\savukku\banner.png
 
 # idempotent channel optimisation from the optimization: block in channels/savukku.yaml
 # (description, keywords, country, defaultLanguage, banner, watermark, playlists, sections)
@@ -276,7 +282,7 @@ A browser opens. **Sign in with the destination Shorts channel's Google account*
 approve. The script prints the values to put into the machine's secrets file (section
 4.6) under the secret names the channel YAML expects:
 
-- `YT_REFRESH_TOKEN_SAVUKKU` = refresh token for the Dinesh channel (`--channel savukku`)
+- `YT_REFRESH_TOKEN_SAVUKKU` = refresh token for Savukku Vagayara (`--channel savukku`)
 - `YT_REFRESH_TOKEN_PDOGGSPEAKS` = refresh token for Pdoggspeaks Shorts (`--channel pdoggspeaks`)
 - `YT_CLIENT_ID` = the client ID (shared)
 - `YT_CLIENT_SECRET` = the client secret (shared)
@@ -319,9 +325,10 @@ only holds the InstaBox API key.
 | `OPENCODE_API_KEY` | yes | LLM calls (`oc_sk_...`; `llm.api_key_env`) |
 | `GEMINI_API_KEY` | optional | secondary LLM fallback (`llm.fallback`) |
 | `YT_CLIENT_ID`, `YT_CLIENT_SECRET` | yes | OAuth client (`destination.*_secret`) |
-| `YT_REFRESH_TOKEN_SAVUKKU` | for Dinesh | refresh token (`channels/savukku.yaml`) |
+| `YT_REFRESH_TOKEN_SAVUKKU` | for Savukku Vagayara | refresh token (`channels/savukku.yaml`) |
 | `YT_REFRESH_TOKEN_PDOGGSPEAKS` | for Pdoggspeaks Shorts | refresh token (`channels/pdoggspeaks.yaml`) |
-| `META_PAGE_ID`, `META_PAGE_ACCESS_TOKEN`, `META_IG_USER_ID` | for cross-posting | Facebook/Instagram Reels ([`docs/crossposting.md`](docs/crossposting.md)) |
+| `META_PAGE_ID_SAVUKKU`, `META_PAGE_ACCESS_TOKEN_SAVUKKU`, `META_IG_USER_ID_SAVUKKU` | for Savukku Vagayara cross-posting | Facebook Page Reel + linked Instagram Reel ([`docs/crossposting.md`](docs/crossposting.md)) |
+| `META_PAGE_ID_PDOGGSPEAKS`, `META_PAGE_ACCESS_TOKEN_PDOGGSPEAKS`, `META_IG_USER_ID_PDOGGSPEAKS` | for Pdoggspeaks Shorts cross-posting | Facebook Page Reel + linked Instagram Reel ([`docs/crossposting.md`](docs/crossposting.md)) |
 | `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID` | optional | failure alerts via Telegram |
 | `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, `ALERT_EMAIL_TO` | optional | failure alerts via email (`SMTP_PORT=465` uses SSL, otherwise STARTTLS) |
 
@@ -491,9 +498,14 @@ failures with reasons. It is also embedded in the dashboard.
    `YT_REFRESH_TOKEN_<NAME>`, plus `YT_CLIENT_ID` / `YT_CLIENT_SECRET` if different). The
    worker sources that file on every run, so nothing else needs editing. (GitHub holds
    only `INSTABOX_API_KEY`.)
-4. Optional cross-posting: add `crosspost: {enabled: true}` (see
-   [`docs/crossposting.md`](docs/crossposting.md)) and the three `META_*` secrets if this
-   channel should post to Facebook/Instagram.
+4. Optional cross-posting: add a `crosspost:` block with channel-specific secret names
+   (see [`docs/crossposting.md`](docs/crossposting.md)), e.g.
+   `facebook.page_id_secret: META_PAGE_ID_<NAME>`,
+   `facebook.token_secret: META_PAGE_ACCESS_TOKEN_<NAME>`,
+   `instagram.user_id_secret: META_IG_USER_ID_<NAME>`,
+   `instagram.token_secret: META_PAGE_ACCESS_TOKEN_<NAME>`, and add the three values for
+   that channel to `/data/shorts/secrets.env`. Each channel is checked and queued
+   independently, so another channel's missing/failed Meta credentials never block it.
 5. Set `enabled: true`, then check: **Actions → Shorts pipeline → Run workflow** with
    `dry_run` = true and `channel` = `<name>`, or on the machine run
    `python -m shorts_auto check-config` / `list-channels` / `crosspost --check`.
@@ -590,7 +602,7 @@ picked from `tts.voices[language]`.
 | `No eligible moments found` | The LLM returned nothing usable for that video (or all moments failed scoring/quote checks). It is marked done with a note; a later `--video <id>` run retries analysis, while already-made quotes stay blocked as duplicates. |
 | Dry-run MP4 / sidecar to review | They stay on the machine under `/data/shorts/repo/output/<channel>/<date>/` (MP4 + JSON sidecar, kept 45 days) and are streamed in the run log summary; use InstaBox exec to copy them if needed. |
 | Dashboard blank or "Could not load data.json" | Pages must serve it over HTTP — enable Pages with folder `/docs`, wait a minute, hard-refresh. Opening `docs/index.html` from disk blocks `fetch`. |
-| Facebook / Instagram cross-post shows pending or failed | See the troubleshooting table in [`docs/crossposting.md`](docs/crossposting.md); `python -m shorts_auto crosspost --check` verifies the Meta token and linked Instagram account, `--retry-failed` re-queues failed rows. |
+| Facebook / Instagram cross-post shows pending or failed | See the troubleshooting table in [`docs/crossposting.md`](docs/crossposting.md); `python -m shorts_auto crosspost --check` verifies each channel's own Meta secret names, Page token and linked Instagram account, `--retry-failed` re-queues failed rows. |
 | `check-config` says MISSING | For `INSTABOX_API_KEY`, check the GitHub Actions secret. For everything else, the variable is missing from `/data/shorts/secrets.env` on the machine (the machine does not read GitHub secrets). |
 | Import error `googleapiclient` / `edge_tts` | `pip install -r requirements.txt` in the active environment (on the machine: `/data/shorts/venv`). |
 
@@ -620,7 +632,7 @@ consistent across hosts.
 
 ## 13. What was validated
 
-- **194 automated tests** (`tests/`): config + validation, captions parsing (json3, srv3,
+- **201 automated tests** (`tests/`): config + validation, captions parsing (json3, srv3,
   VTT, SRT, overlapping events), transcript, hook scoring (21 formulas), moment
   selection + dedupe + grounding, format rotation, metadata lints and byte limits, slot
   picking / daily cap / quota (including Pacific reset), YouTube upload + comment + stats
@@ -638,20 +650,32 @@ consistent across hosts.
   analyse (deterministic LLM fixture), format selection, hook voice via edge-tts, render,
   QC gate, metadata composition, slot booking, dashboard JSON and weekly report.
 - **Live cloud run (2026-12-18):** the InstaBox machine fetched & clipped Savukku Media
-  Network uploads, passed the QC gate and scheduled two Tamil Shorts on the **Dinesh**
-  channel (`UCDPrvNpzQQduk80bJdcI0cQ`, now `@DineshTamilNews`; category 25, 12:00 & 19:00 IST slots) with the
-  state commit and Pages dashboard updated by the worker.
-- **Channel optimisation (2026-12-18):** Dinesh channel audited; handle changed from
-  `@DineshBabu-l8k` to `@DineshTamilNews`; Tamil+English description, 20 keyword phrases,
-  `IN`/`ta`, 2560×1440 safe-area banner, 150×150 watermark, two public topical playlists
-  and four channel sections applied and verified via `scripts/optimize_channel.py`
-  (`docs/optimization-audit.json`). Avatar, links, Home tab toggle and default upload
-  settings were blocked by Google's owner re-verification prompt; see
-  `docs/channel-optimization.md` for the handoff checklist.
+  Network uploads, passed the QC gate and scheduled two Tamil Shorts on the **Savukku
+  Vagayara** channel (`UCDPrvNpzQQduk80bJdcI0cQ`; category 25, 12:00 & 19:00 IST slots)
+  with the state commit and Pages dashboard updated by the worker. First Short
+  `KyIVn7GhShw` is public (and set as channel featured video); `RHQGuPcevB0` publishes
+  13:30Z.
+- **Channel optimisation + brand rename (2026-12-18):** Savukku Vagayara channel audited;
+  renamed from Dinesh in Studio; handle changed from `@DineshBabu-l8k` to
+  `@DineshTamilNews`, and target `@SavukkuVagayara` verified available but still inside
+  YouTube's 14-day handle-change hold (owner to re-apply after 2027-01-01); owner logo
+  avatar + existing owner banner live, description/keywords/`IN`/`ta`, 150×150 owner-logo
+  watermark, two public topical playlists, four channel sections, `Savukku Media Network`
+  link, Home tab ON, default upload settings and featured video verified; contact email
+  left empty pending owner confirmation. See `docs/channel-optimization.md` and
+  `docs/optimization-audit.json`.
+- **Per-channel cross-posting (2026-12-18):** both channels enabled with per-channel
+  Meta secret names (`META_*_SAVUKKU`, `META_*_PDOGGSPEAKS`); missing/failed secrets for
+  one channel never block the other (covered by tests). Creating each channel's Facebook
+  Page + Instagram Professional account and adding the six machine secrets remain owner
+  actions because the machine has no Facebook/Instagram login — see
+  [`docs/crossposting.md`](docs/crossposting.md).
 - Not exercised without owner credentials: live cross-post publishing to Facebook /
-  Instagram (needs the three `META_*` secrets; the API shapes and queue are covered by
-  tests with fakes), and the YouTube API audit (section 4.5) that lifts the private-only
-  lock on API uploads.
+  Instagram (needs the six per-channel `META_*` values; the API shapes, per-channel
+  secret resolution and independent queue are covered by tests with fakes), Pdoggspeaks
+  ownership transfer/OAuth (see [`docs/pdoggspeaks-ownership.md`](docs/pdoggspeaks-ownership.md);
+  the current owner must invite `ashmusicasti@gmail.com` as Owner), and the YouTube API audit (section 4.5) that lifts the private-only lock on API
+  uploads.
 
 ---
 

@@ -571,7 +571,10 @@
         cpText = "FB + IG · " + num(cpSum.posted || 0) + " posted · " + num(cpSum.pending || 0) + " pending" +
           ((cpSum.failed || 0) ? " · " + num(cpSum.failed) + " failed" : "");
       } else {
-        cpText = '<small>waiting for ' + esc((cpCh.missing_secrets || []).join(", ") || "Meta credentials") + "</small>";
+        var cpNeed = cpCh.missing_secrets && cpCh.missing_secrets.length
+          ? cpCh.missing_secrets
+          : (cpCh.required_secrets || []);
+        cpText = '<small>waiting for ' + esc(cpNeed.join(", ") || "Meta credentials") + "</small>";
       }
       facts.push(["Cross-post", cpText]);
     }

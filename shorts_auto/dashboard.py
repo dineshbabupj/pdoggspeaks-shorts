@@ -315,6 +315,7 @@ def build_dashboard_data(app: Any, db: DB, now: datetime | None = None) -> dict[
                     "platforms": crosspost_mod.crosspost_platforms(ch) if cp_cfg_on else [],
                     "ready": cp_cfg_on and not cp_missing,
                     "missing_secrets": cp_missing,
+                    "required_secrets": crosspost_mod.required_secrets(ch) if cp_cfg_on else [],
                     "summary": {
                         "posted": cp_counts.get("posted", 0),
                         "pending": cp_counts.get("pending", 0),

@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-18T03:46:13Z",
-  "generated_at_local": "18 Dec 2026, 9:16 AM",
+  "generated_at": "2026-12-18T07:55:30Z",
+  "generated_at_local": "18 Dec 2026, 1:25 PM",
   "timezone": "Asia/Kolkata",
   "today": "2026-12-18",
   "app": {
@@ -46,11 +46,6 @@
       ],
       "next_slots": [
         {
-          "at": "2026-12-18T06:30:00Z",
-          "local": "2026-12-18 12:00",
-          "state": "booked"
-        },
-        {
           "at": "2026-12-18T13:30:00Z",
           "local": "2026-12-18 19:00",
           "state": "booked"
@@ -63,6 +58,11 @@
         {
           "at": "2026-12-19T13:30:00Z",
           "local": "2026-12-19 19:00",
+          "state": "free"
+        },
+        {
+          "at": "2026-12-20T06:30:00Z",
+          "local": "2026-12-20 12:00",
           "state": "free"
         }
       ],
@@ -114,7 +114,7 @@
           "youtube_video_id": "QwnZGby84Ec",
           "youtube_url": "https://youtube.com/shorts/QwnZGby84Ec",
           "status": "scheduled",
-          "status_label": "Scheduled",
+          "status_label": "Publishing now",
           "publish_at": "2026-12-18T06:30:00Z",
           "publish_at_local": "18 Dec 2026, 12:00 PM",
           "uploaded_at_local": "17 Dec 2026, 3:23 PM",
@@ -158,10 +158,22 @@
         }
       ],
       "crosspost": {
-        "enabled": false,
-        "platforms": [],
+        "enabled": true,
+        "platforms": [
+          "facebook",
+          "instagram"
+        ],
         "ready": false,
-        "missing_secrets": [],
+        "missing_secrets": [
+          "META_PAGE_ID_PDOGGSPEAKS",
+          "META_PAGE_ACCESS_TOKEN_PDOGGSPEAKS",
+          "META_IG_USER_ID_PDOGGSPEAKS"
+        ],
+        "required_secrets": [
+          "META_PAGE_ID_PDOGGSPEAKS",
+          "META_PAGE_ACCESS_TOKEN_PDOGGSPEAKS",
+          "META_IG_USER_ID_PDOGGSPEAKS"
+        ],
         "summary": {
           "posted": 0,
           "pending": 0,
@@ -172,7 +184,7 @@
     },
     {
       "name": "savukku",
-      "display_name": "Dinesh",
+      "display_name": "Savukku Vagayara",
       "enabled": true,
       "language": "ta",
       "source": {
@@ -182,7 +194,7 @@
       },
       "destination": {
         "channel_id": "UCDPrvNpzQQduk80bJdcI0cQ",
-        "handle": "@DineshTamilNews",
+        "handle": "@SavukkuVagayara",
         "url": "https://www.youtube.com/channel/UCDPrvNpzQQduk80bJdcI0cQ"
       },
       "shorts_today": 2,
@@ -193,11 +205,6 @@
         "19:00"
       ],
       "next_slots": [
-        {
-          "at": "2026-12-18T06:30:00Z",
-          "local": "2026-12-18 12:00",
-          "state": "booked"
-        },
         {
           "at": "2026-12-18T13:30:00Z",
           "local": "2026-12-18 19:00",
@@ -211,6 +218,11 @@
         {
           "at": "2026-12-19T13:30:00Z",
           "local": "2026-12-19 19:00",
+          "state": "free"
+        },
+        {
+          "at": "2026-12-20T06:30:00Z",
+          "local": "2026-12-20 12:00",
           "state": "free"
         }
       ],
@@ -262,7 +274,7 @@
           "youtube_video_id": "KyIVn7GhShw",
           "youtube_url": "https://youtube.com/shorts/KyIVn7GhShw",
           "status": "scheduled",
-          "status_label": "Scheduled",
+          "status_label": "Publishing now",
           "publish_at": "2026-12-18T06:30:00Z",
           "publish_at_local": "18 Dec 2026, 12:00 PM",
           "uploaded_at_local": "17 Dec 2026, 10:26 PM",
@@ -289,9 +301,14 @@
         ],
         "ready": false,
         "missing_secrets": [
-          "META_PAGE_ID",
-          "META_PAGE_ACCESS_TOKEN",
-          "META_IG_USER_ID"
+          "META_PAGE_ID_SAVUKKU",
+          "META_PAGE_ACCESS_TOKEN_SAVUKKU",
+          "META_IG_USER_ID_SAVUKKU"
+        ],
+        "required_secrets": [
+          "META_PAGE_ID_SAVUKKU",
+          "META_PAGE_ACCESS_TOKEN_SAVUKKU",
+          "META_IG_USER_ID_SAVUKKU"
         ],
         "summary": {
           "posted": 0,
@@ -523,11 +540,6 @@
   ],
   "next_slots": [
     {
-      "at": "2026-12-18T06:30:00Z",
-      "local": "2026-12-18 12:00",
-      "state": "booked"
-    },
-    {
       "at": "2026-12-18T13:30:00Z",
       "local": "2026-12-18 19:00",
       "state": "booked"
@@ -540,6 +552,11 @@
     {
       "at": "2026-12-19T13:30:00Z",
       "local": "2026-12-19 19:00",
+      "state": "free"
+    },
+    {
+      "at": "2026-12-20T06:30:00Z",
+      "local": "2026-12-20 12:00",
       "state": "free"
     }
   ],
@@ -558,9 +575,9 @@
     "clips": []
   },
   "weekly": {
-    "period_start": "2026-12-11T03:46:13Z",
-    "period_end": "2026-12-18T03:46:13Z",
-    "uploads": 1,
+    "period_start": "2026-12-11T07:55:30Z",
+    "period_end": "2026-12-18T07:55:30Z",
+    "uploads": 3,
     "views": 4,
     "likes": 0,
     "failures": 0,
@@ -570,7 +587,7 @@
       {
         "name": "pdoggspeaks",
         "display_name": "Pdoggspeaks Shorts",
-        "uploads": 1,
+        "uploads": 2,
         "views": 4,
         "likes": 0,
         "failures": 0,
@@ -582,19 +599,32 @@
             "views": 4,
             "youtube_url": "https://youtube.com/shorts/5AGlysCr1qg",
             "publish_at": "2026-12-17T13:30:00Z"
+          },
+          {
+            "title": "CSK IPL 2027 auction review: Did they miss key bids?",
+            "views": 0,
+            "youtube_url": "https://youtube.com/shorts/QwnZGby84Ec",
+            "publish_at": "2026-12-18T06:30:00Z"
           }
         ]
       },
       {
         "name": "savukku",
-        "display_name": "Dinesh",
-        "uploads": 0,
+        "display_name": "Savukku Vagayara",
+        "uploads": 1,
         "views": 0,
         "likes": 0,
         "failures": 0,
         "runs": 3,
         "actions_minutes": 1.5,
-        "top": []
+        "top": [
+          {
+            "title": "Veeramani case-ல் நீதிமன்றம் கேள்வி கேட்கலாமா?",
+            "views": 0,
+            "youtube_url": "https://youtube.com/shorts/KyIVn7GhShw",
+            "publish_at": "2026-12-18T06:30:00Z"
+          }
+        ]
       }
     ],
     "failure_items": []

@@ -130,7 +130,7 @@ class SavukkuConfigTests(unittest.TestCase):
     def test_savukku_channel_has_optimization_block(self):
         app = load_config(ROOT)
         ch = app.channels["savukku"]
-        self.assertEqual(ch.destination.handle, "@DineshTamilNews")
+        self.assertEqual(ch.destination.handle, "@SavukkuVagayara")
         self.assertEqual(ch.destination.channel_id, "UCDPrvNpzQQduk80bJdcI0cQ")
         opt = ch.optimization
         self.assertEqual(opt.country, "IN")
@@ -143,6 +143,8 @@ class SavukkuConfigTests(unittest.TestCase):
         self.assertIn("Savukku Shankar", desc)
         self.assertIn("AI voice-over", desc)
         self.assertIn("https://www.youtube.com/@savukkumedianetwork", desc)
+        self.assertEqual(str(opt.banner), "assets/branding/savukku/banner.png")
+        self.assertEqual(str(opt.watermark), "assets/branding/savukku/watermark.png")
         self.assertTrue((ROOT / str(opt.banner)).is_file())
         self.assertTrue((ROOT / str(opt.watermark)).is_file())
         titles = [p["title"] for p in opt.playlists]

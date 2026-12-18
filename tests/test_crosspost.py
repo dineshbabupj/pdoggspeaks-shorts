@@ -59,14 +59,37 @@ class FakeSession:
 def _channel(**crosspost_cfg) -> AttrDict:
     cfg = {"enabled": True, "platforms": ["facebook", "instagram"], "retry_limit": 3}
     cfg.update(crosspost_cfg)
-    return AttrDict({"name": "testchan", "crosspost": cfg})
+    return AttrDict({"name": "testchan", "enabled": True, "crosspost": cfg})
 
 
-def _seed_clip(db: DB, path: Path, caption: str = "Hook line\n\n▶ Watch the full video: https://youtu.be/x\n#shorts") -> int:
+def _channel_named(name: str, suffix: str, platforms: list[str] | None = None) -> AttrDict:
+    return AttrDict({
+        "name": name,
+        "enabled": True,
+        "crosspost": {
+            "enabled": True,
+            "platforms": platforms or ["facebook", "instagram"],
+            "retry_limit": 3,
+            "facebook": {
+                "page_id_secret": f"META_PAGE_ID_{suffix}",
+                "token_secret": f"META_PAGE_ACCESS_TOKEN_{suffix}",
+            },
+            "instagram": {
+                "user_id_secret": f"META_IG_USER_ID_{suffix}",
+                "token_secret": f"META_PAGE_ACCESS_TOKEN_{suffix}",
+            },
+        },
+    })
+
+
+def _seed_clip(
+    db: DB, path: Path, caption: str = "Hook line\n\n▶ Watch the full video: https://youtu.be/x\n#shorts",
+    channel: str = "testchan",
+) -> int:
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_bytes(b"fake-mp4-data" * 32)
     clip_id = db.add_clip(
-        channel="testchan", video_id="vid00000001", start_sec=0, end_sec=15, duration_sec=15,
+        channel=channel, video_id="vid00000001", start_sec=0, end_sec=15, duration_sec=15,
         quote="q", hook_text="h", format="hook_card", dedupe_hash="h-" + path.name,
         file_path=str(path), status="scheduled",
         meta_json=json.dumps({"description": caption}),
@@ -446,6 +469,137 @@ class QueueAndProcessTests(unittest.TestCase):
         res = crosspost.process_due(self.db, self.ch, now=due, session=object())
         self.assertEqual(res["failed"], 1)
         self.assertIn("missing on the machine", res["errors"][0])
+
+
+class PerChannelSecretTests(unittest.TestCase):
+    """Per-channel secret names from the YAML must be used, never global META_* fallbacks."""
+
+    def test_required_and_missing_secrets_use_channel_names(self):
+        ch = _channel_named("savukku", "SAVUKKU")
+        self.assertEqual(
+            crosspost.required_secrets(ch),
+            ["META_PAGE_ID_SAVUKKU", "META_PAGE_ACCESS_TOKEN_SAVUKKU", "META_IG_USER_ID_SAVUKKU"],
+        )
+        with mock.patch.dict(os.environ, {
+            "META_PAGE_ID_SAVUKKU": "p1",
+            "META_PAGE_ACCESS_TOKEN_SAVUKKU": "t1",
+            # IG id missing; unrelated globals must not satisfy it
+            "META_PAGE_ID": "global-page",
+            "META_PAGE_ACCESS_TOKEN": "global-token",
+            "META_IG_USER_ID": "global-ig",
+        }, clear=True):
+            self.assertEqual(crosspost.missing_secrets(ch), ["META_IG_USER_ID_SAVUKKU"])
+
+    def test_verify_credentials_reads_per_channel_names(self):
+        ch = _channel_named("savukku", "SAVUKKU")
+        session = FakeSession([
+            FakeResponse(200, {"id": "pageS", "name": "Savukku Vagayara",
+                               "instagram_business_account": {"id": "igS", "username": "savukkuvagayara"}}),
+            FakeResponse(200, {"id": "igS", "username": "savukkuvagayara", "account_type": "BUSINESS"}),
+        ])
+        with mock.patch.dict(os.environ, {
+            "META_PAGE_ID_SAVUKKU": "pageS",
+            "META_PAGE_ACCESS_TOKEN_SAVUKKU": "tokS",
+            "META_IG_USER_ID_SAVUKKU": "igS",
+            "META_PAGE_ID": "wrong-page",
+            "META_PAGE_ACCESS_TOKEN": "wrong-token",
+            "META_IG_USER_ID": "wrong-ig",
+        }, clear=True):
+            info = crosspost.verify_credentials(ch, session=session, sleep=lambda _: None)
+        self.assertEqual(info["page_id"], "pageS")
+        self.assertTrue(info["page_id_matches"])
+        self.assertTrue(info["linked"])
+        self.assertTrue(info["professional"])
+        self.assertEqual(info["ig_username"], "savukkuvagayara")
+        self.assertEqual(session.calls[0]["params"]["access_token"], "tokS")
+        self.assertTrue(session.calls[1]["url"].endswith("/igS"))
+        self.assertEqual(session.calls[1]["params"]["access_token"], "tokS")
+
+    def test_process_due_uses_per_channel_secrets(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            db = DB(":memory:")
+            try:
+                ch = _channel_named("savukku", "SAVUKKU")
+                due = datetime(2026, 12, 18, 6, 30, tzinfo=UTC)
+                with mock.patch.dict(os.environ, {
+                    "META_PAGE_ID_SAVUKKU": "pageS",
+                    "META_PAGE_ACCESS_TOKEN_SAVUKKU": "tokS",
+                    "META_IG_USER_ID_SAVUKKU": "igS",
+                }, clear=True):
+                    clip_id = _seed_clip(db, Path(tmp) / "day" / "clip.mp4", channel="savukku")
+                    upload_id = db.add_upload(
+                        clip_id=clip_id, channel="savukku", video_id="vid00000001", title="t",
+                        publish_at=crosspost.iso(due), status="scheduled",
+                        uploaded_at=crosspost.iso(due - timedelta(hours=4)),
+                    )
+                    self.assertEqual(
+                        crosspost.queue_crossposts(db, ch, clip_id=clip_id, upload_id=upload_id, publish_at=due),
+                        2,
+                    )
+                    servers: list[FakeMediaServer] = []
+                    with mock.patch.object(crosspost, "publish_facebook_reel", return_value="fbS") as fb, \
+                            mock.patch.object(crosspost, "publish_instagram_reel", return_value="igS-remote") as ig:
+                        res = crosspost.process_due(
+                            db, ch, now=due + timedelta(minutes=2), session=object(),
+                            media_server_factory=lambda root: (servers.append(FakeMediaServer(root)) or servers[-1]),
+                        )
+                self.assertEqual((res["posted"], res["failed"], res["pending"]), (2, 0, 0))
+                self.assertEqual(fb.call_args.kwargs["page_id"], "pageS")
+                self.assertEqual(fb.call_args.kwargs["token"], "tokS")
+                self.assertEqual(ig.call_args.kwargs["ig_user_id"], "igS")
+                self.assertEqual(ig.call_args.kwargs["token"], "tokS")
+            finally:
+                db.close()
+
+    def test_one_channel_missing_secrets_does_not_block_the_other(self):
+        class FakeApp:
+            def __init__(self, channels):
+                self._channels = channels
+
+            def enabled_channels(self, names=None):
+                return [c for c in self._channels if not names or c.name in names]
+
+        with tempfile.TemporaryDirectory() as tmp:
+            db = DB(":memory:")
+            try:
+                missing = _channel_named("alpha_missing", "ALPHA", ["facebook"])
+                ready = _channel_named("beta_ready", "BETA", ["facebook"])
+                due = datetime(2026, 12, 18, 6, 30, tzinfo=UTC)
+                both_env = {
+                    "META_PAGE_ID_ALPHA": "pageA", "META_PAGE_ACCESS_TOKEN_ALPHA": "tokA",
+                    "META_IG_USER_ID_ALPHA": "igA",
+                    "META_PAGE_ID_BETA": "pageB", "META_PAGE_ACCESS_TOKEN_BETA": "tokB",
+                    "META_IG_USER_ID_BETA": "igB",
+                }
+                with mock.patch.dict(os.environ, both_env, clear=True):
+                    for ch in (missing, ready):
+                        clip_id = _seed_clip(db, Path(tmp) / "day" / f"{ch.name}.mp4", channel=ch.name)
+                        upload_id = db.add_upload(
+                            clip_id=clip_id, channel=ch.name, video_id="vid00000001", title="t",
+                            publish_at=crosspost.iso(due), status="scheduled",
+                            uploaded_at=crosspost.iso(due - timedelta(hours=4)),
+                        )
+                        self.assertEqual(
+                            crosspost.queue_crossposts(db, ch, clip_id=clip_id, upload_id=upload_id, publish_at=due),
+                            1,
+                        )
+                env_missing = {
+                    "META_PAGE_ID_BETA": "pageB", "META_PAGE_ACCESS_TOKEN_BETA": "tokB",
+                    "META_IG_USER_ID_BETA": "igB",
+                }
+                # Missing channel listed first: its failure must not stop beta_ready.
+                with mock.patch.dict(os.environ, env_missing, clear=True), \
+                        mock.patch.object(crosspost, "publish_facebook_reel", return_value="fbB") as fb:
+                    res = crosspost.run_due(FakeApp([missing, ready]), db, now=due + timedelta(minutes=2), session=object())
+                self.assertEqual((res["posted"], res["failed"], res["pending"]), (1, 0, 1))
+                self.assertEqual(db.crosspost_summary("alpha_missing"), {"pending": 1})
+                self.assertEqual(db.crosspost_summary("beta_ready"), {"posted": 1})
+                fb.assert_called_once()
+                self.assertEqual(fb.call_args.kwargs["page_id"], "pageB")
+                self.assertEqual(fb.call_args.kwargs["token"], "tokB")
+                self.assertTrue(any("META_PAGE_ID_ALPHA" in e for e in res["errors"]))
+            finally:
+                db.close()
 
 
 class FakeMediaServer:
