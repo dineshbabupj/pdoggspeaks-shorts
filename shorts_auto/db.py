@@ -40,6 +40,7 @@ CREATE TABLE IF NOT EXISTS clips (
     hook_voice TEXT,
     on_screen_hook TEXT,
     format TEXT,
+    style TEXT,
     score REAL,
     dedupe_hash TEXT NOT NULL,
     file_path TEXT,
@@ -128,7 +129,14 @@ class DB:
         self.conn.row_factory = sqlite3.Row
         self.conn.execute("PRAGMA foreign_keys = ON")
         self.conn.executescript(SCHEMA)
+        self._migrate()
         self.conn.commit()
+
+    def _migrate(self) -> None:
+        """Additive migrations for databases created by older versions."""
+        cols = {r[1] for r in self.conn.execute("PRAGMA table_info(clips)").fetchall()}
+        if "style" not in cols:
+            self.conn.execute("ALTER TABLE clips ADD COLUMN style TEXT")
 
     def close(self) -> None:
         try:
@@ -339,7 +347,7 @@ class DB:
     def uploads_with_clips(self, channel: str | None = None, limit: int | None = None) -> list[dict]:
         sql = """
             SELECT u.*, c.video_id AS source_video_id, c.start_sec, c.end_sec, c.quote,
-                   c.hook_text, c.on_screen_hook, c.format, c.score, c.meta_json, c.file_path
+                   c.hook_text, c.on_screen_hook, c.format, c.style, c.score, c.meta_json, c.file_path
             FROM uploads u JOIN clips c ON c.id = u.clip_id
         """
         params: list[Any] = []

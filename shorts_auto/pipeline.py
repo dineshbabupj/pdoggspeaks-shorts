@@ -7,7 +7,7 @@ from datetime import datetime
 from pathlib import Path
 from typing import Any, Callable
 
-from . import alerts, analyse, crosspost, dashboard, fetcher, formats, metadata, render
+from . import alerts, analyse, crosspost, dashboard, fetcher, formats, metadata, render, styles
 from .config import AppConfig, ChannelConfig
 from .db import DB, REAL_UPLOAD_STATUSES
 from .detect import detect_new_videos, fetch_rss
@@ -88,7 +88,12 @@ class Pipeline:
 
     # ------------------------------------------------------------------ channel run
     def run_channel(
-        self, channel: ChannelConfig, dry_run: bool = False, force_video: str | None = None, now: datetime | None = None
+        self,
+        channel: ChannelConfig,
+        dry_run: bool = False,
+        force_video: str | None = None,
+        now: datetime | None = None,
+        style: str | None = None,
     ) -> dict[str, Any]:
         now = to_utc(now or now_utc())
         name = channel.name
@@ -150,7 +155,7 @@ class Pipeline:
                         budget = min(max_clips_run - made_so_far, channel.max_per_day - len(real_today))
                         if budget <= 0:
                             break
-                        vres = self._process_video(channel, v, budget, dry_run, now)
+                        vres = self._process_video(channel, v, budget, dry_run, now, style=style)
                         res["clips"].extend(vres["clips"])
                         res["shorts_made"] += vres["made"]
                         res["shorts_uploaded"] += vres["uploaded"]
@@ -188,7 +193,13 @@ class Pipeline:
 
     # ------------------------------------------------------------------ one video
     def _process_video(
-        self, channel: ChannelConfig, video: dict[str, Any], max_clips: int, dry_run: bool, now: datetime
+        self,
+        channel: ChannelConfig,
+        video: dict[str, Any],
+        max_clips: int,
+        dry_run: bool,
+        now: datetime,
+        style: str | None = None,
     ) -> dict[str, Any]:
         name = channel.name
         vid = video["video_id"]
@@ -234,7 +245,7 @@ class Pipeline:
 
             for idx, moment in enumerate(selected):
                 try:
-                    clip_res = self._make_clip(channel, info, transcript, moment, idx, dry_run, now, quota)
+                    clip_res = self._make_clip(channel, info, transcript, moment, idx, dry_run, now, quota, style=style)
                     if clip_res:
                         out["clips"].append(clip_res)
                         if clip_res.get("status") in ("dry_run", "scheduled", "uploaded"):
@@ -287,6 +298,7 @@ class Pipeline:
         dry_run: bool,
         now: datetime,
         quota: QuotaTracker,
+        style: str | None = None,
     ) -> dict[str, Any] | None:
         name = channel.name
         vid = str(info.get("video_id") or "")
@@ -297,6 +309,13 @@ class Pipeline:
         if dedupe in self.db.clip_hashes(name):
             log.info("Skipping near-duplicate clip for %s @%ss", vid, int(start))
             return None
+
+        # --- publish slot + edit style (slot-aware rotation / CLI --style override)
+        preview_booked = self.db.booked_publish_times(name, ("dry_run",)) if dry_run else ()
+        slot = choose_publish_slot(self.db, channel, now, extra_booked=preview_booked)
+        if slot is None:
+            raise RuntimeError("No free publish slot in the next 14 days (raise limits.max_shorts_per_day or add slots)")
+        style_name = styles.resolve_style(channel, self.app, slot=slot, override=style)
 
         # --- hooks + commentary (LLM with deterministic fallback)
         source_text = f"{quote} {info.get('title', '')}"
@@ -395,6 +414,7 @@ class Pipeline:
             intro_voice_path=intro_voice_path,
             brand=brand,
             render_cfg=self.app.render,
+            style=style_name,
         ) or {}
         used_format = render_info.get("format", fmt)
 
@@ -416,6 +436,7 @@ class Pipeline:
         full_meta["render"] = {
             "format": used_format,
             "requested_format": fmt,
+            "style": style_name,
             "layout": layout,
             "duration": render_info.get("duration", clip_dur),
             "intro_duration": render_info.get("intro_duration", 0.0),
@@ -435,6 +456,7 @@ class Pipeline:
             hook_voice=hook_pack["spoken_hook"],
             on_screen_hook=hook_pack["on_screen_hook"],
             format=used_format,
+            style=style_name,
             score=float(moment.get("score", 0.0)),
             dedupe_hash=dedupe,
             file_path=str(out_file),
@@ -455,6 +477,7 @@ class Pipeline:
             "search_phrase": meta["search_phrase"],
             "pinned_comment": meta["pinned_comment"],
             "format": used_format,
+            "style": style_name,
             "source": {"video_id": vid, "title": info.get("title"), "url": main_url, "start": start, "end": end},
             "hook": overlay,
             "metadata_issues": meta.get("issues", []),
@@ -467,15 +490,12 @@ class Pipeline:
         except OSError:
             pass
 
-        # --- schedule + upload
-        preview_booked = self.db.booked_publish_times(name, ("dry_run",)) if dry_run else ()
-        slot = choose_publish_slot(self.db, channel, now, extra_booked=preview_booked)
-        if slot is None:
-            raise RuntimeError("No free publish slot in the next 14 days (raise limits.max_shorts_per_day or add slots)")
+        # --- schedule + upload (slot was chosen above so the style could follow it)
         result: dict[str, Any] = {
             "clip_id": clip_id,
             "video_id": vid,
             "format": used_format,
+            "style": style_name,
             "title": meta["title"],
             "publish_at": iso(slot),
             "file": str(out_file),
@@ -489,7 +509,7 @@ class Pipeline:
                 publish_at=iso(slot), status="dry_run", quota_units=0, uploaded_at=iso(now_utc()),
             )
             self.db.update_clip(clip_id, status="rendered")
-            log.info("[dry-run] %s | %s | would schedule at %s", used_format, meta["title"], iso(slot))
+            log.info("[dry-run] %s [%s] | %s | would schedule at %s", used_format, style_name, meta["title"], iso(slot))
             return result
 
         upload_id = self.db.add_upload(
@@ -589,6 +609,7 @@ def run_all(
     now: datetime | None = None,
     db: DB | None = None,
     pipeline_kwargs: dict[str, Any] | None = None,
+    style: str | None = None,
 ) -> dict[str, Any]:
     """Run every enabled channel once, refresh stats if due, write the dashboard."""
     own_db = db is None
@@ -604,7 +625,7 @@ def run_all(
         results = []
         for ch in app.enabled_channels(names):
             log.info("=== Channel %s (%s) ===", ch.name, "dry-run" if dry_run else "live")
-            results.append(pipe.run_channel(ch, dry_run=dry_run, force_video=force_video, now=now))
+            results.append(pipe.run_channel(ch, dry_run=dry_run, force_video=force_video, now=now, style=style))
         stats = None
         if not dry_run:
             try:

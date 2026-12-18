@@ -55,6 +55,19 @@ captions:
 formats:
   enabled: [hook_card, stat_card, question_hook, commentary_intro]
 
+# Visual edit styles (shorts_auto/styles/): suggested two-slot rotation.
+# enabled stays false until the owner approves the style demo clips; flip it
+# to true to put the 12:00 / 19:00 IST rotation on the live schedule.
+styles:
+  enabled: false
+  default: news_clean
+  slot_rotation:
+    "12:00": news_clean
+    "19:00": behindwoods_quote
+  weights:
+    news_clean: 0.7
+    behindwoods_quote: 0.3
+
 metadata:
   search_phrase_hints:
     - "Savukku Shankar"

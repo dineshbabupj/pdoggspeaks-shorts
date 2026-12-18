@@ -36,7 +36,7 @@ ROOT = Path(__file__).resolve().parent.parent
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from shorts_auto import dashboard, fetcher, render  # noqa: E402
+from shorts_auto import dashboard, fetcher, render, styles  # noqa: E402
 from shorts_auto.captions import parse_json3  # noqa: E402
 from shorts_auto.config import load_config  # noqa: E402
 from shorts_auto.db import DB  # noqa: E402
@@ -197,7 +197,7 @@ def find_clip(explicit: str | None) -> tuple[Path | None, float]:
     return None, 0.0
 
 
-def make_project(out_root: Path, force_format: str | None) -> Path:
+def make_project(out_root: Path, force_format: str | None, force_style: str | None = None) -> Path:
     """Create the throw-away project (config copies + state + docs)."""
     project = out_root / "project"
     if project.exists():
@@ -210,12 +210,17 @@ def make_project(out_root: Path, force_format: str | None) -> Path:
     index = ROOT / "docs" / "index.html"
     if index.exists():
         shutil.copy2(index, project / "docs" / "index.html")
-    if force_format:
+    if force_format or force_style:
         import yaml
 
         ch_path = project / "channels" / "pdoggspeaks.yaml"
         data = yaml.safe_load(ch_path.read_text(encoding="utf-8")) or {}
-        data.setdefault("formats", {})["order"] = [force_format]
+        if force_format:
+            data.setdefault("formats", {})["order"] = [force_format]
+        if force_style:
+            st = data.setdefault("styles", {})
+            st["enabled"] = False
+            st["default"] = force_style
         ch_path.write_text(yaml.safe_dump(data, sort_keys=False, allow_unicode=True), encoding="utf-8")
     return project
 
@@ -227,6 +232,8 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--clip-origin", type=float, default=None, help="where the section starts in the main video (seconds)")
     parser.add_argument("--format", default=None, choices=["hook_card", "question_hook", "commentary_intro", "stat_card"],
                         help="force one format (default: weekly mix picks one)")
+    parser.add_argument("--style", default=None, choices=styles.style_names(),
+                        help="force one edit style (default: channel config / news_clean)")
     parser.add_argument("--tts", default="auto", choices=["auto", "edge", "cached"], help="voice source (default: auto)")
     parser.add_argument("--voice", default="en-IN-PrabhatNeural")
     parser.add_argument("--keep", action="store_true", help="keep the throw-away project directory (default: keep)")
@@ -254,7 +261,7 @@ def main(argv: list[str] | None = None) -> int:
         log.error("Clip not found: %s", clip_path)
         return 2
 
-    project = make_project(out_root, args.format)
+    project = make_project(out_root, args.format, args.style)
     app = load_config(project)
     channel = app.channels["pdoggspeaks"]
     db = DB(app.db_path)
@@ -302,7 +309,7 @@ def main(argv: list[str] | None = None) -> int:
         alert_fn=alert_fn,
     )
     try:
-        res = pipe.run_channel(channel, dry_run=True, force_video=VIDEO_ID, now=now)
+        res = pipe.run_channel(channel, dry_run=True, force_video=VIDEO_ID, now=now, style=args.style)
         data = dashboard.write_dashboard(app, db, now)
     finally:
         db.close()
@@ -324,7 +331,7 @@ def main(argv: list[str] | None = None) -> int:
         qc = meta.get("qc", {})
         lines.append("")
         lines.append(f"rendered: {out_file}  ({out_file.stat().st_size / 1e6:.2f} MB)")
-        lines.append(f"format: {clip['format']}   title: {clip['title']}")
+        lines.append(f"format: {clip['format']}   style: {clip.get('style', 'news_clean')}   title: {clip['title']}")
         lines.append(f"would schedule at: {clip['publish_at']} (dry-run)")
         lines.append(f"video: {media['width']}x{media['height']} {media['fps']:.2f} fps {media['vcodec']}/{media['acodec']} "
                      f"{media['sample_rate']} Hz {media['channels']}ch  duration {media['duration']:.2f}s")
@@ -344,8 +351,10 @@ def main(argv: list[str] | None = None) -> int:
         # copy the deliverables to the demo root
         shutil.copy2(out_file, out_root / "demo_short.mp4")
         shutil.copy2(sidecar, out_root / "demo_short.json")
+        style_name = clip.get("style") or "news_clean"
+        shutil.copy2(out_file, out_root / f"demo_{style_name}.mp4")
         lines.append("")
-        lines.append(f"copied: {out_root / 'demo_short.mp4'}")
+        lines.append(f"copied: {out_root / 'demo_short.mp4'}  (style copy: {out_root / ('demo_' + style_name + '.mp4')})")
         lines.append(f"copied: {out_root / 'demo_short.json'}")
     lines.append("")
     lines.append(f"dashboard data: {project / 'docs' / 'data.json'} (channels: {[c['name'] for c in data['channels']]}, "

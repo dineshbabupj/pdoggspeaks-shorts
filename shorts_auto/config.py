@@ -13,6 +13,8 @@ from typing import Any
 
 import yaml
 
+from . import styles as styles_mod
+
 
 class ConfigError(Exception):
     pass
@@ -249,6 +251,7 @@ def validate_config(app: AppConfig) -> list[str]:
                 issues.append(f"{name}: bad slot time {s!r} (expected HH:MM)")
         if len(slots_list) > ch.max_per_day:
             pass  # fine: extra slots just wait in line
+        issues.extend(styles_mod.validate_style_config(name, ch.get("styles")))
         proj = ch.quota_project
         # One Google Cloud project = 10,000 quota units/day shared by every
         # channel that uploads through it. Sharing is fine while the worst-case

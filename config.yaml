@@ -127,6 +127,12 @@ channel_defaults:
     whisper_model: small          # faster-whisper fallback if no captions exist
   formats:
     enabled: [hook_card, stat_card, question_hook, commentary_intro]
+  # Default edit style for channels without their own styles block.
+  styles:
+    enabled: false
+    default: news_clean
+    slot_rotation: {}
+    weights: {}
   metadata:
     search_phrase_hints: []
     credit: ""

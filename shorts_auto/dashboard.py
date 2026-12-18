@@ -6,6 +6,7 @@ from datetime import datetime, timedelta
 from typing import Any
 
 from . import crosspost as crosspost_mod
+from . import styles as styles_mod
 from .db import DB, REAL_UPLOAD_STATUSES
 from .scheduling import QuotaTracker, upcoming_slots
 from .util import (
@@ -28,6 +29,26 @@ def fmt_local(dt: datetime | str | None, tz_name: str) -> str:
     return to_utc(dt).astimezone(get_tz(tz_name)).strftime("%d %b %Y, %I:%M %p").replace(" 0", " ")
 
 
+def _row_style(row: dict[str, Any], meta: dict[str, Any] | None = None) -> str:
+    """Edit style for an upload row (legacy rows without one display news_clean)."""
+    style = str(row.get("style") or "").strip()
+    if not style:
+        if meta is None:
+            try:
+                meta = json.loads(row.get("meta_json") or "{}")
+            except ValueError:
+                meta = {}
+        render = meta.get("render") if isinstance(meta, dict) else None
+        if isinstance(render, dict):
+            style = str(render.get("style") or "").strip()
+    style = style or styles_mod.DEFAULT_STYLE
+    try:
+        styles_mod.get_style(style)
+    except ValueError:
+        style = styles_mod.DEFAULT_STYLE
+    return style
+
+
 def _public_upload(
     row: dict[str, Any],
     now: datetime,
@@ -40,6 +61,8 @@ def _public_upload(
         meta = json.loads(row.get("meta_json") or "{}")
     except ValueError:
         meta = {}
+    style = _row_style(row, meta if isinstance(meta, dict) else {})
+    style_label = str(styles_mod.get_style(style).get("label") or style)
     status = row.get("status")
     publish_at = parse_iso(row.get("publish_at"))
     if status == "dry_run":
@@ -67,6 +90,8 @@ def _public_upload(
         "publish_at_local": fmt_local(row.get("publish_at"), tz_name),
         "uploaded_at_local": fmt_local(row.get("uploaded_at"), tz_name),
         "format": row.get("format") or "",
+        "style": style,
+        "style_label": style_label,
         "source_title": meta.get("source_title") or "",
         "source_video_id": src_id,
         "source_url": f"https://www.youtube.com/watch?v={src_id}" if src_id else "",
@@ -293,10 +318,12 @@ def build_dashboard_data(app: Any, db: DB, now: datetime | None = None) -> dict[
                 "shorts_today": len(today_real),
                 "cap_today": ch.max_per_day,
                 "planned_today": [
-                    {"title": r.get("title") or "", "publish_at": r.get("publish_at"), "format": r.get("format") or ""}
+                    {"title": r.get("title") or "", "publish_at": r.get("publish_at"), "format": r.get("format") or "",
+                     "style": _row_style(r)}
                     for r in today_planned
                 ],
                 "slots": ch.slots,
+                "styles": styles_mod.styles_summary(ch),
                 "next_slots": upcoming_slots(db, ch, now, count=4),
                 "totals": {
                     "uploads": totals_uploads,

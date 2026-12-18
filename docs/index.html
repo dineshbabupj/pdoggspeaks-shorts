@@ -369,6 +369,20 @@
     ok: "green", idle: "muted", no_clips: "amber", daily_cap_reached: "blue", failed: "red", running: "amber"
   };
 
+  var STYLE_LABEL = {
+    news_clean: "News clean",
+    behindwoods_quote: "Behindwoods quote",
+    gallata_headline: "Gallata headline",
+    podcast_highlight: "Podcast highlight"
+  };
+  var STYLE_CLASS = {
+    news_clean: "", behindwoods_quote: "amber", gallata_headline: "gold", podcast_highlight: "blue"
+  };
+  function fmtStylePill(style) {
+    if (!style) return "";
+    var label = STYLE_LABEL[style] || style;
+    return '<span class="pill ' + (STYLE_CLASS[style] || "") + '" title="edit style: ' + esc(style) + '">' + esc(label) + "</span>";
+  }
   function fmtPill(format) {
     if (!format) return '<span class="pill">—</span>';
     var label = FORMAT_LABEL[format] || format;
@@ -526,13 +540,14 @@
       return "<tr>" +
         "<td>" + title + badges + subHtml + quote + err + "</td>" +
         "<td>" + fmtPill(r.format) + "</td>" +
+        "<td>" + (fmtStylePill(r.style) || '<span class="pill">—</span>') + "</td>" +
         "<td>" + statusPill(r.status, r.status_label) + "</td>" +
         '<td class="nowrap">' + esc(whenLabel || "—") + "</td>" +
         '<td class="num">' + views + "</td>" +
         '<td class="num">' + likes + "</td>" +
         "</tr>";
     }).join("");
-    return '<div class="table-wrap"><table><thead><tr><th>Short</th><th>Format</th><th>Status</th><th>Publish time</th>' +
+    return '<div class="table-wrap"><table><thead><tr><th>Short</th><th>Format</th><th>Style</th><th>Status</th><th>Publish time</th>' +
       '<th class="num">Views</th><th class="num">Likes</th></tr></thead><tbody>' + body + "</tbody></table></div>";
   }
 
@@ -563,6 +578,15 @@
       ["Clips produced", num(tot.clips) + ' <small>· ' + num(tot.clips_7d) + " in 7 days</small>"],
       ["Last checked main channel", ch.last_checked_local ? esc(ch.last_checked_local) : '<small>not yet</small>']
     ];
+    var stCfg = ch.styles || {};
+    if (stCfg.default) {
+      var stRot = Object.keys(stCfg.slot_rotation || {}).map(function (k) {
+        return k + " → " + stCfg.slot_rotation[k];
+      }).join(", ");
+      var stTitle = stCfg.enabled ? ("rotation on" + (stRot ? ": " + stRot : "")) : "rotation off (fixed style until enabled)";
+      facts.push(["Edit style", '<span title="' + esc(stTitle) + '">' + esc(stCfg.default) +
+        (stCfg.enabled ? ' <span class="pill purple">rotation</span>' : ' <span class="pill">fixed</span>') + "</span>"]);
+    }
     var cpCh = ch.crosspost || {};
     if (cpCh.enabled) {
       var cpSum = cpCh.summary || {};
@@ -604,7 +628,7 @@
     var plannedHtml = "";
     if (planned.length) {
       plannedHtml = '<div class="subhead">Planned today (dry run · not uploaded)</div><ul class="planned">' + planned.map(function (pl) {
-        return "<li>" + fmtPill(pl.format) + "<span>" + esc(pl.title) + '</span><span class="when">' + esc(fmtTz(pl.publish_at, tz)) + "</span></li>";
+        return "<li>" + fmtPill(pl.format) + fmtStylePill(pl.style) + "<span>" + esc(pl.title) + '</span><span class="when">' + esc(fmtTz(pl.publish_at, tz)) + "</span></li>";
       }).join("") + "</ul>";
     }
 
@@ -657,7 +681,8 @@
     if (!runs.length) return '<div class="panel"><div class="empty">No runs recorded yet. Trigger the workflow from the Actions tab.</div></div>';
     var body = runs.map(function (r) {
       var clips = (r.clips || []).map(function (c) {
-        var txt = (FORMAT_LABEL[c.format] || c.format || "clip") + (c.status ? " · " + c.status : "");
+        var txt = (FORMAT_LABEL[c.format] || c.format || "clip") +
+          (c.style ? " · " + (STYLE_LABEL[c.style] || c.style) : "") + (c.status ? " · " + c.status : "");
         return '<span class="pill ' + (FORMAT_CLASS[c.format] || "") + '" title="' + esc(c.title || "") + '">' + esc(txt) + "</span>";
       }).join("");
       var dur = r.duration_sec == null ? "—" : (Number(r.duration_sec) >= 90 ? (Number(r.duration_sec) / 60).toFixed(1) + " min" : Math.round(Number(r.duration_sec)) + " s");

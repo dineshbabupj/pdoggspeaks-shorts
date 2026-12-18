@@ -44,6 +44,20 @@ captions:
 formats:
   enabled: [hook_card, stat_card, question_hook, commentary_intro]
 
+# Optional visual edit styles (shorts_auto/styles/): news_clean (default),
+# behindwoods_quote, gallata_headline, podcast_highlight.
+# Keep enabled: false until the owner approves the style demos; then a slot
+# rotation (HH:MM local -> style) or weights turns the look into a mix.
+# styles:
+#   enabled: false
+#   default: news_clean
+#   slot_rotation:
+#     "12:00": news_clean
+#     "19:00": behindwoods_quote
+#   weights:
+#     news_clean: 0.7
+#     behindwoods_quote: 0.3
+
 metadata:
   search_phrase_hints: []
   credit: "Credit: @YourMainChannel - watch the full video."

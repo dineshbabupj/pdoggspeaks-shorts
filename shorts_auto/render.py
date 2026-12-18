@@ -10,13 +10,14 @@ from pathlib import Path
 from typing import Any
 
 from . import ass as assmod
+from . import styles as styles_mod
 from .probe import CommandError, check_short, format_check_report, probe_media, run_cmd
 from .transcript import Word
 
 log = logging.getLogger("shorts_auto.render")
 
-ZOOM_PATTERN = [1.0, 1.09, 1.04, 1.11, 1.0, 1.07, 1.03]
-SHOT_LENGTHS = [3.6, 4.4, 3.0, 5.0, 3.3, 4.7]
+ZOOM_PATTERN = list(styles_mod.DEFAULT_ZOOM_PATTERN)
+SHOT_LENGTHS = list(styles_mod.DEFAULT_SHOT_LENGTHS)
 
 
 def _copy_if_needed(src: str | Path, dst: str | Path) -> None:
@@ -33,21 +34,12 @@ class RenderError(Exception):
     pass
 
 
-def plan_shots(clip_duration: float) -> list[dict[str, float]]:
-    """Split the clip into 3-5 s shots, each with a slightly different punch-in zoom."""
-    shots: list[dict[str, float]] = []
-    t = 0.0
-    i = 0
-    while t < clip_duration - 0.05:
-        length = SHOT_LENGTHS[i % len(SHOT_LENGTHS)]
-        end = min(clip_duration, t + length)
-        remaining = clip_duration - end
-        if 0 < remaining < 1.8:  # absorb tiny tail into this shot
-            end = clip_duration
-        shots.append({"start": round(t, 3), "end": round(end, 3), "zoom": ZOOM_PATTERN[i % len(ZOOM_PATTERN)]})
-        t = end
-        i += 1
-    return shots
+def plan_shots(clip_duration: float, style: str | None = None) -> list[dict[str, float]]:
+    """Split the clip into shots with punch-in zoom values for an edit style.
+
+    The default ``news_clean`` style keeps the original 3-5 s shot plan.
+    """
+    return styles_mod.plan_shots_for_style(clip_duration, style)
 
 
 def _hex6(color: Any) -> str:
@@ -57,18 +49,44 @@ def _hex6(color: Any) -> str:
     return s if len(s) == 6 else "FFC107"
 
 
-def _video_chain(shot: dict[str, float], idx: int, layout: str, render_cfg: Any) -> str:
+def _transition_suffix(style: str | None, shot: dict[str, float], is_first: bool, is_last: bool) -> str:
+    """Short fade in/out at shot cuts for dip-to-black / white-flash styles."""
+    trans = styles_mod.get_style(style).get("transition") or {}
+    kind = str(trans.get("type") or "cut")
+    if kind not in ("dip_black", "flash_white"):
+        return ""
+    colour = "black" if kind == "dip_black" else "white"
+    dur = max(0.04, float(trans.get("duration") or 0.12) / 2.0)
+    suffix = ""
+    if not is_first:
+        suffix += f",fade=t=in:st=0:d={dur:.3f}:color={colour}"
+    if not is_last:
+        start = max(0.0, float(shot["end"]) - float(shot["start"]) - dur)
+        suffix += f",fade=t=out:st={start:.3f}:d={dur:.3f}:color={colour}"
+    return suffix
+
+
+def _video_chain(
+    shot: dict[str, float],
+    idx: int,
+    layout: str,
+    render_cfg: Any,
+    style: str | None = None,
+    is_first: bool = True,
+    is_last: bool = True,
+) -> str:
     """Filter chain for one shot, from split outputs [vi] to [vci] + label names."""
     s, e, z = shot["start"], shot["end"], float(shot["zoom"])
     w = int(render_cfg.get_path("width", 1080))
     h = int(render_cfg.get_path("height", 1920))
     fps = int(render_cfg.get_path("fps", 30))
+    fade = _transition_suffix(style, shot, is_first, is_last)
     if layout == "cover":
         chain = f"trim=start={s}:end={e},setpts=PTS-STARTPTS,scale={w}:{h}:force_original_aspect_ratio=increase,crop={w}:{h}"
         if abs(z - 1.0) > 1e-3:
             zw, zh = int(round(w * z / 2) * 2), int(round(h * z / 2) * 2)
             chain += f",scale={zw}:{zh}:flags=bicubic,crop={w}:{h}:(iw-{w})/2:(ih-{h})*0.32"
-        chain += f",fps={fps},setsar=1,format=yuv420p"
+        chain += f",fps={fps},setsar=1,format=yuv420p{fade}"
         return f"[v{idx}]{chain}[vc{idx}]"
     # blur_frame: original picture in a centred 16:9 panel over a blurred, darkened backdrop
     ph = int(render_cfg.get_path("panel_height", 608))
@@ -85,9 +103,40 @@ def _video_chain(shot: dict[str, float], idx: int, layout: str, render_cfg: Any)
     fg += f"[fg{idx}];"
     ov = (
         f"[bg{idx}][fg{idx}]overlay=x=0:y={py}:shortest=1,"
-        f"fps={fps},setsar=1,format=yuv420p[vc{idx}]"
+        f"fps={fps},setsar=1,format=yuv420p{fade}[vc{idx}]"
     )
     return bg + fg + ov
+
+
+def _frame_boxes(layout: str, render_cfg: Any, accent_hex: str, style: str | None) -> list[str]:
+    """Drawbox filters for panel accent lines and style framing bars."""
+    boxes: list[str] = []
+    spec = styles_mod.get_style(style)
+    if layout != "cover":
+        ph = int(render_cfg.get_path("panel_height", 608))
+        py = int(render_cfg.get_path("panel_y", 596))
+        boxes += [
+            f"drawbox=x=0:y={py - 5}:w=iw:h=5:color={accent_hex}:t=fill",
+            f"drawbox=x=0:y={py + ph}:w=iw:h=5:color={accent_hex}:t=fill",
+        ]
+    bars = spec.get("framing_bars") or {}
+    top = int(bars.get("top") or 0)
+    bottom = int(bars.get("bottom") or 0)
+    colour = str(bars.get("colour") or "0x000000").strip()
+    if not colour.lower().startswith("0x"):
+        colour = "0x" + colour.lstrip("#")
+    if top > 0:
+        boxes.append(f"drawbox=x=0:y=0:w=iw:h={top}:color={colour}:t=fill")
+    if bottom > 0:
+        boxes.append(f"drawbox=x=0:y=ih-{bottom}:w=iw:h={bottom}:color={colour}:t=fill")
+    if bars.get("accent_lines"):
+        line_h = int(bars.get("accent_line_height") or 0)
+        if line_h > 0:
+            if top > 0:
+                boxes.append(f"drawbox=x=0:y={top}:w=iw:h={line_h}:color={accent_hex}:t=fill")
+            if bottom > 0:
+                boxes.append(f"drawbox=x=0:y=ih-{bottom}-{line_h}:w=iw:h={line_h}:color={accent_hex}:t=fill")
+    return boxes
 
 
 def build_render_command(
@@ -107,16 +156,30 @@ def build_render_command(
     overlay_file: str | None = "overlay.ass",
     captions_file: str = "captions.ass",
     intro_file: str | None = "intro.ass",
+    style: str | None = None,
+    extras_file: str | None = None,
+    fonts_dir: str | None = None,
 ) -> list[str]:
     fps = int(render_cfg.get_path("fps", 30))
     crf = int(render_cfg.get_path("crf", 20))
     preset = str(render_cfg.get_path("preset", "veryfast"))
     abr = str(render_cfg.get_path("audio_bitrate", "160k"))
+    spec = styles_mod.get_style(style)
+    is_default_style = str(style or styles_mod.DEFAULT_STYLE).strip() == styles_mod.DEFAULT_STYLE
     lufs = float(render_cfg.get_path("loudness_lufs", -14))
     tp = float(render_cfg.get_path("true_peak_db", -1.5))
+    lra = 11
+    if not is_default_style:
+        aud = spec.get("audio") or {}
+        lufs = float(aud.get("lufs", lufs))
+        tp = float(aud.get("true_peak_db", tp))
+        lra = int(aud.get("lra", lra))
     accent_hex = "0x" + _hex6(accent)
 
-    shots = plan_shots(clip_dur)
+    def ass_filter(name: str) -> str:
+        return f"ass=filename={name}" + (f":fontsdir={fonts_dir}" if fonts_dir else "")
+
+    shots = plan_shots(clip_dur, style)
     n = len(shots)
     inputs: list[str] = ["-ss", f"{source_offset:.3f}", "-t", f"{clip_dur:.3f}", "-i", source_name]
     if format_name == "commentary_intro":
@@ -127,37 +190,37 @@ def build_render_command(
     parts: list[str] = []
     parts.append(f"[0:v]split={n}" + "".join(f"[v{i}]" for i in range(n)))
     parts.append(f"[0:a]asplit={n}" + "".join(f"[a{i}]" for i in range(n)))
+    vc_names: list[str] = []
     for i, shot in enumerate(shots):
-        parts.append(_video_chain(shot, i, layout, render_cfg))
-        # accent bars on blur_frame panel edges
-        if layout != "cover":
-            ph = int(render_cfg.get_path("panel_height", 608))
-            py = int(render_cfg.get_path("panel_y", 596))
-            parts.append(
-                f"[vc{i}]drawbox=x=0:y={py - 5}:w=iw:h=5:color={accent_hex}:t=fill,"
-                f"drawbox=x=0:y={py + ph}:w=iw:h=5:color={accent_hex}:t=fill[vcx{i}]"
-            )
+        parts.append(_video_chain(shot, i, layout, render_cfg, style=style, is_first=(i == 0), is_last=(i == n - 1)))
+        boxes = _frame_boxes(layout, render_cfg, accent_hex, style)
+        if boxes:
+            parts.append(f"[vc{i}]" + ",".join(boxes) + f"[vcx{i}]")
             vc_name = f"vcx{i}"
         else:
             vc_name = f"vc{i}"
+        vc_names.append(vc_name)
         s, e = shot["start"], shot["end"]
         parts.append(f"[a{i}]atrim=start={s}:end={e},asetpts=PTS-STARTPTS[ac{i}]")
     # concat inputs in order
-    concat_in = "".join(
-        f"[{'vcx' if layout != 'cover' else 'vc'}{i}][ac{i}]" for i in range(n)
-    )
+    concat_in = "".join(f"[{vc_names[i]}][ac{i}]" for i in range(n))
     parts.append(f"{concat_in}concat=n={n}:v=1:a=1[basev][basea]")
 
     if format_name == "commentary_intro":
-        main_tail = f"[basev]ass=filename={captions_file}[vmain]" if captions_file else "[basev]null[vmain]"
+        ass_chain = []
         if overlay_file:
-            main_tail = f"[basev]ass=filename={overlay_file},ass=filename={captions_file}[vmain]"
+            ass_chain.append(ass_filter(overlay_file))
+        if captions_file:
+            ass_chain.append(ass_filter(captions_file))
+        if extras_file:
+            ass_chain.append(ass_filter(extras_file))
+        main_tail = f"[basev]{','.join(ass_chain) if ass_chain else 'null'}[vmain]"
         parts.append(main_tail)
         c0, c1 = "0x101A3A", "0x2A1B5E"
         dur = max(0.6, intro_dur)
         intro_v = (
             f"gradients=s=1080x1920:c0={c0}:c1={c1}:x0=0:y0=0:x1=1080:y1=1920:d={dur:.3f}:r={fps}"
-            + (f",ass=filename={intro_file}" if intro_file else "")
+            + (f",{ass_filter(intro_file)}" if intro_file else "")
             + ",format=yuv420p,setsar=1[introv]"
         )
         parts.append(intro_v)
@@ -166,14 +229,23 @@ def build_render_command(
         )
         parts.append("[introv][ia][vmain][basea]concat=n=2:v=1:a=1[vout][acat]")
         parts.append(
-            f"[acat]loudnorm=I={lufs}:TP={tp}:LRA=11,aresample=48000,aformat=channel_layouts=stereo[aout]"
+            f"[acat]loudnorm=I={lufs}:TP={tp}:LRA={lra},aresample=48000,aformat=channel_layouts=stereo[aout]"
         )
     else:
-        vchain = "[basev]"
+        labels: list[tuple[str, str]] = []
         if overlay_file:
-            parts.append(f"[basev]ass=filename={overlay_file}[ov]")
-            vchain = "[ov]"
-        parts.append(f"{vchain}ass=filename={captions_file}[vout]")
+            labels.append(("ov", overlay_file))
+        if captions_file:
+            labels.append(("cap", captions_file))
+        if extras_file:
+            labels.append(("ext", extras_file))
+        cur = "[basev]"
+        if not labels:
+            parts.append("[basev]null[vout]")
+        for k, (lab, fname) in enumerate(labels):
+            out_label = "[vout]" if k == len(labels) - 1 else f"[{lab}]"
+            parts.append(f"{cur}{ass_filter(fname)}{out_label}")
+            cur = out_label
         if format_name == "hook_card" and voice_name:
             duck = max(2.8, probe_media(work_dir / voice_name).get("duration", 2.5) + 0.25)
             parts.append(
@@ -182,11 +254,11 @@ def build_render_command(
                 "[duck][hv]amix=inputs=2:duration=first:dropout_transition=0:normalize=0[mixed]"
             )
             parts.append(
-                f"[mixed]loudnorm=I={lufs}:TP={tp}:LRA=11,aresample=48000,aformat=channel_layouts=stereo[aout]"
+                f"[mixed]loudnorm=I={lufs}:TP={tp}:LRA={lra},aresample=48000,aformat=channel_layouts=stereo[aout]"
             )
         else:
             parts.append(
-                f"[basea]aresample=48000,aformat=channel_layouts=stereo,loudnorm=I={lufs}:TP={tp}:LRA=11,"
+                f"[basea]aresample=48000,aformat=channel_layouts=stereo,loudnorm=I={lufs}:TP={tp}:LRA={lra},"
                 "aresample=48000,aformat=channel_layouts=stereo[aout]"
             )
 
@@ -215,8 +287,12 @@ def render_short(
     brand: str = "@Pdoggspeaks",
     render_cfg: Any = None,
     verify: bool = True,
+    style: str | None = None,
 ) -> dict[str, Any]:
-    """Render one Short. Returns {path, duration, format, qc, shots}."""
+    """Render one Short. Returns {path, duration, format, style, layout, qc, shots}."""
+    style_name = str(style or styles_mod.DEFAULT_STYLE).strip()
+    spec = styles_mod.get_style(style_name)
+    is_default_style = style_name == styles_mod.DEFAULT_STYLE
     if render_cfg is None:
         from .config import AttrDict
 
@@ -230,6 +306,9 @@ def render_short(
     work.mkdir(parents=True, exist_ok=True)
     out_path = Path(output_path)
     out_path.parent.mkdir(parents=True, exist_ok=True)
+    layout = styles_mod.resolve_layout(style_name, layout)
+    fonts_ready = styles_mod.prepare_fonts(style_name, work)
+    fonts_dir = "fonts" if fonts_ready else None
 
     max_dur = float(render_cfg.get_path("max_duration_sec", 60))
     min_dur = float(render_cfg.get_path("min_duration_sec", 10))
@@ -254,7 +333,7 @@ def render_short(
         intro_text = str(overlay.get("commentary") or overlay.get("spoken_hook") or overlay.get("on_screen_hook") or "")
         assmod.write_ass(
             str(work / "intro.ass"),
-            assmod.build_intro_ass(intro_text, "FULL CLIP BELOW", brand, accent, intro_dur, language, render_cfg),
+            assmod.build_intro_ass(intro_text, "FULL CLIP BELOW", brand, accent, intro_dur, language, render_cfg, style=style_name),
         )
         intro_file = "intro.ass"
     else:
@@ -266,11 +345,15 @@ def render_short(
         if effective_format not in ("hook_card", "stat_card", "question_hook"):
             effective_format = "hook_card"
         card_dur = 3.0 if effective_format == "stat_card" else 2.8
-        assmod.write_ass(
-            str(work / "overlay.ass"),
-            assmod.build_hook_overlay_ass(effective_format, overlay, accent, language, layout, card_dur, render_cfg),
-        )
-        overlay_file = "overlay.ass"
+        # Styles with a pull-quote overlay replace the top hook card with the quote card.
+        if not bool((spec.get("overlays") or {}).get("pull_quote")):
+            assmod.write_ass(
+                str(work / "overlay.ass"),
+                assmod.build_hook_overlay_ass(
+                    effective_format, overlay, accent, language, layout, card_dur, render_cfg, style=style_name
+                ),
+            )
+            overlay_file = "overlay.ass"
         if effective_format == "hook_card" and voice_path and Path(voice_path).exists():
             voice_name = "hook_voice" + (Path(voice_path).suffix or ".mp3")
             _copy_if_needed(voice_path, work / voice_name)
@@ -284,12 +367,30 @@ def render_short(
         if 0 <= w.start < clip_dur - 0.05
     ]
     # shift times when clip is shorter than the original moment window
-    margin_v = int(render_cfg.get_path("caption_margin_v", 430)) if layout == "cover" else 235
-    font_size = int(render_cfg.get_path("caption_font_size", 78)) if layout == "cover" else int(render_cfg.get_path("caption_font_size_panel", 70))
+    cap = spec.get("caption") or {}
+    if is_default_style:
+        margin_v = int(render_cfg.get_path("caption_margin_v", 430)) if layout == "cover" else 235
+        font_size = int(render_cfg.get_path("caption_font_size", 78)) if layout == "cover" else int(render_cfg.get_path("caption_font_size_panel", 70))
+    elif layout == "cover":
+        mv = cap.get("margin_v_cover")
+        margin_v = int(mv if mv is not None else cap.get("margin_v_panel", 235))
+        font_size = int(cap.get("font_size_cover") or 78)
+    else:
+        margin_v = int(cap.get("margin_v_panel") or 235)
+        font_size = int(cap.get("font_size_panel") or 70)
     assmod.write_ass(
         str(work / "captions.ass"),
-        assmod.build_captions_ass(local_words, language, accent, margin_v, font_size, render_cfg),
+        assmod.build_captions_ass(local_words, language, accent, margin_v, font_size, render_cfg, style=style_name),
     )
+    shots = plan_shots(clip_dur, style_name)
+    extras_file: str | None = None
+    if styles_mod.style_has_overlays(style_name):
+        extras_text = assmod.build_extras_ass(
+            style_name, overlay, accent, language, render_cfg, clip_dur, layout, shots
+        )
+        if extras_text:
+            assmod.write_ass(str(work / "extras.ass"), extras_text)
+            extras_file = "extras.ass"
 
     source_abs = str(Path(source_path).resolve())
     # ffmpeg runs in work_dir; an absolute Windows path cannot go inside a filter,
@@ -312,8 +413,11 @@ def render_short(
         overlay_file=overlay_file,
         captions_file="captions.ass",
         intro_file=intro_file,
+        style=style_name,
+        extras_file=extras_file,
+        fonts_dir=fonts_dir,
     )
-    log.info("Rendering %s (%s, %.1fs -> %s)", out_path.name, effective_format, total_dur, layout)
+    log.info("Rendering %s (%s, style=%s, %.1fs -> %s)", out_path.name, effective_format, style_name, total_dur, layout)
     try:
         run_cmd(cmd, cwd=str(work), timeout=900)
     except CommandError as exc:
@@ -334,7 +438,8 @@ def render_short(
         "clip_duration": clip_dur,
         "intro_duration": intro_dur,
         "format": effective_format,
+        "style": style_name,
         "layout": layout,
         "qc": qc,
-        "shots": plan_shots(clip_dur),
+        "shots": shots,
     }

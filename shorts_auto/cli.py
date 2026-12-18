@@ -7,7 +7,7 @@ import os
 import sys
 from pathlib import Path
 
-from . import __version__, crosspost, dashboard
+from . import __version__, crosspost, dashboard, styles
 from .config import ConfigError, load_config, validate_config
 from .db import DB
 from .detect import detect_new_videos, fetch_rss
@@ -39,12 +39,20 @@ def cmd_run(args: argparse.Namespace) -> int:
     if not app.enabled_channels(args.channel):
         log.error("No enabled channels selected.")
         return 1
+    style = getattr(args, "style", None)
+    if style:
+        try:
+            styles.get_style(style)
+        except ValueError as exc:
+            log.error("Unknown --style: %s", exc)
+            return 2
     out = run_all(
         app,
         names=args.channel,
         dry_run=args.dry_run,
         force_video=args.video,
         now=now_utc(),
+        style=style,
     )
     print("")
     print("=== Run summary ===")
@@ -55,7 +63,7 @@ def cmd_run(args: argparse.Namespace) -> int:
             + (f" | errors: {len(r['errors'])}" if r["errors"] else "")
         )
         for c in r.get("clips", []):
-            print(f"    - [{c.get('status')}] {c.get('format')}: {c.get('title')} (publish {c.get('publish_at')})")
+            print(f"    - [{c.get('status')}] {c.get('format')} / {c.get('style')}: {c.get('title')} (publish {c.get('publish_at')})")
             if c.get("error"):
                 print(f"      error: {c['error']}")
         for e in r.get("errors", [])[:5]:
@@ -207,8 +215,12 @@ def cmd_list_channels(args: argparse.Namespace) -> int:
     app = load_config(_root(args.root))
     for name, ch in app.channels.items():
         state = "enabled" if ch.enabled else "disabled"
+        st = styles.styles_summary(ch)
+        rot = ",".join(f"{k}={v}" for k, v in st["slot_rotation"].items())
         print(f"{name:24} {state:8} lang={ch.language} src={ch.get_path('source.channel_id')} "
-              f"slots={','.join(ch.slots)} cap={ch.max_per_day}/day layout={ch.get_path('reframe.layout')}")
+              f"slots={','.join(ch.slots)} cap={ch.max_per_day}/day layout={ch.get_path('reframe.layout')} "
+              f"style={st['default']}{'+rotation' if st['enabled'] else ''}"
+              + (f" ({rot})" if rot else ""))
     return 0
 
 
@@ -231,6 +243,8 @@ def build_parser() -> argparse.ArgumentParser:
     r.add_argument("--channel", action="append", help="Channel name from channels/*.yaml (repeatable; default: all enabled)")
     r.add_argument("--dry-run", action="store_true", help="Render Shorts and plan slots without uploading")
     r.add_argument("--video", default=None, help="Force-process one specific main-channel video (ID or URL); useful with --dry-run for a sample")
+    r.add_argument("--style", default=None,
+                   help="Force one edit style for this run (" + ", ".join(styles.style_names()) + "); overrides config rotation")
     r.set_defaults(func=cmd_run)
 
     d = sub.add_parser("detect", help="Poll RSS feeds and record new videos (no LLM, no rendering)")
