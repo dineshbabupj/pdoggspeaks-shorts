@@ -40,6 +40,10 @@ on:
         description: "Optional: force one main-channel video (ID or URL), e.g. for a sample"
         type: string
         default: ""
+      maintenance_cmd:
+        description: "Owner maintenance only: run this shell command on the cloud machine instead of the pipeline (never print secrets)"
+        type: string
+        default: ""
 
 permissions:
   contents: read
@@ -72,4 +76,5 @@ jobs:
           DRY_RUN: ${{ inputs.dry_run }}
           CHANNEL: ${{ inputs.channel }}
           VIDEO: ${{ inputs.video }}
+          MAINTENANCE_CMD: ${{ inputs.maintenance_cmd }}
         run: python scripts/instabox_dispatch.py

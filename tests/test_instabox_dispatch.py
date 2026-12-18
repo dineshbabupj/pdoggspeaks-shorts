@@ -136,6 +136,43 @@ class RunTests(unittest.TestCase):
         self.assertIn("status check failed", buf.getvalue())
 
 
+class MaintenanceTests(unittest.TestCase):
+    def setUp(self):
+        self.ib = dispatch.Instabox("test-key", "shorts-probe")
+        self.ib.resolve = mock.Mock(return_value=True)
+
+    def test_runs_command_with_long_timeout_and_streams_output(self):
+        self.ib.exec_cmd = mock.Mock(return_value={"exitCode": 0, "stdout": "hello\n", "stderr": ""})
+        buf = io.StringIO()
+        with redirect_stdout(buf):
+            self.assertEqual(self.ib.run_maintenance("echo hello"), 0)
+        self.ib.exec_cmd.assert_called_once_with("echo hello", timeout_sec=dispatch.MAINTENANCE_TIMEOUT_SEC)
+        self.assertIn("hello", buf.getvalue())
+
+    def test_returns_remote_exit_code_and_reports_errors(self):
+        self.ib.exec_cmd = mock.Mock(return_value={"exitCode": 7, "stdout": "", "stderr": "boom"})
+        err = io.StringIO()
+        with redirect_stdout(io.StringIO()), mock.patch("sys.stderr", err):
+            self.assertEqual(self.ib.run_maintenance("false"), 7)
+        self.assertIn("boom", err.getvalue())
+
+    def test_exec_error_returns_1(self):
+        self.ib.exec_cmd = mock.Mock(side_effect=dispatch.ExecError("machine_cooldown", "later", 409))
+        buf = io.StringIO()
+        with redirect_stdout(buf):
+            self.assertEqual(self.ib.run_maintenance("true"), 1)
+        self.assertIn("machine_cooldown", buf.getvalue())
+
+    def test_main_prefers_maintenance_cmd(self):
+        env = {"INSTABOX_API_KEY": "k", "INSTABOX_MACHINE": "shorts-probe", "MAINTENANCE_CMD": "uptime"}
+        with mock.patch.dict(os.environ, env, clear=True), \
+                mock.patch.object(dispatch.Instabox, "run_maintenance", return_value=0) as maint, \
+                mock.patch.object(dispatch.Instabox, "run") as run:
+            self.assertEqual(dispatch.main(), 0)
+        maint.assert_called_once_with("uptime")
+        run.assert_not_called()
+
+
 class CooldownTests(unittest.TestCase):
     def test_short_cooldown_waits(self):
         ib = dispatch.Instabox("k", "m")

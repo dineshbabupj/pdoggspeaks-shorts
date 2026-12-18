@@ -32,6 +32,7 @@ BASE = "https://api.instabox.sh"
 REMOTE_SCRIPT = "/data/shorts/run_pipeline.sh"
 POLL_INTERVAL_SEC = 15
 EXEC_TIMEOUT_SEC = 120          # start/status calls are quick
+MAINTENANCE_TIMEOUT_SEC = 540    # one-off maintenance commands via workflow_dispatch
 JOB_BUDGET_SEC = 55 * 60        # stay inside the 60-minute Actions timeout
 MAX_COOLDOWN_WAIT_SEC = 25 * 60  # idle/runtime cooldown: wait if it ends soon
 STATE_RE = re.compile(r"STATE=(RUNNING|DONE|UNKNOWN)(?:\s+EXIT=(-?\d+))?")
@@ -166,18 +167,18 @@ class Instabox:
         time.sleep(wait)
         return True
 
-    def exec_cmd(self, cmd: str) -> dict:
-        """Run one short remote command, handling wake/start/cooldown/retries."""
+    def exec_cmd(self, cmd: str, timeout_sec: int = EXEC_TIMEOUT_SEC) -> dict:
+        """Run one remote command, handling wake/start/cooldown/retries."""
         headers = dict(self.headers)
         headers["X-Instabox-Exec-Keepalive"] = "1"
-        body = {"cmd": cmd, "timeoutSeconds": EXEC_TIMEOUT_SEC}
+        body = {"cmd": cmd, "timeoutSeconds": timeout_sec}
         transient_left = 4
         while True:
             if self._remaining() <= 0:
                 raise ExecError("job_timeout", "job time budget exhausted", 0)
             try:
                 resp = requests.post(
-                    f"{self.base}/exec", headers=headers, json=body, timeout=EXEC_TIMEOUT_SEC + 60
+                    f"{self.base}/exec", headers=headers, json=body, timeout=timeout_sec + 60
                 )
             except requests.RequestException as exc:
                 transient_left -= 1
@@ -214,6 +215,30 @@ class Instabox:
                 time.sleep(10)
                 continue
             raise ExecError(code, message, resp.status_code)
+
+    def run_maintenance(self, cmd: str) -> int:
+        """Run one shell command on the cloud machine and stream its output.
+
+        Triggered only by the owner via workflow_dispatch (maintenance_cmd input).
+        Never run commands that print secrets: machine logs are stored in Actions.
+        """
+        if not self.resolve():
+            return 1
+        log(f"instabox: maintenance command on {self.machine} (timeout {MAINTENANCE_TIMEOUT_SEC}s)")
+        try:
+            res = self.exec_cmd(cmd, timeout_sec=MAINTENANCE_TIMEOUT_SEC)
+        except ExecError as exc:
+            log(f"instabox: maintenance exec failed: {exc.code} ({exc.message[:300]})")
+            return 1
+        out = (res.get("stdout") or "").rstrip()
+        err = (res.get("stderr") or "").rstrip()
+        if out:
+            log(out)
+        if err:
+            sys.stderr.write(err + "\n")
+        code = int(res.get("exitCode", 1))
+        log(f"[instabox] maintenance command exited with code {code}")
+        return code
 
     def run(self, args: list[str]) -> int:
         if not self.resolve():
@@ -284,6 +309,9 @@ def main() -> int:
         log("INSTABOX_API_KEY repository secret is not set")
         return 2
     machine = os.environ.get("INSTABOX_MACHINE", "").strip() or "shorts-probe"
+    maintenance = os.environ.get("MAINTENANCE_CMD", "").strip()
+    if maintenance:
+        return Instabox(api_key, machine).run_maintenance(maintenance)
     args = build_args()
     return Instabox(api_key, machine).run(args)
 
