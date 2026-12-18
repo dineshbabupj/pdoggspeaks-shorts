@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-18T17:19:53Z",
-  "generated_at_local": "18 Dec 2026, 10:49 PM",
+  "generated_at": "2026-12-18T18:18:13Z",
+  "generated_at_local": "18 Dec 2026, 11:48 PM",
   "timezone": "Asia/Kolkata",
   "today": "2026-12-18",
   "app": {
@@ -19,7 +19,7 @@
     "short_today": 4,
     "cap_today": 4,
     "actions_minutes_month": 7.7,
-    "runs_today": 10
+    "runs_today": 12
   },
   "channels": [
     {
@@ -92,9 +92,9 @@
         "limit": 10000,
         "remaining": 10000
       },
-      "last_checked": "2026-12-18T17:19:53Z",
-      "last_checked_local": "18 Dec 2026, 10:49 PM",
-      "last_run_local": "18 Dec 2026, 10:49 PM",
+      "last_checked": "2026-12-18T18:18:13Z",
+      "last_checked_local": "18 Dec 2026, 11:48 PM",
+      "last_run_local": "18 Dec 2026, 11:48 PM",
       "recent": [
         {
           "id": 7,
@@ -270,9 +270,9 @@
         "limit": 10000,
         "remaining": 10000
       },
-      "last_checked": "2026-12-18T17:19:53Z",
-      "last_checked_local": "18 Dec 2026, 10:49 PM",
-      "last_run_local": "18 Dec 2026, 10:49 PM",
+      "last_checked": "2026-12-18T18:18:13Z",
+      "last_checked_local": "18 Dec 2026, 11:48 PM",
+      "last_run_local": "18 Dec 2026, 11:48 PM",
       "recent": [
         {
           "id": 6,
@@ -398,6 +398,34 @@
     }
   ],
   "runs": [
+    {
+      "id": 16,
+      "channel": "savukku",
+      "dry_run": false,
+      "started_at": "2026-12-18T18:18:13Z",
+      "started_local": "18 Dec 2026, 11:48 PM",
+      "duration_sec": 0.0,
+      "outcome": "daily_cap_reached",
+      "new_videos": 0,
+      "shorts_made": 0,
+      "shorts_uploaded": 0,
+      "error": null,
+      "clips": []
+    },
+    {
+      "id": 15,
+      "channel": "pdoggspeaks",
+      "dry_run": false,
+      "started_at": "2026-12-18T18:18:13Z",
+      "started_local": "18 Dec 2026, 11:48 PM",
+      "duration_sec": 0.0,
+      "outcome": "daily_cap_reached",
+      "new_videos": 0,
+      "shorts_made": 0,
+      "shorts_uploaded": 0,
+      "error": null,
+      "clips": []
+    },
     {
       "id": 14,
       "channel": "savukku",
@@ -679,27 +707,27 @@
     }
   ],
   "latest_run": {
-    "id": 14,
+    "id": 16,
     "channel": "savukku",
     "dry_run": false,
-    "started_at": "2026-12-18T17:19:53Z",
-    "started_local": "18 Dec 2026, 10:49 PM",
+    "started_at": "2026-12-18T18:18:13Z",
+    "started_local": "18 Dec 2026, 11:48 PM",
     "duration_sec": 0.0,
     "outcome": "daily_cap_reached",
-    "new_videos": 3,
+    "new_videos": 0,
     "shorts_made": 0,
     "shorts_uploaded": 0,
     "error": null,
     "clips": []
   },
   "weekly": {
-    "period_start": "2026-12-11T17:19:53Z",
-    "period_end": "2026-12-18T17:19:53Z",
+    "period_start": "2026-12-11T18:18:13Z",
+    "period_end": "2026-12-18T18:18:13Z",
     "uploads": 5,
     "views": 4,
     "likes": 0,
     "failures": 0,
-    "runs": 13,
+    "runs": 15,
     "actions_minutes": 7.7,
     "channels": [
       {
@@ -709,7 +737,7 @@
         "views": 4,
         "likes": 0,
         "failures": 0,
-        "runs": 7,
+        "runs": 8,
         "actions_minutes": 6.1,
         "top": [
           {
@@ -739,7 +767,7 @@
         "views": 0,
         "likes": 0,
         "failures": 0,
-        "runs": 6,
+        "runs": 7,
         "actions_minutes": 1.5,
         "top": [
           {
