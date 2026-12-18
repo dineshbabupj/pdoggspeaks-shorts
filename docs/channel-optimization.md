@@ -32,8 +32,11 @@ Screenshots (no account email or secrets):
 - Before: [`screenshots/optimization-before-profile.png`](screenshots/optimization-before-profile.png) (old handle/avatar/banner),
   [`screenshots/optimization-before-links-watermark.png`](screenshots/optimization-before-links-watermark.png) (no links/watermark/email),
   [`screenshots/optimization-before-home-tab.png`](screenshots/optimization-before-home-tab.png) (Home tab OFF).
-- After: [`screenshots/optimization-after-handle.png`](screenshots/optimization-after-handle.png) (`@DineshTamilNews` saved).
+- After: [`screenshots/optimization-after-handle.png`](screenshots/optimization-after-handle.png) (`@DineshTamilNews` saved),
+  [`screenshots/optimization-after-public-page.png`](screenshots/optimization-after-public-page.png) (public channel page at 03:59Z showing new banner, handle and Tamil+English description).
   After screenshots of the avatar/links/Home tab will be added once the Studio verification below is done.
+  Note: YouTube's public Playlists tab can show "no playlists" until the first public Short exists; both
+  playlists already contain the two scheduled uploads and appear once they publish (06:30Z / 13:30Z).
 
 ## 2. Brand assets
 
