@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-17T20:15:49Z",
-  "generated_at_local": "18 Dec 2026, 1:45 AM",
+  "generated_at": "2026-12-18T03:46:13Z",
+  "generated_at_local": "18 Dec 2026, 9:16 AM",
   "timezone": "Asia/Kolkata",
   "today": "2026-12-18",
   "app": {
@@ -14,12 +14,12 @@
     "uploads": 5,
     "clips": 5,
     "clips_7d": 5,
-    "views": 0,
+    "views": 4,
     "likes": 0,
     "short_today": 4,
     "cap_today": 4,
     "actions_minutes_month": 7.6,
-    "runs_today": 2
+    "runs_today": 4
   },
   "channels": [
     {
@@ -70,19 +70,19 @@
         "uploads": 3,
         "clips": 3,
         "clips_7d": 3,
-        "views": 0,
+        "views": 4,
         "likes": 0
       },
       "quota": {
         "day": "2026-12-17",
         "project": "youtube",
-        "used": 8002,
+        "used": 8004,
         "limit": 10000,
-        "remaining": 1998
+        "remaining": 1996
       },
-      "last_checked": "2026-12-17T20:15:49Z",
-      "last_checked_local": "18 Dec 2026, 1:45 AM",
-      "last_run_local": "18 Dec 2026, 1:45 AM",
+      "last_checked": "2026-12-18T03:46:13Z",
+      "last_checked_local": "18 Dec 2026, 9:16 AM",
+      "last_run_local": "18 Dec 2026, 9:16 AM",
       "recent": [
         {
           "id": 7,
@@ -101,11 +101,12 @@
           "quote": "அப்படின்னா ஜோஷ் ஹேசில்வுட் இருக்கும்போதே போல்ட்டுக்கு அவங்க போயிருக்கணும் அப்படின்னு சொன்னேன் நானு. போல்ட் 5.2 கிரோர்ஸ்க்கு போனாரு பிபிகேஎஸ்க்கு. இப்ப ஏன் வந்துட்டு அவங்க வந்து ஹார்டா பிட் பண்ணல அப்படின்னு தெரியல. இதுல ஒன்னே ஒன்னு இருக்கு. சீ யூ ஷுட் ஒன்லி பி பாதர்ட் வென் யூ பினிஷ் இன் தி பாட்டம் த்ரீ. நீ ரெண்டு தடவை ஜெயிச்சிருக்க கன்வின்சிங்கா ஜெயிச்சிருக்க இந்த காம்பினேஷன் வொர்க் அவுட் ஆயிருக்கு மெகா ஆக்ஷன்ல நீ சீல் பண்ணிட்ட அப்படிங்கும் போது இதுல பிரச்சனைன்னு யோசிக்கிறதுக்கு எதுவுமே",
           "hook": "Did RCB make a mega auction mistake?",
           "search_phrase": "RCB IPL 2027 post auction review",
-          "views": null,
-          "likes": null,
+          "views": 0,
+          "likes": 0,
           "error": null,
           "has_synthetic_voice": false,
-          "main_url": "https://www.youtube.com/watch?v=e-9T5lPSP1Y"
+          "main_url": "https://www.youtube.com/watch?v=e-9T5lPSP1Y",
+          "crossposts": {}
         },
         {
           "id": 4,
@@ -128,7 +129,8 @@
           "likes": 0,
           "error": null,
           "has_synthetic_voice": false,
-          "main_url": "https://www.youtube.com/watch?v=3lWEsC3rpQ0"
+          "main_url": "https://www.youtube.com/watch?v=3lWEsC3rpQ0",
+          "crossposts": {}
         },
         {
           "id": 3,
@@ -147,13 +149,25 @@
           "quote": "us wish very very good for CSK, Zaheer Khan and his talent scout ஆக்ஷன்ல உட்கார்ந்தவங்க எல்லாம் பண்ணிருக்காங்க. Also to the captain Ruturaj Gaikwad for them to really turn it around and qualify for the playoffs. Again big shout out to GoodShift. goodshift.help ல பீடா கோட் யூஸ் பண்ணி ஸ்பெஷல் டிஸ்கவுண்ட் அண்ட் ஃப்ரீ ஷேக்கர் கிளைம் பண்ணுங்க. லிங்க் டிஸ்கிரிப்ஷன்லயும் இருக்கு. பின்டு கமெண்ட்லயும் இருக்கு. The next team is இந்த குட் ஷிப்ட் இந்த ஷிப்ட் [clears throat] தான் வரணும் CSK க்கு. ஓகே. இந்த குட் ஷிப்ட் தான் CSK க்கு எதிர்பார்க்கிறோம். அதனாலதான் இதை கொண்டு வந்திருக்கோம். Our next team is none other than ஒன்னு ரெண்டு மூணுன்னு எண்ணுறதுக்குள்ள மூணு ரெண்டு ஒன்னு அப்படின்ற மாதிரி மூணாம் தர அடிப்போமா? கோத்திலாலே டீம் ஏகதேந்தனோடானா அண்ட் வி கம் பேக் அண்ட் என்டர்டைன் யூ பார் தி நெக்ஸ்ட் டீம் ராயல் சேலஞ்சர்ஸ் பெங்களூர். டூ டைம் டிபண்டிங் சாம்பியன்ஸ். Good luck for CSK. Thanks a",
           "hook": "Can CSK make the playoffs?",
           "search_phrase": "CSK IPL 2027 auction review",
-          "views": 0,
+          "views": 4,
           "likes": 0,
           "error": null,
           "has_synthetic_voice": true,
-          "main_url": "https://www.youtube.com/watch?v=3lWEsC3rpQ0"
+          "main_url": "https://www.youtube.com/watch?v=3lWEsC3rpQ0",
+          "crossposts": {}
         }
       ],
+      "crosspost": {
+        "enabled": false,
+        "platforms": [],
+        "ready": false,
+        "missing_secrets": [],
+        "summary": {
+          "posted": 0,
+          "pending": 0,
+          "failed": 0
+        }
+      },
       "failures": []
     },
     {
@@ -210,13 +224,13 @@
       "quota": {
         "day": "2026-12-17",
         "project": "youtube",
-        "used": 8002,
+        "used": 8004,
         "limit": 10000,
-        "remaining": 1998
+        "remaining": 1996
       },
-      "last_checked": "2026-12-17T20:17:17Z",
-      "last_checked_local": "18 Dec 2026, 1:47 AM",
-      "last_run_local": "18 Dec 2026, 1:47 AM",
+      "last_checked": "2026-12-18T03:46:13Z",
+      "last_checked_local": "18 Dec 2026, 9:16 AM",
+      "last_run_local": "18 Dec 2026, 9:16 AM",
       "recent": [
         {
           "id": 6,
@@ -239,7 +253,8 @@
           "likes": 0,
           "error": null,
           "has_synthetic_voice": false,
-          "main_url": "https://www.youtube.com/watch?v=ApswYwkZKD8"
+          "main_url": "https://www.youtube.com/watch?v=ApswYwkZKD8",
+          "crossposts": {}
         },
         {
           "id": 5,
@@ -262,9 +277,28 @@
           "likes": 0,
           "error": null,
           "has_synthetic_voice": true,
-          "main_url": "https://www.youtube.com/watch?v=ApswYwkZKD8"
+          "main_url": "https://www.youtube.com/watch?v=ApswYwkZKD8",
+          "crossposts": {}
         }
       ],
+      "crosspost": {
+        "enabled": true,
+        "platforms": [
+          "facebook",
+          "instagram"
+        ],
+        "ready": false,
+        "missing_secrets": [
+          "META_PAGE_ID",
+          "META_PAGE_ACCESS_TOKEN",
+          "META_IG_USER_ID"
+        ],
+        "summary": {
+          "posted": 0,
+          "pending": 0,
+          "failed": 0
+        }
+      },
       "failures": []
     }
   ],
@@ -303,7 +337,7 @@
       "date": "2026-12-17",
       "label": "Thu",
       "uploads": 1,
-      "views": 0
+      "views": 4
     },
     {
       "date": "2026-12-18",
@@ -313,6 +347,34 @@
     }
   ],
   "runs": [
+    {
+      "id": 8,
+      "channel": "savukku",
+      "dry_run": false,
+      "started_at": "2026-12-18T03:46:13Z",
+      "started_local": "18 Dec 2026, 9:16 AM",
+      "duration_sec": 0.0,
+      "outcome": "daily_cap_reached",
+      "new_videos": 0,
+      "shorts_made": 0,
+      "shorts_uploaded": 0,
+      "error": null,
+      "clips": []
+    },
+    {
+      "id": 7,
+      "channel": "pdoggspeaks",
+      "dry_run": false,
+      "started_at": "2026-12-18T03:46:13Z",
+      "started_local": "18 Dec 2026, 9:16 AM",
+      "duration_sec": 0.0,
+      "outcome": "daily_cap_reached",
+      "new_videos": 1,
+      "shorts_made": 0,
+      "shorts_uploaded": 0,
+      "error": null,
+      "clips": []
+    },
     {
       "id": 6,
       "channel": "savukku",
@@ -447,16 +509,16 @@
     {
       "day": "2026-12-17",
       "project": "youtube",
-      "used": 8002,
+      "used": 8004,
       "limit": 10000,
-      "remaining": 1998
+      "remaining": 1996
     },
     {
       "day": "2026-12-17",
       "project": "youtube",
-      "used": 8002,
+      "used": 8004,
       "limit": 10000,
-      "remaining": 1998
+      "remaining": 1996
     }
   ],
   "next_slots": [
@@ -482,11 +544,11 @@
     }
   ],
   "latest_run": {
-    "id": 6,
+    "id": 8,
     "channel": "savukku",
     "dry_run": false,
-    "started_at": "2026-12-17T20:17:17Z",
-    "started_local": "18 Dec 2026, 1:47 AM",
+    "started_at": "2026-12-18T03:46:13Z",
+    "started_local": "18 Dec 2026, 9:16 AM",
     "duration_sec": 0.0,
     "outcome": "daily_cap_reached",
     "new_videos": 0,
@@ -496,28 +558,28 @@
     "clips": []
   },
   "weekly": {
-    "period_start": "2026-12-10T20:15:49Z",
-    "period_end": "2026-12-17T20:15:49Z",
+    "period_start": "2026-12-11T03:46:13Z",
+    "period_end": "2026-12-18T03:46:13Z",
     "uploads": 1,
-    "views": 0,
+    "views": 4,
     "likes": 0,
     "failures": 0,
-    "runs": 5,
+    "runs": 7,
     "actions_minutes": 7.6,
     "channels": [
       {
         "name": "pdoggspeaks",
         "display_name": "Pdoggspeaks Shorts",
         "uploads": 1,
-        "views": 0,
+        "views": 4,
         "likes": 0,
         "failures": 0,
-        "runs": 3,
+        "runs": 4,
         "actions_minutes": 6.1,
         "top": [
           {
             "title": "CSK IPL 2027 auction review: Can they make playoffs?",
-            "views": 0,
+            "views": 4,
             "youtube_url": "https://youtube.com/shorts/5AGlysCr1qg",
             "publish_at": "2026-12-17T13:30:00Z"
           }
@@ -530,7 +592,7 @@
         "views": 0,
         "likes": 0,
         "failures": 0,
-        "runs": 2,
+        "runs": 3,
         "actions_minutes": 1.5,
         "top": []
       }
