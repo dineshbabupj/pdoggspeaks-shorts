@@ -136,7 +136,8 @@ the owner to complete that verification in the machine browser first:
 
 - [x] `channels.list` → title `Dinesh`, customUrl `@dineshtamilnews`, description/keywords/country `IN`/defaultLanguage `ta` from YAML.
 - [x] Banner URL changed to the 2560×1440 asset; banner visually checked (safe area centred).
-- [x] Watermark marker sha256 `71ecdb744ba1…`; Studio shows the 150×150 watermark once re-verified.
+- [x] `watermarks.set` accepted; sha256 marker `71ecdb744ba1…` in `state/optimization/savukku.json`.
+- [ ] Watermark visually confirmed in Studio (blocked on owner Google verification; API has no read method).
 - [x] Two public playlists, 2 video IDs each (`KyIVn7GhShw`, `RHQGuPcevB0`).
 - [x] Four channel sections returned by `channelSections.list` at positions 0–3.
 - [x] `optimize_channel.py --check` pending `[]`; re-run makes no writes.
