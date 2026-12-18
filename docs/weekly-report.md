@@ -1,6 +1,6 @@
 # Weekly report - Auto Shorts
 
-Period: 2026-12-11T07:55:30Z -> 2026-12-18T07:55:30Z
+Period: 2026-12-11T09:47:40Z -> 2026-12-18T09:47:40Z
 
 | Metric | Value |
 |---|---|
