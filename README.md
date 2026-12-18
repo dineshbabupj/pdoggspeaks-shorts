@@ -99,14 +99,17 @@ scripts/instabox_dispatch.py    GitHub Actions → InstaBox API dispatcher (mach
 scripts/cloud/run_pipeline.sh   machine-side worker: sync repo, run pipeline, commit + push state/docs
 scripts/oauth_setup.py          one-time OAuth helper for the owner's laptop (prints refresh token)
 scripts/update_channel.py       channel description/keywords/country/banner via YouTube Data API
+scripts/optimize_channel.py     idempotent channel optimisation (metadata, banner, watermark, playlists, sections)
 scripts/make_branding.py        generate a square avatar + banner image set
-scripts/make_branding_news.py   news/politics avatar + banner set (used for "Dinesh")
+scripts/make_branding_news.py   news/politics avatar (800×800) + banner (2560×1440, safe area) + watermark (150×150)
 scripts/make_demo.py            real end-to-end demo Short using a sample clip (no keys needed)
-tests/                          179 unit + integration tests (unittest, fakes for LLM/YouTube/Meta)
+tests/                          194 unit + integration tests (unittest, fakes for LLM/YouTube/Meta)
 docs/index.html                 static dashboard (vanilla HTML/CSS/JS, reads data.json)
 docs/data.json                  dashboard data, rewritten after every run
 docs/weekly-report.md           weekly report, rewritten after every run
 docs/crossposting.md            one-time Meta setup + cross-posting operations guide
+docs/channel-optimization.md    Dinesh channel audit, optimisation script guide, before/after and Studio checklist
+assets/branding/dinesh/         avatar.png (800×800), banner.png (2560×1440, 1546×423 safe area), watermark.png (150×150)
 state/db.sqlite                 persistent state (videos, clips, uploads, crossposts, runs, quota) — committed
 .github/workflows/pipeline.yml  scheduler: every 4 h + 06:35/13:35 UTC, manual run with dry-run switch
 .github/workflows/keepalive.yml monthly commit so GitHub never disables the schedule
@@ -232,16 +235,24 @@ handle until you pick one.
 Helpers included:
 
 ```powershell
-# generate an avatar.png (800×800) + banner.png (2048×1152) image set
-python scripts/make_branding_news.py --out output/branding_dinesh --title "DINESH"
+# generate avatar.png (800×800) + banner.png (2560×1440, content inside 1546×423 safe area)
+# + watermark.png (150×150) with the brand handle
+python scripts/make_branding_news.py --out assets/branding/dinesh --title "DINESH" --handle DineshTamilNews
 python scripts/make_branding.py      --out output/branding_other
 
-# set description / keywords / country / banner through the YouTube Data API
-python scripts/update_channel.py --channel savukku --description-file desc.txt --keywords "Tamil news,politics" --country IN --banner output\branding_dinesh\banner.png
+# set metadata/keywords/country/description and banner (one-off)
+python scripts/update_channel.py --channel savukku --description-file desc.txt --keywords-file keywords.txt --country IN --default-language ta --banner assets\branding\dinesh\banner.png
+
+# idempotent channel optimisation from the optimization: block in channels/savukku.yaml
+# (description, keywords, country, defaultLanguage, banner, watermark, playlists, sections)
+python scripts/optimize_channel.py --channel savukku --check
+python scripts/optimize_channel.py --channel savukku --with-banner
+python scripts/optimize_channel.py --channel savukku
 ```
 
-Upload the avatar manually in Studio once (or through the logged-in Studio session on the
-machine); the API cannot do it.
+The avatar, handle, links, contact email, Home tab toggle/layout and default upload settings
+are Studio-only (see `docs/channel-optimization.md` for the exact steps and the current owner
+verification handoff); the API cannot do them.
 
 ### 4.3 Google Cloud project + OAuth client
 
@@ -609,7 +620,7 @@ consistent across hosts.
 
 ## 13. What was validated
 
-- **179 automated tests** (`tests/`): config + validation, captions parsing (json3, srv3,
+- **194 automated tests** (`tests/`): config + validation, captions parsing (json3, srv3,
   VTT, SRT, overlapping events), transcript, hook scoring (21 formulas), moment
   selection + dedupe + grounding, format rotation, metadata lints and byte limits, slot
   picking / daily cap / quota (including Pacific reset), YouTube upload + comment + stats
@@ -628,8 +639,15 @@ consistent across hosts.
   QC gate, metadata composition, slot booking, dashboard JSON and weekly report.
 - **Live cloud run (2026-12-18):** the InstaBox machine fetched & clipped Savukku Media
   Network uploads, passed the QC gate and scheduled two Tamil Shorts on the **Dinesh**
-  channel (`UCDPrvNpzQQduk80bJdcI0cQ`; category 25, 12:00 & 19:00 IST slots) with the
+  channel (`UCDPrvNpzQQduk80bJdcI0cQ`, now `@DineshTamilNews`; category 25, 12:00 & 19:00 IST slots) with the
   state commit and Pages dashboard updated by the worker.
+- **Channel optimisation (2026-12-18):** Dinesh channel audited; handle changed from
+  `@DineshBabu-l8k` to `@DineshTamilNews`; Tamil+English description, 20 keyword phrases,
+  `IN`/`ta`, 2560×1440 safe-area banner, 150×150 watermark, two public topical playlists
+  and four channel sections applied and verified via `scripts/optimize_channel.py`
+  (`docs/optimization-audit.json`). Avatar, links, Home tab toggle and default upload
+  settings were blocked by Google's owner re-verification prompt; see
+  `docs/channel-optimization.md` for the handoff checklist.
 - Not exercised without owner credentials: live cross-post publishing to Facebook /
   Instagram (needs the three `META_*` secrets; the API shapes and queue are covered by
   tests with fakes), and the YouTube API audit (section 4.5) that lifts the private-only
