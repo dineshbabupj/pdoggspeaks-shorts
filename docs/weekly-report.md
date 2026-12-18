@@ -1,22 +1,22 @@
 # Weekly report - Auto Shorts
 
-Period: 2026-12-11T18:18:13Z -> 2026-12-18T18:18:13Z
+Period: 2026-12-11T23:19:17Z -> 2026-12-18T23:19:17Z
 
 | Metric | Value |
 |---|---|
 | Shorts uploaded | 5 |
 | Views | 4 |
 | Likes | 0 |
-| Failures | 0 |
-| Workflow runs | 15 |
-| GitHub Actions minutes used | 7.7 |
+| Failures | 2 |
+| Workflow runs | 17 |
+| GitHub Actions minutes used | 11.2 |
 
 ## Channels
 
 | Channel | Uploads | Views | Likes | Failures | Runs | Actions minutes |
 |---|---:|---:|---:|---:|---:|---:|
-| Pdoggspeaks Shorts (`pdoggspeaks`) | 3 | 4 | 0 | 0 | 8 | 6.1 |
-| Savukku Vagayara (`savukku`) | 2 | 0 | 0 | 0 | 7 | 1.5 |
+| Pdoggspeaks Shorts (`pdoggspeaks`) | 3 | 4 | 0 | 2 | 9 | 8.6 |
+| Savukku Vagayara (`savukku`) | 2 | 0 | 0 | 0 | 8 | 2.5 |
 
 ## Top Shorts this week
 
@@ -25,5 +25,10 @@ Period: 2026-12-11T18:18:13Z -> 2026-12-18T18:18:13Z
 - `pdoggspeaks` RCB IPL 2027 post auction review: Can they win 3-peat? - 0 views - https://youtube.com/shorts/lRnKyTt2E1g
 - `savukku` Veeramani case-ல் நீதிமன்றம் கேள்வி கேட்கலாமா? - 0 views - https://youtube.com/shorts/KyIVn7GhShw
 - `savukku` Savukku Shankar கேள்வி: அரசுக்கு பெயரைக் கூற ஏன் கசக்கிறது? - 0 views - https://youtube.com/shorts/RHQGuPcevB0
+
+## Failures this week
+
+- [2026-12-18T03:46:13Z] `pdoggspeaks` video: Why PDogg picked 17-year-old Badal Rawat as RCB's star buy #shorts #cricket #ipl - TypeError: open() got an unexpected keyword argument 'metadata_errors'
+- [2026-12-17T20:15:49Z] `pdoggspeaks` video: PDogg: this CSK team just doesn't look intimidating #shorts #cricket #ipl - TypeError: open() got an unexpected keyword argument 'metadata_errors'
 
 _Daily cap per channel: 2 Shorts; quota budget: 10000 units per Google Cloud project per day._

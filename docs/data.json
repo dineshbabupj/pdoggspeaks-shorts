@@ -1,8 +1,8 @@
 {
-  "generated_at": "2026-12-18T18:18:13Z",
-  "generated_at_local": "18 Dec 2026, 11:48 PM",
+  "generated_at": "2026-12-18T23:19:17Z",
+  "generated_at_local": "19 Dec 2026, 4:49 AM",
   "timezone": "Asia/Kolkata",
-  "today": "2026-12-18",
+  "today": "2026-12-19",
   "app": {
     "name": "shorts-auto",
     "llm_model": "deepseek-v4.1-flash-free",
@@ -11,15 +11,15 @@
   "totals": {
     "channels": 2,
     "enabled_channels": 2,
-    "uploads": 5,
-    "clips": 5,
-    "clips_7d": 5,
+    "uploads": 9,
+    "clips": 9,
+    "clips_7d": 9,
     "views": 4,
     "likes": 0,
     "short_today": 4,
     "cap_today": 4,
-    "actions_minutes_month": 7.7,
-    "runs_today": 12
+    "actions_minutes_month": 11.2,
+    "runs_today": 2
   },
   "channels": [
     {
@@ -60,12 +60,12 @@
         {
           "at": "2026-12-19T06:30:00Z",
           "local": "2026-12-19 12:00",
-          "state": "free"
+          "state": "booked"
         },
         {
           "at": "2026-12-19T13:30:00Z",
           "local": "2026-12-19 19:00",
-          "state": "free"
+          "state": "booked"
         },
         {
           "at": "2026-12-20T06:30:00Z",
@@ -79,23 +79,75 @@
         }
       ],
       "totals": {
-        "uploads": 3,
-        "clips": 3,
-        "clips_7d": 3,
+        "uploads": 5,
+        "clips": 5,
+        "clips_7d": 5,
         "views": 4,
         "likes": 0
       },
       "quota": {
         "day": "2026-12-18",
         "project": "youtube",
-        "used": 0,
+        "used": 6400,
         "limit": 10000,
-        "remaining": 10000
+        "remaining": 3600
       },
-      "last_checked": "2026-12-18T18:18:13Z",
-      "last_checked_local": "18 Dec 2026, 11:48 PM",
-      "last_run_local": "18 Dec 2026, 11:48 PM",
+      "last_checked": "2026-12-18T23:19:17Z",
+      "last_checked_local": "19 Dec 2026, 4:49 AM",
+      "last_run_local": "19 Dec 2026, 4:49 AM",
       "recent": [
+        {
+          "id": 9,
+          "title": "Consistency vs pace: IND vs SL 3rd ODI preview",
+          "youtube_video_id": "jtqO6pOdSbQ",
+          "youtube_url": "https://youtube.com/shorts/jtqO6pOdSbQ",
+          "status": "scheduled",
+          "status_label": "Scheduled",
+          "publish_at": "2026-12-19T13:30:00Z",
+          "publish_at_local": "19 Dec 2026, 7:00 PM",
+          "uploaded_at_local": "19 Dec 2026, 4:51 AM",
+          "format": "hook_card",
+          "style": "news_clean",
+          "style_label": "News clean (default)",
+          "source_title": "THE ULTIMATE 1-1 SERIES DECIDER! | IND vs SL 3rd ODI Match Preview: Ahmedabad Finale | Pdoggspeaks",
+          "source_video_id": "DT7FpbewS9E",
+          "source_url": "https://www.youtube.com/watch?v=DT7FpbewS9E",
+          "quote": "வச்சுன்னா வி அப்பாலஜைஸ் பட் தட் இஸ் நாட் அவர் இன்டென்ஷன். ஃபார் மீ ஃபேன்ஸ் ஆர் இம்பார்ட்டன்ட். அதுக்குதான் நான் தலை வணங்குவேன் ஒழிய வேற எதுக்கும் இல்ல. சோ திஸ் இஸ் வாட் எக்ஸாக்ட்லி இட் இஸ். இப்ப நான் ஐம் ஸ்டிக்கிங் ஆன் டு தி சேம் எட்ஜ் ஃபார் இந்தியா ரைட் ஃரம் ஃபர்ஸ்ட் ஓடிஐ. விக்கி வந்துட்டு கொஞ்சம் அப்படி இப்படி இருக்காரு. விக்கி எப்படின்னா அந்த காலத்துல நல்லா பௌலிங் போடும்போதே சீமும் போடுவாரு, ஆஃப் கட்டரும் போடுவாரு, இதுவும் போடுவாரு. அவரு வந்து ரொம்ப ஒரு துரு துருன்னு இருக்கிறவரு. இதுல விக்கெட் விழலையா உடனே என்ன பண்ணுவாரு கிராஸ் சீம் புடிச்சு போடுவாரு இதெல்லாம் போடுவாரு. சோ அவர் ஃபாஸ்ட் பவுலர்ன்றத காமிச்சிட்டாரு. நான் வந்து ஃபாஸ்ட் பவுலர் கிடையாது. லெஃப்ட் ஆர்ம் ஸ்பின்னர் ஒரே மாதிரி போட்டுருப்பேன் அந்த காலத்துல அழுக்கா. அதனால எனக்கு வந்து வேற வழி இல்லை நான் வந்து கன்சிஸ்ட்டா இருக்கேன். பாப்போம் என்ன நடக்குது. It's not going to be easy for India by any",
+          "hook": "Why I had to stay consistent.",
+          "search_phrase": "IND vs SL 3rd ODI preview",
+          "views": null,
+          "likes": null,
+          "error": null,
+          "has_synthetic_voice": true,
+          "main_url": "https://www.youtube.com/watch?v=DT7FpbewS9E",
+          "crossposts": {}
+        },
+        {
+          "id": 8,
+          "title": "IND vs SL 3rd ODI preview: Why is the middle child ignored?",
+          "youtube_video_id": "Dnbl_sKANvg",
+          "youtube_url": "https://youtube.com/shorts/Dnbl_sKANvg",
+          "status": "scheduled",
+          "status_label": "Scheduled",
+          "publish_at": "2026-12-19T06:30:00Z",
+          "publish_at_local": "19 Dec 2026, 12:00 PM",
+          "uploaded_at_local": "19 Dec 2026, 4:51 AM",
+          "format": "commentary_intro",
+          "style": "news_clean",
+          "style_label": "News clean (default)",
+          "source_title": "THE ULTIMATE 1-1 SERIES DECIDER! | IND vs SL 3rd ODI Match Preview: Ahmedabad Finale | Pdoggspeaks",
+          "source_video_id": "DT7FpbewS9E",
+          "source_url": "https://www.youtube.com/watch?v=DT7FpbewS9E",
+          "quote": "சார். என் பிரண்டுக்கு வந்து மூணு குழந்தைங்க ஓகே. முதல் குழந்தை வந்து அப்பா செல்லம் ஏன்னா முதல் குழந்தை அப்படின்றதுனால. கடைசி குழந்தை கடைக்குட்டின்றதுனால அம்மா செல்லம். அதனால என்ன பண்ணுவாங்க இந்த ரெண்டாவது இருக்கு பாருங்க நடுவுல வந்து மாட்டிக்கிட்டு அதுக்கு வந்து அந்த பஞ்சு மிட்டாய் கொடுக்க மாட்டாங்களாம். ரெண்டு இருந்ததுன்னா முதல் செல்லத்துக்கும் கடைசி செல்லத்துக்கும் கொடுத்துட்டு ரெண்டாவது வந்து வேடிக்கை பார்த்துட்டு இருக்குமாம். அந்த மாதிரி இருக்கு நீங்க சொல்றது. யோ மூணு உன் குழந்தை தான்யா பிச்சு குடு புரியுதா? So that is what exactly it is. Before that பவன் ரத்னா ஏக்கோட செட்டப் பொசிஷனை பத்தி நான் சொன்னேன். ஓகே இப்படி குனிஞ்சு நிக்கிறாரு. மாருக்கு போட்டீங்கன்னா கபால்னு வாங்கி பாரு அப்படின்னு நிறைய பேர் வியூவர்ஸ் என்ன இது பண்ணிருக்காங்க. நீங்க ஒரு ஃபுல் ஷாட்லாம் அடிச்சு பார்த்தது இல்லையா அப்படின்னு",
+          "hook": "Why Is He Being Ignored?",
+          "search_phrase": "IND vs SL 3rd ODI preview",
+          "views": null,
+          "likes": null,
+          "error": null,
+          "has_synthetic_voice": true,
+          "main_url": "https://www.youtube.com/watch?v=DT7FpbewS9E",
+          "crossposts": {}
+        },
         {
           "id": 7,
           "title": "RCB IPL 2027 post auction review: Can they win 3-peat?",
@@ -198,7 +250,20 @@
           "failed": 0
         }
       },
-      "failures": []
+      "failures": [
+        {
+          "kind": "video",
+          "subject": "Why PDogg picked 17-year-old Badal Rawat as RCB's star buy #shorts #cricket #ipl",
+          "error": "TypeError: open() got an unexpected keyword argument 'metadata_errors'",
+          "at_local": "18 Dec 2026, 9:16 AM"
+        },
+        {
+          "kind": "video",
+          "subject": "PDogg: this CSK team just doesn't look intimidating #shorts #cricket #ipl",
+          "error": "TypeError: open() got an unexpected keyword argument 'metadata_errors'",
+          "at_local": "18 Dec 2026, 1:45 AM"
+        }
+      ]
     },
     {
       "name": "savukku",
@@ -238,12 +303,12 @@
         {
           "at": "2026-12-19T06:30:00Z",
           "local": "2026-12-19 12:00",
-          "state": "free"
+          "state": "booked"
         },
         {
           "at": "2026-12-19T13:30:00Z",
           "local": "2026-12-19 19:00",
-          "state": "free"
+          "state": "booked"
         },
         {
           "at": "2026-12-20T06:30:00Z",
@@ -257,23 +322,75 @@
         }
       ],
       "totals": {
-        "uploads": 2,
-        "clips": 2,
-        "clips_7d": 2,
+        "uploads": 4,
+        "clips": 4,
+        "clips_7d": 4,
         "views": 0,
         "likes": 0
       },
       "quota": {
         "day": "2026-12-18",
         "project": "youtube",
-        "used": 0,
+        "used": 6400,
         "limit": 10000,
-        "remaining": 10000
+        "remaining": 3600
       },
-      "last_checked": "2026-12-18T18:18:13Z",
-      "last_checked_local": "18 Dec 2026, 11:48 PM",
-      "last_run_local": "18 Dec 2026, 11:48 PM",
+      "last_checked": "2026-12-18T23:21:46Z",
+      "last_checked_local": "19 Dec 2026, 4:51 AM",
+      "last_run_local": "19 Dec 2026, 4:51 AM",
       "recent": [
+        {
+          "id": 11,
+          "title": "Savukku Shankar: அமைச்சரே லஞ்சம் கொடுத்ததாகச் சொல்லிய",
+          "youtube_video_id": "DDtWVa-YHnU",
+          "youtube_url": "https://youtube.com/shorts/DDtWVa-YHnU",
+          "status": "scheduled",
+          "status_label": "Scheduled",
+          "publish_at": "2026-12-19T13:30:00Z",
+          "publish_at_local": "19 Dec 2026, 7:00 PM",
+          "uploaded_at_local": "19 Dec 2026, 4:52 AM",
+          "format": "hook_card",
+          "style": "news_clean",
+          "style_label": "News clean (default)",
+          "source_title": "தவெக அமைச்சர் கொடுத்த லஞ்சம்? #tvkgovernment #savukkushankar",
+          "source_video_id": "r1YZtuRmDFY",
+          "source_url": "https://www.youtube.com/watch?v=r1YZtuRmDFY",
+          "quote": "சார். >> அப்போ, உங்க கவர்மெண்ட்ல ஒரு மந்திரி நானே பாதிக்கப்பட்டு இருக்கேன், நானே லஞ்சம் கொடுத்திருக்கேன்னு சொல்லிருக்காரு. அவர நீ ஏன் கம்ப்ளைன்ட் குடுக்கல? யார்ட்ட குடுத்த லஞ்சம்? அரசுக்குமாண்ட குடுத்தியா? முத்துக்குமாண்ட குடுத்தியா? இல்ல துணிக்கடையில குடுத்தியா? என்று அழைத்து இந்நேரம் விசாரித்திருக்க வேண்டுமா, வேண்டாமா? அப்ப என்ன விசாரணை நடத்துறீங்க நீங்க? ஆ? நான் பலமுறை சொல்லி இருக்கிறேன். நீதிபதிகளும் இந்த உலகத்தில் தான் வாழ்கிறார்கள். மனிதர்கள் தான் இங்கே தான் வாழ்கிறார்கள். சுற்றி என்ன நடக்கிறது என்பது தெரியுமா, தெரியாதா? எப்படி சரியான கேள்வி எழுப்பி இருக்கிறார்கள். நாம எழுப்பிய இந்த கேள்வி நீதிபதிகளுக்கும் தெரியுமா, தெரியாதா?",
+          "hook": "மந்திரி லஞ்சம் கொடுத்ததா சொன்னது ஏன் விசாரிக்கல?",
+          "search_phrase": "Savukku Shankar latest",
+          "views": null,
+          "likes": null,
+          "error": null,
+          "has_synthetic_voice": true,
+          "main_url": "https://www.youtube.com/watch?v=r1YZtuRmDFY",
+          "crossposts": {}
+        },
+        {
+          "id": 10,
+          "title": "TVK Vijay election: எலக்ஷன் வச்சா 150 சீட் அடிப்பாரா?",
+          "youtube_video_id": "ERBVsfunm48",
+          "youtube_url": "https://youtube.com/shorts/ERBVsfunm48",
+          "status": "scheduled",
+          "status_label": "Scheduled",
+          "publish_at": "2026-12-19T06:30:00Z",
+          "publish_at_local": "19 Dec 2026, 12:00 PM",
+          "uploaded_at_local": "19 Dec 2026, 4:52 AM",
+          "format": "commentary_intro",
+          "style": "news_clean",
+          "style_label": "News clean (default)",
+          "source_title": "தொகுதி மறுவரையறையில் உங்கள் நிலைப்பாடு என்ன? #tvkvijay #savukkushankar",
+          "source_video_id": "XP773RRgaSI",
+          "source_url": "https://www.youtube.com/watch?v=XP773RRgaSI",
+          "quote": ">> அவங்க ஜாலியா இருக்கு போல இருக்கு சார் குழந்தைங்கள விளையாட விட்டு பாத்துிட்டு இருக்க மாதிரி பாத்துட்டு இருக்காங்கன்னு நினைக்கிறேன் மேல இடத்துல இவங்க எதுக்கு சார் பயப்படுறாங்க திரு விஜய் அவர்களுக்கு இருக்க கரிஷ்மாக்கு ஆட்சிய கலைச்சிட்டு திரும்ப எலக்சன் வச்சா கூட 200 வேணாம் ஒரு 150வது அடிப்பாங்க சார். >> தெருத்தெருவா அலைஞ்ச முருங்கைக்காய் பறிச்சவருக்கு தானமா தெரியும். கரிஷ்மாவா",
+          "hook": "விஜய் எலக்ஷன் வச்சா 150 சீட் அடிப்பார்!",
+          "search_phrase": "TVK Vijay election",
+          "views": null,
+          "likes": null,
+          "error": null,
+          "has_synthetic_voice": true,
+          "main_url": "https://www.youtube.com/watch?v=XP773RRgaSI",
+          "crossposts": {}
+        },
         {
           "id": 6,
           "title": "Savukku Shankar கேள்வி: அரசுக்கு பெயரைக் கூற ஏன் கசக்கிறது?",
@@ -355,12 +472,6 @@
   ],
   "chart_7d": [
     {
-      "date": "2026-12-12",
-      "label": "Sat",
-      "uploads": 0,
-      "views": 0
-    },
-    {
       "date": "2026-12-13",
       "label": "Sun",
       "uploads": 0,
@@ -395,9 +506,93 @@
       "label": "Fri",
       "uploads": 4,
       "views": 0
+    },
+    {
+      "date": "2026-12-19",
+      "label": "Sat",
+      "uploads": 4,
+      "views": 0
     }
   ],
   "runs": [
+    {
+      "id": 18,
+      "channel": "savukku",
+      "dry_run": false,
+      "started_at": "2026-12-18T23:21:46Z",
+      "started_local": "19 Dec 2026, 4:51 AM",
+      "duration_sec": 61.0,
+      "outcome": "ok",
+      "new_videos": 0,
+      "shorts_made": 2,
+      "shorts_uploaded": 2,
+      "error": null,
+      "clips": [
+        {
+          "clip_id": 10,
+          "video_id": "XP773RRgaSI",
+          "format": "commentary_intro",
+          "style": "news_clean",
+          "title": "TVK Vijay election: எலக்ஷன் வச்சா 150 சீட் அடிப்பாரா?",
+          "publish_at": "2026-12-19T06:30:00Z",
+          "file": "/data/shorts/repo/output/savukku/2026-12-19/XP773RRgaSI_23_commentary_intro.mp4",
+          "status": "scheduled",
+          "youtube_video_id": "ERBVsfunm48",
+          "error": null
+        },
+        {
+          "clip_id": 11,
+          "video_id": "r1YZtuRmDFY",
+          "format": "hook_card",
+          "style": "news_clean",
+          "title": "Savukku Shankar: அமைச்சரே லஞ்சம் கொடுத்ததாகச் சொல்லிய",
+          "publish_at": "2026-12-19T13:30:00Z",
+          "file": "/data/shorts/repo/output/savukku/2026-12-19/r1YZtuRmDFY_17_hook_card.mp4",
+          "status": "scheduled",
+          "youtube_video_id": "DDtWVa-YHnU",
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": 17,
+      "channel": "pdoggspeaks",
+      "dry_run": false,
+      "started_at": "2026-12-18T23:19:17Z",
+      "started_local": "19 Dec 2026, 4:49 AM",
+      "duration_sec": 149.0,
+      "outcome": "ok",
+      "new_videos": 0,
+      "shorts_made": 2,
+      "shorts_uploaded": 2,
+      "error": "TOoNtvR6S4Y: TypeError: open() got an unexpected keyword argument 'metadata_errors'; NJaAOUdKPL8: TypeError: open() got an unexpected keyword argument 'metadata_errors'",
+      "clips": [
+        {
+          "clip_id": 8,
+          "video_id": "DT7FpbewS9E",
+          "format": "commentary_intro",
+          "style": "news_clean",
+          "title": "IND vs SL 3rd ODI preview: Why is the middle child ignored?",
+          "publish_at": "2026-12-19T06:30:00Z",
+          "file": "/data/shorts/repo/output/pdoggspeaks/2026-12-19/DT7FpbewS9E_500_commentary_intro.mp4",
+          "status": "scheduled",
+          "youtube_video_id": "Dnbl_sKANvg",
+          "error": null
+        },
+        {
+          "clip_id": 9,
+          "video_id": "DT7FpbewS9E",
+          "format": "hook_card",
+          "style": "news_clean",
+          "title": "Consistency vs pace: IND vs SL 3rd ODI preview",
+          "publish_at": "2026-12-19T13:30:00Z",
+          "file": "/data/shorts/repo/output/pdoggspeaks/2026-12-19/DT7FpbewS9E_1360_hook_card.mp4",
+          "status": "scheduled",
+          "youtube_video_id": "jtqO6pOdSbQ",
+          "error": null
+        }
+      ]
+    },
     {
       "id": 16,
       "channel": "savukku",
@@ -667,33 +862,50 @@
       "clips": []
     }
   ],
-  "failures": [],
+  "failures": [
+    {
+      "kind": "video",
+      "channel": "pdoggspeaks",
+      "subject": "Why PDogg picked 17-year-old Badal Rawat as RCB's star buy #shorts #cricket #ipl",
+      "error": "TypeError: open() got an unexpected keyword argument 'metadata_errors'",
+      "at": "2026-12-18T03:46:13Z",
+      "at_local": "18 Dec 2026, 9:16 AM"
+    },
+    {
+      "kind": "video",
+      "channel": "pdoggspeaks",
+      "subject": "PDogg: this CSK team just doesn't look intimidating #shorts #cricket #ipl",
+      "error": "TypeError: open() got an unexpected keyword argument 'metadata_errors'",
+      "at": "2026-12-17T20:15:49Z",
+      "at_local": "18 Dec 2026, 1:45 AM"
+    }
+  ],
   "quota": [
     {
       "day": "2026-12-18",
       "project": "youtube",
-      "used": 0,
+      "used": 6400,
       "limit": 10000,
-      "remaining": 10000
+      "remaining": 3600
     },
     {
       "day": "2026-12-18",
       "project": "youtube",
-      "used": 0,
+      "used": 6400,
       "limit": 10000,
-      "remaining": 10000
+      "remaining": 3600
     }
   ],
   "next_slots": [
     {
       "at": "2026-12-19T06:30:00Z",
       "local": "2026-12-19 12:00",
-      "state": "free"
+      "state": "booked"
     },
     {
       "at": "2026-12-19T13:30:00Z",
       "local": "2026-12-19 19:00",
-      "state": "free"
+      "state": "booked"
     },
     {
       "at": "2026-12-20T06:30:00Z",
@@ -707,28 +919,53 @@
     }
   ],
   "latest_run": {
-    "id": 16,
+    "id": 18,
     "channel": "savukku",
     "dry_run": false,
-    "started_at": "2026-12-18T18:18:13Z",
-    "started_local": "18 Dec 2026, 11:48 PM",
-    "duration_sec": 0.0,
-    "outcome": "daily_cap_reached",
+    "started_at": "2026-12-18T23:21:46Z",
+    "started_local": "19 Dec 2026, 4:51 AM",
+    "duration_sec": 61.0,
+    "outcome": "ok",
     "new_videos": 0,
-    "shorts_made": 0,
-    "shorts_uploaded": 0,
+    "shorts_made": 2,
+    "shorts_uploaded": 2,
     "error": null,
-    "clips": []
+    "clips": [
+      {
+        "clip_id": 10,
+        "video_id": "XP773RRgaSI",
+        "format": "commentary_intro",
+        "style": "news_clean",
+        "title": "TVK Vijay election: எலக்ஷன் வச்சா 150 சீட் அடிப்பாரா?",
+        "publish_at": "2026-12-19T06:30:00Z",
+        "file": "/data/shorts/repo/output/savukku/2026-12-19/XP773RRgaSI_23_commentary_intro.mp4",
+        "status": "scheduled",
+        "youtube_video_id": "ERBVsfunm48",
+        "error": null
+      },
+      {
+        "clip_id": 11,
+        "video_id": "r1YZtuRmDFY",
+        "format": "hook_card",
+        "style": "news_clean",
+        "title": "Savukku Shankar: அமைச்சரே லஞ்சம் கொடுத்ததாகச் சொல்லிய",
+        "publish_at": "2026-12-19T13:30:00Z",
+        "file": "/data/shorts/repo/output/savukku/2026-12-19/r1YZtuRmDFY_17_hook_card.mp4",
+        "status": "scheduled",
+        "youtube_video_id": "DDtWVa-YHnU",
+        "error": null
+      }
+    ]
   },
   "weekly": {
-    "period_start": "2026-12-11T18:18:13Z",
-    "period_end": "2026-12-18T18:18:13Z",
+    "period_start": "2026-12-11T23:19:17Z",
+    "period_end": "2026-12-18T23:19:17Z",
     "uploads": 5,
     "views": 4,
     "likes": 0,
-    "failures": 0,
-    "runs": 15,
-    "actions_minutes": 7.7,
+    "failures": 2,
+    "runs": 17,
+    "actions_minutes": 11.2,
     "channels": [
       {
         "name": "pdoggspeaks",
@@ -736,9 +973,9 @@
         "uploads": 3,
         "views": 4,
         "likes": 0,
-        "failures": 0,
-        "runs": 8,
-        "actions_minutes": 6.1,
+        "failures": 2,
+        "runs": 9,
+        "actions_minutes": 8.6,
         "top": [
           {
             "title": "CSK IPL 2027 auction review: Can they make playoffs?",
@@ -767,8 +1004,8 @@
         "views": 0,
         "likes": 0,
         "failures": 0,
-        "runs": 7,
-        "actions_minutes": 1.5,
+        "runs": 8,
+        "actions_minutes": 2.5,
         "top": [
           {
             "title": "Veeramani case-ல் நீதிமன்றம் கேள்வி கேட்கலாமா?",
@@ -785,7 +1022,22 @@
         ]
       }
     ],
-    "failure_items": []
+    "failure_items": [
+      {
+        "kind": "video",
+        "channel": "pdoggspeaks",
+        "subject": "Why PDogg picked 17-year-old Badal Rawat as RCB's star buy #shorts #cricket #ipl",
+        "error": "TypeError: open() got an unexpected keyword argument 'metadata_errors'",
+        "at": "2026-12-18T03:46:13Z"
+      },
+      {
+        "kind": "video",
+        "channel": "pdoggspeaks",
+        "subject": "PDogg: this CSK team just doesn't look intimidating #shorts #cricket #ipl",
+        "error": "TypeError: open() got an unexpected keyword argument 'metadata_errors'",
+        "at": "2026-12-17T20:15:49Z"
+      }
+    ]
   },
   "policy": {
     "source": "Only the owner's own channels are clipped; every Short adds a new hook, captions, edits and (for some formats) an AI voice.",
