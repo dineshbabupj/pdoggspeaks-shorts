@@ -240,14 +240,32 @@ class AnalyseTests(unittest.TestCase):
         self.info = {"title": "Main title", "description": "desc", "video_id": "v"}
 
     def test_normalise_moments_snaps_caps_and_scores(self):
+        sents = self.tr.sentences()
         total = self.tr.duration
+
+        def span(i, j):
+            return (
+                round(max(0.0, sents[i].start - 0.12), 3),
+                round(min(total, sents[j].end + 0.25), 3),
+                " ".join(s.text for s in sents[i : j + 1]),
+            )
+
+        a_s, a_e, a_q = span(0, 2)
+        b_s, b_e, b_q = span(4, 6)
+        e_s, e_e, e_q = span(5, 8)
+        f_s, f_e, f_q = span(2, 4)
+        d_s, d_e, d_q = span(9, 9)
         raw = [
-            {"start": 2.0, "end": 20.0, "hook": "Why do you keep losing 3 wickets before the deadline?", "scores": {"hook": 3, "emotion": 2, "curiosity": 3, "story": 2, "value": 3, "relatable": 2}, "category": "conflict", "conflict": True},
-            {"start": 5.0, "end": total + 50.0, "hook": "A long one", "scores": {"hook": 2}},
+            {"start": a_s, "end": a_e, "quote": a_q, "hook": "Why do you keep losing 3 wickets before the deadline?", "scores": {"hook": 3, "emotion": 2, "curiosity": 3, "story": 2, "value": 3, "relatable": 2}, "category": "conflict", "conflict": True},
+            {"start": b_s, "end": b_e, "quote": b_q, "hook": "A long one", "scores": {"hook": 2}},
             {"start": "bad", "end": 20.0},
-            {"start": 1.0, "end": 4.0, "hook": "too short"},
-            {"start": 3.0, "end": 25.0, "hook": "weak hook", "scores": {"hook": 1, "emotion": 3}},
-            {"start": 30.0, "end": 45.0, "hook": "Grounded hook with no number", "scores": {"hook": 2, "emotion": 1}, "payoff_start": 99.0},
+            {"start": d_s, "end": d_e, "quote": d_q, "hook": "too short"},
+            {"start": e_s, "end": e_e, "quote": e_q, "hook": "weak hook", "scores": {"hook": 1, "emotion": 3}},
+            {"start": f_s, "end": f_e, "quote": f_q, "hook": "Grounded hook with no number", "scores": {"hook": 2, "emotion": 1}, "payoff_start": 99.0},
+            # starts mid-sentence (second word): must be rejected even though the quote is exact
+            {"start": round(self.tr.words[1].start - 0.12, 3), "end": a_e, "quote": " ".join(w.text for w in self.tr.words[1 : sents[2].last_word + 1]), "hook": "Mid-sentence start"},
+            # exact quote but declared timecodes do not match the words
+            {"start": b_s + 5.0, "end": b_e, "quote": b_q, "hook": "Wrong timecode"},
         ]
         out = analyse.normalise_moments(raw, self.tr, max_duration=60.0, min_duration=10.0)
         self.assertEqual(len(out), 4)
@@ -259,12 +277,13 @@ class AnalyseTests(unittest.TestCase):
             self.assertTrue(m["quote"])
             self.assertLessEqual(m["duration"], 60.01)
             self.assertGreaterEqual(m["duration"], 10.0)
-        first = next(m for m in out if m["start"] < 5)
+            self.assertIn(m["quote"], " ".join(w.text for w in self.tr.words))
+        first = next(m for m in out if m["hook"].startswith("Why do you keep"))
         self.assertEqual(first["category"], "conflict")
         self.assertTrue(first["conflict"])
         self.assertLessEqual(first["end"] - first["start"], 60.0)
-        # snaps to word boundaries (padded slightly)
-        self.assertLess(first["start"], 2.0)
+        # snaps to word boundaries
+        self.assertLess(first["start"], 1.0)
         # hook < 2 is not eligible
         weak = [m for m in out if m["hook"] == "weak hook"]
         self.assertEqual(len(weak), 1)
@@ -293,7 +312,7 @@ class AnalyseTests(unittest.TestCase):
 
     def test_find_moments_with_fake_llm_on_real_caption_fixture(self):
         tr = parse_json3((FIXTURES / "sample.json3").read_text(encoding="utf-8"), video_id="iiYEKPnGQpU", language="en", source="manual")
-        llm = default_pipeline_llm(44.0, 58.0)
+        llm = default_pipeline_llm()
         moments = analyse.find_moments(llm, tr, MAIN_INFO, self.ch, max_candidates=12, existing_quotes=["An old quote"], max_duration=60.0)
         self.assertEqual(len(moments), 3)
         # system prompt carries the rubric, channel notes and the used-quotes block
@@ -305,9 +324,11 @@ class AnalyseTests(unittest.TestCase):
         user = llm.calls[0][1]["content"]
         self.assertIn("MAIN VIDEO TITLE: INDIA SQUARE THE SERIES", user)
         self.assertIn("[00:", user)
-        # top moment quotes the real transcript around 44-58 s
+        # top moment quotes the real transcript around 44-76 s (exact, sentence-boundary, >=30 s)
         top = moments[0]
         self.assertIn("batsman at number eight", top["quote"])
+        self.assertGreaterEqual(top["duration"], 30.0)
+        self.assertLessEqual(top["duration"], 60.0)
         self.assertGreater(top["score"], moments[1]["score"])
         picked = analyse.select_moments(moments, [], limit=2)
         self.assertEqual(len(picked), 2)
@@ -335,7 +356,7 @@ class AnalyseTests(unittest.TestCase):
         self.assertTrue(pack["question_hook"].endswith("?"))
         self.assertEqual(pack["commentary"], raw["commentary"])
         self.assertEqual(pack["comment_bait"], "Six or seven?")
-        self.assertNotEqual(analyse.normalize_text(pack["on_screen_hook"]), analyse.normalize_text(pack["spoken_hook"]))
+        self.assertNotEqual(analyse.fold_text(pack["on_screen_hook"]), analyse.fold_text(pack["spoken_hook"]))
 
     def test_hook_pack_fallbacks_when_everything_is_ungrounded(self):
         moment = sample_moment_dict(quote="There is a big chance the match itself will drift away while chasing that balance.")

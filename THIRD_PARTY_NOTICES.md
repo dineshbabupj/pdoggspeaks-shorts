@@ -12,17 +12,63 @@ adapted. No third-party repository is vendored except where noted.
 - License: MIT (Copyright (c) 2026 Jake Schincariol). The full licence text is
   included in this repository as [`LICENSE-youtube-agent-skill.txt`](LICENSE-youtube-agent-skill.txt).
 - What was used:
+  - `shorts_auto/skills/deadair.py` — copied from `skills/yt-edit/deadair.py`
+    (with the `/yt-edit` dead-air / filler-only cue): detects cues that are
+    nothing but fillers ("um", "so yeah", "basically") so a Short never opens
+    on dead air. Only the cut helper is kept; the pipeline uses it as a
+    sentence-boundary guard in `shorts_auto/analyse.py`.
+  - `shorts_auto/skills/hookscore.py` (and the `shorts_auto/hookscore.py`
+    compatibility shim) — copied/adapted from `skills/yt-script/hookscore.py`
+    (five-property 0–100 scoring panel, STRONG / WORKABLE / WEAK bands). Extensions
+    in this copy: Unicode-aware word counting and Tamil/Indic keyword lists so
+    hooks in Indian languages are scored too. Run on every spoken hook; hooks
+    below WORKABLE (55) are rejected and regenerated once before upload is
+    blocked.
+  - `shorts_auto/skills/title.py` — copied from `skills/yt-package/title.py`
+    (desktop 60 / mobile 40 / hard 100 character limits, word-aware, duplicate
+    overlay-word check). Adaptations: Unicode-aware word splitting so Tamil
+    titles are measured correctly. Run on every title, title option and the
+    on-screen hook pairing.
   - `shorts_auto/data/hooks.json` — the 21 hook formulas (shape, example,
     failure mode, matching patterns) come from that repository's
     `skills/yt-script/hooks.json` / `hookscore.py`.
-  - `shorts_auto/hookscore.py` — adapted from `skills/yt-script/hookscore.py`
-    (five-property 0–100 scoring panel). Extensions in this copy: Unicode-aware
-    word counting and Tamil/Indic keyword lists so hooks in Indian languages are
-    scored too.
   - Prompt rubrics in `shorts_auto/analyse.py` — moment-finder rules from
-    `/yt-shorts`, hook writing from `/yt-script`, and the metadata rules
+    `/yt-shorts` (self-contained span, complete opening thought, turn/claim,
+    ends on a line; on-screen text for the first two seconds differing from the
+    spoken line), hook writing from `/yt-script`, and the metadata rules
     (search phrase first, limits, title lint) from `/yt-seo` and `/yt-package`.
 - As the original warns, the hook score is a heuristic, not a view predictor.
+
+### op7418/Youtube-clipper-skill
+- Repository: https://github.com/op7418/Youtube-clipper-skill
+- License: MIT (Copyright (c) 2026 op7418). The full licence text is included
+  in this repository as [`LICENSE-youtube-clipper-skill.txt`](LICENSE-youtube-clipper-skill.txt).
+- What was used: **only** the semantic chaptering / sentence-boundary cut idea
+  from the part 2 ("analyse subtitles → natural topic switches") workflow, as
+  an idea in `shorts_auto/analyse.py` (candidates are validated against
+  sentence/topic boundaries in the transcript; cuts never fall mid-sentence or
+  on arbitrary seconds). No code or skill files were copied or installed; its
+  download/translation/bilingual caption workflow is not used.
+
+### AgriciDaniel/claude-youtube
+- Repository: https://github.com/AgriciDaniel/claude-youtube
+- License: MIT (Copyright (c) 2025 Daniel Agrici). The full licence text is
+  included in this repository as [`LICENSE-claude-youtube.txt`](LICENSE-claude-youtube.txt).
+- What was used: **prompt rules / rubric text only** (no scripts, no audit,
+  analytics or content-calendar features):
+  - `references/shorts-playbook.md` — Shorts signal hierarchy (completion,
+    loop, viewed vs swiped away), 1–3 s hook window, visual change every ~3 s,
+    title/description/hashtag limits used in the hook, caption and metadata
+    prompts.
+  - `references/seo-playbook.md` — title/description/tag hygiene and
+    clickbait/suppression rules used in the metadata prompt and lint.
+  - `sub-skills/metadata.md` — metadata package structure (title options,
+    hook-first description, 10–15 tags, 3–5 hashtags, pinned comment) reflected
+    in `shorts_auto/analyse.py` and `shorts_auto/metadata.py`.
+  - `references/thumbnail-ctr-guide.md` and the `/youtube thumbnail` brief/A-B
+    sub-skill — condensed into [`docs/thumbnail-guide.md`](docs/thumbnail-guide.md)
+    as a manual **long-form** reference only. No thumbnails are generated or
+    uploaded by the Shorts pipeline.
 
 ## Rubrics and prompt logic adapted (MIT; no code copied)
 
@@ -35,10 +81,10 @@ original Python/FFmpeg code written for this project.
   recipe and delivery-gate criteria: 1080×1920 9:16, H.264 + AAC, yuv420p,
   ≤ 60 s, loudness normalised to −14 LUFS with true peak ≤ −1.5 dBFS, plus the
   "platform check before export" idea implemented in `shorts_auto/probe.py`.
-- **AgriciDaniel/claude-youtube** — https://github.com/AgriciDaniel/claude-youtube
-  — metadata package structure (title options, hook-first description, tags),
-  hook variants with drop-off risk, Shorts packaging ideas, and the daily quota
-  tracker concept implemented as `QuotaTracker` in `shorts_auto/scheduling.py`.
+- **AgriciDaniel/claude-youtube** — see the specific files and licence above
+  (metadata package structure, hook variants, Shorts packaging ideas, and the
+  daily quota tracker concept implemented as `QuotaTracker` in
+  `shorts_auto/scheduling.py`).
 - **nateherkai/herk-edit-kit** — https://github.com/nateherkai/herk-edit-kit —
   editing playbook rules (hook/payoff, caption timing, visual change every few
   seconds). No brand assets or scene templates were reused; HyperFrames is not

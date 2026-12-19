@@ -21,12 +21,32 @@ Configured channels (adding a channel = one YAML file + one machine secret, no c
   (cross-posting enabled with its own `*_PDOGGSPEAKS` Meta secrets)
 
 - **Daily cap:** 2 Shorts per channel, publish slots 12:00 and 19:00 IST
-- **Length:** 10–60 seconds, 1080×1920, H.264/AAC, −14 LUFS
+- **Length:** **30–60 seconds** (hard gate before and after render — a Short under
+  30 s or over 60 s is never uploaded; the run is skipped with a warning in the
+  log and dashboard), 1080×1920, H.264/AAC, −14 LUFS. Clips are cut only on
+  complete sentence/topic boundaries from an exact transcript quote
+  (full transcript + ±60 s context sent to the LLM); if the source cannot supply
+  a 30 s span, or has no usable transcript, the run is skipped with a warning.
 - **Edit styles:** template library in `shorts_auto/styles/` (`news_clean` default,
   `behindwoods_quote`, `gallata_headline`, optional `podcast_highlight`), per-slot style
   rotation in each channel YAML, bundled Noto Sans Tamil Bold (OFL) with safe fallback,
-  `run --style` override; see [`docs/styles.md`](docs/styles.md). Rotation stays disabled
-  in the channel YAMLs until the owner approves the demo clips.
+  `run --style` override; see [`docs/styles.md`](docs/styles.md). Both channels are
+  live with only two styles: **12:00 IST → `news_clean`, 19:00 IST →
+  `behindwoods_quote`** (50/50 weights, other styles off).
+- **Name/spelling accuracy:** channel glossaries at `channels/terms/<channel>.yaml`
+  (canonical Tamil + English names, aliases, misheard forms) are sent to every LLM
+  prompt; a proofread LLM pass (Tamil + English spelling/grammar/sandhi, corrected
+  text + change list) plus deterministic NFC/glossary checks run before upload.
+  Wrong/misspelled person names or mixed/unexpected scripts regenerate once, then
+  block the upload with a warning. On-screen hooks are additionally checked against
+  the edit style's caption-size budget.
+- **Open-source skill gates:** `shorts_auto/skills/` carries MIT-licensed helpers
+  from `Jakeschincariol/youtube-agent-skill` (`deadair.py` filler-only start guard,
+  `hookscore.py` five-property hook panel run on every spoken hook, `title.py` title
+  lint run on every title/title option and the on-screen hook); low-scoring hooks
+  are rejected and regenerated once before the upload is blocked. Credits:
+  [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md); thumbnail reference (manual
+  long-form only — Shorts get no custom thumbnails): [`docs/thumbnail-guide.md`](docs/thumbnail-guide.md).
 - **LLM:** OpenCode Console key (`oc_sk_...`) → `deepseek-v4.1-flash-free`, fallback
   `big-pickle`, then optional Gemini fallback — all configurable in `config.yaml`
 - **TTS:** `edge-tts` (free, keyless) for hook / commentary voices; automatic text-only
@@ -37,7 +57,7 @@ Configured channels (adding a channel = one YAML file + one machine secret, no c
   account per channel, each with separate machine secret names)
 - **Dashboard:** GitHub Pages (`https://dineshbabupj.github.io/pdoggspeaks-shorts/`),
   rebuilt from the state DB and committed after every live run
-- **Tests:** 236 passing unit/integration tests (`python -m unittest discover -s tests -t .`)
+- **Tests:** 264 passing unit/integration tests (`python -m unittest discover -s tests -t .`)
 
 ---
 
@@ -47,11 +67,11 @@ Configured channels (adding a channel = one YAML file + one machine secret, no c
 |---|---|---|
 | 1. Detect | Polls the main channel RSS feed; records new videos in SQLite. First sight of a channel marks existing videos as `skipped` so old uploads are never mined. | `detect.py` |
 | 2. Fetch info + transcript | yt-dlp metadata (must belong to the configured source channel ID, or the clip is refused); YouTube captions (auto/manual, word-level) first, `faster-whisper` (`small`) only if no captions exist. | `fetcher.py`, `transcript.py`, `captions.py` |
-| 3. Analyse | LLM finds 8–12 candidate moments (start/end, exact quote, hook, why it works), scored with the clipwise-style 0–3 rubric and hook formulas; near-duplicate quotes are rejected. | `analyse.py`, `scoring.py`, `hookscore.py` |
-| 4. Select | Best 1–2 clips for this run; the daily cap (2) and the 6-slot weekly format mix are enforced in code. | `analyse.py`, `formats.py`, `scheduling.py` |
-| 5. Edit | Downloads only the needed video section (yt-dlp `download_ranges`), renders a 9:16 Short in a single FFmpeg pass: layout, new hook card, karaoke captions, zooms/cuts every 3–5 s, ducked audio mix, loudness normalisation. | `render.py`, `ass.py`, `tts.py` |
-| 6. QC gate | ffprobe + EBU R128 check before anything is uploaded: 1080×1920, H.264/yuv420p, AAC 48 kHz stereo, duration 10–60 s, loudness within ±2 LU of −14 LUFS. A failed gate blocks the upload. | `probe.py` |
-| 7. Metadata | LLM writes 3 title options (scored and linted), a hook-first description with search phrase + summary + credit + full-video link + disclosure + hashtags, 10–15 tags, and a first comment. | `metadata.py`, `analyse.py` |
+| 3. Analyse | LLM gets the **full timestamped transcript** + the channel name glossary and finds candidate moments with an **exact quote substring**, start/end, hook and why it works; code matches the quote against the transcript and word timecodes, rejects mid-sentence/mid-word/filler-only starts and non-exact quotes, enforces **30–60 s** sentence/topic spans, and scores candidates with the clipwise-style 0–3 rubric and hook formulas; near-duplicate quotes are rejected. | `analyse.py`, `scoring.py`, `skills/` |
+| 4. Select | Best 1–2 clips for this run; the daily cap (2) and the 6-slot weekly format mix are enforced in code. If no usable 30–60 s moment exists, the run is skipped with a warning. | `analyse.py`, `formats.py`, `scheduling.py` |
+| 5. Edit | Downloads only the needed video section (yt-dlp `download_ranges`), renders a 9:16 Short in a single FFmpeg pass: layout, new hook card, karaoke captions, zooms/cuts every 3–5 s, ducked audio mix, loudness normalisation. Before upload, the hook + metadata pass the glossary/proofread gate (regenerate once, then block). | `render.py`, `ass.py`, `tts.py`, `terms.py` |
+| 6. QC gate | ffprobe + EBU R128 check before anything is uploaded: 1080×1920, H.264/yuv420p, AAC 48 kHz stereo, **duration 30–60 s**, loudness within ±2 LU of −14 LUFS. A failed gate blocks the upload and the run warns in the log + dashboard. | `probe.py` |
+| 7. Metadata | LLM gets the glossary + ±60 s transcript context and writes 3 title options (scored by the hook/title skill lint), a hook-first description with search phrase + summary + credit + full-video link + disclosure + hashtags, 10–15 tags, and a first comment. Every person name/spelling is checked against the glossary; a proofread LLM pass returns corrected text + a change list without altering meaning. | `metadata.py`, `analyse.py`, `terms.py`, `skills/` |
 | 8. Schedule + upload | Picks the next free slot for the channel's local day, uploads as `private` with `publishAt`, posts the comment with the full-video link, records quota, and queues the Facebook/Instagram cross-posts for the same publish time. | `scheduling.py`, `youtube_api.py`, `crosspost.py` |
 | 9. Cross-post | On the first scheduler run after a slot, the due queue posts the same rendered MP4 + caption to the Facebook Page Reel and Instagram Reel (retries up to 3 runs; never fatal to the YouTube upload). | `crosspost.py` |
 | 10. Log + report | Every run, clip, upload, cross-post, quota spend and error is stored in `state/db.sqlite`; `docs/data.json`, `docs/weekly-report.md` and the dashboard are rewritten; stats (views/likes) refresh once a day. | `db.py`, `dashboard.py`, `pipeline.py` |
@@ -92,30 +112,45 @@ FFmpeg/libass, with a safe fallback to the config/system font if missing.
 Pick per slot via `styles.slot_rotation` (12:00 / 19:00 IST), override once with
 `run --style <name>`, and see [`docs/styles.md`](docs/styles.md) for config,
 persistence (DB `clips.style`, metadata, sidecar, dashboard) and demo clips.
-Rotation is `enabled: false` in both channel YAMLs until the owner approves the
-demos; `news_clean` stays default and byte-for-byte compatible.
+**Live rotation is enabled** for both channels: 12:00 IST → `news_clean`,
+19:00 IST → `behindwoods_quote`, 0.5/0.5 weights; `gallata_headline` and
+`podcast_highlight` stay off. Both live-style demos are rendered at 32.39 s
+(`43.66–76.05 s`), inside the 30–60 s contract.
+
+**Accuracy gates before upload (both channels):** every clip is cut on sentence
+boundaries from an exact transcript quote and must be 30–60 s; on-screen hooks
+fit the style's caption-size budget (24 chars / 4 words for `news_clean`,
+18 chars / 3 words for `behindwoods_quote`). Person names are checked against
+`channels/terms/<channel>.yaml` plus a proofread LLM pass; spoken hooks and
+titles run through the bundled open-source skill gates (`shorts_auto/skills/`).
+Wrong names, mixed/unexpected scripts, low-scoring hooks or a failed delivered
+duration regenerate once and then block the upload with a warning shown in the
+log and dashboard.
 
 ---
 
 ## 2. Repository layout
 
 ```
-config.yaml                     root settings: LLM, TTS, render, quota, formats, channel defaults (incl. crosspost)
+config.yaml                     root settings: LLM, TTS, render, quota, formats, channel defaults (incl. crosspost; duration 30-60 s)
 channels/savukku.yaml           Savukku Media Network → "Savukku Vagayara" (Tamil news/politics, cross-posting on)
 channels/pdoggspeaks.yaml       @Pdoggspeaks → "Pdoggspeaks Shorts" (English cricket)
 channels/_template.yaml         copy this to add a channel (no code changes)
+channels/terms/<channel>.yaml   name/spelling glossary: canonical Tamil + English names, aliases, misheard forms
 shorts_auto/                    the pipeline package (CLI: python -m shorts_auto ...)
-  analyse.py                    LLM prompts: moment finder, hook writer, metadata writer
-  hookscore.py + data/hooks.json  21 hook formulas, five-property hook scorer (adapted, MIT)
+  analyse.py                    LLM prompts: full-transcript moment finder (exact quote, 30-60 s sentence spans), hooks, metadata
+  skills/                       MIT-adapted open-source gates: deadair.py (filler-only), hookscore.py (hook panel), title.py (title lint)
+  terms.py                      glossary loading, NFC/Unicode/script checks, name auto-correct, caption-size budget, proofread pass
+  hookscore.py + data/hooks.json  21 hook formulas, five-property hook scorer (compat shim -> skills/hookscore.py)
   formats.py                    four Short formats + weekly mix rotation
-  metadata.py                   title/description/tags composer and lints
+  metadata.py                   title/description/tags composer and lints (glossary + proofread + skill gates)
   render.py, ass.py, tts.py     FFmpeg filtergraph, ASS cards/captions, edge-tts
   styles/                       edit-style template registry, rotation, validation, bundled Noto Sans Tamil Bold + OFL.txt
-  probe.py                      ffprobe + loudness delivery gate
+  probe.py                      ffprobe + loudness delivery gate (30-60 s)
   scheduling.py                 slots (per-channel timezone), daily cap, quota tracker
   youtube_api.py                OAuth refresh, resumable upload, comment, stats
-  crosspost.py                  Meta Graph API: FB Page Reels, IG Reels, public media port, queue worker
-  pipeline.py                   orchestration (cross-post due queue → detect → … → queue cross-posts)
+  crosspost.py                  Meta Graph API: FB Page Reels, IG Reels, public media port, queue worker (caption glossary check)
+  pipeline.py                   orchestration (gates, proofread/regenerate-once, cross-post due queue → detect → … → queue cross-posts)
   dashboard.py                  docs/data.json + docs/weekly-report.md (incl. cross-post status)
   db.py, config.py, detect.py, fetcher.py, captions.py, transcript.py, scoring.py, alerts.py, llm.py
 scripts/instabox_dispatch.py    GitHub Actions → InstaBox API dispatcher (machine id, wake/start, status poll)
@@ -125,15 +160,19 @@ scripts/update_channel.py       channel description/keywords/country/banner via 
 scripts/optimize_channel.py     idempotent channel optimisation (metadata, banner, watermark, playlists, sections)
 scripts/make_branding.py        generate a square avatar + banner image set
 scripts/make_branding_news.py   legacy first-pass news avatar/banner generator (current owner assets under assets/branding/savukku/)
-scripts/make_demo.py            real end-to-end demo Short using a sample clip (no keys needed)
-tests/                          236 unit + integration tests (unittest, fakes for LLM/YouTube/Meta)
+scripts/make_demo.py            real end-to-end 30-45 s demo Short (exact quote, glossary/proofread, skills gates; no keys needed)
+tests/                          264 unit + integration tests (unittest, fakes for LLM/YouTube/Meta)
 docs/index.html                 static dashboard (vanilla HTML/CSS/JS, reads data.json)
 docs/data.json                  dashboard data, rewritten after every run
 docs/weekly-report.md           weekly report, rewritten after every run
-docs/styles.md                  edit-style library, rotation, bundled font, CLI/persistence and demo clips
+docs/styles.md                  edit-style library, rotation, bundled font, CLI/persistence, demos, accuracy gates and tests
+docs/thumbnail-guide.md         manual long-form thumbnail reference (not used for Shorts; off by default)
 docs/crossposting.md            one-time Meta setup (FB Pages/IG, Meta app, tokens) + cross-posting operations guide
 docs/pdoggspeaks-ownership.md   Pdoggspeaks Shorts current owner, transfer steps and re-OAuth checklist
 docs/channel-optimization.md    Savukku Vagayara channel audit, optimisation script guide, before/after and Studio checklist
+LICENSE-youtube-agent-skill.txt MIT licence for copied skills/ helpers (Jakeschincariol/youtube-agent-skill)
+LICENSE-youtube-clipper-skill.txt  MIT licence (op7418/Youtube-clipper-skill, sentence-boundary idea only)
+LICENSE-claude-youtube.txt      MIT licence (AgriciDaniel/claude-youtube, prompt rules + thumbnail guide only)
 assets/branding/savukku/        owner-provided logo.jpg + avatar.png (800×800), banner.jpg/banner.png (2560×1440),
                                 cover-facebook-820x312.png, watermark.png (150×150); legacy dinesh/ generated set kept only for history
 assets/branding/pdoggspeaks/    generated avatar.png (800×800), banner.png (2048×1152), cover-facebook-820x312.png
@@ -156,15 +195,16 @@ python -m venv .venv
 .\.venv\Scripts\Activate.ps1
 pip install -r requirements.txt
 
-# 1) Test suite (236 tests, ~55 s)
+# 1) Test suite (264 tests, ~60 s)
 python -m unittest discover -s tests -t .
 
-# 2) Real end-to-end demo Short: real clip section, real captions, real FFmpeg,
-#    real QC gate, real metadata composer, real SQLite state, real dashboard JSON.
+# 2) Real end-to-end 30-45 s demo Short: real clip section, exact quote, glossary/proofread
+#    + skill gates, real FFmpeg, real QC gate, real metadata composer, real SQLite state,
+#    real dashboard JSON.
 python scripts/make_demo.py
 
-# 3) One demo per edit style (see docs/styles.md; real clip section + real pipeline)
-foreach ($s in @("news_clean","behindwoods_quote","gallata_headline","podcast_highlight")) {
+# 3) One demo per live edit style (see docs/styles.md; real 32.39 s clip + real pipeline)
+foreach ($s in @("news_clean","behindwoods_quote")) {
   python scripts/make_demo.py --style $s --out "output/demo/styles/$s"
 }
 ```
@@ -173,33 +213,38 @@ foreach ($s in @("news_clean","behindwoods_quote","gallata_headline","podcast_hi
 
 | File under `output/demo/` | What it is |
 |---|---|
-| `demo_short.mp4` | Rendered 1080×1920 Short (a 15 s section of the real sample video) |
-| `demo_short.json` | Upload metadata sidecar: title, description, tags, pinned comment, QC checks |
-| `report.txt` | Human-readable run report |
+| `demo_short.mp4` / `demo_<style>.mp4` | Rendered 1080×1920 Short (a 32.39 s sentence-bounded section of the real sample video, `43.66–76.05 s`) |
+| `demo_short.json` | Upload metadata sidecar: `style`, `clip` (start/end/length/exact quote), `corrected_text`, `proofread_changes`, `hook_score`, `title_gate`, `warnings`, title, description, tags, pinned comment, QC checks |
+| `report.txt` | Human-readable run report: style, clip span + length, hook verdict, corrected text, QC rows, metadata |
 | `project/` | Throw-away project with its own state DB, `docs/data.json`, `docs/weekly-report.md` |
 
 What is **real** in the demo: the source section of the main-channel video
 (`iiYEKPnGQpU`, "INDIA SQUARE THE SERIES | 2nd ODI Review"), the transcript (a real
-manual-caption fixture from that video), FFmpeg rendering, karaoke captions, the hook card,
-the delivery QC gate (ffprobe + EBU R128 loudness), metadata composition, state and
-dashboard. What is **scripted**: the LLM replies (a deterministic fixture so no API key is
-needed) and the hook voice only if `edge-tts` is unreachable.
+manual-caption fixture from that video), the exact-quote/sentence-boundary moment gate,
+the glossary + proofread + hook/title skill gates, FFmpeg rendering, karaoke captions,
+the hook card, the delivery QC gate (ffprobe + EBU R128 loudness, 30–60 s), metadata
+composition, state and dashboard. What is **scripted**: the LLM replies (a deterministic
+fixture so no API key is needed) and the hook voice only if `edge-tts` is unreachable.
 
 Useful options:
 
 ```powershell
 python scripts/make_demo.py --tts edge                  # fail if edge-tts is unreachable
+python scripts/make_demo.py --tts cached                # reuse cached sample hook voice
 python scripts/make_demo.py --format question_hook      # force one format
 python scripts/make_demo.py --format commentary_intro   # AI voice intro card
 python scripts/make_demo.py --format stat_card          # no-voice text-only variant
 python scripts/make_demo.py --style behindwoods_quote --out output/demo/styles/behindwoods_quote
-python scripts/make_demo.py --clip path\to\section.mp4 --clip-origin 43.8
+python scripts/make_demo.py --clip path\to\section.mp4 --clip-origin 43.6
 ```
 
-On the reference machine the demo rendered `hook_card` at 1080×1920, 30 fps, H.264/AAC
-48 kHz stereo, 14.73 s, **−14.40 LUFS**, true peak **−1.50 dBFS**, with all 10 QC checks
-passing. All four formats were also rendered and QC-passed on the same real sample clip
-during the build.
+The demo moment uses sentences 12–17 of the fixture: padded span **43.66–76.05 s
+(32.39 s)**, rendered at 32.40 s, 1080×1920, 30 fps, H.264/AAC 48 kHz stereo,
+**−14.50 LUFS**, true peak **−1.40 dBFS**, all 10 QC checks passing; hook panel
+verdict 63 (WORKABLE). `news_clean` used on-screen hook "Six bowlers. Zero depth?";
+`behindwoods_quote` picked "No depth?" to fit its 18-char / 3-word caption budget.
+A 32.7 s cached section of the sample video is needed (`--clip`/`--clip-origin`, or
+let `make_demo.py` download the section with yt-dlp).
 
 ### CLI
 
@@ -498,9 +543,12 @@ failures with reasons. It is also embedded in the dashboard.
 | Credit + link to the full video | Description: credit line + "▶ Watch the full video" URL + source title; first comment repeats the question hook + full-video link. Pinning that comment is **not exposed by the YouTube Data API** — it is posted automatically; open YouTube Studio and pin it if you want it at the top. |
 | Quota tracking | Every spending call goes through `QuotaTracker` per Google Cloud project (10,000 units/day, Pacific reset; upload 1,600 + comment 50 + stats 1). Uploads are refused when the remaining budget cannot cover them. At 2 Shorts/day a channel uses ≈ 3,300 units/day (< 35%). |
 | No invented numbers | Prompts require exact spoken player/team names and numbers; hook and metadata candidates containing numbers not present in the clip text are rejected by grounding checks; the stat-card format only appears when a real figure was spoken. |
+| 30–60 s only, sentence-boundary clips | Channel + root limits are `min_duration_sec: 30`, `max_duration_sec: 60`. Candidate moments are derived from an exact verbatim `quote` that must match the transcript's words and contiguous word timecodes, start/end on sentence boundaries (never mid-sentence/mid-word, never by loudness/motion/still seconds, never filler-only), and span 30–60 s. The rendered duration is checked again before upload; any failure skips the clip/run with a warning in the log and dashboard. No usable transcript or no 30 s span → skip with warning. |
+| Name & spelling accuracy | `channels/terms/<channel>.yaml` (canonical Tamil/English names, aliases, misheard forms) is sent to every LLM prompt. A proofread pass checks Tamil + English spelling/grammar/sandhi and returns corrected text + change list; deterministic NFC/glossary correction is the baseline. Wrong/misheard names, non-NFC/mixed/unexpected scripts block upload; names regenerate once then block with a warning. Caption text over the style's size budget is flagged (warning). Applies to on-screen hook, spoken hook, commentary, title, description, tags, pinned comment, title options and the FB/IG caption. |
+| Hook & title skill gates | MIT-adapted `shorts_auto/skills/` run on every clip: `deadair.is_filler_only` guards sentence starts, `hookscore.score_hook` + `hook_gate` require every spoken hook to reach WORKABLE (≥ 55) and reject weak/empty hooks, `title.py` lints every title/title option and the on-screen hook pairing (desktop 60 / mobile 40 / hard 100 chars, duplicate overlay words). A failing hook/title regenerates once, then blocks the upload with a warning. |
 | AI disclosure | Formats that use an AI voice add "AI voice was used for the opening hook in this Short." (or the commentary variant) to the description, and the dashboard marks them with an `AI voice` badge. |
-| Cross-post parity | Facebook/Instagram receive the **same rendered MP4 and caption** as the YouTube Short, queued at upload time and posted when the `publishAt` slot is due (`crossposts` table). Nothing is queued unless `crosspost.enabled` and the Meta credentials exist, so old clips are never posted by surprise. A cross-post failure never fails the YouTube run and retries up to 3 runs. |
-| Delivery QC | Uploads are blocked unless ffprobe/loudness checks pass (vertical 1080×1920, H.264/yuv420p, AAC 48 kHz stereo, 10–60 s, −14 LUFS ±2, true peak ≤ −1.5 dBFS). |
+| Cross-post parity | Facebook/Instagram receive the **same rendered MP4 and caption** as the YouTube Short, queued at upload time and posted when the `publishAt` slot is due (`crossposts` table). The composed caption is re-checked against the channel glossary + Unicode rules before posting. Nothing is queued unless `crosspost.enabled` and the Meta credentials exist, so old clips are never posted by surprise. A cross-post failure never fails the YouTube run and retries up to 3 runs. |
+| Delivery QC | Uploads are blocked unless ffprobe/loudness checks pass (vertical 1080×1920, H.264/yuv420p, AAC 48 kHz stereo, **30–60 s**, −14 LUFS ±2, true peak ≤ −1.5 dBFS); a failed gate or out-of-range delivered duration skips with a warning. |
 | Failure alerts + retries | LLM calls retry and fall through model → fallback model → secondary provider; uploads retry transient 5xx/429 errors; failed steps are logged in the DB and sent to Telegram/email when configured. |
 
 ---
@@ -562,7 +610,7 @@ views in 90 days). Start with one channel, prove it, then add more.
 |---|---|
 | `app.*` | paths (`state/db.sqlite`, `cache/`, `output/`, `docs/`), default timezone `Asia/Kolkata` |
 | `limits.max_shorts_per_day` | hard cap per channel (default 2) |
-| `limits.max_duration_sec` / `min_duration_sec` | clip length limits (60 / 10) |
+| `limits.max_duration_sec` / `min_duration_sec` | clip length limits (60 / 30) — also repeated per channel (`savukku`, `pdoggspeaks` both 30–60) |
 | `limits.max_clips_per_run` | clips made per channel per run (2) — keeps each run under ~10 min |
 | `limits.max_moments_candidates` | candidate moments requested from the LLM (8–12) |
 | `limits.daily_quota_units`, `upload_quota_units`, `comment_quota_units`, `stats_quota_units` | quota accounting (10,000 / 1,600 / 50 / 1) |
@@ -575,7 +623,8 @@ views in 90 days). Start with one channel, prove it, then add more.
 | `alerts.*` | env-var names for Telegram/SMTP |
 | `channel_defaults.*` | defaults merged into every `channels/<name>.yaml` (including captions, formats, metadata, prompts, policy, crosspost) |
 | `channel_defaults.crosspost.*` | Facebook/Instagram cross-posting: `enabled`, `platforms`, `retry_limit`, `caption_suffix`, `facebook.{page_id_secret,token_secret,graph_version}`, `instagram.{user_id_secret,token_secret,share_to_feed,graph_version}` — see [`docs/crossposting.md`](docs/crossposting.md) |
-| per-channel `styles.*` | Edit-style template selection: `enabled` (false = default only), `default`, `slot_rotation` (local `HH:MM` → style), `weights` — see [`docs/styles.md`](docs/styles.md) and `channel_defaults.styles` in `config.yaml` |
+| per-channel `styles.*` | Edit-style template selection: `enabled` (live `true` for both channels; false = default only), `default` (`news_clean`), `slot_rotation` (local `HH:MM` → style: 12:00 `news_clean`, 19:00 `behindwoods_quote`), `weights` (`news_clean: 0.5`, `behindwoods_quote: 0.5`) — see [`docs/styles.md`](docs/styles.md) |
+| per-channel `terms` / `channels/terms/<channel>.yaml` | Name/spelling glossary: `names[]` with `tamil`, `english`, `aliases`, `misheard`; loaded automatically per channel and injected into every LLM prompt. `language: ta` allows Tamil + Latin, `en` allows Latin only; caption-size limits live on each style (`caption.max_chars` / `max_words`) |
 
 Per-channel YAML overrides any of these (same keys). `prompts.extra_instructions`,
 `prompts.voice_profile` and `prompts.forbidden_claims` are appended to the LLM system
@@ -663,7 +712,7 @@ consistent across hosts.
 
 ## 13. What was validated
 
-- **236 automated tests** (`tests/`): config + validation, captions parsing (json3, srv3,
+- **264 automated tests** (`tests/`): config + validation, captions parsing (json3, srv3,
   VTT, SRT, overlapping events), transcript, hook scoring (21 formulas), moment
   selection + dedupe + grounding, format rotation, metadata lints and byte limits, slot
   picking / daily cap / quota (including Pacific reset), YouTube upload + comment + stats
@@ -672,17 +721,37 @@ consistent across hosts.
   mismatch refusal, failures + alerts, multi-channel), cross-posting (Facebook Reel
   start/upload/finish, Instagram container/poll/publish + errors/timeouts, Graph rate
   limit retry, Range-supporting media server, credential check, queue/retry/failed
-  transitions), dashboard and CLI, edit styles (registry, rotation disabled/enabled,
-  weights, CLI `--style`, bundled Tamil font + fallback, style ASS overlays, filter-graph
-  transitions/framing/fontsdir, style persistence in DB/meta/sidecar/dashboard, real
-  FFmpeg renders for the styled templates and unchanged `news_clean` output).
-- **Real sample video:** a 15 s section of @Pdoggspeaks' "INDIA SQUARE THE SERIES | 2nd ODI
-  Review" (`iiYEKPnGQpU`) with real manual captions; all four formats rendered with real
-  FFmpeg/edge-tts and passed the delivery QC gate. `output/demo/` (git-ignored) holds the
-  latest demo Short and its sidecar.
+  transitions), dashboard and CLI, edit styles (registry, enabled rotation, slot map
+  12:00 `news_clean` / 19:00 `behindwoods_quote`, 0.5/0.5 weights, CLI `--style`,
+  bundled Tamil font + fallback, style ASS overlays, filter-graph transitions/framing/
+  fontsdir, style persistence in DB/meta/sidecar/dashboard, real FFmpeg renders for the
+  styled templates and unchanged `news_clean` output), plus **25 accuracy tests**
+  (`tests/test_accuracy.py`): glossary name correction (Tamil + English, misheard +
+  fuzzy misspellings), NFC / mixed-script / unexpected-script rejection, per-style
+  caption-size budgets, proofread pass + change list, exact-quote / word-timecode /
+  sentence-boundary matching, 30–60 s candidate + delivered-duration gates, dead-air
+  filler guard, hook panel gate + regenerate-once-then-block, title lint gate, dry-run
+  corrected-text output, and pipeline blocking for short/over-long/unresolved-name/weak-hook
+  clips with warnings and zero uploads.
+- **Real sample video:** a **32.39 s** sentence-bounded section (`43.66–76.05 s`,
+  sentences 12–17 of the caption fixture) of @Pdoggspeaks' "INDIA SQUARE THE SERIES |
+  2nd ODI Review" (`iiYEKPnGQpU`) with real manual captions; both live-style demos
+  (`news_clean`, `behindwoods_quote`) rendered with real FFmpeg at 1080×1920, 32.40 s,
+  −14.50 LUFS, true peak −1.40 dBFS, all 10 QC checks passing. `output/demo/` (git-ignored)
+  holds the demo Shorts and sidecars.
 - **End-to-end demo:** `scripts/make_demo.py` exercises detect-bypass (`--video`), state,
-  analyse (deterministic LLM fixture), format selection, hook voice via edge-tts, render,
-  QC gate, metadata composition, slot booking, dashboard JSON and weekly report.
+  analyse (deterministic LLM fixture with exact quote + glossary prompt), hook/title skill
+  gates, proofread gate, format selection, render, QC gate, metadata composition, slot
+  booking, dashboard JSON and weekly report; `report.txt` shows style, clip start–end,
+  length (30–60 s) and the corrected text.
+- **Accuracy upgrade (2026-12-19):** 30–60 s hard limits on both channels; full-transcript
+  exact-quote moment finding with ±60 s context and sentence-boundary cuts; channel
+  glossaries (`channels/terms/savukku.yaml`, `channels/terms/pdoggspeaks.yaml`); proofread
+  LLM pass + deterministic NFC/glossary checks; regenerate-once-then-block gates for wrong
+  names, Unicode/script problems and low-scoring hooks; `shorts_auto/skills/` open-source
+  gates (`deadair.py`, `hookscore.py`, `title.py`) with MIT licence files; every dry run
+  logs corrected text and clip span; `docs/thumbnail-guide.md` long-form reference added
+  (Shorts pipeline still uploads no custom thumbnails).
 - **Live cloud run (2026-12-18):** the InstaBox machine fetched & clipped Savukku Media
   Network uploads, passed the QC gate and scheduled two Tamil Shorts on the **Savukku
   Vagayara** channel (`UCDPrvNpzQQduk80bJdcI0cQ`; category 25, 12:00 & 19:00 IST slots)
@@ -717,14 +786,19 @@ consistent across hosts.
 
 Prompt logic, scoring rubrics and editing guidelines are adapted, with credit, from
 MIT-licensed open-source YouTube creator skills (Jakeschincariol/youtube-agent-skill,
-kajisho5/ffmpeg-skill, AgriciDaniel/claude-youtube, nateherkai/herk-edit-kit,
-RajkumarDake/clipwise, social-media-skills/youtube-skill, ravsau/youtuber-skills,
-ahmedsakri/youtube-agent-pro, and others). Claude Code is **not** called in GitHub Actions.
-The hook scorer and the 21 hook formulas come from Jakeschincariol/youtube-agent-skill
-(MIT); its licence text is included as `LICENSE-youtube-agent-skill.txt`. The bundled
-`NotoSansTamil-Bold.ttf` is under the SIL Open Font License 1.1 with its full text at
-`shorts_auto/styles/fonts/OFL.txt`. Full details and the list of runtime dependencies are
-in [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md).
+AgriciDaniel/claude-youtube, op7418/Youtube-clipper-skill, kajisho5/ffmpeg-skill,
+nateherkai/herk-edit-kit, RajkumarDake/clipwise, social-media-skills/youtube-skill,
+ravsau/youtuber-skills, ahmedsakri/youtube-agent-pro, and others). Claude Code is
+**not** called in GitHub Actions. Copied/adapted skill helpers live in
+`shorts_auto/skills/` (`deadair.py`, `hookscore.py`, `title.py` from
+Jakeschincariol/youtube-agent-skill, MIT; licence text in
+`LICENSE-youtube-agent-skill.txt`). The sentence-boundary cut idea from
+op7418/Youtube-clipper-skill is used in `shorts_auto/analyse.py`
+(`LICENSE-youtube-clipper-skill.txt`); prompt rules and the long-form thumbnail
+reference come from AgriciDaniel/claude-youtube (`LICENSE-claude-youtube.txt`).
+The bundled `NotoSansTamil-Bold.ttf` is under the SIL Open Font License 1.1 with
+its full text at `shorts_auto/styles/fonts/OFL.txt`. Full details and the list of
+runtime dependencies are in [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md).
 
 This project's own code is provided as-is for the owner's personal use. You are responsible
 for the content you publish and for complying with the YouTube API Services Terms and

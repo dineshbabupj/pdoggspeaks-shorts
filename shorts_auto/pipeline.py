@@ -7,7 +7,7 @@ from datetime import datetime
 from pathlib import Path
 from typing import Any, Callable
 
-from . import alerts, analyse, crosspost, dashboard, fetcher, formats, metadata, render, styles
+from . import alerts, analyse, crosspost, dashboard, fetcher, formats, metadata, render, skills, styles, terms
 from .config import AppConfig, ChannelConfig
 from .db import DB, REAL_UPLOAD_STATUSES
 from .detect import detect_new_videos, fetch_rss
@@ -33,6 +33,135 @@ log = logging.getLogger("shorts_auto.pipeline")
 
 def extract_video_id(video_id_or_url: str) -> str:
     return fetcher._extract_id(video_id_or_url) or video_id_or_url
+
+
+# --------------------------------------------------------------------------- proofs & gates
+_PROOF_HOOK_KEYS = ("spoken_hook", "on_screen_hook", "commentary", "stat_line", "question_hook")
+
+
+def pack_proofread_fields(hook_pack: dict[str, Any], raw_meta: dict[str, Any]) -> dict[str, str]:
+    """Flatten hook + metadata fields into one proofread request (strings only)."""
+    fields: dict[str, str] = {}
+    for k in _PROOF_HOOK_KEYS:
+        val = str(hook_pack.get(k) or "").strip()
+        if val:
+            fields[k] = val
+    raw = raw_meta if isinstance(raw_meta, dict) else {}
+    for k in ("search_phrase", "summary", "comment_bait"):
+        val = str(raw.get(k) or "").strip()
+        if val:
+            fields[k] = val
+    titles = [str(t).strip() for t in (raw.get("title_options") or []) if str(t or "").strip()]
+    for i, t in enumerate(titles[:6], 1):
+        fields[f"title_{i}"] = t
+    hooks = raw.get("description_hook") or []
+    if isinstance(hooks, str):
+        hooks = [hooks]
+    for i, line in enumerate([str(x).strip() for x in hooks if str(x or "").strip()][:2], 1):
+        fields[f"description_hook_{i}"] = line
+    tags = [str(t).strip() for t in (raw.get("tags") or []) if str(t or "").strip()]
+    if tags:
+        fields["tags"] = ", ".join(tags)
+    hashtags = [str(h).strip() for h in (raw.get("hashtags") or []) if str(h or "").strip()]
+    if hashtags:
+        fields["hashtags"] = " ".join(hashtags)
+    return fields
+
+
+def apply_proofread_fields(
+    hook_pack: dict[str, Any], raw_meta: dict[str, Any], corrected: dict[str, Any]
+) -> tuple[dict[str, Any], dict[str, Any]]:
+    """Write proofread-corrected strings back into the hook pack and raw metadata."""
+    hp = dict(hook_pack or {})
+    for k in _PROOF_HOOK_KEYS:
+        if k in corrected and isinstance(corrected[k], str):
+            hp[k] = corrected[k].strip()
+    raw = dict(raw_meta or {})
+    for k in ("search_phrase", "summary", "comment_bait"):
+        if k in corrected and isinstance(corrected[k], str) and corrected[k].strip():
+            raw[k] = corrected[k].strip()
+    titles = [
+        str(corrected[k]).strip()
+        for k in sorted((x for x in corrected if str(x).startswith("title_")), key=lambda x: int(x.split("_", 1)[1]) if x.split("_", 1)[1].isdigit() else 99)
+        if isinstance(corrected.get(k), str) and corrected[k].strip()
+    ]
+    if titles:
+        raw["title_options"] = titles
+    lines = [str(corrected[k]).strip() for k in ("description_hook_1", "description_hook_2") if isinstance(corrected.get(k), str) and corrected[k].strip()]
+    if lines:
+        raw["description_hook"] = lines
+    if isinstance(corrected.get("tags"), str) and corrected["tags"].strip():
+        parts = [x.strip() for x in corrected["tags"].replace("\n", ",").split(",") if x.strip()]
+        if parts:
+            raw["tags"] = parts
+    if isinstance(corrected.get("hashtags"), str) and corrected["hashtags"].strip():
+        parts = [x.strip() for x in corrected["hashtags"].split() if x.strip()]
+        if parts:
+            raw["hashtags"] = parts
+    return hp, raw
+
+
+def corrected_text_view(hook_pack: dict[str, Any], meta: dict[str, Any]) -> dict[str, str]:
+    return {
+        "spoken_hook": str(hook_pack.get("spoken_hook") or ""),
+        "on_screen_hook": str(hook_pack.get("on_screen_hook") or ""),
+        "commentary": str(hook_pack.get("commentary") or ""),
+        "title": str(meta.get("title") or ""),
+        "description": str(meta.get("description") or ""),
+    }
+
+
+def preupload_gate(
+    hook_pack: dict[str, Any],
+    meta: dict[str, Any],
+    glossary: dict[str, Any],
+    language: str,
+    style_name: str | None,
+) -> dict[str, Any]:
+    """Permanent checks on every generated field before upload.
+
+    ``blocking``: wrong/misheard names from the glossary, non-NFC/mixed or
+    unexpected script text, and spoken hooks below the hook panel's WORKABLE
+    band.  ``caption``: on-screen hook exceeding the style's caption size.
+    ``title_gate``: upstream title.py run on the chosen title + on-screen hook
+    (and every title option).
+    """
+    fields: dict[str, Any] = {
+        "spoken_hook": hook_pack.get("spoken_hook", ""),
+        "on_screen_hook": hook_pack.get("on_screen_hook", ""),
+        "commentary": hook_pack.get("commentary", ""),
+        "stat_line": hook_pack.get("stat_line", ""),
+        "question_hook": hook_pack.get("question_hook", ""),
+        "title": meta.get("title", ""),
+        "description": meta.get("description", ""),
+        "tags": ", ".join(str(t) for t in (meta.get("tags") or [])),
+        "hashtags": " ".join(str(h) for h in (meta.get("hashtags") or [])),
+        "search_phrase": meta.get("search_phrase", ""),
+        "comment_bait": meta.get("comment_bait", ""),
+        "pinned_comment": meta.get("pinned_comment", ""),
+    }
+    for i, opt in enumerate(meta.get("title_options") or [], 1):
+        if isinstance(opt, str) and opt.strip():
+            fields[f"title_option_{i}"] = opt
+    blocking = list(terms.validate_fields(fields, glossary, language))
+    hook_gate = skills.hook_gate(str(hook_pack.get("spoken_hook") or ""), str(hook_pack.get("on_screen_hook") or ""))
+    for msg in hook_gate.get("issues", []):
+        blocking.append(f"hook gate: {msg}")
+    caption = list(terms.caption_size_issues(str(hook_pack.get("on_screen_hook") or ""), style_name))
+    title_gate = skills.title_gate(str(meta.get("title") or ""), str(hook_pack.get("on_screen_hook") or ""), str(meta.get("search_phrase") or ""))
+    option_gates = [
+        skills.title_gate(str(opt), str(hook_pack.get("on_screen_hook") or ""), str(meta.get("search_phrase") or ""))
+        for opt in (meta.get("title_options") or [])
+        if isinstance(opt, str) and opt.strip()
+    ]
+    return {
+        "blocking": blocking,
+        "caption": caption,
+        "hook_gate": hook_gate,
+        "title_gate": title_gate,
+        "title_option_gates": option_gates,
+        "ok": not blocking,
+    }
 
 
 class Pipeline:
@@ -106,6 +235,7 @@ class Pipeline:
             "shorts_made": 0,
             "shorts_uploaded": 0,
             "errors": [],
+            "warnings": [],
             "clips": [],
         }
         details: dict[str, Any] = {"clips": []}
@@ -160,10 +290,11 @@ class Pipeline:
                         res["shorts_made"] += vres["made"]
                         res["shorts_uploaded"] += vres["uploaded"]
                         res["errors"].extend(vres["errors"])
+                        res["warnings"].extend(vres.get("warnings", []))
                         # account for dry-run too so a single run never exceeds the cap
                         if not dry_run and vres["uploaded"] > 0:
                             real_today.append({})
-                    res["outcome"] = "ok" if res["shorts_made"] > 0 else ("failed" if res["errors"] and not res["clips"] else "no_clips")
+                    res["outcome"] = "ok" if res["shorts_made"] > 0 else ("failed" if res["errors"] else "no_clips")
         except Exception as exc:  # channel-level failure
             log.exception("Channel %s failed", name)
             res["outcome"] = "failed"
@@ -172,7 +303,12 @@ class Pipeline:
             res["clips"] = res["clips"]
             details["clips"] = res["clips"]
             details["errors"] = res["errors"]
+            details["warnings"] = res.get("warnings", [])
             details["remaining_today"] = res.get("remaining_today")
+            # Warnings (skipped runs: no usable transcript / no 30-60 s sentence-boundary
+            # clip / blocked upload) are stored in the run error field too so the
+            # dashboard runs table shows them clearly next to the outcome.
+            shown = res["errors"] + list(res.get("warnings", []))
             self.db.finish_run(
                 run_id,
                 finished_at=iso(now_utc()),
@@ -180,7 +316,7 @@ class Pipeline:
                 new_videos=res["new_videos"],
                 shorts_made=res["shorts_made"],
                 shorts_uploaded=res["shorts_uploaded"],
-                error="; ".join(res["errors"])[:2000] if res["errors"] else None,
+                error="; ".join(shown)[:2000] if shown else None,
                 details_json=json.dumps(details, ensure_ascii=False),
             )
         if res["errors"] and res["outcome"] in ("failed", "ok", "no_clips"):
@@ -204,7 +340,7 @@ class Pipeline:
         name = channel.name
         vid = video["video_id"]
         url = f"https://www.youtube.com/watch?v={vid}"
-        out: dict[str, Any] = {"clips": [], "made": 0, "uploaded": 0, "errors": []}
+        out: dict[str, Any] = {"clips": [], "made": 0, "uploaded": 0, "errors": [], "warnings": []}
         attempts = int(video.get("attempts") or 0) + 1
         self.db.update_video(name, vid, status="processing", attempts=attempts, error=None)
         try:
@@ -229,18 +365,48 @@ class Pipeline:
                 )
 
             existing_quotes = self.db.clip_quotes(name)
-            min_dur = float(self.app.limits.get("min_duration_sec", 10))
+            min_dur = float(channel.min_duration)
+            max_dur = float(channel.max_duration)
+            glossary = terms.load_glossary(channel)
+
+            # Usable transcript gate: never pick from a missing / tiny transcript.
+            words = list(getattr(transcript, "words", None) or [])
+            speech_span = (max(float(w.end) for w in words) - min(float(w.start) for w in words)) if words else 0.0
+            sentences = transcript.sentences() if hasattr(transcript, "sentences") else []
+            if not words or not sentences or speech_span < min_dur - 0.01:
+                msg = (
+                    f"{vid}: skipped - no usable transcript for a {min_dur:.0f}-{max_dur:.0f}s Short "
+                    f"({speech_span:.1f}s of speech in {len(words)} words); upload skipped with warning"
+                )
+                log.warning(msg)
+                self.db.update_video(name, vid, status="done", processed_at=iso(now), error=msg[:1000])
+                out["warnings"].append(msg)
+                return out
+
+            rejected: list[dict[str, Any]] = []
             moments = analyse.find_moments(
                 self.llm, transcript, info, channel,
                 max_candidates=int(channel.get_path("limits.max_moments_candidates", self.app.limits.get("max_moments_candidates", 12))),
                 existing_quotes=existing_quotes,
-                max_duration=channel.max_duration,
+                max_duration=max_dur,
                 min_duration=min_dur,
+                glossary=glossary,
+                rejected=rejected,
             )
             selected = analyse.select_moments(moments, existing_quotes, limit=max_clips)
             if not selected:
-                self.db.update_video(name, vid, status="done", processed_at=iso(now), error="no eligible moments found")
-                log.info("%s: no eligible moments", vid)
+                why = "; ".join(
+                    f"{r.get('start')}-{r.get('end')}s: {r.get('reason')}" for r in rejected[:4] if r.get("reason")
+                )
+                msg = (
+                    f"{vid}: skipped - no eligible {min_dur:.0f}-{max_dur:.0f}s clip starting and ending on a "
+                    f"complete sentence with an exact transcript quote"
+                    + (f" ({why})" if why else "")
+                    + "; upload skipped with warning"
+                )
+                log.warning(msg)
+                self.db.update_video(name, vid, status="done", processed_at=iso(now), error=msg[:1000])
+                out["warnings"].append(msg)
                 return out
 
             for idx, moment in enumerate(selected):
@@ -254,6 +420,11 @@ class Pipeline:
                             out["uploaded"] += 1
                         if clip_res.get("error"):
                             out["errors"].append(f"{vid} @{int(moment['start'])}s: {clip_res['error']}")
+                        for w in clip_res.get("warnings") or []:
+                            if w and w not in out["warnings"]:
+                                out["warnings"].append(str(w))
+                        if clip_res.get("status") == "blocked" and clip_res.get("warning") and clip_res["warning"] not in out["warnings"]:
+                            out["warnings"].append(str(clip_res["warning"]))
                 except QuotaExceeded as exc:
                     out["errors"].append(str(exc))
                     break
@@ -262,8 +433,12 @@ class Pipeline:
                     out["errors"].append(f"{vid} @{int(moment['start'])}s [{type(exc).__name__}]: {exc}")
             if out["made"] > 0:
                 self.db.update_video(name, vid, status="done", processed_at=iso(now), error="; ".join(out["errors"])[:1000] or None)
+            elif out["errors"]:
+                self.db.update_video(name, vid, status="failed", error="; ".join(out["errors"])[:1000])
+            elif out["warnings"]:
+                self.db.update_video(name, vid, status="done", processed_at=iso(now), error="; ".join(out["warnings"])[:1000])
             else:
-                self.db.update_video(name, vid, status="failed", error="; ".join(out["errors"])[:1000] or "no clips produced")
+                self.db.update_video(name, vid, status="failed", error="no clips produced")
         except Exception as exc:
             log.exception("Video %s failed", vid)
             out["errors"].append(f"{vid}: {type(exc).__name__}: {exc}")
@@ -317,64 +492,153 @@ class Pipeline:
             raise RuntimeError("No free publish slot in the next 14 days (raise limits.max_shorts_per_day or add slots)")
         style_name = styles.resolve_style(channel, self.app, slot=slot, override=style)
 
-        # --- hooks + commentary (LLM with deterministic fallback)
-        source_text = f"{quote} {info.get('title', '')}"
-        try:
-            hook_pack = analyse.write_hook_pack(self.llm, moment, transcript, channel, info)
-        except Exception as exc:
-            log.warning("Hook writer failed (%s); using moment hooks", str(exc)[:150])
-            hook_pack = analyse.hook_pack_from_raw({}, moment, source_text)
-        m2 = dict(moment)
-        m2["hook_text"] = hook_pack["on_screen_hook"]
-        m2["hook_voice"] = hook_pack["spoken_hook"]
-        m2["on_screen_hook"] = hook_pack["on_screen_hook"]
+        # --- glossary: every LLM prompt gets it, every output is validated against it
+        glossary = terms.load_glossary(channel)
+        language = channel.language
+        min_dur, max_dur = float(channel.min_duration), float(channel.max_duration)
 
-        # --- format from the weekly mix
-        ctx = {"stat_line": hook_pack["stat_line"], "question_hook": hook_pack["question_hook"]}
-        fmt = formats.pick_format(self.db, channel, self.app, ctx, tts_available=self._tts_ok(), now=now)
-        if not self._tts_ok():
-            fmt = formats.pick_format(self.db, channel, self.app, ctx, tts_available=False, now=now)
+        # --- clipped length gate (before any LLM/TTS/render work)
+        span_dur = end - start
+        if span_dur < min_dur - 0.01 or span_dur > max_dur + 0.01:
+            msg = (
+                f"{vid} @{int(start)}s: skipped - clip length {span_dur:.2f}s is outside "
+                f"{min_dur:.0f}-{max_dur:.0f}s; upload skipped with warning"
+            )
+            log.warning(msg)
+            return {"video_id": vid, "style": style_name, "status": "blocked", "status_detail": "duration",
+                    "error": None, "warning": msg, "warnings": [msg]}
 
-        # --- metadata (LLM with fallback)
-        try:
-            raw_meta = analyse.write_metadata_raw(self.llm, m2, hook_pack, transcript, info, channel, fmt)
-            meta_fallback = False
-        except Exception as exc:
-            log.warning("Metadata writer failed (%s); using fallback metadata", str(exc)[:150])
-            raw_meta, meta_fallback = {}, True
-
-        # --- work dir
+        # --- work dir is created once the format is picked below
         rel_day = local_date(now, channel.timezone)
-        work_dir = self.app.cache_dir / "work" / name / vid / f"{int(start)}_{fmt}"
-        work_dir.mkdir(parents=True, exist_ok=True)
+        work_dir: Path | None = None
         accent_list = list(self.app.render.get("accent_colors") or ["0xFFC107"])
         accent = accent_list[int(sha1_short(f"{vid}:{int(start)}", 4), 16) % len(accent_list)]
-        language = channel.language
         voice = voice_for(channel, self.app, language)
         rate, pitch = tts_settings(self.app, channel)
+        source_text = f"{quote} {info.get('title', '')}"
 
-        # --- TTS (hook voice or commentary intro); fall back to a text-only format on failure
+        def _generate_hooks() -> dict[str, Any]:
+            """Hook pack from the LLM (deterministic fallback on error)."""
+            try:
+                return analyse.write_hook_pack(
+                    self.llm, moment, transcript, channel, info, style_name=style_name, glossary=glossary
+                )
+            except Exception as exc:
+                log.warning("Hook writer failed (%s); using moment hooks", str(exc)[:150])
+                return analyse.hook_pack_from_raw({}, moment, source_text, style_name=style_name)
+
+        def _generate_meta(hp: dict[str, Any]) -> tuple[dict[str, Any], bool, dict[str, Any]]:
+            """Raw metadata from the LLM (deterministic fallback on error)."""
+            mm = dict(moment)
+            mm["hook_text"] = hp["on_screen_hook"]
+            mm["hook_voice"] = hp["spoken_hook"]
+            mm["on_screen_hook"] = hp["on_screen_hook"]
+            try:
+                rm = analyse.write_metadata_raw(self.llm, mm, hp, transcript, info, channel, fmt, glossary=glossary)
+                return rm, False, mm
+            except Exception as exc:
+                log.warning("Metadata writer failed (%s); using fallback metadata", str(exc)[:150])
+                return {}, True, mm
+
+        def _proofread(hp: dict[str, Any], rm: dict[str, Any]) -> tuple[dict[str, Any], dict[str, Any], dict[str, Any]]:
+            """Post-generation proofread LLM pass + deterministic glossary baseline."""
+            fields = pack_proofread_fields(hp, rm)
+            if not fields:
+                return hp, rm, {"fields": {}, "changes": [], "ok": True}
+            try:
+                pr = terms.proofread_fields(self.llm, fields, glossary, language)
+            except Exception as exc:
+                log.warning("Proofread LLM failed (%s); applying glossary/Unicode baseline", str(exc)[:150])
+                base = {k: terms.correct_names(terms.normalize_text(v), glossary) for k, v in fields.items()}
+                changes = [
+                    {"field": k, "from": fields[k], "to": base[k], "reason": "glossary/Unicode normalisation"}
+                    for k in fields if fields[k] != base.get(k)
+                ]
+                pr = {"fields": base, "changes": changes, "ok": False}
+            hp2, rm2 = apply_proofread_fields(hp, rm, pr.get("fields") or {})
+            return hp2, rm2, pr
+
+        def _synth(fmt_name: str, hp: dict[str, Any], ctx_local: dict[str, Any]):
+            """Hook/intro voice TTS with the existing text-only fallback."""
+            vp: Path | None = None
+            ivp: Path | None = None
+            hv = False
+            if fmt_name == "hook_card":
+                try:
+                    vp = Path(self.tts_fn(hp["spoken_hook"], work_dir / "hook_voice.mp3", voice, rate, pitch))
+                    hv = True
+                except Exception as exc:
+                    log.warning("Hook TTS failed (%s); rendering text-only hook card", str(exc)[:150])
+                    fmt_name = formats.pick_format(self.db, channel, self.app, ctx_local, tts_available=False, now=now)
+            elif fmt_name == "commentary_intro":
+                try:
+                    ivp = Path(self.tts_fn(hp["commentary"], work_dir / "intro_voice.mp3", voice, rate, pitch))
+                    hv = True
+                except Exception as exc:
+                    log.warning("Intro TTS failed (%s); falling back to a card format", str(exc)[:150])
+                    fmt_name = formats.pick_format(self.db, channel, self.app, ctx_local, tts_available=False, now=now)
+            return fmt_name, vp, ivp, hv
+
+        # --- generate -> proofread -> validate; regenerate once on a glossary/hook failure
+        gate_attempt = 0
+        fmt: str | None = None
         voice_path: Path | None = None
         intro_voice_path: Path | None = None
         has_voice = False
-        if fmt == "hook_card":
-            try:
-                voice_path = Path(self.tts_fn(hook_pack["spoken_hook"], work_dir / "hook_voice.mp3", voice, rate, pitch))
-                has_voice = True
-            except Exception as exc:
-                log.warning("Hook TTS failed (%s); rendering text-only hook card", str(exc)[:150])
-                fmt = formats.pick_format(self.db, channel, self.app, ctx, tts_available=False, now=now)
-        elif fmt == "commentary_intro":
-            try:
-                intro_voice_path = Path(self.tts_fn(hook_pack["commentary"], work_dir / "intro_voice.mp3", voice, rate, pitch))
-                has_voice = True
-            except Exception as exc:
-                log.warning("Intro TTS failed (%s); falling back to a card format", str(exc)[:150])
-                fmt = formats.pick_format(self.db, channel, self.app, ctx, tts_available=False, now=now)
+        while True:
+            hook_pack = _generate_hooks()
+            ctx = {"stat_line": hook_pack["stat_line"], "question_hook": hook_pack["question_hook"]}
+            if fmt is None:
+                fmt = formats.pick_format(self.db, channel, self.app, ctx, tts_available=self._tts_ok(), now=now)
+                if not self._tts_ok():
+                    fmt = formats.pick_format(self.db, channel, self.app, ctx, tts_available=False, now=now)
+                work_dir = self.app.cache_dir / "work" / name / vid / f"{int(start)}_{fmt}"
+                work_dir.mkdir(parents=True, exist_ok=True)
+            raw_meta, meta_fallback, m2 = _generate_meta(hook_pack)
+            hook_pack, raw_meta, proof = _proofread(hook_pack, raw_meta)
+            # keep moment fields in sync with proofread-corrected hooks
+            m2["hook_text"] = hook_pack["on_screen_hook"]
+            m2["hook_voice"] = hook_pack["spoken_hook"]
+            m2["on_screen_hook"] = hook_pack["on_screen_hook"]
+            if gate_attempt == 0 or fmt in ("hook_card", "commentary_intro"):
+                fmt, voice_path, intro_voice_path, has_voice = _synth(fmt, hook_pack, ctx)
+            meta = metadata.build_metadata(
+                raw_meta, m2, info, channel, main_url, has_voice, fallback=meta_fallback, style_name=style_name
+            )
+            gate = preupload_gate(hook_pack, meta, glossary, language, style_name)
+            if gate["ok"] or gate_attempt >= 1:
+                break
+            log.warning(
+                "Glossary/hook gate rejected draft for %s @%ss (%s); regenerating once",
+                vid, int(start), "; ".join(gate["blocking"])[:240],
+            )
+            gate_attempt += 1
 
-        meta = metadata.build_metadata(raw_meta, m2, info, channel, main_url, has_voice, fallback=meta_fallback)
+        if not gate["ok"]:
+            msg = (
+                f"{vid} @{int(start)}s: upload blocked after regenerate - glossary/spelling/hook gate: "
+                + "; ".join(gate["blocking"])[:500]
+            )
+            log.warning(msg)
+            return {
+                "video_id": vid, "style": style_name, "format": fmt, "start": start, "end": end,
+                "title": meta.get("title", ""), "status": "blocked", "status_detail": "gate",
+                "error": None, "warning": msg, "warnings": [msg],
+                "proofread_changes": proof.get("changes", []),
+                "corrected_text": corrected_text_view(hook_pack, meta),
+            }
         for issue in meta.get("issues", []):
             log.warning("Metadata lint (%s): %s", vid, issue)
+        preupload_warnings: list[str] = []
+        for msg in gate.get("caption", []):
+            line = f"{vid} @{int(start)}s: caption size warning - {msg}"
+            log.warning(line)
+            preupload_warnings.append(line)
+        for opt_gate in gate.get("title_option_gates", []):
+            if not opt_gate.get("ok"):
+                log.info("Title lint (%s): %s", vid, "; ".join(opt_gate.get("issues", []))[:160])
+        for msg in gate.get("title_gate", {}).get("issues", []):
+            log.info("Title lint (%s): %s", vid, msg)
 
         # --- download only the needed seconds of the source
         clip_dur = min(end - start, float(channel.max_duration))
@@ -422,23 +686,37 @@ class Pipeline:
         qc = self.qc_fn(
             out_file,
             max_duration=float(channel.max_duration),
-            min_duration=float(self.app.limits.get("min_duration_sec", 10)),
+            min_duration=float(channel.min_duration),
             loudness_target=float(self.app.render.get("loudness_lufs", -14)),
             check_loudness=True,
         )
         if not qc.get("passed"):
             raise render.RenderError(f"Final QC gate failed: {format_check_report(qc)}")
+        delivered = float(render_info.get("duration", clip_dur))
+        if delivered < min_dur - 0.01 or delivered > max_dur + 0.01:
+            msg = (
+                f"{vid} @{int(start)}s: skipped - rendered Short is {delivered:.2f}s, outside "
+                f"{min_dur:.0f}-{max_dur:.0f}s; upload skipped with warning"
+            )
+            log.warning(msg)
+            return {"video_id": vid, "style": style_name, "format": used_format, "start": start, "end": end,
+                    "duration": delivered, "title": meta.get("title", ""), "status": "blocked",
+                    "status_detail": "duration", "error": None, "warning": msg, "warnings": [msg],
+                    "proofread_changes": proof.get("changes", []),
+                    "corrected_text": corrected_text_view(hook_pack, meta)}
 
         full_meta = metadata.metadata_for_dashboard(meta)
         full_meta["hook_pack"] = {
-            k: hook_pack.get(k) for k in ("spoken_hook", "on_screen_hook", "spoken_verdict", "stat_line", "question_hook", "commentary", "comment_bait")
+            k: hook_pack.get(k) for k in ("spoken_hook", "on_screen_hook", "spoken_verdict", "spoken_band", "stat_line", "question_hook", "commentary", "comment_bait")
         }
+        full_meta["proofread"] = {"changes": proof.get("changes", []), "ok": proof.get("ok", True)}
+        full_meta["title_gate"] = gate.get("title_gate", {})
         full_meta["render"] = {
             "format": used_format,
             "requested_format": fmt,
             "style": style_name,
             "layout": layout,
-            "duration": render_info.get("duration", clip_dur),
+            "duration": delivered,
             "intro_duration": render_info.get("intro_duration", 0.0),
             "shots": len(render_info.get("shots", [])),
             "accent": accent,
@@ -450,7 +728,7 @@ class Pipeline:
             video_id=vid,
             start_sec=start,
             end_sec=end,
-            duration_sec=float(render_info.get("duration", clip_dur)),
+            duration_sec=delivered,
             quote=quote,
             hook_text=hook_pack["on_screen_hook"],
             hook_voice=hook_pack["spoken_hook"],
@@ -467,6 +745,8 @@ class Pipeline:
             log.info("Clip already exists in DB (dedupe hash), skipping upload")
             return None
 
+        corrected_text = corrected_text_view(hook_pack, meta)
+
         # sidecar JSON next to the rendered file for owner review / dry-run artifacts
         sidecar = out_file.with_suffix(".json")
         sidecar_data = {
@@ -479,6 +759,17 @@ class Pipeline:
             "format": used_format,
             "style": style_name,
             "source": {"video_id": vid, "title": info.get("title"), "url": main_url, "start": start, "end": end},
+            "clip": {"start_sec": start, "end_sec": end, "length_sec": delivered, "quote": quote},
+            "corrected_text": corrected_text,
+            "proofread_changes": proof.get("changes", []),
+            "hook_score": {
+                "spoken_verdict": hook_pack.get("spoken_verdict"),
+                "spoken_band": hook_pack.get("spoken_band"),
+                "min_verdict": hook_pack.get("hook_min_verdict"),
+                "spoken_ok": hook_pack.get("spoken_ok"),
+            },
+            "title_gate": gate.get("title_gate", {}),
+            "warnings": preupload_warnings,
             "hook": overlay,
             "metadata_issues": meta.get("issues", []),
             "qc_passed": bool(qc.get("passed")),
@@ -502,6 +793,15 @@ class Pipeline:
             "status": "dry_run" if dry_run else "scheduled",
             "youtube_video_id": None,
             "error": None,
+            "start": start,
+            "end": end,
+            "length_sec": delivered,
+            "quote": quote,
+            "corrected_text": corrected_text,
+            "proofread_changes": proof.get("changes", []),
+            "hook_verdict": hook_pack.get("spoken_verdict"),
+            "hook_ok": hook_pack.get("spoken_ok", False),
+            "warnings": preupload_warnings,
         }
         if dry_run:
             self.db.add_upload(
@@ -509,7 +809,12 @@ class Pipeline:
                 publish_at=iso(slot), status="dry_run", quota_units=0, uploaded_at=iso(now_utc()),
             )
             self.db.update_clip(clip_id, status="rendered")
-            log.info("[dry-run] %s [%s] | %s | would schedule at %s", used_format, style_name, meta["title"], iso(slot))
+            log.info(
+                "[dry-run] %s [%s] | clip %.2f-%.2fs (%.2fs) | %s | would schedule at %s",
+                used_format, style_name, start, end, delivered, meta["title"], iso(slot),
+            )
+            for k, v in corrected_text.items():
+                log.info("[dry-run] corrected %s: %s", k, v)
             return result
 
         upload_id = self.db.add_upload(

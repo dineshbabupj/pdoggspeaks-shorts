@@ -40,6 +40,7 @@ schedule:
 limits:
   max_shorts_per_day: 2
   max_duration_sec: 60
+  min_duration_sec: 30
   max_clips_per_run: 2
 
 # Source videos are 16:9 news/interview footage; keep the full frame in a centred
@@ -55,18 +56,17 @@ captions:
 formats:
   enabled: [hook_card, stat_card, question_hook, commentary_intro]
 
-# Visual edit styles (shorts_auto/styles/): suggested two-slot rotation.
-# enabled stays false until the owner approves the style demo clips; flip it
-# to true to put the 12:00 / 19:00 IST rotation on the live schedule.
+# Visual edit styles (shorts_auto/styles/): two-slot rotation.
+# 12:00 -> news_clean, 19:00 -> behindwoods_quote (only these two styles are used).
 styles:
-  enabled: false
+  enabled: true
   default: news_clean
   slot_rotation:
     "12:00": news_clean
     "19:00": behindwoods_quote
   weights:
-    news_clean: 0.7
-    behindwoods_quote: 0.3
+    news_clean: 0.5
+    behindwoods_quote: 0.5
 
 metadata:
   search_phrase_hints:

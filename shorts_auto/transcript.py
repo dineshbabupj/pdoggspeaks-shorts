@@ -66,6 +66,20 @@ def distribute_words(text: str, start: float, end: float) -> list[Word]:
     return out
 
 
+_SENTENCE_END = ".?!।…॥"
+_CLOSERS = "\"')]}»”’"
+_SENTENCE_MAX_GAP = 1.25
+
+
+@dataclass
+class Sentence:
+    start: float
+    end: float
+    text: str
+    first_word: int = 0
+    last_word: int = 0  # inclusive index into Transcript.words
+
+
 @dataclass
 class Transcript:
     segments: list[Segment]
@@ -107,6 +121,71 @@ class Transcript:
 
     def text_between(self, start: float, end: float) -> str:
         return " ".join(w.text for w in self.words_between(start, end))
+
+    # ------------------------------------------------------------------ semantics
+    def sentences(self) -> list[Sentence]:
+        """Sentence/semantic units derived from word punctuation and pauses.
+
+        A sentence ends when a spoken word closes with terminal punctuation
+        (``. ? ! । …``) or when the next word starts after a long pause.  Cuts
+        are only ever allowed at these boundaries, never on arbitrary seconds.
+        """
+        words = self.words
+        if not words:
+            return []
+        units: list[list[Any]] = []
+        cur: list[Any] = []
+        for idx, w in enumerate(words):
+            if not str(w.text or "").strip():
+                continue
+            if cur and w.start - cur[-1][1].end > _SENTENCE_MAX_GAP:
+                units.append(cur)
+                cur = []
+            cur.append((idx, w))
+            stripped = w.text.strip().rstrip(_CLOSERS)
+            if stripped and stripped[-1] in _SENTENCE_END:
+                units.append(cur)
+                cur = []
+        if cur:
+            units.append(cur)
+        out: list[Sentence] = []
+        for unit in units:
+            text = " ".join(str(w.text).strip() for _i, w in unit if str(w.text).strip()).strip()
+            if not text:
+                continue
+            out.append(
+                Sentence(
+                    start=round(min(float(w.start) for _i, w in unit), 3),
+                    end=round(max(float(w.end) for _i, w in unit), 3),
+                    text=text,
+                    first_word=int(unit[0][0]),
+                    last_word=int(unit[-1][0]),
+                )
+            )
+        return out
+
+    def sentence_at(self, t: float) -> Sentence | None:
+        """Sentence containing time ``t`` (midpoint of a word in that sentence)."""
+        for s in self.sentences():
+            if s.start <= t < s.end:
+                return s
+        return None
+
+    def format_context(self, start: float, end: float, pad: float = 60.0, max_chars: int = 24000) -> str:
+        """Transcript lines within ``pad`` seconds before/after [start, end]."""
+        lo, hi = max(0.0, float(start) - float(pad)), float(end) + float(pad)
+        lines = []
+        for seg in self.segments:
+            if seg.end < lo or seg.start > hi:
+                continue
+            if not seg.text.strip():
+                continue
+            mark = "*" if (seg.end > start and seg.start < end) else " "
+            lines.append(f"{mark}[{fmt_time(max(lo, seg.start))}] {seg.text.strip()}")
+        text = "\n".join(lines)
+        if len(text) > max_chars:
+            text = text[:max_chars] + "\n...(truncated)"
+        return text
 
     def format_for_prompt(self, max_chars: int = 60000) -> str:
         """One line per segment: [mm:ss.s] text, trimmed to max_chars (head and tail kept)."""

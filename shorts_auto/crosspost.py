@@ -611,6 +611,17 @@ def _process_one(
     if not path.is_file():
         raise MetaError(f"rendered file is missing on the machine: {path}")
     caption = _caption_from_clip(clip, channel)
+    # FB/IG captions inherit the validated description, but the caption suffix and
+    # final composed text are re-checked against the channel glossary + Unicode rules.
+    from . import terms
+
+    caption_issues = terms.validate_fields(
+        {"caption": caption},
+        terms.load_glossary(channel),
+        str(getattr(channel, "language", "en") or "en"),
+    )
+    if caption_issues:
+        raise MetaError("cross-post caption failed glossary/spelling checks: " + "; ".join(caption_issues[:3]))
     platform = str(row["platform"])
 
     if platform == "facebook":

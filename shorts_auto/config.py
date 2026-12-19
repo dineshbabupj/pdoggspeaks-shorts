@@ -92,6 +92,10 @@ class ChannelConfig(AttrDict):
         return int(self.get_path("limits.max_duration_sec", 60))
 
     @property
+    def min_duration(self) -> int:
+        return int(self.get_path("limits.min_duration_sec", 30))
+
+    @property
     def publish_lead_minutes(self) -> int:
         return int(self.get_path("schedule.publish_lead_minutes", 15))
 
@@ -251,6 +255,17 @@ def validate_config(app: AppConfig) -> list[str]:
                 issues.append(f"{name}: bad slot time {s!r} (expected HH:MM)")
         if len(slots_list) > ch.max_per_day:
             pass  # fine: extra slots just wait in line
+        try:
+            min_d = int(ch.get_path("limits.min_duration_sec", 30))
+            max_d = int(ch.get_path("limits.max_duration_sec", 60))
+            if min_d < 1:
+                issues.append(f"{name}: limits.min_duration_sec must be >= 1 (got {min_d})")
+            if max_d < min_d:
+                issues.append(f"{name}: limits.max_duration_sec ({max_d}) is below min_duration_sec ({min_d})")
+            if max_d > 180:
+                issues.append(f"{name}: limits.max_duration_sec ({max_d}) exceeds YouTube's 180 s Shorts limit")
+        except (TypeError, ValueError):
+            issues.append(f"{name}: limits.min_duration_sec / max_duration_sec must be integers")
         issues.extend(styles_mod.validate_style_config(name, ch.get("styles")))
         proj = ch.quota_project
         # One Google Cloud project = 10,000 quota units/day shared by every

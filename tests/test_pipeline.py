@@ -16,6 +16,7 @@ from tests.helpers import (
     make_synthetic_video,
     make_synthetic_voice,
     minimal_channel_yaml,
+    span_for_sentences,
 )
 from tests.test_youtube import FakeYouTube, FakeUploadRequest
 
@@ -31,7 +32,7 @@ from shorts_auto.tts import TTSError
 
 UTC = timezone.utc
 REAL_TR = parse_json3((FIXTURES / "sample.json3").read_text(encoding="utf-8"), video_id="iiYEKPnGQpU", language="en", source="manual")
-WINDOWS = [(44.0, 58.0), (62.0, 76.0), (84.0, 98.0)]
+WINDOWS = [(12, 17), (18, 32), (24, 35)]  # sentence spans, each a valid 30-60 s clip
 MAIN_CHANNEL_ID = "UCalpha00000000000000000"
 
 
@@ -61,23 +62,38 @@ class SeqYouTube(FakeYouTube):
 
 
 class WindowedLLM:
-    """Wraps default_pipeline_llm and shifts each video's moment window."""
+    """Wraps default_pipeline_llm; each candidate-moment reply carries exact-quote
+    moments for every configured sentence span (mutually distinct for dedupe)."""
 
     def __init__(self, windows=WINDOWS):
         self.base = default_pipeline_llm()
         self.windows = list(windows)
         self.calls = self.base.calls
-        self._i = 0
 
     def chat_json(self, messages, **kw):
         out = self.base.chat_json(messages, **kw)
         system = messages[0]["content"]
         if "candidate moments" in system:
-            s, e = self.windows[self._i % len(self.windows)]
-            self._i += 1
-            for m, (ds, de) in zip(out["moments"], [(0, 0), (1, -1), (15, 15)]):
-                m["start"] = s + ds
-                m["end"] = e + de
+            moments = []
+            for i, j in self.windows:
+                start, end, quote = span_for_sentences(REAL_TR, i, j)
+                moments.append({
+                    "start": start,
+                    "end": end,
+                    "first_line": quote.split(".")[0],
+                    "quote": quote,
+                    "hook": "Six bowlers and no depth? When will you all learn?",
+                    "on_screen_hook": "Six bowlers. Zero depth?",
+                    "hook_alt": "Is six bowlers the big mistake?",
+                    "on_screen_hook_alt": "No depth?",
+                    "why": "Bold claim, conflict and a question payoff.",
+                    "category": "opinion",
+                    "conflict": True,
+                    "dedupe_key": f"span {i}-{j}",
+                    "payoff_start": None,
+                    "scores": {"hook": 3, "emotion": 2, "curiosity": 3, "story": 2, "value": 3, "relatable": 2},
+                })
+            out["moments"] = moments
         return out
 
 
@@ -151,7 +167,7 @@ class PipelineUnitTests(TempDirMixin, unittest.TestCase):
         }
 
     def fake_qc(self, path, **kw):
-        return {"passed": True, "rows": [], "media": {"width": 1080, "height": 1920, "duration": 14.0}}
+        return {"passed": True, "rows": [], "media": {"width": 1080, "height": 1920, "duration": 32.4}}
 
     def fake_alert(self, subject, text):
         self.alert_calls.append((subject, text))
@@ -391,14 +407,14 @@ class PipelineUnitTests(TempDirMixin, unittest.TestCase):
 
     def test_retry_never_reuses_an_already_clipped_quote(self):
         self.add_video("vidA0000001")
-        first = self.make_pipe(llm=WindowedLLM([(44.0, 58.0), (62.0, 76.0)])).run_channel(self.ch, dry_run=True, now=self.now)
+        first = self.make_pipe(llm=WindowedLLM([(12, 17), (18, 32)])).run_channel(self.ch, dry_run=True, now=self.now)
         self.assertEqual(first["shorts_made"], 1)
         first_quote = self.db.uploads_with_clips("alpha")[0]["quote"]
         # pretend the video was queued again (e.g. a second Short is wanted later): the already-used
         # moment must not be picked again; the next distinct moment is used instead.
         self.db.update_video("alpha", "vidA0000001", status="new")
         now2 = datetime(2026, 12, 17, 2, 0, tzinfo=UTC)
-        second = self.make_pipe(llm=WindowedLLM([(44.0, 58.0), (62.0, 76.0)])).run_channel(self.ch, dry_run=True, now=now2)
+        second = self.make_pipe(llm=WindowedLLM([(12, 17), (18, 32)])).run_channel(self.ch, dry_run=True, now=now2)
         self.assertEqual(second["shorts_made"], 1, second)
         rows = self.db.uploads_with_clips("alpha")
         self.assertEqual(len(rows), 2)
@@ -470,7 +486,7 @@ class PipelineRealRenderTests(unittest.TestCase):
         )
         cls.app = load_config(cls.root)
         cls.ch = cls.app.channels["alpha"]
-        cls.video = make_synthetic_video(cls.tmp / "sample.mp4", duration=20.0, width=1280, height=720)
+        cls.video = make_synthetic_video(cls.tmp / "sample.mp4", duration=45.0, width=1280, height=720)
         cls.voice = make_synthetic_voice(cls.tmp / "voice.mp3", duration=1.8)
         cls.now = datetime(2026, 12, 17, 1, 0, tzinfo=UTC)
 
@@ -502,7 +518,7 @@ class PipelineRealRenderTests(unittest.TestCase):
 
         pipe = Pipeline(
             self.app, db,
-            llm=WindowedLLM([(44.0, 58.0)]),
+            llm=WindowedLLM([(12, 17)]),
             tts_fn=tts_fn,
             fetch_info_fn=info_fn,
             transcript_fn=lambda *a, **k: REAL_TR,
@@ -528,7 +544,7 @@ class PipelineRealRenderTests(unittest.TestCase):
             self.assertEqual((media["width"], media["height"]), (1080, 1920))
             self.assertEqual(media["vcodec"], "h264")
             self.assertEqual(media["acodec"], "aac")
-            self.assertGreaterEqual(media["duration"], 10.0)
+            self.assertGreaterEqual(media["duration"], 30.0)
             self.assertLessEqual(media["duration"], 60.0)
             # upload body carried the metadata, private + publishAt
             self.assertEqual(len(yt.insert_calls), 1)
@@ -544,7 +560,7 @@ class PipelineRealRenderTests(unittest.TestCase):
             self.assertTrue(sidecar.exists())
             side = json.loads(sidecar.read_text(encoding="utf-8"))
             self.assertEqual(side["format"], "hook_card")
-            self.assertGreater(side["qc"]["duration"], 10.0)
+            self.assertGreater(side["qc"]["duration"], 30.0)
             uploads = db.uploads_with_clips("alpha")
             self.assertEqual(uploads[0]["status"], "scheduled")
             self.assertEqual(uploads[0]["youtube_video_id"], "YTREAL00001")

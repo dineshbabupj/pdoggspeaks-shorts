@@ -1,0 +1,33 @@
+# Name glossary for the Savukku channel. Every LLM prompt receives this list;
+# outputs are validated against it before upload. Add real names as misheard
+# forms show up; keep the canonical Tamil + English spelling exact.
+channel: savukku
+language: ta
+names:
+  - tamil: "அமல்ராஜ்"
+    english: "Amalraj"
+    misheard:
+      - "அம்பலராஜ்"
+      - "அமலராஜ்"
+      - "அம்பல்ராஜ்"
+      - "Ambalaraj"
+      - "Amalaraj"
+      - "Ambalraj"
+      - "Amal Raj"
+  - tamil: "சவுக்கு சங்கர்"
+    english: "Savukku Shankar"
+    misheard:
+      - "சவுகு சங்கர்"
+      - "சவுக்குசங்கர்"
+      - "Savuku Shankar"
+      - "Savukku Sankar"
+  - tamil: "விஜய்"
+    english: "Vijay"
+    misheard: []
+  - tamil: "ஸ்டாலின்"
+    english: "Stalin"
+    misheard: []
+  - tamil: "உதயநிதி ஸ்டாலின்"
+    english: "Udhayanidhi Stalin"
+    misheard:
+      - "Udayanidhi Stalin"

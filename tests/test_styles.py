@@ -148,22 +148,24 @@ class StyleRegistryTests(TempDirMixin, unittest.TestCase):
         self.assertIn("must be > 0", joined)
         self.assertIn("not a number", joined)
 
-    def test_project_channels_keep_rotation_disabled_until_owner_approval(self):
+    def test_project_channels_enable_owner_approved_rotation(self):
         app = load_config(make_project(self.tmp / "proj"))
         self.assertEqual(validate_config(app), [])
-        for name, expected_default in (("savukku", "news_clean"), ("pdoggspeaks", "news_clean")):
+        for name in ("savukku", "pdoggspeaks"):
             ch = app.channels[name]
             st = ch.get("styles")
             self.assertIsInstance(st, dict)
-            self.assertFalse(bool(st.get("enabled")), f"{name}: live rotation must default off")
-            self.assertEqual(st.get("default"), expected_default)
-            self.assertTrue(st.get("slot_rotation"))
-        sav = app.channels["savukku"].get("styles")
-        self.assertEqual(sav["slot_rotation"]["12:00"], "news_clean")
-        self.assertEqual(sav["slot_rotation"]["19:00"], "behindwoods_quote")
-        pd = app.channels["pdoggspeaks"].get("styles")
-        self.assertEqual(pd["slot_rotation"]["12:00"], "gallata_headline")
-        self.assertEqual(pd["slot_rotation"]["19:00"], "news_clean")
+            self.assertTrue(bool(st.get("enabled")), f"{name}: live rotation must be enabled")
+            self.assertEqual(st.get("default"), "news_clean")
+            self.assertEqual(st.get("slot_rotation"), {"12:00": "news_clean", "19:00": "behindwoods_quote"})
+            self.assertEqual(st.get("weights"), {"news_clean": 0.5, "behindwoods_quote": 0.5})
+            self.assertEqual(ch.min_duration, 30)
+            self.assertEqual(ch.max_duration, 60)
+            self.assertEqual(styles.validate_style_config(name, st), [])
+        # all other styles are off for these channels
+        for name in ("savukku", "pdoggspeaks"):
+            st = app.channels[name].get("styles")
+            self.assertEqual(set(st.get("weights") or {}), {"news_clean", "behindwoods_quote"})
 
 
 class RotationTests(TempDirMixin, unittest.TestCase):

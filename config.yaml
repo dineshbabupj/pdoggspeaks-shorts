@@ -14,7 +14,7 @@ app:
 limits:
   max_shorts_per_day: 2          # hard daily cap per channel
   max_duration_sec: 60           # Shorts stay well inside the 3-minute limit
-  min_duration_sec: 10
+  min_duration_sec: 30           # never publish a Short under 30 seconds
   max_clips_per_run: 2           # keeps every GitHub Actions run under ~10 min
   max_moments_candidates: 12     # LLM is asked for 8-12 candidate moments
   daily_quota_units: 10000       # YouTube Data API default per Google Cloud project
@@ -59,7 +59,7 @@ render:
   preset: veryfast
   audio_bitrate: 160k
   max_duration_sec: 60
-  min_duration_sec: 10
+  min_duration_sec: 30
   loudness_lufs: -14
   true_peak_db: -1.5
   # Fonts installed in the workflow: fonts-dejavu-core, fonts-noto-core, fonts-lohit-taml
@@ -117,6 +117,7 @@ channel_defaults:
   limits:
     max_shorts_per_day: 2
     max_duration_sec: 60
+    min_duration_sec: 30
     max_clips_per_run: 2
   reframe:
     layout: blur_frame

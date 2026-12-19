@@ -1,23 +1,27 @@
 """Render one real demo Short end-to-end (dry run) on the sample video section.
 
-What is real here: the source video section (a 15 s cache of the main channel's
-video), the transcript (a real manual-caption fixture), FFmpeg rendering,
-karaoke captions, the hook card, the matter of fact QC gate (ffprobe + EBU
-R128 loudness), the metadata composer, the SQLite state and the dashboard JSON.
+What is real here: a 30-45 s source section of the main channel's video (cut on
+sentence boundaries in the transcript), the transcript (a real manual-caption
+fixture), the exact-quote / 30-60 s moment gate, the hook panel + title lint,
+the glossary/proofread gate, FFmpeg rendering, karaoke captions, the hook card,
+the matter of fact QC gate (ffprobe + EBU R128 loudness), the metadata composer,
+the SQLite state and the dashboard JSON.
 
 What is scripted: the LLM replies (a deterministic fixture so the demo works
 without an API key) and - when edge-tts is unreachable - the hook voice.
 
 Usage (from the repo root, no secrets needed):
 
-    python scripts/make_demo.py
-    python scripts/make_demo.py --clip path/to/section.mp4 --clip-origin 43.8
+    python scripts/make_demo.py --style news_clean --out output/demo/styles/news_clean
+    python scripts/make_demo.py --style behindwoods_quote --out output/demo/styles/behindwoods_quote
+    python scripts/make_demo.py --clip path/to/section.mp4 --clip-origin 43.6
     python scripts/make_demo.py --format question_hook
 
-Outputs go to output/demo/ (git-ignored):
-    demo_short.mp4 / demo_short.json   the rendered Short + metadata sidecar
-    project/                           throw-away project (state, docs, cache)
-    report.txt                         human-readable summary
+Outputs go to the --out directory (git-ignored):
+    demo_short.mp4 / demo_short_<style>.mp4   the rendered Short
+    demo_short.json                           metadata sidecar (+ corrected_text, clip span, warnings)
+    project/                                  throw-away project (state, docs, cache)
+    report.txt                                human-readable summary
 """
 from __future__ import annotations
 
@@ -46,12 +50,16 @@ from shorts_auto.tts import TTSError, synthesize_speech  # noqa: E402
 
 FIXTURE = ROOT / "tests" / "fixtures" / "sample.json3"
 SAMPLE_CACHE = Path(os.environ.get("TEMP", "")) / "opencode" / "sample" / "sec_iiYEKPnGQpU.mp4"
+SAMPLE_LONG_CACHE = Path(os.environ.get("TEMP", "")) / "opencode" / "sample" / "sec_long_iiYEKPnGQpU.mp4"
 SAMPLE_TTS = Path(os.environ.get("TEMP", "")) / "opencode" / "sample" / "tts_test.mp3"
 
 VIDEO_ID = "iiYEKPnGQpU"
 MAIN_URL = f"https://www.youtube.com/watch?v={VIDEO_ID}"
 SOURCE_CHANNEL_ID = "UCDA9RcW2ftEWIh5wS6dkhJA"
-RAW_START, RAW_END = 44.0, 58.6  # snaps to ~44.01-58.74 inside the 15 s section
+# A 30-60 s demo must be cut on complete sentence/topic boundaries, never on an
+# arbitrary second. The demo uses sentences 12-17 of the caption fixture
+# (43.78 s - 75.80 s -> 32 s); the padded span and exact quote are derived from
+# the transcript at run time. The cached long section starts at 43.6 s.
 
 MAIN_INFO = {
     "video_id": VIDEO_ID,
@@ -63,20 +71,26 @@ MAIN_INFO = {
     "duration": 1777,
 }
 
-MOMENT_QUOTE = (
-    "has to be a batsman at number eight, and there also has to be depth. If all six bowlers also need depth, "
-    "then there is a big chance the match itself will drift away while chasing that balance, but everyone seems "
-    "to love that idea. I am saying this because you will come here late at night and laugh about it too,"
-)
+def demo_moment(transcript) -> tuple[float, float, str]:
+    """Padded 30-60 s span + exact verbatim quote for fixture sentences 12-17."""
+    sents = transcript.sentences()
+    first, last = sents[12], sents[17]
+    total = float(transcript.duration or transcript.words[-1].end)
+    start = round(max(0.0, float(first.start) - 0.12), 3)
+    end = round(min(total, float(last.end) + 0.25), 3)
+    quote = " ".join(s.text for s in sents[12:18])
+    return start, end, quote
+
 
 HOOK_PACK = {
     "spoken_hooks": [
-        "There has to be a batsman at number eight, so where is the depth?",
-        "You picked six bowlers, but where is the batting depth?",
+        "You picked six bowlers and zero depth. Why will you never learn before it costs you?",
+        "You picked six bowlers and zero depth, Washington Sundar cannot fix that. Why will you never learn?",
+        "Six bowlers and zero depth? Why will you never learn before it costs you?",
     ],
-    "on_screen_hooks": ["Six bowlers. Zero depth?", "Where is the batting depth?", "Late at night you will laugh"],
+    "on_screen_hooks": ["No depth at 8?", "No. 8 missing", "No depth?", "Six bowlers. Zero depth?"],
     "stat_line": "",  # no real digit is said in this clip -> no stat card
-    "question_hook": "Where is the batting depth?",
+    "question_hook": "When will you all learn?",
     "commentary": "India packed the side with six bowlers and left the batting depth far too thin. Here is why that balance is a problem.",
     "comment_bait": "Would you play six bowlers or seven batters?",
 }
@@ -107,14 +121,23 @@ METADATA_RAW = {
 
 
 class DemoLLM:
-    """Deterministic stand-in for the three LLM prompts (no API key needed)."""
+    """Deterministic stand-in for the LLM prompts (no API key needed)."""
 
-    def __init__(self, moment_start: float, moment_end: float):
+    def __init__(self, moment_start: float, moment_end: float, quote: str):
         self.moment_start = moment_start
         self.moment_end = moment_end
+        self.quote = quote
 
     def chat_json(self, messages: list[dict[str, str]], **_kw: Any) -> dict[str, Any]:
         system = messages[0]["content"]
+        user = messages[-1]["content"] if messages else ""
+        if "FIELDS TO PROOFREAD (JSON):" in user:
+            payload = user.split("FIELDS TO PROOFREAD (JSON):", 1)[1].strip()
+            try:
+                fields = json.loads(user.split("FIELDS TO PROOFREAD (JSON):", 1)[1].strip())
+            except ValueError:
+                fields = {}
+            return {"fields": fields if isinstance(fields, dict) else {}, "changes": []}
         if "candidate moments" in system:
             return {
                 "moments": [
@@ -122,9 +145,9 @@ class DemoLLM:
                         "start": self.moment_start,
                         "end": self.moment_end,
                         "first_line": "There has to be a batsman at number eight and depth",
-                        "quote": MOMENT_QUOTE,
-                        "hook": "Six bowlers and still no depth?",
-                        "on_screen_hook": "Six bowlers. Zero depth?",
+                        "quote": self.quote,
+                        "hook": "Six bowlers and no depth? When will you all learn?",
+                        "on_screen_hook": "No depth at 8?",
                         "hook_alt": "Where is the batting depth?",
                         "on_screen_hook_alt": "Where is the batting depth?",
                         "why": "Bold selection claim with a clear pay-off question; every cricket fan has an opinion.",
@@ -186,12 +209,14 @@ def make_tts_fn(voice: str, rate: str, pitch: str, tts_mode: str, work_root: Pat
 
 
 def find_clip(explicit: str | None) -> tuple[Path | None, float]:
-    """Locate a cached 15 s section of the sample video. Returns (path, origin_seconds)."""
+    """Locate a cached section of the sample video. Returns (path, origin_seconds)."""
     if explicit:
-        return Path(explicit), float(os.environ.get("DEMO_CLIP_ORIGIN", "43.8"))
+        return Path(explicit), float(os.environ.get("DEMO_CLIP_ORIGIN", "43.6"))
     env_clip = os.environ.get("SHORTS_DEMO_CLIP")
     if env_clip and Path(env_clip).exists():
-        return Path(env_clip), float(os.environ.get("SHORTS_DEMO_CLIP_ORIGIN", "43.8"))
+        return Path(env_clip), float(os.environ.get("SHORTS_DEMO_CLIP_ORIGIN", "43.6"))
+    if SAMPLE_LONG_CACHE.exists():
+        return SAMPLE_LONG_CACHE, 43.6
     if SAMPLE_CACHE.exists():
         return SAMPLE_CACHE, 43.8
     return None, 0.0
@@ -207,6 +232,9 @@ def make_project(out_root: Path, force_format: str | None, force_style: str | No
     (project / "docs").mkdir(parents=True)
     shutil.copy2(ROOT / "config.yaml", project / "config.yaml")
     shutil.copy2(ROOT / "channels" / "pdoggspeaks.yaml", project / "channels" / "pdoggspeaks.yaml")
+    terms_src = ROOT / "channels" / "terms"
+    if terms_src.is_dir():
+        shutil.copytree(terms_src, project / "channels" / "terms")
     index = ROOT / "docs" / "index.html"
     if index.exists():
         shutil.copy2(index, project / "docs" / "index.html")
@@ -228,7 +256,7 @@ def make_project(out_root: Path, force_format: str | None, force_style: str | No
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--out", default=str(ROOT / "output" / "demo"), help="output directory (default: output/demo)")
-    parser.add_argument("--clip", default=None, help="path to a 15 s section of the sample video")
+    parser.add_argument("--clip", default=None, help="path to a cached 30-45 s section of the sample video")
     parser.add_argument("--clip-origin", type=float, default=None, help="where the section starts in the main video (seconds)")
     parser.add_argument("--format", default=None, choices=["hook_card", "question_hook", "commentary_intro", "stat_card"],
                         help="force one format (default: weekly mix picks one)")
@@ -279,7 +307,7 @@ def main(argv: list[str] | None = None) -> int:
         """Real pipeline: yt-dlp downloads just [start, end]. Demo: reuse a cached section or download."""
         if clip_path is not None:
             offset = max(0.0, float(start) - float(origin))
-            available = 15.0
+            available = float(probe_media(clip_path).get("duration") or 15.0)
             needed = offset + (float(end) - float(start))
             if needed > available + 0.35:
                 raise RuntimeError(
@@ -298,7 +326,9 @@ def main(argv: list[str] | None = None) -> int:
         return False
 
     voice, rate, pitch = args.voice, "+8%", "+0Hz"
-    llm = DemoLLM(RAW_START, RAW_END)
+    moment_start, moment_end, moment_quote = demo_moment(transcript)
+    log.info("Demo moment: %.2f-%.2fs (%.2fs), exact quote from fixture sentences 12-17", moment_start, moment_end, moment_end - moment_start)
+    llm = DemoLLM(moment_start, moment_end, moment_quote)
     pipe = Pipeline(
         app, db, llm=llm,
         tts_fn=make_tts_fn(voice, rate, pitch, args.tts, out_root),
@@ -332,6 +362,23 @@ def main(argv: list[str] | None = None) -> int:
         lines.append("")
         lines.append(f"rendered: {out_file}  ({out_file.stat().st_size / 1e6:.2f} MB)")
         lines.append(f"format: {clip['format']}   style: {clip.get('style', 'news_clean')}   title: {clip['title']}")
+        lines.append(f"clip span: {clip['start']:.2f}-{clip['end']:.2f} s  length {clip['length_sec']:.2f} s (limits 30-60 s)")
+        lines.append(f"exact transcript quote ({len(clip['quote'])} chars): {clip['quote'][:160]}{'...' if len(clip['quote']) > 160 else ''}")
+        lines.append(f"hook panel: verdict {clip.get('hook_verdict')} ok={clip.get('hook_ok')}")
+        if clip.get("warnings"):
+            lines.append(f"warnings: {clip['warnings']}")
+        corrected = clip.get("corrected_text") or {}
+        if corrected:
+            lines.append("")
+            lines.append("--- corrected text (glossary + proofread gate) ---")
+            for key in ("spoken_hook", "on_screen_hook", "commentary", "title", "description"):
+                if key in corrected:
+                    val = corrected[key]
+                    if key == "description":
+                        lines.append(f"corrected {key} ({len(val)} chars): {val.splitlines()[0] if val else ''}")
+                    else:
+                        lines.append(f"corrected {key}: {val}")
+        lines.append(f"proofread changes: {clip.get('proofread_changes') or []}")
         lines.append(f"would schedule at: {clip['publish_at']} (dry-run)")
         lines.append(f"video: {media['width']}x{media['height']} {media['fps']:.2f} fps {media['vcodec']}/{media['acodec']} "
                      f"{media['sample_rate']} Hz {media['channels']}ch  duration {media['duration']:.2f}s")

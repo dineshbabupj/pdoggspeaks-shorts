@@ -1,0 +1,31 @@
+# Name glossary for the Pdoggspeaks channel. Every LLM prompt receives this
+# list; outputs are validated against it before upload. Add real names as
+# misheard forms show up; keep the canonical English spelling exact.
+channel: pdoggspeaks
+language: en
+names:
+  - tamil: ""
+    english: "Prasanna Agoram"
+    misheard:
+      - "Prasana Agoram"
+      - "Prasanna Agorom"
+  - tamil: ""
+    english: "Washington Sundar"
+    misheard:
+      - "Wasington Sundar"
+      - "Washington Sunder"
+  - tamil: ""
+    english: "Rohit Sharma"
+    misheard:
+      - "Rohith Sharma"
+      - "Rohit Shrama"
+  - tamil: ""
+    english: "Virat Kohli"
+    misheard:
+      - "Virat Kolhi"
+      - "Viraat Kohli"
+  - tamil: ""
+    english: "Periyappa"
+    misheard:
+      - "Periyapa"
+      - "Periyappaa"

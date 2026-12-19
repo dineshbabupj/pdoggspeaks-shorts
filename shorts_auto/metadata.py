@@ -11,6 +11,7 @@ from __future__ import annotations
 import re
 from typing import Any
 
+from . import terms
 from .scoring import (
     DESKTOP_LIMIT,
     choose_best_title,
@@ -140,6 +141,7 @@ def build_metadata(
     main_url: str,
     has_synthetic_voice: bool,
     fallback: bool = False,
+    style_name: str | None = None,
 ) -> dict[str, Any]:
     """Turn the LLM's metadata JSON into a validated upload package."""
     raw = raw or {}
@@ -226,12 +228,20 @@ def build_metadata(
         "language": lang,
         "source_title": main_title,
         "fallback": bool(fallback),
+        "on_screen_hook": on_screen,
+        "spoken_hook": hook,
     }
-    meta["issues"] = validate_metadata(meta)
+    glossary = terms.load_glossary(channel)
+    meta["issues"] = validate_metadata(meta, glossary=glossary, language=lang, style_name=style_name)
     return meta
 
 
-def validate_metadata(meta: dict[str, Any]) -> list[str]:
+def validate_metadata(
+    meta: dict[str, Any],
+    glossary: dict[str, Any] | None = None,
+    language: str | None = None,
+    style_name: str | None = None,
+) -> list[str]:
     issues: list[str] = []
     title = meta.get("title", "")
     if not title:
@@ -255,6 +265,30 @@ def validate_metadata(meta: dict[str, Any]) -> list[str]:
         issues.append(f"hashtag count is {len(hs)} (want {MIN_HASHTAGS}-{MAX_HASHTAGS})")
     if any(not str(h).startswith("#") for h in hs):
         issues.append("hashtags must start with #")
+
+    # --- name glossary, Tamil/English Unicode & script checks (all upload text)
+    lang = str(language or meta.get("language") or "en")
+    gloss = glossary if isinstance(glossary, dict) else {"names": []}
+    fields: dict[str, Any] = {
+        "title": title,
+        "description": desc,
+        "search_phrase": meta.get("search_phrase", ""),
+        "comment_bait": meta.get("comment_bait", ""),
+        "pinned_comment": meta.get("pinned_comment", ""),
+        "tags": ", ".join(str(t) for t in tags if str(t or "").strip()),
+        "hashtags": " ".join(str(h) for h in hs if str(h or "").strip()),
+    }
+    if meta.get("on_screen_hook"):
+        fields["on-screen hook"] = str(meta.get("on_screen_hook"))
+    if meta.get("spoken_hook"):
+        fields["spoken hook"] = str(meta.get("spoken_hook"))
+    for i, opt in enumerate(meta.get("title_options") or []):
+        if isinstance(opt, str) and opt.strip():
+            fields[f"title option {i + 1}"] = opt
+    issues.extend(terms.validate_fields(fields, gloss, lang))
+    if style_name and meta.get("on_screen_hook"):
+        for msg in terms.caption_size_issues(str(meta.get("on_screen_hook")), style_name):
+            issues.append(f"on-screen hook: {msg}")
     return issues
 
 

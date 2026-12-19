@@ -29,6 +29,7 @@ schedule:
 limits:
   max_shorts_per_day: 2
   max_duration_sec: 60
+  min_duration_sec: 30
   max_clips_per_run: 2
 
 # Pdoggspeaks videos are 16:9 split-screen two-person podcasts. A plain 9:16
@@ -46,18 +47,18 @@ captions:
 formats:
   enabled: [hook_card, stat_card, question_hook, commentary_intro]
 
-# Visual edit styles (shorts_auto/styles/): suggested two-slot rotation.
-# enabled stays false until the owner approves the style demo clips; flip it
-# to true to put the 12:00 / 19:00 IST rotation on the live schedule.
+# Visual edit styles (shorts_auto/styles/): two-slot rotation.
+# 12:00 -> news_clean, 19:00 -> behindwoods_quote (only these two styles are used;
+# gallata_headline is no longer selected for the live schedule).
 styles:
-  enabled: false
+  enabled: true
   default: news_clean
   slot_rotation:
-    "12:00": gallata_headline
-    "19:00": news_clean
+    "12:00": news_clean
+    "19:00": behindwoods_quote
   weights:
-    gallata_headline: 0.5
     news_clean: 0.5
+    behindwoods_quote: 0.5
 
 metadata:
   search_phrase_hints:

@@ -39,6 +39,11 @@ def make_project(tmp: str | Path, channels: dict[str, str] | None = None, mutate
     else:
         for name, text in channels.items():
             (ch_dir / name).write_text(text, encoding="utf-8")
+    terms_src = ROOT / "channels" / "terms"
+    if terms_src.is_dir():
+        (ch_dir / "terms").mkdir(exist_ok=True)
+        for path in terms_src.glob("*.yaml"):
+            shutil.copyfile(path, ch_dir / "terms" / path.name)
     return root
 
 
@@ -76,6 +81,7 @@ schedule:
 limits:
   max_shorts_per_day: {max_per_day}
   max_duration_sec: 60
+  min_duration_sec: 30
   max_clips_per_run: {max_clips_per_run}
 reframe:
   layout: {layout}
@@ -180,11 +186,71 @@ class FakeLLM:
         return json.dumps(self.chat_json(messages))
 
 
-def default_pipeline_llm(moment_start: float = 44.0, moment_end: float = 58.0) -> FakeLLM:
-    """Fake LLM answering the three prompts (moments, hook pack, metadata)."""
+# Exact transcript quotes + padded spans for the real caption fixture (sample.json3).
+QUOTE_A = (
+    "There has to be a batsman at number eight, and there also has to be depth. "
+    "If all six bowlers also need depth, then there is a big chance the match itself will drift away while chasing that balance, "
+    "but everyone seems to love that idea. "
+    "I am saying this because you will come here late at night and laugh about it too, but when exactly are you all going to learn? "
+    "Now you are giving Washington Sundar two overs, okay, then he is playing as a batsman. "
+    "I have always rated Washington Sundar. "
+    "Even in GT, I voiced my opinion that he should bat at the top of the order."
+)
+QUOTE_A_NEAR = (
+    QUOTE_A
+    + " When you are using him as a batsman, you are giving him two overs for 21 runs."
+)
+QUOTE_C = (
+    "When you are using him as a batsman, you are giving him two overs for 21 runs. "
+    "What happened to you even today? "
+    "You do know that today they should have got 430, right? "
+    "Correct. "
+    "Today they were short by 40 runs. "
+    "Why is it that you people just do not understand that? "
+    "Did you see someone come in just now? "
+    "'Where is your boss Ekambaram?' "
+    "like that. "
+    "The moment he came, did everyone pile onto him? "
+    "Did he take three wickets? "
+    "He was looking rusty. "
+    "He bowled the first two overs well, and after that he too got hit. "
+    "That one bit of tension, that one bit of fear, you can see it in all of them. "
+    "That is what I said."
+)
+SPAN_A = (43.66, 76.05)       # s12 43.78 -> s17 75.80 (32.4 s)
+SPAN_A_NEAR = (43.66, 81.28)  # s12 43.78 -> s18 81.03 (37.6 s)
+SPAN_C = (75.68, 112.17)      # s18 75.80 -> s32 111.92 (36.5 s)
+
+GOOD_SPOKEN_HOOKS = [
+    "You picked six bowlers and zero depth. Why will you never learn before it costs you?",
+    "Six bowlers and zero depth? Why will you never learn before it costs you?",
+]
+GOOD_ON_SCREEN_HOOKS = ["Six bowlers. Zero depth?", "No depth?", "Zero depth?"]
+
+
+def span_for_sentences(transcript: Transcript, i: int, j: int) -> tuple[float, float, str]:
+    """Padded clip span + exact quote for sentence indices i..j (inclusive)."""
+    sents = transcript.sentences()
+    s0, e0 = sents[i], sents[j]
+    total = transcript.duration or float(transcript.words[-1].end)
+    start = round(max(0.0, s0.start - 0.12), 3)
+    end = round(min(total, e0.end + 0.25), 3)
+    return start, end, " ".join(s.text for s in sents[i : j + 1])
+
+
+def default_pipeline_llm(moment_start: float = SPAN_A[0], moment_end: float = SPAN_A[1]) -> FakeLLM:
+    """Fake LLM answering every prompt (moments, hook pack, metadata, proofread)."""
 
     def handler(messages: list[dict[str, str]]) -> dict[str, Any]:
         system = messages[0]["content"]
+        user = messages[-1]["content"] if messages else ""
+        if "FIELDS TO PROOFREAD (JSON):" in user:
+            payload = user.split("FIELDS TO PROOFREAD (JSON):", 1)[1].strip()
+            try:
+                fields = json.loads(payload)
+            except ValueError:
+                fields = {}
+            return {"fields": fields if isinstance(fields, dict) else {}, "changes": []}
         if "candidate moments" in system:
             return {
                 "moments": [
@@ -192,17 +258,11 @@ def default_pipeline_llm(moment_start: float = 44.0, moment_end: float = 58.0) -
                         "start": moment_start,
                         "end": moment_end,
                         "first_line": "There has to be a batsman at number eight",
-                        "quote": (
-                            "There has to be a batsman at number eight, and there also has to be depth. "
-                            "If all six bowlers also need depth, then there is a big chance the match itself will "
-                            "drift away while chasing that balance, but everyone seems to love that idea. "
-                            "I am saying this because you will come here late at night and laugh about it too, "
-                            "but when exactly are you all going to learn?"
-                        ),
+                        "quote": QUOTE_A,
                         "hook": "Six bowlers and no depth? When will you all learn?",
                         "on_screen_hook": "Six bowlers. Zero depth?",
                         "hook_alt": "Is six bowlers the big mistake?",
-                        "on_screen_hook_alt": "6 bowlers = no depth",
+                        "on_screen_hook_alt": "No depth?",
                         "why": "Bold claim, conflict and a question payoff.",
                         "category": "opinion",
                         "conflict": True,
@@ -212,15 +272,9 @@ def default_pipeline_llm(moment_start: float = 44.0, moment_end: float = 58.0) -
                     },
                     {
                         # near-duplicate of the first: must be filtered out
-                        "start": moment_start + 1,
-                        "end": moment_end - 1,
-                        "quote": (
-                            "There has to be a batsman at number eight, and there also has to be depth. "
-                            "If all six bowlers also need depth, then there is a big chance the match itself will "
-                            "drift away while chasing that balance, but everyone seems to love that idea. "
-                            "I am saying this because you will come here late at night and laugh about it too, "
-                            "but when exactly are you all going to learn?"
-                        ),
+                        "start": SPAN_A_NEAR[0],
+                        "end": SPAN_A_NEAR[1],
+                        "quote": QUOTE_A_NEAR,
                         "hook": "Six bowlers and no depth? When will you all learn?",
                         "on_screen_hook": "Six bowlers. Zero depth?",
                         "dedupe_key": "six bowlers no depth",
@@ -228,9 +282,9 @@ def default_pipeline_llm(moment_start: float = 44.0, moment_end: float = 58.0) -
                     },
                     {
                         # invented number in the hook -> numbers_grounded should reject it in the hook pack
-                        "start": moment_start + 15,
-                        "end": moment_end + 15,
-                        "quote": "When exactly are you all going to learn?",
+                        "start": SPAN_C[0],
+                        "end": SPAN_C[1],
+                        "quote": QUOTE_C,
                         "hook": "99 percent of fans missed this rule change",
                         "on_screen_hook": "99% missed this",
                         "dedupe_key": "fans missed rule",
@@ -240,12 +294,9 @@ def default_pipeline_llm(moment_start: float = 44.0, moment_end: float = 58.0) -
             }
         if "spoken_hooks" in system:
             return {
-                "spoken_hooks": [
-                    "Six bowlers and still no depth? When will you all learn?",
-                    "You picked six bowlers, but where is the batting depth?",
-                ],
-                "on_screen_hooks": ["Six bowlers. Zero depth?", "When will you all learn?", "No. 8 batsman missing"],
-                "stat_line": "6 bowlers and no batting depth",  # no digit -> falls back to quote sentence
+                "spoken_hooks": list(GOOD_SPOKEN_HOOKS),
+                "on_screen_hooks": list(GOOD_ON_SCREEN_HOOKS),
+                "stat_line": "Number eight batsman missing",  # no digit -> falls back to quote sentence
                 "question_hook": "When will you all learn?",
                 "commentary": "India picked six bowlers and lost their batting depth. Here is why that balance is a problem.",
                 "comment_bait": "Would you play six bowlers or seven batters?",
