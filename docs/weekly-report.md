@@ -1,22 +1,22 @@
 # Weekly report - Auto Shorts
 
-Period: 2026-12-12T03:41:42Z -> 2026-12-19T03:41:42Z
+Period: 2026-12-12T09:50:34Z -> 2026-12-19T09:50:34Z
 
 | Metric | Value |
 |---|---|
-| Shorts uploaded | 5 |
+| Shorts uploaded | 7 |
 | Views | 3028 |
 | Likes | 9 |
 | Failures | 2 |
-| Workflow runs | 19 |
+| Workflow runs | 21 |
 | GitHub Actions minutes used | 11.2 |
 
 ## Channels
 
 | Channel | Uploads | Views | Likes | Failures | Runs | Actions minutes |
 |---|---:|---:|---:|---:|---:|---:|
-| Pdoggspeaks Shorts (`pdoggspeaks`) | 3 | 29 | 0 | 2 | 10 | 8.6 |
-| Savukku Vagayara (`savukku`) | 2 | 2999 | 9 | 0 | 9 | 2.5 |
+| Pdoggspeaks Shorts (`pdoggspeaks`) | 4 | 29 | 0 | 2 | 11 | 8.6 |
+| Savukku Vagayara (`savukku`) | 3 | 2999 | 9 | 0 | 10 | 2.6 |
 
 ## Top Shorts this week
 
@@ -25,6 +25,7 @@ Period: 2026-12-12T03:41:42Z -> 2026-12-19T03:41:42Z
 - `pdoggspeaks` CSK IPL 2027 auction review: Can they make playoffs? - 6 views - https://youtube.com/shorts/5AGlysCr1qg
 - `savukku` Veeramani case-ல் நீதிமன்றம் கேள்வி கேட்கலாமா? - 1724 views - https://youtube.com/shorts/KyIVn7GhShw
 - `savukku` Savukku Shankar கேள்வி: அரசுக்கு பெயரைக் கூற ஏன் கசக்கிறது? - 1275 views - https://youtube.com/shorts/RHQGuPcevB0
+- `savukku` TVK Vijay election: எலக்ஷன் வச்சா 150 சீட் அடிப்பாரா? - 0 views - https://youtube.com/shorts/ERBVsfunm48
 
 ## Failures this week
 
