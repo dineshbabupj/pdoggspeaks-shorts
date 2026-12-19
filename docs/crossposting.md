@@ -217,12 +217,18 @@ token for the other.
    Copy `instagram_business_account.id` and confirm `username` is `savukkuvagayara` /
    `pdoggspeaksshorts`. If `instagram_business_account` is absent, the Instagram account is
    not linked to this Page — go back to Section 1 and link it.
-7. Sanity check the Instagram side (`username` and `account_type` must be `BUSINESS` or
-   `CREATOR`):
+7. Sanity check the Instagram side. Current Graph API versions no longer expose the
+   `account_type` field on the IG User node, so confirm instead that the account is
+   linked to the Page, published, and can read its content-publishing quota (only a
+   linked Professional account can):
 
    ```bash
-   curl -s "https://graph.facebook.com/v23.0/<IG_USER_ID>?fields=username,account_type&access_token=<PAGE_TOKEN>"
+   curl -s "https://graph.facebook.com/v23.0/<IG_USER_ID>?fields=id,username,is_published&access_token=<PAGE_TOKEN>"
+   curl -s "https://graph.facebook.com/v23.0/<IG_USER_ID>/content_publishing_limit?fields=quota_usage&access_token=<PAGE_TOKEN>"
    ```
+
+   If an older Graph API version returns `account_type`, it must be `BUSINESS`,
+   `CREATOR` or `MEDIA_CREATOR`.
 
 8. Map the three values to the channel's exact machine variable names:
 
@@ -275,23 +281,26 @@ cd /data/shorts/repo
 `python -m shorts_auto crosspost --check` in the repo.)
 
 `crosspost --check` loops over each enabled channel **independently**, calls only
-`GET /me` and `GET /{ig-user-id}` (no upload or publish), and prints one line per channel
-including the variable names that channel uses. **Expected output once both channels are
-set up (exit code 0):**
+`GET /me` and `GET /{ig-user-id}` (plus the read-only `GET /{ig-user-id}/content_publishing_limit`
+when the Graph API no longer exposes `account_type`) - no upload or publish - and prints one
+line per channel including the variable names that channel uses. **Expected output once both
+channels are set up (exit code 0):**
 
 ```
-savukku: Page 'Savukku Vagayara' (1234567890) page_id_matches=True | IG @savukkuvagayara (1789...) type=BUSINESS linked=True professional=True [secrets: META_PAGE_ID_SAVUKKU, META_PAGE_ACCESS_TOKEN_SAVUKKU, META_IG_USER_ID_SAVUKKU]
-pdoggspeaks: Page 'Pdoggspeaks Shorts' (0987654321) page_id_matches=True | IG @pdoggspeaksshorts (1789...) type=BUSINESS linked=True professional=True [secrets: META_PAGE_ID_PDOGGSPEAKS, META_PAGE_ACCESS_TOKEN_PDOGGSPEAKS, META_IG_USER_ID_PDOGGSPEAKS]
+savukku: Page 'Savukku Vagayara' (1234567890) page_id_matches=True | IG @savukkuvagayara (1789...) type=PROFESSIONAL linked=True professional=True [secrets: META_PAGE_ID_SAVUKKU, META_PAGE_ACCESS_TOKEN_SAVUKKU, META_IG_USER_ID_SAVUKKU]
+pdoggspeaks: Page 'Pdoggspeaks Shorts' (0987654321) page_id_matches=True | IG @pdoggspeaksshorts (1789...) type=PROFESSIONAL linked=True professional=True [secrets: META_PAGE_ID_PDOGGSPEAKS, META_PAGE_ACCESS_TOKEN_PDOGGSPEAKS, META_IG_USER_ID_PDOGGSPEAKS]
 ```
 
 The three pass flags mean:
 
-- `page_id_matches=True` — `/me` with the Page token is the Page whose ID is in
+- `page_id_matches=True` - `/me` with the Page token is the Page whose ID is in
   `META_PAGE_ID_<SUFFIX>` (and its name is shown).
-- `linked=True` — that Page's `instagram_business_account.id` equals
+- `linked=True` - that Page's `instagram_business_account.id` equals
   `META_IG_USER_ID_<SUFFIX>`.
-- `professional=True` — the Instagram account type is `BUSINESS` or `CREATOR` (not
-  `PERSONAL`). `type=BUSINESS` is the expected value.
+- `professional=True` - the Instagram account is Professional: either the API returned
+  `account_type` of `BUSINESS` / `CREATOR` / `MEDIA_CREATOR`, or (current Graph API, where
+  `account_type` was removed) the account is linked to the Page and its read-only
+  `content_publishing_limit` quota is returned. The latter prints `type=PROFESSIONAL`.
 
 **Per-channel independence when one channel is missing secrets:** the check continues and
 reports the other channel normally, naming only the missing channel's own variables; exit
@@ -300,7 +309,7 @@ configured and Savukku missing:
 
 ```
 savukku: missing secrets: META_PAGE_ID_SAVUKKU, META_PAGE_ACCESS_TOKEN_SAVUKKU, META_IG_USER_ID_SAVUKKU (channel env names: META_PAGE_ID_SAVUKKU, META_PAGE_ACCESS_TOKEN_SAVUKKU, META_IG_USER_ID_SAVUKKU; set them in /data/shorts/secrets.env)
-pdoggspeaks: Page 'Pdoggspeaks Shorts' (...) page_id_matches=True | IG @pdoggspeaksshorts (...) type=BUSINESS linked=True professional=True [secrets: META_PAGE_ID_PDOGGSPEAKS, META_PAGE_ACCESS_TOKEN_PDOGGSPEAKS, META_IG_USER_ID_PDOGGSPEAKS]
+pdoggspeaks: Page 'Pdoggspeaks Shorts' (...) page_id_matches=True | IG @pdoggspeaksshorts (...) type=PROFESSIONAL linked=True professional=True [secrets: META_PAGE_ID_PDOGGSPEAKS, META_PAGE_ACCESS_TOKEN_PDOGGSPEAKS, META_IG_USER_ID_PDOGGSPEAKS]
 ```
 
 The same independence applies at runtime: a channel with missing/failing Meta secrets
@@ -460,7 +469,7 @@ crosspost:
 | Code `10` / `200` (`(#10) Application does not have permission`) | App is missing a product (add *Facebook Login for Business* and *Instagram → API setup with Facebook login*) or the login did not grant all six permissions; regenerate the token in Graph API Explorer with all permissions. |
 | Code `100` invalid Page/IG ID | That channel's `META_PAGE_ID_<SUFFIX>` / `META_IG_USER_ID_<SUFFIX>` mismatch. Run `crosspost --check`; `page_id_matches=False` means the token's `/me` Page does not match the configured Page ID. |
 | IG container status `ERROR` / `EXPIRED` | Instagram could not download/process the video. Check that the machine has `instabox-port` (`instabox port setup <machine>` installs it), the file plays, and the public URL was reachable; then `--retry-failed`. |
-| IG status `PERSONAL` in `crosspost --check`, `professional=False` | The Instagram account is not Professional; switch it and link the Page (Section 1), then regenerate the token. |
+| IG status `PERSONAL` (or `professional=False` without a quota) in `crosspost --check` | The Instagram account is not Professional; switch it and link the Page (Section 1), then regenerate the token. |
 | `linked=False` in `crosspost --check` | The Instagram account is not linked to the matching Facebook Page. Link via Page Settings → Linked accounts → Instagram, then re-run `crosspost --check`. |
 | Row stays `pending` | The slot has not arrived yet, or the scheduler has not run (check the Actions tab). Rows post at the first run after `due_at`. |
 | Row `failed` | Error text is stored on the row and shown on the dashboard. Fix, then `python -m shorts_auto crosspost --channel <name> --retry-failed`. |

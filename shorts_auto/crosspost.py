@@ -342,18 +342,40 @@ def verify_credentials(
     if not ig_id:
         out["error"] = f"{_secret_name(channel, 'instagram', 'user_id_secret', 'META_IG_USER_ID')} is not set"
         return out
-    ig = graph_request(
-        session, "GET", f"{GRAPH_URL}/{version}/{ig_id}",
-        params={"fields": "id,username,account_type", "access_token": ig_token},
-        sleep=sleep,
-    )
-    account_type = str(ig.get("account_type") or "")
+    account_type = ""
+    try:
+        ig = graph_request(
+            session, "GET", f"{GRAPH_URL}/{version}/{ig_id}",
+            params={"fields": "id,username,account_type", "access_token": ig_token},
+            sleep=sleep,
+        )
+        account_type = str(ig.get("account_type") or "")
+    except MetaError as exc:
+        # Meta removed ``account_type`` from the IG User node in current Graph API
+        # versions. Fall back to the Page link plus a read-only publishing-quota
+        # lookup, which only works for a linked Instagram Professional account.
+        message = str(exc)
+        if exc.code != 100 or "nonexisting field" not in message or "account_type" not in message:
+            raise
+        ig = graph_request(
+            session, "GET", f"{GRAPH_URL}/{version}/{ig_id}",
+            params={"fields": "id,username", "access_token": ig_token},
+            sleep=sleep,
+        )
+        quota = graph_request(
+            session, "GET", f"{GRAPH_URL}/{version}/{ig_id}/content_publishing_limit",
+            params={"fields": "quota_usage", "access_token": ig_token},
+            sleep=sleep,
+        )
+        linked_ok = bool(linked.get("id")) and str(ig.get("id") or "") == str(linked.get("id") or "")
+        if linked_ok and isinstance(quota.get("data"), list):
+            account_type = "PROFESSIONAL"
     out.update({
         "ig_id": str(ig.get("id") or ""),
         "ig_username": str(ig.get("username") or ""),
         "ig_account_type": account_type,
         "linked": str(ig.get("id") or "") == str(linked.get("id") or ""),
-        "professional": account_type.upper() in ("BUSINESS", "CREATOR", "MEDIA_CREATOR"),
+        "professional": account_type.upper() in ("BUSINESS", "CREATOR", "MEDIA_CREATOR", "PROFESSIONAL"),
     })
     return out
 

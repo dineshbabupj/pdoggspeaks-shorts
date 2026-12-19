@@ -332,6 +332,59 @@ class VerifyCredentialsTests(unittest.TestCase):
         self.assertFalse(info["professional"])
         self.assertTrue(info["linked"])
 
+    def test_missing_account_type_field_falls_back_to_page_link_and_quota(self):
+        session = FakeSession([
+            FakeResponse(200, {"id": "page1", "name": "Dinesh",
+                               "instagram_business_account": {"id": "ig1", "username": "dinesh.ig"}}),
+            FakeResponse(400, {"error": {
+                "message": "(#100) Tried accessing nonexisting field (account_type)",
+                "code": 100,
+            }}),
+            FakeResponse(200, {"id": "ig1", "username": "dinesh.ig"}),
+            FakeResponse(200, {"data": [{"quota_usage": 0, "config": {"quota_total": 100}}]}),
+        ])
+        with mock.patch.dict(os.environ, {
+            "META_PAGE_ID": "page1", "META_PAGE_ACCESS_TOKEN": "ptok", "META_IG_USER_ID": "ig1",
+        }):
+            info = crosspost.verify_credentials(_channel(), session=session, sleep=lambda _: None)
+        self.assertEqual(info["ig_username"], "dinesh.ig")
+        self.assertEqual(info["ig_account_type"], "PROFESSIONAL")
+        self.assertTrue(info["linked"])
+        self.assertTrue(info["professional"])
+        self.assertEqual(len(session.calls), 4)
+        self.assertNotIn("account_type", session.calls[2]["params"]["fields"])
+        self.assertTrue(session.calls[3]["url"].endswith("/ig1/content_publishing_limit"))
+
+    def test_fallback_without_quota_is_not_professional(self):
+        session = FakeSession([
+            FakeResponse(200, {"id": "page1", "name": "Dinesh",
+                               "instagram_business_account": {"id": "ig1", "username": "dinesh.ig"}}),
+            FakeResponse(400, {"error": {
+                "message": "(#100) Tried accessing nonexisting field (account_type)",
+                "code": 100,
+            }}),
+            FakeResponse(200, {"id": "ig1", "username": "dinesh.ig"}),
+            FakeResponse(200, {}),
+        ])
+        with mock.patch.dict(os.environ, {
+            "META_PAGE_ID": "page1", "META_PAGE_ACCESS_TOKEN": "ptok", "META_IG_USER_ID": "ig1",
+        }):
+            info = crosspost.verify_credentials(_channel(), session=session, sleep=lambda _: None)
+        self.assertTrue(info["linked"])
+        self.assertFalse(info["professional"])
+
+    def test_other_ig_errors_are_not_swallowed_by_fallback(self):
+        session = FakeSession([
+            FakeResponse(200, {"id": "page1", "name": "Dinesh",
+                               "instagram_business_account": {"id": "ig1", "username": "dinesh.ig"}}),
+            FakeResponse(400, {"error": {"message": "(#100) Some other invalid field", "code": 100}}),
+        ])
+        with mock.patch.dict(os.environ, {
+            "META_PAGE_ID": "page1", "META_PAGE_ACCESS_TOKEN": "ptok", "META_IG_USER_ID": "ig1",
+        }):
+            with self.assertRaises(crosspost.MetaError):
+                crosspost.verify_credentials(_channel(), session=session, sleep=lambda _: None)
+
     def test_wrong_page_token_check_raises(self):
         session = FakeSession([FakeResponse(401, {"error": {"message": "Error validating access token", "code": 190}})])
         with mock.patch.dict(os.environ, {
