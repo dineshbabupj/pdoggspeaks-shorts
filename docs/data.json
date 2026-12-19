@@ -1,8 +1,8 @@
 {
-  "generated_at": "2026-12-19T17:48:34Z",
-  "generated_at_local": "19 Dec 2026, 11:18 PM",
+  "generated_at": "2026-12-19T22:44:19Z",
+  "generated_at_local": "20 Dec 2026, 4:14 AM",
   "timezone": "Asia/Kolkata",
-  "today": "2026-12-19",
+  "today": "2026-12-20",
   "app": {
     "name": "shorts-auto",
     "llm_model": "deepseek-v4.1-flash-free",
@@ -16,10 +16,10 @@
     "clips_7d": 9,
     "views": 3028,
     "likes": 9,
-    "short_today": 4,
+    "short_today": 0,
     "cap_today": 4,
-    "actions_minutes_month": 11.2,
-    "runs_today": 12
+    "actions_minutes_month": 14.1,
+    "runs_today": 2
   },
   "channels": [
     {
@@ -37,7 +37,7 @@
         "handle": "@pdoggspeaksshorts",
         "url": "https://www.youtube.com/channel/UCyW8Dh8yICriRekbwvBGjqg"
       },
-      "shorts_today": 2,
+      "shorts_today": 0,
       "cap_today": 2,
       "planned_today": [],
       "slots": [
@@ -92,9 +92,9 @@
         "limit": 10000,
         "remaining": 10000
       },
-      "last_checked": "2026-12-19T17:48:34Z",
-      "last_checked_local": "19 Dec 2026, 11:18 PM",
-      "last_run_local": "19 Dec 2026, 11:18 PM",
+      "last_checked": "2026-12-19T22:44:19Z",
+      "last_checked_local": "20 Dec 2026, 4:14 AM",
+      "last_run_local": "20 Dec 2026, 4:14 AM",
       "recent": [
         {
           "id": 9,
@@ -249,6 +249,36 @@
       "failures": [
         {
           "kind": "video",
+          "subject": "Rohit Sharma back as captain + Pollard in the nets = MI playoffs! #shorts #cricket #ipl",
+          "error": "TypeError: open() got an unexpected keyword argument 'metadata_errors'",
+          "at_local": "19 Dec 2026, 9:57 PM"
+        },
+        {
+          "kind": "video",
+          "subject": "PDogg's heartfelt tribute to Sri Lanka & its cricket legends #shorts #cricket #srilanka",
+          "error": "TypeError: open() got an unexpected keyword argument 'metadata_errors'",
+          "at_local": "19 Dec 2026, 6:09 PM"
+        },
+        {
+          "kind": "video",
+          "subject": "PDogg: CSK used Pathirana wrongly — MI just unlocked a cheat code! #shorts #cricket #ipl",
+          "error": "TypeError: open() got an unexpected keyword argument 'metadata_errors'",
+          "at_local": "19 Dec 2026, 3:20 PM"
+        },
+        {
+          "kind": "video",
+          "subject": "When a young Shreyas Iyer told PDogg: 'Cheer up, chill!' #shorts #cricket #shreyasiyer",
+          "error": "TypeError: open() got an unexpected keyword argument 'metadata_errors'",
+          "at_local": "19 Dec 2026, 9:11 AM"
+        },
+        {
+          "kind": "video",
+          "subject": "PDogg shuts down flat-pitch critics of Kohli, Rohit & Gill! #shorts #cricket #viratkohli",
+          "error": "TypeError: open() got an unexpected keyword argument 'metadata_errors'",
+          "at_local": "18 Dec 2026, 10:49 PM"
+        },
+        {
+          "kind": "video",
           "subject": "Why PDogg picked 17-year-old Badal Rawat as RCB's star buy #shorts #cricket #ipl",
           "error": "TypeError: open() got an unexpected keyword argument 'metadata_errors'",
           "at_local": "18 Dec 2026, 9:16 AM"
@@ -276,7 +306,7 @@
         "handle": "@SavukkuVagayara",
         "url": "https://www.youtube.com/channel/UCDPrvNpzQQduk80bJdcI0cQ"
       },
-      "shorts_today": 2,
+      "shorts_today": 0,
       "cap_today": 2,
       "planned_today": [],
       "slots": [
@@ -331,9 +361,9 @@
         "limit": 10000,
         "remaining": 10000
       },
-      "last_checked": "2026-12-19T17:48:34Z",
-      "last_checked_local": "19 Dec 2026, 11:18 PM",
-      "last_run_local": "19 Dec 2026, 11:18 PM",
+      "last_checked": "2026-12-19T22:46:13Z",
+      "last_checked_local": "20 Dec 2026, 4:16 AM",
+      "last_run_local": "20 Dec 2026, 4:16 AM",
       "recent": [
         {
           "id": 11,
@@ -459,16 +489,17 @@
           "failed": 0
         }
       },
-      "failures": []
+      "failures": [
+        {
+          "kind": "video",
+          "subject": "நோபல் அழைப்பிதழைத் தயாரித்து வெளியிட்ட தவெகவினர்...",
+          "error": "TypeError: open() got an unexpected keyword argument 'metadata_errors'",
+          "at_local": "17 Dec 2026, 10:25 PM"
+        }
+      ]
     }
   ],
   "chart_7d": [
-    {
-      "date": "2026-12-13",
-      "label": "Sun",
-      "uploads": 0,
-      "views": 0
-    },
     {
       "date": "2026-12-14",
       "label": "Mon",
@@ -504,9 +535,114 @@
       "label": "Sat",
       "uploads": 4,
       "views": 0
+    },
+    {
+      "date": "2026-12-20",
+      "label": "Sun",
+      "uploads": 0,
+      "views": 0
     }
   ],
   "runs": [
+    {
+      "id": 30,
+      "channel": "savukku",
+      "dry_run": false,
+      "started_at": "2026-12-19T22:46:13Z",
+      "started_local": "20 Dec 2026, 4:16 AM",
+      "duration_sec": 61.0,
+      "outcome": "failed",
+      "new_videos": 0,
+      "shorts_made": 0,
+      "shorts_uploaded": 0,
+      "error": "PCZXxGBOYgw: TypeError: open() got an unexpected keyword argument 'metadata_errors'; xvChaDQ7R9U: skipped - no eligible 30-60s clip starting and ending on a complete sentence with an exact transcript quote (0.1-34.9s: end 34.90s does not match quote word timecode 38.02s; 34.9-59.3s: quote starts mid-sentence or mid-word); upload skipped with warning; gu8mXWeHSTs: skipped - no eligible 30-60s clip starting and ending on a complete sentence with an exact transcript quote; upload skipped with warning; uMjU2BMkCgQ: skipped - no eligible 30-60s clip starting and ending on a complete sentence with an exact transcript quote (0.2-60.9s: quote is not an exact substring of the transcript); upload skipped with warning; xDW_u-F4Sqk: skipped - no eligible 30-60s clip starting and ending on a complete sentence with an exact transcript quote (0.3-56.4s: end 56.40s does not match quote word timecode 60.88s); upload skipped with warning; OJWJsjvVcX4 @33s: upload blocked after regenerate - glossary/spelling/hook gate: tags: unexpected/mixed script(s): bengali, malayalam (allowed: latin, tamil); hook gate: spoken hook scored 28 (WEAK) - needs WORKABLE >= 55; weakest BREVITY: 9 to 24 words. Read it out loud and stop where you run out of breath; OJWJsjvVcX4 @0s: upload blocked after regenerate - glossary/spelling/hook gate: hook gate: spoken hook scored 30 (WEAK) - needs WORKABLE >= 55; weakest BREVITY: 9 to 24 words. Read it out loud and stop where you run out of breath",
+      "clips": [
+        {
+          "video_id": "OJWJsjvVcX4",
+          "style": "news_clean",
+          "format": "stat_card",
+          "start": 33.12,
+          "end": 73.64,
+          "title": "Savukku Shankar: சந்திரபாபு நாயுடு போல இருக்க முடியுமா?",
+          "status": "blocked",
+          "status_detail": "gate",
+          "error": null,
+          "warning": "OJWJsjvVcX4 @33s: upload blocked after regenerate - glossary/spelling/hook gate: tags: unexpected/mixed script(s): bengali, malayalam (allowed: latin, tamil); hook gate: spoken hook scored 28 (WEAK) - needs WORKABLE >= 55; weakest BREVITY: 9 to 24 words. Read it out loud and stop where you run out of breath",
+          "warnings": [
+            "OJWJsjvVcX4 @33s: upload blocked after regenerate - glossary/spelling/hook gate: tags: unexpected/mixed script(s): bengali, malayalam (allowed: latin, tamil); hook gate: spoken hook scored 28 (WEAK) - needs WORKABLE >= 55; weakest BREVITY: 9 to 24 words. Read it out loud and stop where you run out of breath"
+          ],
+          "proofread_changes": [],
+          "corrected_text": {
+            "spoken_hook": "உங்களுக்கு என்ன நடக்குதுன்னே தெரியாம ரோட் ஷோ போறதை மட்டுமே வேலையாக வச்சிருக்கும் முதல்வரை நினைத்து அதிகாரிகள் நடுங்குவார்களா?",
+            "on_screen_hook": "ரோட் ஷோ வேலை மட்டுமா?",
+            "commentary": "சந்திரபாபு நாயுடுவின் செயல்பாடுகளைச் சுட்டிக்காட்டி ஒரு தலைவனின் பொறுப்புணர்வு குறித்து சவுக்கு சங்கர் விளக்குகிறார். அதிகாரிகளைக் கட்டுப்படுத்த ஒரு நிர்வாகி எப்படி இருக்க வேண்டும் என்பதை இந்த வீடியோவில் பார்க்கிறோம்.",
+            "title": "Savukku Shankar: சந்திரபாபு நாயுடு போல இருக்க முடியுமா?",
+            "description": "Savukku Shankar about Chandrababu Naidu administration style and Tamil Nadu politics.\nஅதிகாரிகளுக்கு முதல்வர் மீது அச்சம் வருமா? சவுக்கு சங்கர் எழுப்பும் அதிரடி கேள்விகள்.\n\nஆந்திர முதலமைச்சர் சந்திரபாபு நாயுடுவின் ஆட்சிமுறை மற்றும் அதிகாரிகளை கண்டிக்கும் விதத்தை சவுக்கு சங்கர் சுட்டிக்காட்டுகிறார். ஒரு சிறிய நிறுவனத்துக்கே இவ்வளவு பொறுப்பு தேவைப்படும்போது, மாநில முதலமைச்சரின் செயல்பாடு எப்படி இருக்க வேண்டும் என்று கேள்வி எழுப்புகிறார்.\n\n▶ Watch the full video: https://www.youtube.com/watch?v=OJWJsjvVcX4\nCredit: @savukkumedianetwork (Savukku Media Network) - watch the full video on the main channel.\n\n#shorts #SavukkuShankar #SavukkuMedia #ChandrababuNaidu #TamilNaduPolitics\n"
+          }
+        },
+        {
+          "video_id": "OJWJsjvVcX4",
+          "style": "news_clean",
+          "format": "stat_card",
+          "start": 0.44,
+          "end": 36.05,
+          "title": "Savukku Shankar latest: சந்திரபாபு நாயுடு நிர்வாகம்",
+          "status": "blocked",
+          "status_detail": "gate",
+          "error": null,
+          "warning": "OJWJsjvVcX4 @0s: upload blocked after regenerate - glossary/spelling/hook gate: hook gate: spoken hook scored 30 (WEAK) - needs WORKABLE >= 55; weakest BREVITY: 9 to 24 words. Read it out loud and stop where you run out of breath",
+          "warnings": [
+            "OJWJsjvVcX4 @0s: upload blocked after regenerate - glossary/spelling/hook gate: hook gate: spoken hook scored 30 (WEAK) - needs WORKABLE >= 55; weakest BREVITY: 9 to 24 words. Read it out loud and stop where you run out of breath"
+          ],
+          "proofread_changes": [],
+          "corrected_text": {
+            "spoken_hook": "உங்களிடம் 15 ஃபைல் பெண்டிங்கா இருக்கு என்று அதிகாரிகளை பகிரங்கமாக கேள்வி கேட்ட ஆந்திர முதலமைச்சர் சந்திரபாபு நாயுடுவின் செயல் என்ன, ஆந்திர முதலமைச்சர்",
+            "on_screen_hook": "நீ என்ன பிஏவா?",
+            "commentary": "ஆந்திர முதலமைச்சர் சந்திரபாபு நாயுடு நடத்திய மாவட்ட ஆட்சியர்கள் மாநாட்டுப் பேச்சு குறித்து சவுக்கு சங்கர் இந்த வீடியோவில் விவரிக்கிறார். அதிகாரிகள் மற்றும் நிர்வாகத்தின் மீதான முறையான கட்டுப்பாடுகள் குறித்து அவர் பேசுவதை இதில் அறியலாம்.",
+            "title": "Savukku Shankar latest: சந்திரபாபு நாயுடு நிர்வாகம்",
+            "description": "Savukku Shankar latest analysis on Andhra CM Chandrababu Naidu and administrative control.\nஅதிகாரிகளை பகிரங்கமாக கேள்வி கேட்ட சந்திரபாபு நாயுடுவின் செயல் குறித்து சவுக்கு சங்கர் தரும் விமர்சனம்.\n\nமாவட்ட ஆட்சியர்கள் மாநாட்டில் அதிகாரிகளை கண்டித்து சந்திரபாபு நாயுடு பேசிய காணொளியை சவுக்கு சங்கர் விளக்குகிறார். ஃபைல் பெண்டிங் மற்றும் பொறுப்பற்ற அதிகாரிகளை கண்டிக்கும் விதம் குறித்து விவாதிக்கப்படுகிறது.\n\n▶ Watch the full video: https://www.youtube.com/watch?v=OJWJsjvVcX4\nCredit: @savukkumedianetwork (Savukku Media Network) - watch the full video on the main channel.\n\n#shorts #SavukkuShankar #SavukkuMedia #ChandrababuNaidu #tamilnews\n"
+          }
+        }
+      ]
+    },
+    {
+      "id": 29,
+      "channel": "pdoggspeaks",
+      "dry_run": false,
+      "started_at": "2026-12-19T22:44:19Z",
+      "started_local": "20 Dec 2026, 4:14 AM",
+      "duration_sec": 114.0,
+      "outcome": "failed",
+      "new_videos": 1,
+      "shorts_made": 0,
+      "shorts_uploaded": 0,
+      "error": "2Po-YmyuOiw: TypeError: open() got an unexpected keyword argument 'metadata_errors'; 4lKoEKdaNJ8: TypeError: open() got an unexpected keyword argument 'metadata_errors'; KMtzIdAyvgM: TypeError: open() got an unexpected keyword argument 'metadata_errors'; I2V5TmqD9j0: TypeError: open() got an unexpected keyword argument 'metadata_errors'; cQQkqK477BE: TypeError: open() got an unexpected keyword argument 'metadata_errors'; cxpU9kJAYIA @29s: upload blocked after regenerate - glossary/spelling/hook gate: stat_line: unexpected/mixed script(s): tamil (allowed: latin); hook gate: spoken hook scored 48 (WEAK) - needs WORKABLE >= 55; weakest STAKES: name what it costs them to keep doing it the current way; 6pvAmTl6Y_4: skipped - no eligible 30-60s clip starting and ending on a complete sentence with an exact transcript quote (0.3-55.1s: end 55.10s does not match quote word timecode 59.74s); upload skipped with warning; fSXESlHSX98: skipped - no eligible 30-60s clip starting and ending on a complete sentence with an exact transcript quote (2516.6-2541.8s: quote ends mid-sentence or mid-word); upload skipped with warning; jslc0Kzmc30: skipped - no eligible 30-60s clip starting and ending on a complete sentence with an exact transcript quote (186.2-221.2s: start 186.20s does not match quote word timecode 108.60s; 271.0-307.9s: quote is not an exact substring of the transcript; 396.1-435.0s: quote starts mid-sentence or mid-word); upload skipped with warning; 0DYcvkaiz6Y: skipped - no eligible 30-60s clip starting and ending on a complete sentence with an exact transcript quote (147.2-201.1s: quote is not an exact substring of the transcript; 1110.5-1149.0s: end 1149.00s does not match quote word timecode 1151.16s; 1517.2-1556.9s: quote is not an exact substring of the transcript); upload skipped with warning",
+      "clips": [
+        {
+          "video_id": "cxpU9kJAYIA",
+          "style": "news_clean",
+          "format": "stat_card",
+          "start": 29.2,
+          "end": 63.5,
+          "title": "RCB squad analysis: Why they signed Shahrukh Khan?",
+          "status": "blocked",
+          "status_detail": "gate",
+          "error": null,
+          "warning": "cxpU9kJAYIA @29s: upload blocked after regenerate - glossary/spelling/hook gate: stat_line: unexpected/mixed script(s): tamil (allowed: latin); hook gate: spoken hook scored 48 (WEAK) - needs WORKABLE >= 55; weakest STAKES: name what it costs them to keep doing it the current way",
+          "warnings": [
+            "cxpU9kJAYIA @29s: upload blocked after regenerate - glossary/spelling/hook gate: stat_line: unexpected/mixed script(s): tamil (allowed: latin); hook gate: spoken hook scored 48 (WEAK) - needs WORKABLE >= 55; weakest STAKES: name what it costs them to keep doing it the current way"
+          ],
+          "proofread_changes": [],
+          "corrected_text": {
+            "spoken_hook": "Why do you need Shahrukh Khan on the bench when your playing eleven already has four bowlers?",
+            "on_screen_hook": "Why RCB picked him",
+            "commentary": "Prasanna Agoram breaks down the real strategy behind RCB picking Shahrukh Khan. Learn how bench strength and experienced backups protect a team during sudden injuries.",
+            "title": "RCB squad analysis: Why they signed Shahrukh Khan?",
+            "description": "RCB squad analysis: Why bringing in Shahrukh Khan gives them vital bench depth.\nSee how experienced backups handle mid-season IPL pressure when injuries strike.\n\nVicky breaks down why having an experienced finisher like Shahrukh Khan on the bench gives RCB massive flexibility. Even with Romario Shepherd in the playing eleven, the squad depth handles any mid-season injury crisis.\n\n▶ Watch the full video: https://www.youtube.com/watch?v=cxpU9kJAYIA\nCredit: @Pdoggspeaks (Prasanna Agoram) - full analysis on the main channel.\n\n#shorts #RCB #IPL #ShahrukhKhan #Cricket\n"
+          }
+        }
+      ]
+    },
     {
       "id": 28,
       "channel": "savukku",
@@ -878,72 +1014,49 @@
       "shorts_uploaded": 0,
       "error": null,
       "clips": []
-    },
-    {
-      "id": 5,
-      "channel": "pdoggspeaks",
-      "dry_run": false,
-      "started_at": "2026-12-17T20:15:49Z",
-      "started_local": "18 Dec 2026, 1:45 AM",
-      "duration_sec": 88.0,
-      "outcome": "ok",
-      "new_videos": 2,
-      "shorts_made": 1,
-      "shorts_uploaded": 1,
-      "error": null,
-      "clips": [
-        {
-          "clip_id": 7,
-          "video_id": "e-9T5lPSP1Y",
-          "format": "question_hook",
-          "title": "RCB IPL 2027 post auction review: Can they win 3-peat?",
-          "publish_at": "2026-12-18T13:30:00Z",
-          "file": "/data/shorts/repo/output/pdoggspeaks/2026-12-18/e-9T5lPSP1Y_276_question_hook.mp4",
-          "status": "scheduled",
-          "youtube_video_id": "lRnKyTt2E1g",
-          "error": null
-        }
-      ]
-    },
-    {
-      "id": 4,
-      "channel": "savukku",
-      "dry_run": false,
-      "started_at": "2026-12-17T16:55:54Z",
-      "started_local": "17 Dec 2026, 10:25 PM",
-      "duration_sec": 92.0,
-      "outcome": "ok",
-      "new_videos": 15,
-      "shorts_made": 2,
-      "shorts_uploaded": 2,
-      "error": null,
-      "clips": [
-        {
-          "clip_id": 5,
-          "video_id": "ApswYwkZKD8",
-          "format": "hook_card",
-          "title": "Veeramani case-ல் நீதிமன்றம் கேள்வி கேட்கலாமா?",
-          "publish_at": "2026-12-18T06:30:00Z",
-          "file": "/data/shorts/repo/output/savukku/2026-12-17/ApswYwkZKD8_79_hook_card.mp4",
-          "status": "scheduled",
-          "youtube_video_id": "KyIVn7GhShw",
-          "error": null
-        },
-        {
-          "clip_id": 6,
-          "video_id": "ApswYwkZKD8",
-          "format": "question_hook",
-          "title": "Savukku Shankar கேள்வி: அரசுக்கு பெயரைக் கூற ஏன் கசக்கிறது?",
-          "publish_at": "2026-12-18T13:30:00Z",
-          "file": "/data/shorts/repo/output/savukku/2026-12-17/ApswYwkZKD8_42_question_hook.mp4",
-          "status": "scheduled",
-          "youtube_video_id": "RHQGuPcevB0",
-          "error": null
-        }
-      ]
     }
   ],
   "failures": [
+    {
+      "kind": "video",
+      "channel": "pdoggspeaks",
+      "subject": "Rohit Sharma back as captain + Pollard in the nets = MI playoffs! #shorts #cricket #ipl",
+      "error": "TypeError: open() got an unexpected keyword argument 'metadata_errors'",
+      "at": "2026-12-19T16:27:42Z",
+      "at_local": "19 Dec 2026, 9:57 PM"
+    },
+    {
+      "kind": "video",
+      "channel": "pdoggspeaks",
+      "subject": "PDogg's heartfelt tribute to Sri Lanka & its cricket legends #shorts #cricket #srilanka",
+      "error": "TypeError: open() got an unexpected keyword argument 'metadata_errors'",
+      "at": "2026-12-19T12:39:32Z",
+      "at_local": "19 Dec 2026, 6:09 PM"
+    },
+    {
+      "kind": "video",
+      "channel": "pdoggspeaks",
+      "subject": "PDogg: CSK used Pathirana wrongly — MI just unlocked a cheat code! #shorts #cricket #ipl",
+      "error": "TypeError: open() got an unexpected keyword argument 'metadata_errors'",
+      "at": "2026-12-19T09:50:34Z",
+      "at_local": "19 Dec 2026, 3:20 PM"
+    },
+    {
+      "kind": "video",
+      "channel": "pdoggspeaks",
+      "subject": "When a young Shreyas Iyer told PDogg: 'Cheer up, chill!' #shorts #cricket #shreyasiyer",
+      "error": "TypeError: open() got an unexpected keyword argument 'metadata_errors'",
+      "at": "2026-12-19T03:41:42Z",
+      "at_local": "19 Dec 2026, 9:11 AM"
+    },
+    {
+      "kind": "video",
+      "channel": "pdoggspeaks",
+      "subject": "PDogg shuts down flat-pitch critics of Kohli, Rohit & Gill! #shorts #cricket #viratkohli",
+      "error": "TypeError: open() got an unexpected keyword argument 'metadata_errors'",
+      "at": "2026-12-18T17:19:53Z",
+      "at_local": "18 Dec 2026, 10:49 PM"
+    },
     {
       "kind": "video",
       "channel": "pdoggspeaks",
@@ -959,6 +1072,14 @@
       "error": "TypeError: open() got an unexpected keyword argument 'metadata_errors'",
       "at": "2026-12-17T20:15:49Z",
       "at_local": "18 Dec 2026, 1:45 AM"
+    },
+    {
+      "kind": "video",
+      "channel": "savukku",
+      "subject": "நோபல் அழைப்பிதழைத் தயாரித்து வெளியிட்ட தவெகவினர்...",
+      "error": "TypeError: open() got an unexpected keyword argument 'metadata_errors'",
+      "at": "2026-12-17T16:55:54Z",
+      "at_local": "17 Dec 2026, 10:25 PM"
     }
   ],
   "quota": [
@@ -1000,28 +1121,75 @@
     }
   ],
   "latest_run": {
-    "id": 28,
+    "id": 30,
     "channel": "savukku",
     "dry_run": false,
-    "started_at": "2026-12-19T17:48:34Z",
-    "started_local": "19 Dec 2026, 11:18 PM",
-    "duration_sec": 0.0,
-    "outcome": "daily_cap_reached",
+    "started_at": "2026-12-19T22:46:13Z",
+    "started_local": "20 Dec 2026, 4:16 AM",
+    "duration_sec": 61.0,
+    "outcome": "failed",
     "new_videos": 0,
     "shorts_made": 0,
     "shorts_uploaded": 0,
-    "error": null,
-    "clips": []
+    "error": "PCZXxGBOYgw: TypeError: open() got an unexpected keyword argument 'metadata_errors'; xvChaDQ7R9U: skipped - no eligible 30-60s clip starting and ending on a complete sentence with an exact transcript quote (0.1-34.9s: end 34.90s does not match quote word timecode 38.02s; 34.9-59.3s: quote starts mid-sentence or mid-word); upload skipped with warning; gu8mXWeHSTs: skipped - no eligible 30-60s clip starting and ending on a complete sentence with an exact transcript quote; upload skipped with warning; uMjU2BMkCgQ: skipped - no eligible 30-60s clip starting and ending on a complete sentence with an exact transcript quote (0.2-60.9s: quote is not an exact substring of the transcript); upload skipped with warning; xDW_u-F4Sqk: skipped - no eligible 30-60s clip starting and ending on a complete sentence with an exact transcript quote (0.3-56.4s: end 56.40s does not match quote word timecode 60.88s); upload skipped with warning; OJWJsjvVcX4 @33s: upload blocked after regenerate - glossary/spelling/hook gate: tags: unexpected/mixed script(s): bengali, malayalam (allowed: latin, tamil); hook gate: spoken hook scored 28 (WEAK) - needs WORKABLE >= 55; weakest BREVITY: 9 to 24 words. Read it out loud and stop where you run out of breath; OJWJsjvVcX4 @0s: upload blocked after regenerate - glossary/spelling/hook gate: hook gate: spoken hook scored 30 (WEAK) - needs WORKABLE >= 55; weakest BREVITY: 9 to 24 words. Read it out loud and stop where you run out of breath",
+    "clips": [
+      {
+        "video_id": "OJWJsjvVcX4",
+        "style": "news_clean",
+        "format": "stat_card",
+        "start": 33.12,
+        "end": 73.64,
+        "title": "Savukku Shankar: சந்திரபாபு நாயுடு போல இருக்க முடியுமா?",
+        "status": "blocked",
+        "status_detail": "gate",
+        "error": null,
+        "warning": "OJWJsjvVcX4 @33s: upload blocked after regenerate - glossary/spelling/hook gate: tags: unexpected/mixed script(s): bengali, malayalam (allowed: latin, tamil); hook gate: spoken hook scored 28 (WEAK) - needs WORKABLE >= 55; weakest BREVITY: 9 to 24 words. Read it out loud and stop where you run out of breath",
+        "warnings": [
+          "OJWJsjvVcX4 @33s: upload blocked after regenerate - glossary/spelling/hook gate: tags: unexpected/mixed script(s): bengali, malayalam (allowed: latin, tamil); hook gate: spoken hook scored 28 (WEAK) - needs WORKABLE >= 55; weakest BREVITY: 9 to 24 words. Read it out loud and stop where you run out of breath"
+        ],
+        "proofread_changes": [],
+        "corrected_text": {
+          "spoken_hook": "உங்களுக்கு என்ன நடக்குதுன்னே தெரியாம ரோட் ஷோ போறதை மட்டுமே வேலையாக வச்சிருக்கும் முதல்வரை நினைத்து அதிகாரிகள் நடுங்குவார்களா?",
+          "on_screen_hook": "ரோட் ஷோ வேலை மட்டுமா?",
+          "commentary": "சந்திரபாபு நாயுடுவின் செயல்பாடுகளைச் சுட்டிக்காட்டி ஒரு தலைவனின் பொறுப்புணர்வு குறித்து சவுக்கு சங்கர் விளக்குகிறார். அதிகாரிகளைக் கட்டுப்படுத்த ஒரு நிர்வாகி எப்படி இருக்க வேண்டும் என்பதை இந்த வீடியோவில் பார்க்கிறோம்.",
+          "title": "Savukku Shankar: சந்திரபாபு நாயுடு போல இருக்க முடியுமா?",
+          "description": "Savukku Shankar about Chandrababu Naidu administration style and Tamil Nadu politics.\nஅதிகாரிகளுக்கு முதல்வர் மீது அச்சம் வருமா? சவுக்கு சங்கர் எழுப்பும் அதிரடி கேள்விகள்.\n\nஆந்திர முதலமைச்சர் சந்திரபாபு நாயுடுவின் ஆட்சிமுறை மற்றும் அதிகாரிகளை கண்டிக்கும் விதத்தை சவுக்கு சங்கர் சுட்டிக்காட்டுகிறார். ஒரு சிறிய நிறுவனத்துக்கே இவ்வளவு பொறுப்பு தேவைப்படும்போது, மாநில முதலமைச்சரின் செயல்பாடு எப்படி இருக்க வேண்டும் என்று கேள்வி எழுப்புகிறார்.\n\n▶ Watch the full video: https://www.youtube.com/watch?v=OJWJsjvVcX4\nCredit: @savukkumedianetwork (Savukku Media Network) - watch the full video on the main channel.\n\n#shorts #SavukkuShankar #SavukkuMedia #ChandrababuNaidu #TamilNaduPolitics\n"
+        }
+      },
+      {
+        "video_id": "OJWJsjvVcX4",
+        "style": "news_clean",
+        "format": "stat_card",
+        "start": 0.44,
+        "end": 36.05,
+        "title": "Savukku Shankar latest: சந்திரபாபு நாயுடு நிர்வாகம்",
+        "status": "blocked",
+        "status_detail": "gate",
+        "error": null,
+        "warning": "OJWJsjvVcX4 @0s: upload blocked after regenerate - glossary/spelling/hook gate: hook gate: spoken hook scored 30 (WEAK) - needs WORKABLE >= 55; weakest BREVITY: 9 to 24 words. Read it out loud and stop where you run out of breath",
+        "warnings": [
+          "OJWJsjvVcX4 @0s: upload blocked after regenerate - glossary/spelling/hook gate: hook gate: spoken hook scored 30 (WEAK) - needs WORKABLE >= 55; weakest BREVITY: 9 to 24 words. Read it out loud and stop where you run out of breath"
+        ],
+        "proofread_changes": [],
+        "corrected_text": {
+          "spoken_hook": "உங்களிடம் 15 ஃபைல் பெண்டிங்கா இருக்கு என்று அதிகாரிகளை பகிரங்கமாக கேள்வி கேட்ட ஆந்திர முதலமைச்சர் சந்திரபாபு நாயுடுவின் செயல் என்ன, ஆந்திர முதலமைச்சர்",
+          "on_screen_hook": "நீ என்ன பிஏவா?",
+          "commentary": "ஆந்திர முதலமைச்சர் சந்திரபாபு நாயுடு நடத்திய மாவட்ட ஆட்சியர்கள் மாநாட்டுப் பேச்சு குறித்து சவுக்கு சங்கர் இந்த வீடியோவில் விவரிக்கிறார். அதிகாரிகள் மற்றும் நிர்வாகத்தின் மீதான முறையான கட்டுப்பாடுகள் குறித்து அவர் பேசுவதை இதில் அறியலாம்.",
+          "title": "Savukku Shankar latest: சந்திரபாபு நாயுடு நிர்வாகம்",
+          "description": "Savukku Shankar latest analysis on Andhra CM Chandrababu Naidu and administrative control.\nஅதிகாரிகளை பகிரங்கமாக கேள்வி கேட்ட சந்திரபாபு நாயுடுவின் செயல் குறித்து சவுக்கு சங்கர் தரும் விமர்சனம்.\n\nமாவட்ட ஆட்சியர்கள் மாநாட்டில் அதிகாரிகளை கண்டித்து சந்திரபாபு நாயுடு பேசிய காணொளியை சவுக்கு சங்கர் விளக்குகிறார். ஃபைல் பெண்டிங் மற்றும் பொறுப்பற்ற அதிகாரிகளை கண்டிக்கும் விதம் குறித்து விவாதிக்கப்படுகிறது.\n\n▶ Watch the full video: https://www.youtube.com/watch?v=OJWJsjvVcX4\nCredit: @savukkumedianetwork (Savukku Media Network) - watch the full video on the main channel.\n\n#shorts #SavukkuShankar #SavukkuMedia #ChandrababuNaidu #tamilnews\n"
+        }
+      }
+    ]
   },
   "weekly": {
-    "period_start": "2026-12-12T17:48:34Z",
-    "period_end": "2026-12-19T17:48:34Z",
+    "period_start": "2026-12-12T22:44:19Z",
+    "period_end": "2026-12-19T22:44:19Z",
     "uploads": 9,
     "views": 3028,
     "likes": 9,
-    "failures": 2,
-    "runs": 27,
-    "actions_minutes": 11.2,
+    "failures": 8,
+    "runs": 29,
+    "actions_minutes": 14.1,
     "channels": [
       {
         "name": "pdoggspeaks",
@@ -1029,9 +1197,9 @@
         "uploads": 5,
         "views": 29,
         "likes": 0,
-        "failures": 2,
-        "runs": 14,
-        "actions_minutes": 8.6,
+        "failures": 7,
+        "runs": 15,
+        "actions_minutes": 10.5,
         "top": [
           {
             "title": "CSK IPL 2027 auction review: Did they miss key bids?",
@@ -1059,9 +1227,9 @@
         "uploads": 4,
         "views": 2999,
         "likes": 9,
-        "failures": 0,
-        "runs": 13,
-        "actions_minutes": 2.6,
+        "failures": 1,
+        "runs": 14,
+        "actions_minutes": 3.6,
         "top": [
           {
             "title": "Veeramani case-ல் நீதிமன்றம் கேள்வி கேட்கலாமா?",
@@ -1088,6 +1256,41 @@
       {
         "kind": "video",
         "channel": "pdoggspeaks",
+        "subject": "Rohit Sharma back as captain + Pollard in the nets = MI playoffs! #shorts #cricket #ipl",
+        "error": "TypeError: open() got an unexpected keyword argument 'metadata_errors'",
+        "at": "2026-12-19T16:27:42Z"
+      },
+      {
+        "kind": "video",
+        "channel": "pdoggspeaks",
+        "subject": "PDogg's heartfelt tribute to Sri Lanka & its cricket legends #shorts #cricket #srilanka",
+        "error": "TypeError: open() got an unexpected keyword argument 'metadata_errors'",
+        "at": "2026-12-19T12:39:32Z"
+      },
+      {
+        "kind": "video",
+        "channel": "pdoggspeaks",
+        "subject": "PDogg: CSK used Pathirana wrongly — MI just unlocked a cheat code! #shorts #cricket #ipl",
+        "error": "TypeError: open() got an unexpected keyword argument 'metadata_errors'",
+        "at": "2026-12-19T09:50:34Z"
+      },
+      {
+        "kind": "video",
+        "channel": "pdoggspeaks",
+        "subject": "When a young Shreyas Iyer told PDogg: 'Cheer up, chill!' #shorts #cricket #shreyasiyer",
+        "error": "TypeError: open() got an unexpected keyword argument 'metadata_errors'",
+        "at": "2026-12-19T03:41:42Z"
+      },
+      {
+        "kind": "video",
+        "channel": "pdoggspeaks",
+        "subject": "PDogg shuts down flat-pitch critics of Kohli, Rohit & Gill! #shorts #cricket #viratkohli",
+        "error": "TypeError: open() got an unexpected keyword argument 'metadata_errors'",
+        "at": "2026-12-18T17:19:53Z"
+      },
+      {
+        "kind": "video",
+        "channel": "pdoggspeaks",
         "subject": "Why PDogg picked 17-year-old Badal Rawat as RCB's star buy #shorts #cricket #ipl",
         "error": "TypeError: open() got an unexpected keyword argument 'metadata_errors'",
         "at": "2026-12-18T03:46:13Z"
@@ -1098,6 +1301,13 @@
         "subject": "PDogg: this CSK team just doesn't look intimidating #shorts #cricket #ipl",
         "error": "TypeError: open() got an unexpected keyword argument 'metadata_errors'",
         "at": "2026-12-17T20:15:49Z"
+      },
+      {
+        "kind": "video",
+        "channel": "savukku",
+        "subject": "நோபல் அழைப்பிதழைத் தயாரித்து வெளியிட்ட தவெகவினர்...",
+        "error": "TypeError: open() got an unexpected keyword argument 'metadata_errors'",
+        "at": "2026-12-17T16:55:54Z"
       }
     ]
   },
