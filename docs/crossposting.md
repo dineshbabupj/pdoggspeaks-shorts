@@ -318,31 +318,29 @@ queue/posts are unaffected. `python -m shorts_auto check-config` shows the same 
 channel (`crosspost=ready (facebook,instagram)` vs
 `crosspost=waiting for META_PAGE_ID_SAVUKKU,META_PAGE_ACCESS_TOKEN_SAVUKKU,META_IG_USER_ID_SAVUKKU`).
 
-**Live machine state on 2026-12-18 (before the owner adds any Meta values):**
-`/data/shorts/secrets.env` contains only `OPENCODE_API_KEY`, `GEMINI_API_KEY`,
-`YT_CLIENT_ID`, `YT_CLIENT_SECRET`, `YT_REFRESH_TOKEN_PDOGGSPEAKS` and
-`YT_REFRESH_TOKEN_SAVUKKU` — **no `META_*` keys**. `check-config` shows each channel's own
-waiting list independently:
+**Live machine state on 2026-12-19 (both channels configured and verified):**
+`/data/shorts/secrets.env` (mode `600`, owner `dinesh_babu:dinesh_babu`) contains the
+base keys plus all six `META_*` keys (`META_PAGE_ID_SAVUKKU`,
+`META_PAGE_ACCESS_TOKEN_SAVUKKU`, `META_IG_USER_ID_SAVUKKU`,
+`META_PAGE_ID_PDOGGSPEAKS`, `META_PAGE_ACCESS_TOKEN_PDOGGSPEAKS`,
+`META_IG_USER_ID_PDOGGSPEAKS`). The values live only in that file on the machine, never
+in the repository or GitHub Actions secrets. `check-config` now reports both channels ready:
 
 ```
-  - pdoggspeaks: source=UCDA9RcW2ftEWIh5wS6dkhJA slots=['12:00', '19:00'] cap=2/day refresh_token=set client_id=set client_secret=set crosspost=waiting for META_PAGE_ID_PDOGGSPEAKS,META_PAGE_ACCESS_TOKEN_PDOGGSPEAKS,META_IG_USER_ID_PDOGGSPEAKS
-  - savukku: source=UC3MiyqRMvE5GZm8mqmbOQBg slots=['12:00', '19:00'] cap=2/day refresh_token=set client_id=set client_secret=set crosspost=waiting for META_PAGE_ID_SAVUKKU,META_PAGE_ACCESS_TOKEN_SAVUKKU,META_IG_USER_ID_SAVUKKU
+  - pdoggspeaks: source=UCDA9RcW2ftEWIh5wS6dkhJA slots=['12:00', '19:00'] cap=2/day refresh_token=set client_id=set client_secret=set crosspost=ready (facebook,instagram)
+  - savukku: source=UC3MiyqRMvE5GZm8mqmbOQBg slots=['12:00', '19:00'] cap=2/day refresh_token=set client_id=set client_secret=set crosspost=ready (facebook,instagram)
 ```
 
-`/data/shorts/venv/bin/python -m shorts_auto crosspost --check` checked both enabled
-channels independently even though both lacked values and reported only each channel's own
-three variable names:
+`/data/shorts/venv/bin/python -m shorts_auto crosspost --check` verified both channels
+read-only and exited `0`:
 
 ```
-pdoggspeaks: missing secrets: META_PAGE_ID_PDOGGSPEAKS, META_PAGE_ACCESS_TOKEN_PDOGGSPEAKS, META_IG_USER_ID_PDOGGSPEAKS (channel env names: META_PAGE_ID_PDOGGSPEAKS, META_PAGE_ACCESS_TOKEN_PDOGGSPEAKS, META_IG_USER_ID_PDOGGSPEAKS; set them in /data/shorts/secrets.env)
-savukku: missing secrets: META_PAGE_ID_SAVUKKU, META_PAGE_ACCESS_TOKEN_SAVUKKU, META_IG_USER_ID_SAVUKKU (channel env names: META_PAGE_ID_SAVUKKU, META_PAGE_ACCESS_TOKEN_SAVUKKU, META_IG_USER_ID_SAVUKKU; set them in /data/shorts/secrets.env)
+pdoggspeaks: Page 'Pdoggspeaks Shorts.' (1573829749136944) page_id_matches=True | IG @pdoggspeaksshorts (17841412795026973) type=PROFESSIONAL linked=True professional=True [secrets: META_PAGE_ID_PDOGGSPEAKS, META_PAGE_ACCESS_TOKEN_PDOGGSPEAKS, META_IG_USER_ID_PDOGGSPEAKS]
+savukku: Page 'Savukku Vagayara' (1549472184911525) page_id_matches=True | IG @savukkuvagayara (17841468600840769) type=PROFESSIONAL linked=True professional=True [secrets: META_PAGE_ID_SAVUKKU, META_PAGE_ACCESS_TOKEN_SAVUKKU, META_IG_USER_ID_SAVUKKU]
 ```
 
-Both `--channel savukku` and `--channel pdoggspeaks` also report their own names alone. The
-exit code is `1` until each channel's values are added. No `META_*` secret was present and
-no Facebook/Instagram post or credential change was made. Once the owner has added the six
-values and `crosspost --check` prints the expected both-channel output above, update this
-section with that verified output.
+No Facebook or Instagram post was published by `--check`. Cross-posting activates for new
+YouTube uploads only; existing uploads are not queued retroactively.
 
 ---
 
