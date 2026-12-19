@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-19T12:39:32Z",
-  "generated_at_local": "19 Dec 2026, 6:09 PM",
+  "generated_at": "2026-12-19T16:27:42Z",
+  "generated_at_local": "19 Dec 2026, 9:57 PM",
   "timezone": "Asia/Kolkata",
   "today": "2026-12-19",
   "app": {
@@ -19,7 +19,7 @@
     "short_today": 4,
     "cap_today": 4,
     "actions_minutes_month": 11.2,
-    "runs_today": 8
+    "runs_today": 10
   },
   "channels": [
     {
@@ -45,23 +45,18 @@
         "19:00"
       ],
       "styles": {
-        "enabled": false,
+        "enabled": true,
         "default": "news_clean",
         "slot_rotation": {
-          "12:00": "gallata_headline",
-          "19:00": "news_clean"
+          "12:00": "news_clean",
+          "19:00": "behindwoods_quote"
         },
         "weights": {
-          "gallata_headline": 0.5,
-          "news_clean": 0.5
+          "news_clean": 0.5,
+          "behindwoods_quote": 0.5
         }
       },
       "next_slots": [
-        {
-          "at": "2026-12-19T13:30:00Z",
-          "local": "2026-12-19 19:00",
-          "state": "booked"
-        },
         {
           "at": "2026-12-20T06:30:00Z",
           "local": "2026-12-20 12:00",
@@ -75,6 +70,11 @@
         {
           "at": "2026-12-21T06:30:00Z",
           "local": "2026-12-21 12:00",
+          "state": "free"
+        },
+        {
+          "at": "2026-12-21T13:30:00Z",
+          "local": "2026-12-21 19:00",
           "state": "free"
         }
       ],
@@ -92,17 +92,17 @@
         "limit": 10000,
         "remaining": 10000
       },
-      "last_checked": "2026-12-19T12:39:32Z",
-      "last_checked_local": "19 Dec 2026, 6:09 PM",
-      "last_run_local": "19 Dec 2026, 6:09 PM",
+      "last_checked": "2026-12-19T16:27:42Z",
+      "last_checked_local": "19 Dec 2026, 9:57 PM",
+      "last_run_local": "19 Dec 2026, 9:57 PM",
       "recent": [
         {
           "id": 9,
           "title": "Consistency vs pace: IND vs SL 3rd ODI preview",
           "youtube_video_id": "jtqO6pOdSbQ",
           "youtube_url": "https://youtube.com/shorts/jtqO6pOdSbQ",
-          "status": "scheduled",
-          "status_label": "Scheduled",
+          "status": "uploaded",
+          "status_label": "Published",
           "publish_at": "2026-12-19T13:30:00Z",
           "publish_at_local": "19 Dec 2026, 7:00 PM",
           "uploaded_at_local": "19 Dec 2026, 4:51 AM",
@@ -284,23 +284,18 @@
         "19:00"
       ],
       "styles": {
-        "enabled": false,
+        "enabled": true,
         "default": "news_clean",
         "slot_rotation": {
           "12:00": "news_clean",
           "19:00": "behindwoods_quote"
         },
         "weights": {
-          "news_clean": 0.7,
-          "behindwoods_quote": 0.3
+          "news_clean": 0.5,
+          "behindwoods_quote": 0.5
         }
       },
       "next_slots": [
-        {
-          "at": "2026-12-19T13:30:00Z",
-          "local": "2026-12-19 19:00",
-          "state": "booked"
-        },
         {
           "at": "2026-12-20T06:30:00Z",
           "local": "2026-12-20 12:00",
@@ -314,6 +309,11 @@
         {
           "at": "2026-12-21T06:30:00Z",
           "local": "2026-12-21 12:00",
+          "state": "free"
+        },
+        {
+          "at": "2026-12-21T13:30:00Z",
+          "local": "2026-12-21 19:00",
           "state": "free"
         }
       ],
@@ -331,17 +331,17 @@
         "limit": 10000,
         "remaining": 10000
       },
-      "last_checked": "2026-12-19T12:39:33Z",
-      "last_checked_local": "19 Dec 2026, 6:09 PM",
-      "last_run_local": "19 Dec 2026, 6:09 PM",
+      "last_checked": "2026-12-19T16:27:42Z",
+      "last_checked_local": "19 Dec 2026, 9:57 PM",
+      "last_run_local": "19 Dec 2026, 9:57 PM",
       "recent": [
         {
           "id": 11,
           "title": "Savukku Shankar: அமைச்சரே லஞ்சம் கொடுத்ததாகச் சொல்லிய",
           "youtube_video_id": "DDtWVa-YHnU",
           "youtube_url": "https://youtube.com/shorts/DDtWVa-YHnU",
-          "status": "scheduled",
-          "status_label": "Scheduled",
+          "status": "uploaded",
+          "status_label": "Published",
           "publish_at": "2026-12-19T13:30:00Z",
           "publish_at_local": "19 Dec 2026, 7:00 PM",
           "uploaded_at_local": "19 Dec 2026, 4:52 AM",
@@ -507,6 +507,34 @@
     }
   ],
   "runs": [
+    {
+      "id": 26,
+      "channel": "savukku",
+      "dry_run": false,
+      "started_at": "2026-12-19T16:27:42Z",
+      "started_local": "19 Dec 2026, 9:57 PM",
+      "duration_sec": 0.0,
+      "outcome": "daily_cap_reached",
+      "new_videos": 4,
+      "shorts_made": 0,
+      "shorts_uploaded": 0,
+      "error": null,
+      "clips": []
+    },
+    {
+      "id": 25,
+      "channel": "pdoggspeaks",
+      "dry_run": false,
+      "started_at": "2026-12-19T16:27:42Z",
+      "started_local": "19 Dec 2026, 9:57 PM",
+      "duration_sec": 0.0,
+      "outcome": "daily_cap_reached",
+      "new_videos": 1,
+      "shorts_made": 0,
+      "shorts_uploaded": 0,
+      "error": null,
+      "clips": []
+    },
     {
       "id": 24,
       "channel": "savukku",
@@ -974,11 +1002,6 @@
   ],
   "next_slots": [
     {
-      "at": "2026-12-19T13:30:00Z",
-      "local": "2026-12-19 19:00",
-      "state": "booked"
-    },
-    {
       "at": "2026-12-20T06:30:00Z",
       "local": "2026-12-20 12:00",
       "state": "free"
@@ -992,40 +1015,45 @@
       "at": "2026-12-21T06:30:00Z",
       "local": "2026-12-21 12:00",
       "state": "free"
+    },
+    {
+      "at": "2026-12-21T13:30:00Z",
+      "local": "2026-12-21 19:00",
+      "state": "free"
     }
   ],
   "latest_run": {
-    "id": 24,
+    "id": 26,
     "channel": "savukku",
     "dry_run": false,
-    "started_at": "2026-12-19T12:39:32Z",
-    "started_local": "19 Dec 2026, 6:09 PM",
-    "duration_sec": 1.0,
+    "started_at": "2026-12-19T16:27:42Z",
+    "started_local": "19 Dec 2026, 9:57 PM",
+    "duration_sec": 0.0,
     "outcome": "daily_cap_reached",
-    "new_videos": 2,
+    "new_videos": 4,
     "shorts_made": 0,
     "shorts_uploaded": 0,
     "error": null,
     "clips": []
   },
   "weekly": {
-    "period_start": "2026-12-12T12:39:32Z",
-    "period_end": "2026-12-19T12:39:32Z",
-    "uploads": 7,
+    "period_start": "2026-12-12T16:27:42Z",
+    "period_end": "2026-12-19T16:27:42Z",
+    "uploads": 9,
     "views": 3028,
     "likes": 9,
     "failures": 2,
-    "runs": 23,
+    "runs": 25,
     "actions_minutes": 11.2,
     "channels": [
       {
         "name": "pdoggspeaks",
         "display_name": "Pdoggspeaks Shorts",
-        "uploads": 4,
+        "uploads": 5,
         "views": 29,
         "likes": 0,
         "failures": 2,
-        "runs": 12,
+        "runs": 13,
         "actions_minutes": 8.6,
         "top": [
           {
@@ -1051,11 +1079,11 @@
       {
         "name": "savukku",
         "display_name": "Savukku Vagayara",
-        "uploads": 3,
+        "uploads": 4,
         "views": 2999,
         "likes": 9,
         "failures": 0,
-        "runs": 11,
+        "runs": 12,
         "actions_minutes": 2.6,
         "top": [
           {
