@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-20T09:53:49Z",
-  "generated_at_local": "20 Dec 2026, 3:23 PM",
+  "generated_at": "2026-12-20T12:46:07Z",
+  "generated_at_local": "20 Dec 2026, 6:16 PM",
   "timezone": "Asia/Kolkata",
   "today": "2026-12-20",
   "app": {
@@ -11,15 +11,15 @@
   "totals": {
     "channels": 2,
     "enabled_channels": 2,
-    "uploads": 10,
-    "clips": 10,
-    "clips_7d": 10,
+    "uploads": 12,
+    "clips": 12,
+    "clips_7d": 12,
     "views": 6290,
     "likes": 23,
-    "short_today": 1,
+    "short_today": 2,
     "cap_today": 4,
-    "actions_minutes_month": 16.0,
-    "runs_today": 6
+    "actions_minutes_month": 17.9,
+    "runs_today": 8
   },
   "channels": [
     {
@@ -37,7 +37,7 @@
         "handle": "@pdoggspeaksshorts",
         "url": "https://www.youtube.com/channel/UCyW8Dh8yICriRekbwvBGjqg"
       },
-      "shorts_today": 0,
+      "shorts_today": 1,
       "cap_today": 2,
       "planned_today": [],
       "slots": [
@@ -60,7 +60,7 @@
         {
           "at": "2026-12-20T13:30:00Z",
           "local": "2026-12-20 19:00",
-          "state": "free"
+          "state": "booked"
         },
         {
           "at": "2026-12-21T06:30:00Z",
@@ -79,23 +79,62 @@
         }
       ],
       "totals": {
-        "uploads": 5,
-        "clips": 5,
-        "clips_7d": 5,
+        "uploads": 6,
+        "clips": 6,
+        "clips_7d": 6,
         "views": 67,
         "likes": 0
       },
       "quota": {
         "day": "2026-12-20",
         "project": "youtube",
-        "used": 1600,
+        "used": 4800,
         "limit": 10000,
-        "remaining": 8400
+        "remaining": 5200
       },
-      "last_checked": "2026-12-20T09:53:49Z",
-      "last_checked_local": "20 Dec 2026, 3:23 PM",
-      "last_run_local": "20 Dec 2026, 3:23 PM",
+      "last_checked": "2026-12-20T12:46:07Z",
+      "last_checked_local": "20 Dec 2026, 6:16 PM",
+      "last_run_local": "20 Dec 2026, 6:16 PM",
       "recent": [
+        {
+          "id": 13,
+          "title": "GT IPL 2027 post auction review: Smart buy in Anrich Nortje?",
+          "youtube_video_id": "L9ZzvuHVjEo",
+          "youtube_url": "https://youtube.com/shorts/L9ZzvuHVjEo",
+          "status": "scheduled",
+          "status_label": "Scheduled",
+          "publish_at": "2026-12-20T13:30:00Z",
+          "publish_at_local": "20 Dec 2026, 7:00 PM",
+          "uploaded_at_local": "20 Dec 2026, 6:17 PM",
+          "format": "question_hook",
+          "style": "behindwoods_quote",
+          "style_label": "Behindwoods-style quote",
+          "source_title": "CAN GT'S ENGINE KEEP RUNNING WITHOUT AN UPGRADE? | GT IPL 2027 Post-Auction Review | Pdoggspeaks",
+          "source_video_id": "3GpAKEmh98k",
+          "source_url": "https://www.youtube.com/watch?v=3GpAKEmh98k",
+          "quote": "தே வான்ட் டு ஹேவ் எ பேக்கப் அஸ் குட் அஸ் ககிசோ ரபாடா. பட் என்ன ஆச்சு? மத்த இவங்க எல்லாம் வந்து இஷ்டத்துக்கு 24, 28 ஏகப்பட்ட ஆட்டக்காரன் கேப்பான் பாருங்க. மேல 30 ரூபா வை இல்லன்னா நான் வரமாட்டேன் அப்படின்னு சொல்லுவாங்க பாருங்க. அந்த மாதிரி ஆயிடுச்சு. குயட்டா இருந்துட்டு கரெக்டா ககிசோ ரபாடா ஓட ஆப்டேன் பேச மேட்ச் பண்ற மாதிரி ஒருத்தர் எடுக்கணும். நமக்கு இவ்வளவுதான் பணம் இருக்கும்போது பியூட்டிஃபுல்லா பிளான் பண்ணி எடுத்த ஆண்ட்ரிக் தொங்கு மீச நார்க்கியே அவருதான் குட் ஷிப்ட் என்ன பவர் பிளேயர் இந்த ஆக்ஷன்ல அப்படின்னு நான் நினைக்கிறேன் விக்கி.",
+          "hook": "Nortje joins GT!",
+          "search_phrase": "GT IPL 2027 post auction review",
+          "views": null,
+          "likes": null,
+          "error": null,
+          "has_synthetic_voice": false,
+          "main_url": "https://www.youtube.com/watch?v=3GpAKEmh98k",
+          "crossposts": {
+            "facebook": {
+              "status": "pending",
+              "remote_id": null,
+              "error": null,
+              "posted_at": null
+            },
+            "instagram": {
+              "status": "pending",
+              "remote_id": null,
+              "error": null,
+              "posted_at": null
+            }
+          }
+        },
         {
           "id": 9,
           "title": "Consistency vs pace: IND vs SL 3rd ODI preview",
@@ -242,7 +281,7 @@
         ],
         "summary": {
           "posted": 0,
-          "pending": 0,
+          "pending": 2,
           "failed": 0
         }
       },
@@ -334,7 +373,7 @@
         {
           "at": "2026-12-21T06:30:00Z",
           "local": "2026-12-21 12:00",
-          "state": "free"
+          "state": "booked"
         },
         {
           "at": "2026-12-21T13:30:00Z",
@@ -348,23 +387,62 @@
         }
       ],
       "totals": {
-        "uploads": 5,
-        "clips": 5,
-        "clips_7d": 5,
+        "uploads": 6,
+        "clips": 6,
+        "clips_7d": 6,
         "views": 6223,
         "likes": 23
       },
       "quota": {
         "day": "2026-12-20",
         "project": "youtube",
-        "used": 1600,
+        "used": 4800,
         "limit": 10000,
-        "remaining": 8400
+        "remaining": 5200
       },
-      "last_checked": "2026-12-20T09:53:49Z",
-      "last_checked_local": "20 Dec 2026, 3:23 PM",
-      "last_run_local": "20 Dec 2026, 3:23 PM",
+      "last_checked": "2026-12-20T12:47:20Z",
+      "last_checked_local": "20 Dec 2026, 6:17 PM",
+      "last_run_local": "20 Dec 2026, 6:17 PM",
       "recent": [
+        {
+          "id": 14,
+          "title": "விஜய் கட்சியில் நடப்பது என்ன? | TVK news",
+          "youtube_video_id": "tjf_rOcmeu4",
+          "youtube_url": "https://youtube.com/shorts/tjf_rOcmeu4",
+          "status": "scheduled",
+          "status_label": "Scheduled",
+          "publish_at": "2026-12-21T06:30:00Z",
+          "publish_at_local": "21 Dec 2026, 12:00 PM",
+          "uploaded_at_local": "20 Dec 2026, 6:17 PM",
+          "format": "question_hook",
+          "style": "news_clean",
+          "style_label": "News clean (default)",
+          "source_title": "இதே வேலையாக வைத்திருக்கும் தவெகவினர்... #tvk #savukkushankar #savukkumedia",
+          "source_video_id": "MlycCwgk9wc",
+          "source_url": "https://www.youtube.com/watch?v=MlycCwgk9wc",
+          "quote": ">> யார் இப்ப நீக்குனது? >> மாவட்ட செயலாளர். >> ஒரு கட்சியில இருந்து ஒருத்தர் மீது நடவடிக்கை எடுப்பதற்கு அதிகாரம் படைத்த பதவி யாருக்கு? திமுகல ஒருத்தர நீக்குறாங்க. யார் நீக்குவா? >> பொதுச் செயலாளர் துரைமுருகன் அவர்கள். >> ஆதிமுகல >> எடப்பாடி பழனிச்சாமி அவர்கள். >> இங்க யார் நீக்குனது? >> மாவட்ட செயலாளர். >> என்ன கணக்கு இது? >> புசி தான் நீக்கி இருக்கணும். >> வர்றேன். கடந்த ஏப்ரல் 2025 இல் தாவிக்கேவின் தலைவர் உங்க விஜய் ஒரு அறிவிப்பை வெளியிடுகிறார். கழக விதிகளின்படி விதிகள் எல்லாம் வச்சிருக்காங்க போல இருக்கு. விதிகளின்படி தாவிக்கே தலைவரே தலைமை ஒழுங்கு நடவடிக்கை குழுவின் தலைவர் ஆவார். ஒழுங்கு நடவடிக்கை குழு. இதன் படி பின்வரும் தோழர்களை கழக தலைமை ஒழுங்கு நடவடிக்கை குழுவின் உறுப்பினர்களாக நியமனம் செய்கிறது.",
+          "hook": "அதிகாரம் யாருக்கு?",
+          "search_phrase": "TVK news",
+          "views": null,
+          "likes": null,
+          "error": null,
+          "has_synthetic_voice": false,
+          "main_url": "https://www.youtube.com/watch?v=MlycCwgk9wc",
+          "crossposts": {
+            "facebook": {
+              "status": "pending",
+              "remote_id": null,
+              "error": null,
+              "posted_at": null
+            },
+            "instagram": {
+              "status": "pending",
+              "remote_id": null,
+              "error": null,
+              "posted_at": null
+            }
+          }
+        },
         {
           "id": 12,
           "title": "Vijay மீதான ஊழல் புகார் என்ன? போரூர் நில விவகாரம்",
@@ -524,7 +602,7 @@
         ],
         "summary": {
           "posted": 0,
-          "pending": 2,
+          "pending": 4,
           "failed": 0
         }
       },
@@ -578,11 +656,95 @@
     {
       "date": "2026-12-20",
       "label": "Sun",
-      "uploads": 1,
+      "uploads": 2,
       "views": 0
     }
   ],
   "runs": [
+    {
+      "id": 36,
+      "channel": "savukku",
+      "dry_run": false,
+      "started_at": "2026-12-20T12:47:20Z",
+      "started_local": "20 Dec 2026, 6:17 PM",
+      "duration_sec": 41.0,
+      "outcome": "ok",
+      "new_videos": 1,
+      "shorts_made": 1,
+      "shorts_uploaded": 1,
+      "error": null,
+      "clips": [
+        {
+          "clip_id": 14,
+          "video_id": "MlycCwgk9wc",
+          "format": "question_hook",
+          "style": "news_clean",
+          "title": "விஜய் கட்சியில் நடப்பது என்ன? | TVK news",
+          "publish_at": "2026-12-21T06:30:00Z",
+          "file": "/data/shorts/repo/output/savukku/2026-12-20/MlycCwgk9wc_76_question_hook.mp4",
+          "status": "scheduled",
+          "youtube_video_id": "tjf_rOcmeu4",
+          "error": null,
+          "start": 76.82,
+          "end": 123.58,
+          "length_sec": 46.76,
+          "quote": ">> யார் இப்ப நீக்குனது? >> மாவட்ட செயலாளர். >> ஒரு கட்சியில இருந்து ஒருத்தர் மீது நடவடிக்கை எடுப்பதற்கு அதிகாரம் படைத்த பதவி யாருக்கு? திமுகல ஒருத்தர நீக்குறாங்க. யார் நீக்குவா? >> பொதுச் செயலாளர் துரைமுருகன் அவர்கள். >> ஆதிமுகல >> எடப்பாடி பழனிச்சாமி அவர்கள். >> இங்க யார் நீக்குனது? >> மாவட்ட செயலாளர். >> என்ன கணக்கு இது? >> புசி தான் நீக்கி இருக்கணும். >> வர்றேன். கடந்த ஏப்ரல் 2025 இல் தாவிக்கேவின் தலைவர் உங்க விஜய் ஒரு அறிவிப்பை வெளியிடுகிறார். கழக விதிகளின்படி விதிகள் எல்லாம் வச்சிருக்காங்க போல இருக்கு. விதிகளின்படி தாவிக்கே தலைவரே தலைமை ஒழுங்கு நடவடிக்கை குழுவின் தலைவர் ஆவார். ஒழுங்கு நடவடிக்கை குழு. இதன் படி பின்வரும் தோழர்களை கழக தலைமை ஒழுங்கு நடவடிக்கை குழுவின் உறுப்பினர்களாக நியமனம் செய்கிறது.",
+          "corrected_text": {
+            "spoken_hook": "எப்படி நீங்கள் ஏப்ரல் 2025 விதியை இழக்கிறீர்கள்?",
+            "on_screen_hook": "அதிகாரம் யாருக்கு?",
+            "commentary": "தவெக கட்சியில் ஒழுங்கு நடவடிக்கை எடுப்பது குறித்து சவுக்கு சங்கர் எழுப்பும் கேள்விகள் விவாதத்தை ஏற்படுத்துகின்றன. கட்சியில் விதிகளின்படி யார் நடவடிக்கை எடுக்க வேண்டும் என்பதை இந்த வீடியோ விளக்குகிறது.",
+            "title": "விஜய் கட்சியில் நடப்பது என்ன? | TVK news",
+            "description": "TVK news குறித்து சவுக்கு சங்கர் எழுப்பும் அதிரடி கேள்விகளை உடனே பாருங்கள்.\nவிஜய் கட்சியின் விதிமுறைகள் மற்றும் மாவட்ட செயலாளரின் நடவடிக்கை பற்றிய முக்கிய அலசல்.\n\nதவெகவில் ஒழுங்கு நடவடிக்கை எடுப்பது யார் என்ற கேள்விக்கு சவுக்கு சங்கர் பதிலளிக்கிறார். கட்சி விதிகளின்படி தலைவர் விஜய் அறிவித்த ஒழுங்கு நடவடிக்கை குழு குறித்தும், மாவட்ட செயலாளர் நீக்கியது பற்றியும் விவாதிக்கிறார்கள்.\n\n▶ Watch the full video: https://www.youtube.com/watch?v=MlycCwgk9wc\nCredit: @savukkumedianetwork (Savukku Media Network) - watch the full video on the main channel.\n\n#shorts #TVKnews #SavukkuShankar #Vijay #SavukkuMedia\n"
+          },
+          "proofread_changes": [],
+          "hook_verdict": 65,
+          "hook_ok": true,
+          "warnings": []
+        }
+      ]
+    },
+    {
+      "id": 35,
+      "channel": "pdoggspeaks",
+      "dry_run": false,
+      "started_at": "2026-12-20T12:46:07Z",
+      "started_local": "20 Dec 2026, 6:16 PM",
+      "duration_sec": 73.0,
+      "outcome": "ok",
+      "new_videos": 1,
+      "shorts_made": 1,
+      "shorts_uploaded": 1,
+      "error": null,
+      "clips": [
+        {
+          "clip_id": 13,
+          "video_id": "3GpAKEmh98k",
+          "format": "question_hook",
+          "style": "behindwoods_quote",
+          "title": "GT IPL 2027 post auction review: Smart buy in Anrich Nortje?",
+          "publish_at": "2026-12-20T13:30:00Z",
+          "file": "/data/shorts/repo/output/pdoggspeaks/2026-12-20/3GpAKEmh98k_838_question_hook.mp4",
+          "status": "scheduled",
+          "youtube_video_id": "L9ZzvuHVjEo",
+          "error": null,
+          "start": 838.426,
+          "end": 871.626,
+          "length_sec": 33.2,
+          "quote": "தே வான்ட் டு ஹேவ் எ பேக்கப் அஸ் குட் அஸ் ககிசோ ரபாடா. பட் என்ன ஆச்சு? மத்த இவங்க எல்லாம் வந்து இஷ்டத்துக்கு 24, 28 ஏகப்பட்ட ஆட்டக்காரன் கேப்பான் பாருங்க. மேல 30 ரூபா வை இல்லன்னா நான் வரமாட்டேன் அப்படின்னு சொல்லுவாங்க பாருங்க. அந்த மாதிரி ஆயிடுச்சு. குயட்டா இருந்துட்டு கரெக்டா ககிசோ ரபாடா ஓட ஆப்டேன் பேச மேட்ச் பண்ற மாதிரி ஒருத்தர் எடுக்கணும். நமக்கு இவ்வளவுதான் பணம் இருக்கும்போது பியூட்டிஃபுல்லா பிளான் பண்ணி எடுத்த ஆண்ட்ரிக் தொங்கு மீச நார்க்கியே அவருதான் குட் ஷிப்ட் என்ன பவர் பிளேயர் இந்த ஆக்ஷன்ல அப்படின்னு நான் நினைக்கிறேன் விக்கி.",
+          "corrected_text": {
+            "spoken_hook": "Why will you risk 28 crores on players before auction?",
+            "on_screen_hook": "Nortje joins GT!",
+            "commentary": "Prasanna Agoram analyzes how Gujarat Titans cleverly secured Anrich Nortje as a backup for Kagiso Rabada. You will learn why quiet auction strategies beat massive 24 crore bids.",
+            "title": "GT IPL 2027 post auction review: Smart buy in Anrich Nortje?",
+            "description": "GT IPL 2027 post auction review: Why Anrich Nortje is the perfect backup for Kagiso Rabada.\nCan Gujarat Titans keep their consistent engine running without a major middle-order upgrade?\n\nPrasanna Agoram breaks down Gujarat Titans' auction strategy and explains why picking up Anrich Nortje as a direct pace backup was a masterstroke. Watch till the end to see why this squad might still face a tough challenge in IPL 2027.\n\n▶ Watch the full video: https://www.youtube.com/watch?v=3GpAKEmh98k\nCredit: @Pdoggspeaks (Prasanna Agoram) - full analysis on the main channel.\n\n#shorts #GujaratTitans #IPL2027 #AnrichNortje #cricket\n"
+          },
+          "proofread_changes": [],
+          "hook_verdict": 70,
+          "hook_ok": true,
+          "warnings": []
+        }
+      ]
+    },
     {
       "id": 34,
       "channel": "savukku",
@@ -1123,34 +1285,6 @@
       "shorts_uploaded": 0,
       "error": null,
       "clips": []
-    },
-    {
-      "id": 11,
-      "channel": "pdoggspeaks",
-      "dry_run": false,
-      "started_at": "2026-12-18T13:12:49Z",
-      "started_local": "18 Dec 2026, 6:42 PM",
-      "duration_sec": 0.0,
-      "outcome": "daily_cap_reached",
-      "new_videos": 1,
-      "shorts_made": 0,
-      "shorts_uploaded": 0,
-      "error": null,
-      "clips": []
-    },
-    {
-      "id": 10,
-      "channel": "savukku",
-      "dry_run": false,
-      "started_at": "2026-12-18T10:17:15Z",
-      "started_local": "18 Dec 2026, 3:47 PM",
-      "duration_sec": 0.0,
-      "outcome": "daily_cap_reached",
-      "new_videos": 6,
-      "shorts_made": 0,
-      "shorts_uploaded": 0,
-      "error": null,
-      "clips": []
     }
   ],
   "failures": [
@@ -1223,23 +1357,23 @@
     {
       "day": "2026-12-20",
       "project": "youtube",
-      "used": 1600,
+      "used": 4800,
       "limit": 10000,
-      "remaining": 8400
+      "remaining": 5200
     },
     {
       "day": "2026-12-20",
       "project": "youtube",
-      "used": 1600,
+      "used": 4800,
       "limit": 10000,
-      "remaining": 8400
+      "remaining": 5200
     }
   ],
   "next_slots": [
     {
       "at": "2026-12-20T13:30:00Z",
       "local": "2026-12-20 19:00",
-      "state": "free"
+      "state": "booked"
     },
     {
       "at": "2026-12-21T06:30:00Z",
@@ -1258,79 +1392,56 @@
     }
   ],
   "latest_run": {
-    "id": 34,
+    "id": 36,
     "channel": "savukku",
     "dry_run": false,
-    "started_at": "2026-12-20T09:53:49Z",
-    "started_local": "20 Dec 2026, 3:23 PM",
-    "duration_sec": 75.0,
+    "started_at": "2026-12-20T12:47:20Z",
+    "started_local": "20 Dec 2026, 6:17 PM",
+    "duration_sec": 41.0,
     "outcome": "ok",
-    "new_videos": 0,
+    "new_videos": 1,
     "shorts_made": 1,
     "shorts_uploaded": 1,
-    "error": "cso80Sy6Ao0: skipped - no eligible 30-60s clip starting and ending on a complete sentence with an exact transcript quote (21.3-63.42s: quote starts mid-sentence or mid-word; 21.3-63.42s: quote starts mid-sentence or mid-word); upload skipped with warning; ggePQrGJSMA @0s: upload blocked after regenerate - glossary/spelling/hook gate: hook gate: spoken hook scored 52 (WEAK) - needs WORKABLE >= 55; weakest SPECIFICITY: swap one adjective for a number, a name or a date",
+    "error": null,
     "clips": [
       {
-        "video_id": "ggePQrGJSMA",
-        "style": "behindwoods_quote",
+        "clip_id": 14,
+        "video_id": "MlycCwgk9wc",
         "format": "question_hook",
-        "start": 0.16,
-        "end": 35.516,
-        "title": "ஏன் இந்த விளம்பர மோகம்? SP Stalin விவகாரம்",
-        "status": "blocked",
-        "status_detail": "gate",
-        "error": null,
-        "warning": "ggePQrGJSMA @0s: upload blocked after regenerate - glossary/spelling/hook gate: hook gate: spoken hook scored 52 (WEAK) - needs WORKABLE >= 55; weakest SPECIFICITY: swap one adjective for a number, a name or a date",
-        "warnings": [
-          "ggePQrGJSMA @0s: upload blocked after regenerate - glossary/spelling/hook gate: hook gate: spoken hook scored 52 (WEAK) - needs WORKABLE >= 55; weakest SPECIFICITY: swap one adjective for a number, a name or a date"
-        ],
-        "proofread_changes": [],
-        "corrected_text": {
-          "spoken_hook": "ஏன் நீங்கள் ஸ்டாலின் மீதான தவறை இழக்க விரும்பவில்லை?",
-          "on_screen_hook": "பப்ளிசிட்டி மோகம்",
-          "commentary": "அரசு அதிகாரிகளுக்கு அச்சம் இருக்க வேண்டும் என்றும், விளம்பர மோகத்தில் ஈடுபடும் அதிகாரிகள் குறித்து சவுக்கு சங்கர் இந்த வீடியோவில் கடுமையாக விமர்சிக்கிறார். தென்காசி எஸ்பி ஸ்டாலின் அவர்களின் ரீல்ஸ் மற்றும் துண்டு அறிக்கை விவகாரம் என்ன என்பதை இதில் தெரிந்து கொள்ளலாம்.",
-          "title": "ஏன் இந்த விளம்பர மோகம்? SP Stalin விவகாரம்",
-          "description": "தென்காசி SP Stalin மீதான விளம்பர மோகம் குறித்து Savukku Shankar தரும் அதிரடி அலசல்.\nஅரசு அதிகாரிகளுக்கு ஏன் பயம் இருக்க வேண்டும் என்பதை இந்த வீடியோவில் பாருங்கள்.\n\nதென்காசி எஸ்பி ஸ்டாலின் அவர்களின் ரீல்ஸ் மற்றும் விளம்பர மோகம் குறித்து Savukku Shankar கடுமையாக விமர்சிக்கும் காட்சி. காவல்துறை விழிப்புணர்வு துண்டு அறிக்கைகளில் தனி நபர்கள் போட்டோ போடுவது பற்றி பேசுகிறார்.\n\n▶ Watch the full video: https://www.youtube.com/watch?v=ggePQrGJSMA\nCredit: @savukkumedianetwork (Savukku Media Network) - watch the full video on the main channel.\n\n#shorts #SavukkuShankar #SPStalin #SavukkuMedia #TNPolice\n"
-        }
-      },
-      {
-        "clip_id": 12,
-        "video_id": "yOBakhwF6io",
-        "format": "stat_card",
-        "style": "behindwoods_quote",
-        "title": "Vijay மீதான ஊழல் புகார் என்ன? போரூர் நில விவகாரம்",
-        "publish_at": "2026-12-20T13:30:00Z",
-        "file": "/data/shorts/repo/output/savukku/2026-12-20/yOBakhwF6io_21_stat_card.mp4",
+        "style": "news_clean",
+        "title": "விஜய் கட்சியில் நடப்பது என்ன? | TVK news",
+        "publish_at": "2026-12-21T06:30:00Z",
+        "file": "/data/shorts/repo/output/savukku/2026-12-20/MlycCwgk9wc_76_question_hook.mp4",
         "status": "scheduled",
-        "youtube_video_id": "_koawi9TkHM",
+        "youtube_video_id": "tjf_rOcmeu4",
         "error": null,
-        "start": 21.169,
-        "end": 63.888,
-        "length_sec": 42.719,
-        "quote": "நம்ம அறிவாலய ஏட்டையா லஞ்ச ஒழிப்பு துறைக்கு புகார் அனுப்பி இருக்கிறார். முதல்வர் விஜய் மற்றும் உணவுத்துறை அமைச்சர் வெங்கடா ரமணன் மீது லஞ்ச ஒழிப்பு சட்டத்தின் கீழ் வழக்கு பதிவு செய்து விசாரணை நடத்த வேண்டும் என்று அந்த புகார் தெரிவிக்கிறது. என்ன இஸ்யூனா 78 சென்ட் லேண்ட் போரூர்ல இருக்கு. விஜய் வந்து அவரோட அஃபிடவிட்ல டிக்ளேர் பண்ணிருக்காரு. இந்த நிலம் ஒரிஜினலாக வீட்டு வசதி வாரியத்திற்கு சொந்தமானது. வீட்டு வசதி வாரியத்திடம் இருந்து 2004 ஆம் ஆண்டு ரமேஷ் பாபு என்பவர் இந்த நிலத்தை வாங்குகிறார். 2010 இல் விஜய் அவர்கள் ரமேஷ் பாபுவிடம் இருந்து ஏழரை கோடி ரூபாய்க்கு இந்த நிலத்தை வாங்குகிறார். வாங்கிவிட்டு அந்த இடத்தில் கட்டிடம் கட்டுவதற்காக ஏப்ரல் 2018 இல் தமிழக வீட்டு வசதி வாரியத்திடம் விஜய் அவர்கள் விண்ணப்பிக்கிறார்.",
+        "start": 76.82,
+        "end": 123.58,
+        "length_sec": 46.76,
+        "quote": ">> யார் இப்ப நீக்குனது? >> மாவட்ட செயலாளர். >> ஒரு கட்சியில இருந்து ஒருத்தர் மீது நடவடிக்கை எடுப்பதற்கு அதிகாரம் படைத்த பதவி யாருக்கு? திமுகல ஒருத்தர நீக்குறாங்க. யார் நீக்குவா? >> பொதுச் செயலாளர் துரைமுருகன் அவர்கள். >> ஆதிமுகல >> எடப்பாடி பழனிச்சாமி அவர்கள். >> இங்க யார் நீக்குனது? >> மாவட்ட செயலாளர். >> என்ன கணக்கு இது? >> புசி தான் நீக்கி இருக்கணும். >> வர்றேன். கடந்த ஏப்ரல் 2025 இல் தாவிக்கேவின் தலைவர் உங்க விஜய் ஒரு அறிவிப்பை வெளியிடுகிறார். கழக விதிகளின்படி விதிகள் எல்லாம் வச்சிருக்காங்க போல இருக்கு. விதிகளின்படி தாவிக்கே தலைவரே தலைமை ஒழுங்கு நடவடிக்கை குழுவின் தலைவர் ஆவார். ஒழுங்கு நடவடிக்கை குழு. இதன் படி பின்வரும் தோழர்களை கழக தலைமை ஒழுங்கு நடவடிக்கை குழுவின் உறுப்பினர்களாக நியமனம் செய்கிறது.",
         "corrected_text": {
-          "spoken_hook": "என்ன தவறு செய்து நீங்கள் 2010 இல் நிலத்தை இழந்தீர்கள்?",
-          "on_screen_hook": "விஜய் மீது புகார்",
-          "commentary": "விஜய் மீது லஞ்ச ஒழிப்பு துறையில் கொடுக்கப்பட்ட புகார் மற்றும் போரூர் நில விவகாரம் குறித்து இந்த வீடியோவில் விவரிக்கப்பட்டுள்ளது. இதில் உள்ள உண்மைகளை முழுமையாக தெரிந்து கொள்ளுங்கள்.",
-          "title": "Vijay மீதான ஊழல் புகார் என்ன? போரூர் நில விவகாரம்",
-          "description": "Vijay மீது லஞ்ச ஒழிப்பு துறை புகார் அளிக்கப்பட்டுள்ளது மற்றும் போரூர் நில விவகாரம் என்ன?\nவீட்டு வசதி வாரிய நில விவகாரத்தில் விஜய் மீது சுமத்தப்பட்ட ஊழல் குற்றச்சாட்டுகள்.\n\nபோரூர் பகுதியில் உள்ள 78 சென்ட் நிலம் தொடர்பாக விஜய் மீது லஞ்ச ஒழிப்பு துறையில் புகார் அளிக்கப்பட்டுள்ள விவரம் இங்கு விளக்கப்படுகிறது.\n\n▶ Watch the full video: https://www.youtube.com/watch?v=yOBakhwF6io\nCredit: @savukkumedianetwork (Savukku Media Network) - watch the full video on the main channel.\n\n#shorts #Vijay #SavukkuShankar #TamilNaduPolitics #TVK\n"
+          "spoken_hook": "எப்படி நீங்கள் ஏப்ரல் 2025 விதியை இழக்கிறீர்கள்?",
+          "on_screen_hook": "அதிகாரம் யாருக்கு?",
+          "commentary": "தவெக கட்சியில் ஒழுங்கு நடவடிக்கை எடுப்பது குறித்து சவுக்கு சங்கர் எழுப்பும் கேள்விகள் விவாதத்தை ஏற்படுத்துகின்றன. கட்சியில் விதிகளின்படி யார் நடவடிக்கை எடுக்க வேண்டும் என்பதை இந்த வீடியோ விளக்குகிறது.",
+          "title": "விஜய் கட்சியில் நடப்பது என்ன? | TVK news",
+          "description": "TVK news குறித்து சவுக்கு சங்கர் எழுப்பும் அதிரடி கேள்விகளை உடனே பாருங்கள்.\nவிஜய் கட்சியின் விதிமுறைகள் மற்றும் மாவட்ட செயலாளரின் நடவடிக்கை பற்றிய முக்கிய அலசல்.\n\nதவெகவில் ஒழுங்கு நடவடிக்கை எடுப்பது யார் என்ற கேள்விக்கு சவுக்கு சங்கர் பதிலளிக்கிறார். கட்சி விதிகளின்படி தலைவர் விஜய் அறிவித்த ஒழுங்கு நடவடிக்கை குழு குறித்தும், மாவட்ட செயலாளர் நீக்கியது பற்றியும் விவாதிக்கிறார்கள்.\n\n▶ Watch the full video: https://www.youtube.com/watch?v=MlycCwgk9wc\nCredit: @savukkumedianetwork (Savukku Media Network) - watch the full video on the main channel.\n\n#shorts #TVKnews #SavukkuShankar #Vijay #SavukkuMedia\n"
         },
         "proofread_changes": [],
-        "hook_verdict": 68,
+        "hook_verdict": 65,
         "hook_ok": true,
         "warnings": []
       }
     ]
   },
   "weekly": {
-    "period_start": "2026-12-13T09:53:49Z",
-    "period_end": "2026-12-20T09:53:49Z",
+    "period_start": "2026-12-13T12:46:07Z",
+    "period_end": "2026-12-20T12:46:07Z",
     "uploads": 9,
     "views": 6290,
     "likes": 23,
     "failures": 8,
-    "runs": 33,
-    "actions_minutes": 16.0,
+    "runs": 35,
+    "actions_minutes": 17.9,
     "channels": [
       {
         "name": "pdoggspeaks",
@@ -1339,8 +1450,8 @@
         "views": 67,
         "likes": 0,
         "failures": 7,
-        "runs": 17,
-        "actions_minutes": 10.5,
+        "runs": 18,
+        "actions_minutes": 11.7,
         "top": [
           {
             "title": "CSK IPL 2027 auction review: Did they miss key bids?",
@@ -1369,8 +1480,8 @@
         "views": 6223,
         "likes": 23,
         "failures": 1,
-        "runs": 16,
-        "actions_minutes": 5.5,
+        "runs": 17,
+        "actions_minutes": 6.2,
         "top": [
           {
             "title": "Veeramani case-ல் நீதிமன்றம் கேள்வி கேட்கலாமா?",
