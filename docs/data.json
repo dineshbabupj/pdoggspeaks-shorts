@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-20T03:28:18Z",
-  "generated_at_local": "20 Dec 2026, 8:58 AM",
+  "generated_at": "2026-12-20T09:53:49Z",
+  "generated_at_local": "20 Dec 2026, 3:23 PM",
   "timezone": "Asia/Kolkata",
   "today": "2026-12-20",
   "app": {
@@ -11,15 +11,15 @@
   "totals": {
     "channels": 2,
     "enabled_channels": 2,
-    "uploads": 9,
-    "clips": 9,
-    "clips_7d": 9,
+    "uploads": 10,
+    "clips": 10,
+    "clips_7d": 10,
     "views": 6290,
     "likes": 23,
-    "short_today": 0,
+    "short_today": 1,
     "cap_today": 4,
-    "actions_minutes_month": 14.8,
-    "runs_today": 4
+    "actions_minutes_month": 16.0,
+    "runs_today": 6
   },
   "channels": [
     {
@@ -58,11 +58,6 @@
       },
       "next_slots": [
         {
-          "at": "2026-12-20T06:30:00Z",
-          "local": "2026-12-20 12:00",
-          "state": "free"
-        },
-        {
           "at": "2026-12-20T13:30:00Z",
           "local": "2026-12-20 19:00",
           "state": "free"
@@ -76,6 +71,11 @@
           "at": "2026-12-21T13:30:00Z",
           "local": "2026-12-21 19:00",
           "state": "free"
+        },
+        {
+          "at": "2026-12-22T06:30:00Z",
+          "local": "2026-12-22 12:00",
+          "state": "free"
         }
       ],
       "totals": {
@@ -86,15 +86,15 @@
         "likes": 0
       },
       "quota": {
-        "day": "2026-12-19",
+        "day": "2026-12-20",
         "project": "youtube",
-        "used": 2,
+        "used": 1600,
         "limit": 10000,
-        "remaining": 9998
+        "remaining": 8400
       },
-      "last_checked": "2026-12-20T03:28:18Z",
-      "last_checked_local": "20 Dec 2026, 8:58 AM",
-      "last_run_local": "20 Dec 2026, 8:58 AM",
+      "last_checked": "2026-12-20T09:53:49Z",
+      "last_checked_local": "20 Dec 2026, 3:23 PM",
+      "last_run_local": "20 Dec 2026, 3:23 PM",
       "recent": [
         {
           "id": 9,
@@ -306,7 +306,7 @@
         "handle": "@SavukkuVagayara",
         "url": "https://www.youtube.com/channel/UCDPrvNpzQQduk80bJdcI0cQ"
       },
-      "shorts_today": 0,
+      "shorts_today": 1,
       "cap_today": 2,
       "planned_today": [],
       "slots": [
@@ -327,14 +327,9 @@
       },
       "next_slots": [
         {
-          "at": "2026-12-20T06:30:00Z",
-          "local": "2026-12-20 12:00",
-          "state": "free"
-        },
-        {
           "at": "2026-12-20T13:30:00Z",
           "local": "2026-12-20 19:00",
-          "state": "free"
+          "state": "booked"
         },
         {
           "at": "2026-12-21T06:30:00Z",
@@ -345,26 +340,70 @@
           "at": "2026-12-21T13:30:00Z",
           "local": "2026-12-21 19:00",
           "state": "free"
+        },
+        {
+          "at": "2026-12-22T06:30:00Z",
+          "local": "2026-12-22 12:00",
+          "state": "free"
         }
       ],
       "totals": {
-        "uploads": 4,
-        "clips": 4,
-        "clips_7d": 4,
+        "uploads": 5,
+        "clips": 5,
+        "clips_7d": 5,
         "views": 6223,
         "likes": 23
       },
       "quota": {
-        "day": "2026-12-19",
+        "day": "2026-12-20",
         "project": "youtube",
-        "used": 2,
+        "used": 1600,
         "limit": 10000,
-        "remaining": 9998
+        "remaining": 8400
       },
-      "last_checked": "2026-12-20T03:28:18Z",
-      "last_checked_local": "20 Dec 2026, 8:58 AM",
-      "last_run_local": "20 Dec 2026, 8:58 AM",
+      "last_checked": "2026-12-20T09:53:49Z",
+      "last_checked_local": "20 Dec 2026, 3:23 PM",
+      "last_run_local": "20 Dec 2026, 3:23 PM",
       "recent": [
+        {
+          "id": 12,
+          "title": "Vijay மீதான ஊழல் புகார் என்ன? போரூர் நில விவகாரம்",
+          "youtube_video_id": "_koawi9TkHM",
+          "youtube_url": "https://youtube.com/shorts/_koawi9TkHM",
+          "status": "scheduled",
+          "status_label": "Scheduled",
+          "publish_at": "2026-12-20T13:30:00Z",
+          "publish_at_local": "20 Dec 2026, 7:00 PM",
+          "uploaded_at_local": "20 Dec 2026, 3:25 PM",
+          "format": "stat_card",
+          "style": "behindwoods_quote",
+          "style_label": "Behindwoods-style quote",
+          "source_title": "விஜய் மீது ஊழல் புகாரா? #TVKVIJAY #savukkushankar",
+          "source_video_id": "yOBakhwF6io",
+          "source_url": "https://www.youtube.com/watch?v=yOBakhwF6io",
+          "quote": "நம்ம அறிவாலய ஏட்டையா லஞ்ச ஒழிப்பு துறைக்கு புகார் அனுப்பி இருக்கிறார். முதல்வர் விஜய் மற்றும் உணவுத்துறை அமைச்சர் வெங்கடா ரமணன் மீது லஞ்ச ஒழிப்பு சட்டத்தின் கீழ் வழக்கு பதிவு செய்து விசாரணை நடத்த வேண்டும் என்று அந்த புகார் தெரிவிக்கிறது. என்ன இஸ்யூனா 78 சென்ட் லேண்ட் போரூர்ல இருக்கு. விஜய் வந்து அவரோட அஃபிடவிட்ல டிக்ளேர் பண்ணிருக்காரு. இந்த நிலம் ஒரிஜினலாக வீட்டு வசதி வாரியத்திற்கு சொந்தமானது. வீட்டு வசதி வாரியத்திடம் இருந்து 2004 ஆம் ஆண்டு ரமேஷ் பாபு என்பவர் இந்த நிலத்தை வாங்குகிறார். 2010 இல் விஜய் அவர்கள் ரமேஷ் பாபுவிடம் இருந்து ஏழரை கோடி ரூபாய்க்கு இந்த நிலத்தை வாங்குகிறார். வாங்கிவிட்டு அந்த இடத்தில் கட்டிடம் கட்டுவதற்காக ஏப்ரல் 2018 இல் தமிழக வீட்டு வசதி வாரியத்திடம் விஜய் அவர்கள் விண்ணப்பிக்கிறார்.",
+          "hook": "விஜய் மீது புகார்",
+          "search_phrase": "Vijay land corruption complaint",
+          "views": null,
+          "likes": null,
+          "error": null,
+          "has_synthetic_voice": false,
+          "main_url": "https://www.youtube.com/watch?v=yOBakhwF6io",
+          "crossposts": {
+            "facebook": {
+              "status": "pending",
+              "remote_id": null,
+              "error": null,
+              "posted_at": null
+            },
+            "instagram": {
+              "status": "pending",
+              "remote_id": null,
+              "error": null,
+              "posted_at": null
+            }
+          }
+        },
         {
           "id": 11,
           "title": "Savukku Shankar: அமைச்சரே லஞ்சம் கொடுத்ததாகச் சொல்லிய",
@@ -485,7 +524,7 @@
         ],
         "summary": {
           "posted": 0,
-          "pending": 0,
+          "pending": 2,
           "failed": 0
         }
       },
@@ -539,11 +578,90 @@
     {
       "date": "2026-12-20",
       "label": "Sun",
-      "uploads": 0,
+      "uploads": 1,
       "views": 0
     }
   ],
   "runs": [
+    {
+      "id": 34,
+      "channel": "savukku",
+      "dry_run": false,
+      "started_at": "2026-12-20T09:53:49Z",
+      "started_local": "20 Dec 2026, 3:23 PM",
+      "duration_sec": 75.0,
+      "outcome": "ok",
+      "new_videos": 0,
+      "shorts_made": 1,
+      "shorts_uploaded": 1,
+      "error": "cso80Sy6Ao0: skipped - no eligible 30-60s clip starting and ending on a complete sentence with an exact transcript quote (21.3-63.42s: quote starts mid-sentence or mid-word; 21.3-63.42s: quote starts mid-sentence or mid-word); upload skipped with warning; ggePQrGJSMA @0s: upload blocked after regenerate - glossary/spelling/hook gate: hook gate: spoken hook scored 52 (WEAK) - needs WORKABLE >= 55; weakest SPECIFICITY: swap one adjective for a number, a name or a date",
+      "clips": [
+        {
+          "video_id": "ggePQrGJSMA",
+          "style": "behindwoods_quote",
+          "format": "question_hook",
+          "start": 0.16,
+          "end": 35.516,
+          "title": "ஏன் இந்த விளம்பர மோகம்? SP Stalin விவகாரம்",
+          "status": "blocked",
+          "status_detail": "gate",
+          "error": null,
+          "warning": "ggePQrGJSMA @0s: upload blocked after regenerate - glossary/spelling/hook gate: hook gate: spoken hook scored 52 (WEAK) - needs WORKABLE >= 55; weakest SPECIFICITY: swap one adjective for a number, a name or a date",
+          "warnings": [
+            "ggePQrGJSMA @0s: upload blocked after regenerate - glossary/spelling/hook gate: hook gate: spoken hook scored 52 (WEAK) - needs WORKABLE >= 55; weakest SPECIFICITY: swap one adjective for a number, a name or a date"
+          ],
+          "proofread_changes": [],
+          "corrected_text": {
+            "spoken_hook": "ஏன் நீங்கள் ஸ்டாலின் மீதான தவறை இழக்க விரும்பவில்லை?",
+            "on_screen_hook": "பப்ளிசிட்டி மோகம்",
+            "commentary": "அரசு அதிகாரிகளுக்கு அச்சம் இருக்க வேண்டும் என்றும், விளம்பர மோகத்தில் ஈடுபடும் அதிகாரிகள் குறித்து சவுக்கு சங்கர் இந்த வீடியோவில் கடுமையாக விமர்சிக்கிறார். தென்காசி எஸ்பி ஸ்டாலின் அவர்களின் ரீல்ஸ் மற்றும் துண்டு அறிக்கை விவகாரம் என்ன என்பதை இதில் தெரிந்து கொள்ளலாம்.",
+            "title": "ஏன் இந்த விளம்பர மோகம்? SP Stalin விவகாரம்",
+            "description": "தென்காசி SP Stalin மீதான விளம்பர மோகம் குறித்து Savukku Shankar தரும் அதிரடி அலசல்.\nஅரசு அதிகாரிகளுக்கு ஏன் பயம் இருக்க வேண்டும் என்பதை இந்த வீடியோவில் பாருங்கள்.\n\nதென்காசி எஸ்பி ஸ்டாலின் அவர்களின் ரீல்ஸ் மற்றும் விளம்பர மோகம் குறித்து Savukku Shankar கடுமையாக விமர்சிக்கும் காட்சி. காவல்துறை விழிப்புணர்வு துண்டு அறிக்கைகளில் தனி நபர்கள் போட்டோ போடுவது பற்றி பேசுகிறார்.\n\n▶ Watch the full video: https://www.youtube.com/watch?v=ggePQrGJSMA\nCredit: @savukkumedianetwork (Savukku Media Network) - watch the full video on the main channel.\n\n#shorts #SavukkuShankar #SPStalin #SavukkuMedia #TNPolice\n"
+          }
+        },
+        {
+          "clip_id": 12,
+          "video_id": "yOBakhwF6io",
+          "format": "stat_card",
+          "style": "behindwoods_quote",
+          "title": "Vijay மீதான ஊழல் புகார் என்ன? போரூர் நில விவகாரம்",
+          "publish_at": "2026-12-20T13:30:00Z",
+          "file": "/data/shorts/repo/output/savukku/2026-12-20/yOBakhwF6io_21_stat_card.mp4",
+          "status": "scheduled",
+          "youtube_video_id": "_koawi9TkHM",
+          "error": null,
+          "start": 21.169,
+          "end": 63.888,
+          "length_sec": 42.719,
+          "quote": "நம்ம அறிவாலய ஏட்டையா லஞ்ச ஒழிப்பு துறைக்கு புகார் அனுப்பி இருக்கிறார். முதல்வர் விஜய் மற்றும் உணவுத்துறை அமைச்சர் வெங்கடா ரமணன் மீது லஞ்ச ஒழிப்பு சட்டத்தின் கீழ் வழக்கு பதிவு செய்து விசாரணை நடத்த வேண்டும் என்று அந்த புகார் தெரிவிக்கிறது. என்ன இஸ்யூனா 78 சென்ட் லேண்ட் போரூர்ல இருக்கு. விஜய் வந்து அவரோட அஃபிடவிட்ல டிக்ளேர் பண்ணிருக்காரு. இந்த நிலம் ஒரிஜினலாக வீட்டு வசதி வாரியத்திற்கு சொந்தமானது. வீட்டு வசதி வாரியத்திடம் இருந்து 2004 ஆம் ஆண்டு ரமேஷ் பாபு என்பவர் இந்த நிலத்தை வாங்குகிறார். 2010 இல் விஜய் அவர்கள் ரமேஷ் பாபுவிடம் இருந்து ஏழரை கோடி ரூபாய்க்கு இந்த நிலத்தை வாங்குகிறார். வாங்கிவிட்டு அந்த இடத்தில் கட்டிடம் கட்டுவதற்காக ஏப்ரல் 2018 இல் தமிழக வீட்டு வசதி வாரியத்திடம் விஜய் அவர்கள் விண்ணப்பிக்கிறார்.",
+          "corrected_text": {
+            "spoken_hook": "என்ன தவறு செய்து நீங்கள் 2010 இல் நிலத்தை இழந்தீர்கள்?",
+            "on_screen_hook": "விஜய் மீது புகார்",
+            "commentary": "விஜய் மீது லஞ்ச ஒழிப்பு துறையில் கொடுக்கப்பட்ட புகார் மற்றும் போரூர் நில விவகாரம் குறித்து இந்த வீடியோவில் விவரிக்கப்பட்டுள்ளது. இதில் உள்ள உண்மைகளை முழுமையாக தெரிந்து கொள்ளுங்கள்.",
+            "title": "Vijay மீதான ஊழல் புகார் என்ன? போரூர் நில விவகாரம்",
+            "description": "Vijay மீது லஞ்ச ஒழிப்பு துறை புகார் அளிக்கப்பட்டுள்ளது மற்றும் போரூர் நில விவகாரம் என்ன?\nவீட்டு வசதி வாரிய நில விவகாரத்தில் விஜய் மீது சுமத்தப்பட்ட ஊழல் குற்றச்சாட்டுகள்.\n\nபோரூர் பகுதியில் உள்ள 78 சென்ட் நிலம் தொடர்பாக விஜய் மீது லஞ்ச ஒழிப்பு துறையில் புகார் அளிக்கப்பட்டுள்ள விவரம் இங்கு விளக்கப்படுகிறது.\n\n▶ Watch the full video: https://www.youtube.com/watch?v=yOBakhwF6io\nCredit: @savukkumedianetwork (Savukku Media Network) - watch the full video on the main channel.\n\n#shorts #Vijay #SavukkuShankar #TamilNaduPolitics #TVK\n"
+          },
+          "proofread_changes": [],
+          "hook_verdict": 68,
+          "hook_ok": true,
+          "warnings": []
+        }
+      ]
+    },
+    {
+      "id": 33,
+      "channel": "pdoggspeaks",
+      "dry_run": false,
+      "started_at": "2026-12-20T09:53:49Z",
+      "started_local": "20 Dec 2026, 3:23 PM",
+      "duration_sec": 0.0,
+      "outcome": "idle",
+      "new_videos": 0,
+      "shorts_made": 0,
+      "shorts_uploaded": 0,
+      "error": null,
+      "clips": []
+    },
     {
       "id": 32,
       "channel": "savukku",
@@ -1033,34 +1151,6 @@
       "shorts_uploaded": 0,
       "error": null,
       "clips": []
-    },
-    {
-      "id": 9,
-      "channel": "pdoggspeaks",
-      "dry_run": false,
-      "started_at": "2026-12-18T10:17:14Z",
-      "started_local": "18 Dec 2026, 3:47 PM",
-      "duration_sec": 1.0,
-      "outcome": "daily_cap_reached",
-      "new_videos": 2,
-      "shorts_made": 0,
-      "shorts_uploaded": 0,
-      "error": null,
-      "clips": []
-    },
-    {
-      "id": 8,
-      "channel": "savukku",
-      "dry_run": false,
-      "started_at": "2026-12-18T03:46:13Z",
-      "started_local": "18 Dec 2026, 9:16 AM",
-      "duration_sec": 0.0,
-      "outcome": "daily_cap_reached",
-      "new_videos": 0,
-      "shorts_made": 0,
-      "shorts_uploaded": 0,
-      "error": null,
-      "clips": []
     }
   ],
   "failures": [
@@ -1131,26 +1221,21 @@
   ],
   "quota": [
     {
-      "day": "2026-12-19",
+      "day": "2026-12-20",
       "project": "youtube",
-      "used": 2,
+      "used": 1600,
       "limit": 10000,
-      "remaining": 9998
+      "remaining": 8400
     },
     {
-      "day": "2026-12-19",
+      "day": "2026-12-20",
       "project": "youtube",
-      "used": 2,
+      "used": 1600,
       "limit": 10000,
-      "remaining": 9998
+      "remaining": 8400
     }
   ],
   "next_slots": [
-    {
-      "at": "2026-12-20T06:30:00Z",
-      "local": "2026-12-20 12:00",
-      "state": "free"
-    },
     {
       "at": "2026-12-20T13:30:00Z",
       "local": "2026-12-20 19:00",
@@ -1165,78 +1250,87 @@
       "at": "2026-12-21T13:30:00Z",
       "local": "2026-12-21 19:00",
       "state": "free"
+    },
+    {
+      "at": "2026-12-22T06:30:00Z",
+      "local": "2026-12-22 12:00",
+      "state": "free"
     }
   ],
   "latest_run": {
-    "id": 32,
+    "id": 34,
     "channel": "savukku",
     "dry_run": false,
-    "started_at": "2026-12-20T03:28:18Z",
-    "started_local": "20 Dec 2026, 8:58 AM",
-    "duration_sec": 41.0,
-    "outcome": "no_clips",
+    "started_at": "2026-12-20T09:53:49Z",
+    "started_local": "20 Dec 2026, 3:23 PM",
+    "duration_sec": 75.0,
+    "outcome": "ok",
     "new_videos": 0,
-    "shorts_made": 0,
-    "shorts_uploaded": 0,
-    "error": "c_DcqxX0NVg @111s: upload blocked after regenerate - glossary/spelling/hook gate: hook gate: spoken hook scored 32 (WEAK) - needs WORKABLE >= 55; weakest BREVITY: 9 to 24 words. Read it out loud and stop where you run out of breath; oZCgNSfScLo @0s: upload blocked after regenerate - glossary/spelling/hook gate: tags: unexpected/mixed script(s): cyrillic (allowed: latin, tamil); hook gate: spoken hook scored 28 (WEAK) - needs WORKABLE >= 55; weakest BREVITY: 9 to 24 words. Read it out loud and stop where you run out of breath",
+    "shorts_made": 1,
+    "shorts_uploaded": 1,
+    "error": "cso80Sy6Ao0: skipped - no eligible 30-60s clip starting and ending on a complete sentence with an exact transcript quote (21.3-63.42s: quote starts mid-sentence or mid-word; 21.3-63.42s: quote starts mid-sentence or mid-word); upload skipped with warning; ggePQrGJSMA @0s: upload blocked after regenerate - glossary/spelling/hook gate: hook gate: spoken hook scored 52 (WEAK) - needs WORKABLE >= 55; weakest SPECIFICITY: swap one adjective for a number, a name or a date",
     "clips": [
       {
-        "video_id": "c_DcqxX0NVg",
-        "style": "news_clean",
-        "format": "stat_card",
-        "start": 111.1,
-        "end": 143.842,
-        "title": "ஏஐ போட்டோ வச்சு இவ்வளவு சேட்டையா? - Savukku Shankar",
+        "video_id": "ggePQrGJSMA",
+        "style": "behindwoods_quote",
+        "format": "question_hook",
+        "start": 0.16,
+        "end": 35.516,
+        "title": "ஏன் இந்த விளம்பர மோகம்? SP Stalin விவகாரம்",
         "status": "blocked",
         "status_detail": "gate",
         "error": null,
-        "warning": "c_DcqxX0NVg @111s: upload blocked after regenerate - glossary/spelling/hook gate: hook gate: spoken hook scored 32 (WEAK) - needs WORKABLE >= 55; weakest BREVITY: 9 to 24 words. Read it out loud and stop where you run out of breath",
+        "warning": "ggePQrGJSMA @0s: upload blocked after regenerate - glossary/spelling/hook gate: hook gate: spoken hook scored 52 (WEAK) - needs WORKABLE >= 55; weakest SPECIFICITY: swap one adjective for a number, a name or a date",
         "warnings": [
-          "c_DcqxX0NVg @111s: upload blocked after regenerate - glossary/spelling/hook gate: hook gate: spoken hook scored 32 (WEAK) - needs WORKABLE >= 55; weakest BREVITY: 9 to 24 words. Read it out loud and stop where you run out of breath"
+          "ggePQrGJSMA @0s: upload blocked after regenerate - glossary/spelling/hook gate: hook gate: spoken hook scored 52 (WEAK) - needs WORKABLE >= 55; weakest SPECIFICITY: swap one adjective for a number, a name or a date"
         ],
         "proofread_changes": [],
         "corrected_text": {
-          "spoken_hook": "27/11 விசாரணையிலும் சரி, நேற்றைக்கு முன்தினம் நடந்த விசாரணையிலும் சரி, கோர்ட்டில் ஏஐ போட்டோவை வச்சு நீங்க பண்ற சேட்டை இருக்கே, அதோட பர்பஸ் என்னன்னு 27/11 விசாரணையிலும் சரி...",
-          "on_screen_hook": "சவுக்கு சங்கர் கேள்வி!",
-          "commentary": "உச்சநீதிமன்றத்தில் சமர்ப்பிக்கப்பட்ட AI புகைப்படம் குறித்து சவுக்கு சங்கர் எழுப்பும் கேள்விகள் மற்றும் வாதங்களை இந்த வீடியோ விளக்குகிறது. நீதிமன்ற விசாரணையின் போது என்ன நடக்கிறது என்பதை இதில் பார்க்கவும்.",
-          "title": "ஏஐ போட்டோ வச்சு இவ்வளவு சேட்டையா? - Savukku Shankar",
-          "description": "Savukku Shankar AI photo விவகாரம் குறித்து உச்சநீதிமன்ற விசாரணையை கிண்டல் செய்கிறார்.\nகோர்ட்டில் ஏஐ புகைப்படம் கொடுத்து சிக்கிக்கொண்டதன் நோக்கம் என்ன?\n\nஉச்சநீதிமன்றத்தில் விளக்கு ஏற்றுவது தொடர்பாக ஏஐ புகைப்படம் தாக்கல் செய்தது ஏன் என்று சவுக்கு சங்கர் கேள்வி எழுப்புகிறார். நீதிமன்ற விசாரணையில் தமிழக அரசு தரப்பு வாதங்களையும் அதன் லாஜிக்கையும் சுட்டிக்காட்டி கிண்டல் செய்யும் வீடியோ.\n\n▶ Watch the full video: https://www.youtube.com/watch?v=c_DcqxX0NVg\nCredit: @savukkumedianetwork (Savukku Media Network) - watch the full video on the main channel.\n\n#shorts #SavukkuShankar #SavukkuMedia #TamilNaduPolitics #tamilnews\n"
+          "spoken_hook": "ஏன் நீங்கள் ஸ்டாலின் மீதான தவறை இழக்க விரும்பவில்லை?",
+          "on_screen_hook": "பப்ளிசிட்டி மோகம்",
+          "commentary": "அரசு அதிகாரிகளுக்கு அச்சம் இருக்க வேண்டும் என்றும், விளம்பர மோகத்தில் ஈடுபடும் அதிகாரிகள் குறித்து சவுக்கு சங்கர் இந்த வீடியோவில் கடுமையாக விமர்சிக்கிறார். தென்காசி எஸ்பி ஸ்டாலின் அவர்களின் ரீல்ஸ் மற்றும் துண்டு அறிக்கை விவகாரம் என்ன என்பதை இதில் தெரிந்து கொள்ளலாம்.",
+          "title": "ஏன் இந்த விளம்பர மோகம்? SP Stalin விவகாரம்",
+          "description": "தென்காசி SP Stalin மீதான விளம்பர மோகம் குறித்து Savukku Shankar தரும் அதிரடி அலசல்.\nஅரசு அதிகாரிகளுக்கு ஏன் பயம் இருக்க வேண்டும் என்பதை இந்த வீடியோவில் பாருங்கள்.\n\nதென்காசி எஸ்பி ஸ்டாலின் அவர்களின் ரீல்ஸ் மற்றும் விளம்பர மோகம் குறித்து Savukku Shankar கடுமையாக விமர்சிக்கும் காட்சி. காவல்துறை விழிப்புணர்வு துண்டு அறிக்கைகளில் தனி நபர்கள் போட்டோ போடுவது பற்றி பேசுகிறார்.\n\n▶ Watch the full video: https://www.youtube.com/watch?v=ggePQrGJSMA\nCredit: @savukkumedianetwork (Savukku Media Network) - watch the full video on the main channel.\n\n#shorts #SavukkuShankar #SPStalin #SavukkuMedia #TNPolice\n"
         }
       },
       {
-        "video_id": "oZCgNSfScLo",
-        "style": "news_clean",
+        "clip_id": 12,
+        "video_id": "yOBakhwF6io",
         "format": "stat_card",
-        "start": 0.02,
-        "end": 53.7,
-        "title": "XB Mall பின்னணியில் 200 கோடி? | Savukku Shankar",
-        "status": "blocked",
-        "status_detail": "gate",
+        "style": "behindwoods_quote",
+        "title": "Vijay மீதான ஊழல் புகார் என்ன? போரூர் நில விவகாரம்",
+        "publish_at": "2026-12-20T13:30:00Z",
+        "file": "/data/shorts/repo/output/savukku/2026-12-20/yOBakhwF6io_21_stat_card.mp4",
+        "status": "scheduled",
+        "youtube_video_id": "_koawi9TkHM",
         "error": null,
-        "warning": "oZCgNSfScLo @0s: upload blocked after regenerate - glossary/spelling/hook gate: tags: unexpected/mixed script(s): cyrillic (allowed: latin, tamil); hook gate: spoken hook scored 28 (WEAK) - needs WORKABLE >= 55; weakest BREVITY: 9 to 24 words. Read it out loud and stop where you run out of breath",
-        "warnings": [
-          "oZCgNSfScLo @0s: upload blocked after regenerate - glossary/spelling/hook gate: tags: unexpected/mixed script(s): cyrillic (allowed: latin, tamil); hook gate: spoken hook scored 28 (WEAK) - needs WORKABLE >= 55; weakest BREVITY: 9 to 24 words. Read it out loud and stop where you run out of breath"
-        ],
-        "proofread_changes": [],
+        "start": 21.169,
+        "end": 63.888,
+        "length_sec": 42.719,
+        "quote": "நம்ம அறிவாலய ஏட்டையா லஞ்ச ஒழிப்பு துறைக்கு புகார் அனுப்பி இருக்கிறார். முதல்வர் விஜய் மற்றும் உணவுத்துறை அமைச்சர் வெங்கடா ரமணன் மீது லஞ்ச ஒழிப்பு சட்டத்தின் கீழ் வழக்கு பதிவு செய்து விசாரணை நடத்த வேண்டும் என்று அந்த புகார் தெரிவிக்கிறது. என்ன இஸ்யூனா 78 சென்ட் லேண்ட் போரூர்ல இருக்கு. விஜய் வந்து அவரோட அஃபிடவிட்ல டிக்ளேர் பண்ணிருக்காரு. இந்த நிலம் ஒரிஜினலாக வீட்டு வசதி வாரியத்திற்கு சொந்தமானது. வீட்டு வசதி வாரியத்திடம் இருந்து 2004 ஆம் ஆண்டு ரமேஷ் பாபு என்பவர் இந்த நிலத்தை வாங்குகிறார். 2010 இல் விஜய் அவர்கள் ரமேஷ் பாபுவிடம் இருந்து ஏழரை கோடி ரூபாய்க்கு இந்த நிலத்தை வாங்குகிறார். வாங்கிவிட்டு அந்த இடத்தில் கட்டிடம் கட்டுவதற்காக ஏப்ரல் 2018 இல் தமிழக வீட்டு வசதி வாரியத்திடம் விஜய் அவர்கள் விண்ணப்பிக்கிறார்.",
         "corrected_text": {
-          "spoken_hook": "உங்களுக்குத் தெரியுமா, வேலச்சேரியில் சமீபத்தில் திறக்கப்பட்ட XB மால் கட்டுமானத்திற்கு வெளிநாட்டிலிருந்து 200 கோடி ரூபாய் வந்திருப்பதாக உளவுத்துறை சந்தேகிப்பதை?",
-          "on_screen_hook": "200 கோடி வெளிநாட்டு நிதி",
-          "commentary": "வேலச்சேரியில் திறக்கப்பட்ட XB மால் மற்றும் அதன் பின்னணி குறித்து விகடன் வெளியிட்டுள்ள தகவல்களை சவுக்கு சங்கர் விவரிக்கிறார். வெளிநாட்டு நிதி மற்றும் உளவுத்துறையின் சந்தேகங்கள் என்ன என்பதைப் பார்ப்போம்.",
-          "title": "XB Mall பின்னணியில் 200 கோடி? | Savukku Shankar",
-          "description": "Savukku Shankar XB Mall பற்றிய விகடன் செய்தி குறித்த முக்கிய தகவல்களைப் பாருங்கள்.\nவேலச்சேரி மால் பின்னால் இருக்கும் 200 கோடி வெளிநாட்டு நிதி சர்ச்சை என்ன?\n\nவேலச்சேரியில் சமீபத்தில் திறக்கப்பட்ட XB மால் மற்றும் சேவியர் பிரிட்டோ குறித்து விகடன் வெளியிட்டுள்ள தகவல்களை Savukku Shankar விவரிக்கிறார். மத மாற்றத்திற்காக வெளிநாட்டிலிருந்து வந்த 200 கோடி ரூபாயை கொண்டு இந்த மால் கட்டப்பட்டுள்ளதாக மத்திய உளவு அமைப்புகள் சந்தேகிக்கின்றன.\n\n▶ Watch the full video: https://www.youtube.com/watch?v=oZCgNSfScLo\nCredit: @savukkumedianetwork (Savukku Media Network) - watch the full video on the main channel.\n\n#shorts #SavukkuShankar #XBMall #SavukkuMedia #Vijay\n"
-        }
+          "spoken_hook": "என்ன தவறு செய்து நீங்கள் 2010 இல் நிலத்தை இழந்தீர்கள்?",
+          "on_screen_hook": "விஜய் மீது புகார்",
+          "commentary": "விஜய் மீது லஞ்ச ஒழிப்பு துறையில் கொடுக்கப்பட்ட புகார் மற்றும் போரூர் நில விவகாரம் குறித்து இந்த வீடியோவில் விவரிக்கப்பட்டுள்ளது. இதில் உள்ள உண்மைகளை முழுமையாக தெரிந்து கொள்ளுங்கள்.",
+          "title": "Vijay மீதான ஊழல் புகார் என்ன? போரூர் நில விவகாரம்",
+          "description": "Vijay மீது லஞ்ச ஒழிப்பு துறை புகார் அளிக்கப்பட்டுள்ளது மற்றும் போரூர் நில விவகாரம் என்ன?\nவீட்டு வசதி வாரிய நில விவகாரத்தில் விஜய் மீது சுமத்தப்பட்ட ஊழல் குற்றச்சாட்டுகள்.\n\nபோரூர் பகுதியில் உள்ள 78 சென்ட் நிலம் தொடர்பாக விஜய் மீது லஞ்ச ஒழிப்பு துறையில் புகார் அளிக்கப்பட்டுள்ள விவரம் இங்கு விளக்கப்படுகிறது.\n\n▶ Watch the full video: https://www.youtube.com/watch?v=yOBakhwF6io\nCredit: @savukkumedianetwork (Savukku Media Network) - watch the full video on the main channel.\n\n#shorts #Vijay #SavukkuShankar #TamilNaduPolitics #TVK\n"
+        },
+        "proofread_changes": [],
+        "hook_verdict": 68,
+        "hook_ok": true,
+        "warnings": []
       }
     ]
   },
   "weekly": {
-    "period_start": "2026-12-13T03:28:18Z",
-    "period_end": "2026-12-20T03:28:18Z",
+    "period_start": "2026-12-13T09:53:49Z",
+    "period_end": "2026-12-20T09:53:49Z",
     "uploads": 9,
     "views": 6290,
     "likes": 23,
     "failures": 8,
-    "runs": 31,
-    "actions_minutes": 14.8,
+    "runs": 33,
+    "actions_minutes": 16.0,
     "channels": [
       {
         "name": "pdoggspeaks",
@@ -1245,7 +1339,7 @@
         "views": 67,
         "likes": 0,
         "failures": 7,
-        "runs": 16,
+        "runs": 17,
         "actions_minutes": 10.5,
         "top": [
           {
@@ -1275,8 +1369,8 @@
         "views": 6223,
         "likes": 23,
         "failures": 1,
-        "runs": 15,
-        "actions_minutes": 4.3,
+        "runs": 16,
+        "actions_minutes": 5.5,
         "top": [
           {
             "title": "Veeramani case-ல் நீதிமன்றம் கேள்வி கேட்கலாமா?",
