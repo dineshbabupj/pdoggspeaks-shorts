@@ -64,11 +64,12 @@ BLACK = "101010"
 INK = "1A0204"
 
 _TREATMENTS = [
-    # (strip colour, text colour, outline colour)
-    (RED, WHITE, "260306"),
-    (YELLOW, BLACK, "2A0408"),
-    ("A50D22", YELLOW, "160204"),
-    (BLACK, WHITE, RED),
+    # (strip colour, text colour, outline colour, outline scale, shadow scale)
+    (RED, WHITE, "260306", 1.0, 1.0),
+    # Dark text on yellow: white keyline, no shadow, so counters stay open.
+    (YELLOW, BLACK, WHITE, 0.62, 0.0),
+    ("A50D22", YELLOW, "160204", 1.0, 1.0),
+    (BLACK, WHITE, RED, 1.0, 1.0),
 ]
 
 
@@ -574,7 +575,7 @@ def build_poster_ass(
             cy = area_top + (i + 0.5) * row_h
             units = visual_units(ln)
             strip_w = min(1014.0, max(300.0, units * fs + 112.0))
-            strip_colour, text_colour, outline_colour = _TREATMENTS[i % len(_TREATMENTS)]
+            strip_colour, text_colour, outline_colour, outline_k, shadow_k = _TREATMENTS[i % len(_TREATMENTS)]
             # drop shadow stroke then coloured brush stroke
             shadow_pts = _brush_points(fr, 540, cy + 6, strip_w + 8, strip_h + 4, seed + i * 31 + 11)
             events.append(_shape_event(_poly(shadow_pts), INK, "62", layer=1))
@@ -589,8 +590,8 @@ def build_poster_ass(
                 (streak_x + 22, cy + strip_h * 0.06), (streak_x - 34, cy + strip_h * 0.14),
             ])
             events.append(_shape_event(_poly(streak), strip_colour, "44", layer=2))
-            outline = max(2.0, round(fr.s(fs) * 0.085, 1))
-            shadow = max(1.5, round(fr.s(fs) * 0.055, 1))
+            outline = round(max(2.0, round(fr.s(fs) * 0.085, 1)) * outline_k, 1)
+            shadow = round(max(1.5, round(fr.s(fs) * 0.055, 1)) * shadow_k, 1)
             tx, ty = fr.p(540, cy - 1.0)
             # No \fsp here: libass skips complex shaping when letter-spacing is
             # non-zero, which breaks Tamil vowel signs into dotted circles.

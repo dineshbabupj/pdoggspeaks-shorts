@@ -394,6 +394,12 @@ class AssStyleTests(TempDirMixin, unittest.TestCase):
         self.assertIn(r"\p1", art)  # vector scales/gavel/brush strips/sparkles
         self.assertLessEqual(art.count("Style: Headline"), 1)
         self.assertEqual(art.count("Style: Headline,Noto Sans Tamil"), 1)
+        headline_events = [
+            ln for ln in art.splitlines() if ln.startswith("Dialogue:") and ",Headline," in ln
+        ]
+        self.assertGreaterEqual(len(headline_events), 2)
+        # Dark text on the yellow strip gets a white keyline and no shadow.
+        self.assertIn(r"\c&H101010&\3c&HFFFFFF&\bord2.4\shad0\b1", headline_events[1])
         brand = poster.build_brand_ass(duration=42.5)
         self.assertIn("@SavukkuVagayara", brand)
         self.assertIn("சவுக்கு வகையறா", brand)
