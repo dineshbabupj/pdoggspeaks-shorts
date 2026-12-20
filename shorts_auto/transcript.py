@@ -188,8 +188,23 @@ class Transcript:
         return text
 
     def format_for_prompt(self, max_chars: int = 60000) -> str:
-        """One line per segment: [mm:ss.s] text, trimmed to max_chars (head and tail kept)."""
-        lines = [f"[{fmt_time(s.start)}] {s.text.strip()}" for s in self.segments if s.text.strip()]
+        """One line per complete sentence with exact start/end seconds + verbatim text.
+
+        The LLM must copy ``quote`` word-for-word from these lines and copy
+        ``start``/``end`` from the first/last sentence's ``(start-end s)``.
+        Lines are trimmed to ``max_chars`` (evenly spaced chunks for long videos).
+        """
+        sents = self.sentences()
+        if not sents:
+            lines = [
+                f"[{fmt_time(s.start)}] ({float(s.start):.2f}-{float(s.end):.2f}s) {s.text.strip()}"
+                for s in self.segments if s.text.strip()
+            ]
+        else:
+            lines = [
+                f"[{fmt_time(s.start)}] ({s.start:.2f}-{s.end:.2f}s) {s.text.strip()}"
+                for s in sents if s.text.strip()
+            ]
         text = "\n".join(lines)
         if len(text) <= max_chars:
             return text

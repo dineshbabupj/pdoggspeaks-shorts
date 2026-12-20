@@ -78,8 +78,13 @@ CUT RULES (HARD - a candidate that breaks any of these is rejected):
 - Cuts happen ONLY on complete sentence / topic boundaries (semantic chaptering). Never cut by fixed seconds, loudness, motion or random timestamps.
 - NEVER start or end mid-sentence or mid-word. The first quote word must be the first word of a sentence and the last quote word must be the last word of a sentence.
 - Do not start on a context-dependent fragment (a sentence beginning with a lowercase continuation word like "but when..." or "like that.").
-- "quote" MUST be an exact, verbatim substring of the transcript (copy the words exactly, punctuation included) - no ellipses, no paraphrase, no merged sentences.
-- "start" and "end" MUST match the first and last word timecodes of that quote (within ~1 second), and the span must be {min_duration}-{max_duration} seconds.
+- The FULL TRANSCRIPT below has ONE COMPLETE SENTENCE PER LINE in the form:
+  [mm:ss.s] (exact_start-end s) exact sentence words
+- Pick 1 to 6 CONSECUTIVE complete sentence lines from that list.
+- "quote" MUST be the exact, verbatim text of those sentence lines copied character-for-character (same spelling, casing, punctuation and word order), joined with single spaces. No ellipses ("..."), no paraphrase, no merging/splitting words, no added or dropped punctuation. If a validator feedback message lists a rejected quote/timecode, fix every listed error.
+- "start" MUST be copied from the "(exact_start-end s)" value of the FIRST sentence line of your quote (or the first word's timecode; it must match within 1.25 s). "end" MUST be copied from the end value of the LAST sentence line of your quote. Never estimate times from the clock; copy the printed seconds.
+- The span end-start MUST be {min_duration}-{max_duration} seconds (the validator adds ~0.4 s padding around your quote, so keep the printed quote span between {min_duration}.0 and {max_duration}.5 seconds).
+- The validator checks exact substring + word timecodes + sentence boundaries and rejects any mismatch; a rejected reply is regenerated once with the rejection reason.
 
 Score every candidate 0-3 on each key (be strict; 3 is exceptional):
 - hook: pattern interrupt / unexpected claim in the first 2 seconds (a number, a bold statement, a confession)
@@ -143,6 +148,7 @@ def build_moment_messages(
     max_duration: int = 60,
     min_duration: int = 30,
     glossary: dict[str, Any] | None = None,
+    feedback: str | None = None,
 ) -> list[dict[str, str]]:
     existing_quotes = existing_quotes or []
     existing_block = ""
@@ -170,12 +176,24 @@ def build_moment_messages(
         glossary_block=terms.glossary_prompt_block(gloss),
         language_name=_language_name(channel.get("language", "en")),
     )
+    feedback_block = ""
+    if feedback and str(feedback).strip():
+        feedback_block = (
+            "\n\nVALIDATOR FEEDBACK - YOUR PREVIOUS REPLY WAS REJECTED. "
+            "FIX EVERY LISTED ERROR AND RETURN A FRESH JSON REPLY:\n"
+            f"{str(feedback).strip()}\n"
+            "Remember: copy \"quote\" word-for-word from complete sentence lines in FULL TRANSCRIPT; "
+            "copy \"start\"/\"end\" seconds from the FIRST/LAST sentence line of that quote; never paraphrase "
+            "and never estimate timecodes. The span must be "
+            f"{int(min_duration)}-{int(max_duration)} seconds and start/end on complete sentences.\n"
+        )
     user = (
         f"MAIN VIDEO TITLE: {video_title}\n"
         f"MAIN VIDEO DESCRIPTION (first 800 chars): {video_desc}\n"
         f"VIDEO DURATION: {fmt_time(transcript.duration)}\n"
         f"SPAN LIMIT: every moment must be at most {int(max_duration)} seconds and at least {int(min_duration)} seconds.\n\n"
-        f"FULL TRANSCRIPT (timestamps are [mm:ss.s]):\n{transcript.format_for_prompt()}"
+        f"FULL TRANSCRIPT (one complete sentence per line: [mm:ss.s] (exact_start-end s) exact sentence text):\n"
+        f"{transcript.format_for_prompt()}{feedback_block}"
     )
     return [{"role": "system", "content": system}, {"role": "user", "content": user}]
 
@@ -291,7 +309,12 @@ def normalise_moments(
     def reject(raw: Any, why: str) -> None:
         if rejected is not None:
             item = raw if isinstance(raw, dict) else {"raw": raw}
-            rejected.append({"start": item.get("start"), "end": item.get("end"), "reason": why})
+            rejected.append({
+                "start": item.get("start"),
+                "end": item.get("end"),
+                "reason": why,
+                "quote": str(item.get("quote") or "")[:240],
+            })
 
     for raw in raw_list:
         if not isinstance(raw, dict):
@@ -386,6 +409,30 @@ def select_moments(
     return picked
 
 
+def build_moment_feedback(rejected: list[dict[str, Any]]) -> str:
+    """Spell out every validator rejection reason so the model can fix it on retry."""
+    lines: list[str] = []
+    for r in rejected[:8]:
+        lines.append(f"- candidate {r.get('start')}-{r.get('end')}s rejected: {r.get('reason')}")
+        if r.get("quote"):
+            lines.append(f"  your quote was: {str(r.get('quote'))[:180]!r}")
+    if not lines:
+        lines.append("- previous reply had no usable moment candidates")
+    lines.extend([
+        "- Rejected reasons like 'quote is not an exact substring of the transcript' or "
+        "'quote does not match transcript word timecodes' mean your quote was paraphrased, "
+        "punctuated differently, or merged/split words: copy the sentence line(s) exactly.",
+        "- Rejected reasons like 'start ... does not match quote word timecode' or "
+        "'end ... does not match quote word timecode' mean your start/end were wrong: copy the "
+        "exact seconds printed in parentheses on the first/last sentence line of the quote.",
+        "- 'quote starts/ends mid-sentence or mid-word' means you clipped a sentence: start on "
+        "the first word of a sentence line and end on the last word of a sentence line.",
+        "- 'too short'/'too long' means the span (end-start) must be 30-60 seconds; combine or "
+        "trim WHOLE sentences so the span is inside 30-60 s.",
+    ])
+    return "\n".join(lines)
+
+
 def find_moments(
     llm: Any,
     transcript: Transcript,
@@ -398,17 +445,37 @@ def find_moments(
     glossary: dict[str, Any] | None = None,
     rejected: list[dict[str, Any]] | None = None,
 ) -> list[dict[str, Any]]:
-    messages = build_moment_messages(
-        transcript, video_meta, channel, max_candidates, existing_quotes,
-        int(max_duration), int(min_duration), glossary=glossary,
-    )
-    raw = llm.chat_json(messages)
-    items = _extract_list(raw, "moments")
+    """Ask the LLM for moments; if every candidate is rejected, feed the exact
+    rejection reasons back and regenerate once (strict validator unchanged)."""
     rej = rejected if rejected is not None else []
-    moments = normalise_moments(items, transcript, max_duration=max_duration, min_duration=min_duration, rejected=rej)
-    log.info("LLM returned %s raw moments, %s valid after strict transcript/duration checks", len(items), len(moments))
-    for r in rej[:8]:
-        log.warning("Rejected candidate %s-%ss: %s", r.get("start"), r.get("end"), r.get("reason"))
+    moments: list[dict[str, Any]] = []
+    feedback: str | None = None
+    for attempt in range(2):
+        messages = build_moment_messages(
+            transcript, video_meta, channel, max_candidates, existing_quotes,
+            int(max_duration), int(min_duration), glossary=glossary, feedback=feedback,
+        )
+        raw = llm.chat_json(messages)
+        items = _extract_list(raw, "moments")
+        attempt_rej: list[dict[str, Any]] = []
+        moments = normalise_moments(
+            items, transcript, max_duration=max_duration, min_duration=min_duration, rejected=attempt_rej
+        )
+        rej.extend(attempt_rej)
+        log.info(
+            "LLM returned %s raw moments (attempt %s/2), %s valid after strict transcript/duration checks",
+            len(items), attempt + 1, len(moments),
+        )
+        for r in attempt_rej[:8]:
+            log.warning("Rejected candidate %s-%ss: %s", r.get("start"), r.get("end"), r.get("reason"))
+        if moments:
+            break
+        if attempt == 0:
+            feedback = build_moment_feedback(attempt_rej)
+            log.warning(
+                "All %s moment candidate(s) rejected (%s); feeding rejection reasons back and regenerating once",
+                len(items), "; ".join(str(r.get("reason")) for r in attempt_rej[:3])[:240],
+            )
     return moments
 
 
@@ -418,7 +485,18 @@ def find_moments(
 HOOK_SYSTEM = """You write scroll-stopping first lines for Shorts cut from the owner's own long-form video.
 
 For the clip below, write in {language_name}:
-1. "spoken_hooks": 5 NEW first lines (each 9-24 words) that could open the Short with ZERO context. Use different hook types (statistic, mistake, contrarian flip, reveal, direct question, warning, named result...). Confirm the title promise immediately, one idea per hook, specific names/numbers only if they appear in the clip or main video title. Every spoken hook must score WORKABLE or better (>= 55) on the five-property hook panel: SPECIFICITY (a number/name/date), ADDRESS ("you" in the first six words), STAKES (what it costs them), CURIOSITY (an open loop), BREVITY (9-24 words). A weak link in any one property fails the hook.
+1. "spoken_hooks": 5 NEW first lines. EVERY spoken hook MUST obey these exact rules:
+   - HARD LIMIT: MAX 9 WORDS, one clear line, present tense, no long sentence. Count the words before answering. Exactly 9 words is best; never 10+ words, never 25+ words, never repeat the sentence twice, no "because"/"ஏன்னா" clause and no long comma clause.
+   - It must be taken from or tightly tied to the clip quote/topic below - no generic lines.
+   - It must pass the five-property hook panel at WORKABLE or better (>= 55), which is weakest-link scored: EVERY property below must be present or the hook fails:
+     * SPECIFICITY: include ONE exact number WITH ITS UNIT from the clip quote or main video title (e.g. 15 wickets, 6 years, 40% - bare numbers or vague words barely score), or a capitalized proper name; never invent.
+     * ADDRESS: put "you/your" (Tamil: நீங்கள்/உங்கள்/உன்னை) in the first 6 words.
+     * STAKES: include one stake word: lose/lost/fail/wrong/mistake/risk/stop/never/waste/before (Tamil: இழக்க/தவறு/ஆபத்து/வேண்டாம்/நிறுத்து/தோற்க).
+     * CURIOSITY: ask a direct question ending with "?" using why/how/what (Tamil: ஏன்/எப்படி/என்ன/யார்).
+     * BREVITY: max 9 words (the panel's full-credit band is 9-24 words, so write exactly 9 words when possible; over 24 words scores 10 and fails).
+   - Passing pattern example: "Why will you lose 15 wickets with this plan?" (9 words: you + 15 + lose + Why + ?).
+   - Tamil pattern example: "ஏன் நீங்கள் 15 விக்கெட்டுகளை இழக்கப் போகிறீர்கள்?" (uses ஏன் + நீங்கள் + 15 + இழக்க + ?).
+   - Use a different hook type for the 5 lines (statistic, mistake, contrarian flip, reveal, direct question, warning, named result), but every line must still satisfy all five properties and the max-9-word limit.
 2. "on_screen_hooks": 5 short text overlays for the first 2 seconds (DIFFERENT words from the spoken hook - the screen should say what the voice does not; big, concrete, readable; this is the visual change marker for the first two seconds). HARD caption-size limit for this edit style: at most {max_chars} characters AND at most {max_words} words each.
 3. "stat_line": one short line (<= 12 words) built around a real number that is actually said in the clip, or "" if the clip has no number. Never invent a figure.
 4. "question_hook": one question (<= 10 words) that the clip answers, or "" if none fits. It must end with "?".
@@ -429,8 +507,10 @@ For the clip below, write in {language_name}:
 HARD RULES:
 - Never invent a number, result, quote or source. Numbers in hooks must appear in the clip quote or main video title.
 - Stay in the speaker's language and voice.
+- SCRIPT RULE: write EVERY field in {language_name} script only (for English write Latin letters only - never put Tamil or other scripts in spoken_hooks, on_screen_hooks, stat_line, question_hook, commentary or comment_bait).
 - No "welcome back", no channel name, no "subscribe", no "in this video".
 - Use the glossary spellings exactly (Tamil and English).
+- "stat_line" must use the same channel language/script as the rest of the reply (English channel = English only).
 {glossary_block}{extra}
 Return ONLY JSON with keys: spoken_hooks, on_screen_hooks, stat_line, question_hook, commentary, comment_bait."""
 
@@ -442,6 +522,7 @@ def build_hook_messages(
     video_meta: dict[str, Any],
     glossary: dict[str, Any] | None = None,
     style_name: str | None = None,
+    feedback: str | None = None,
 ) -> list[dict[str, str]]:
     prompts_cfg = channel.get("prompts") or {}
     extra = ""
@@ -471,6 +552,18 @@ def build_hook_messages(
         f"WHY IT WORKS: {moment.get('why', '')}\n\n"
         f"TRANSCRIPT CONTEXT (+/- 60 s around the clip; * marks the clip):\n{context}"
     )
+    if feedback and str(feedback).strip():
+        user += (
+            "\n\nVALIDATOR FEEDBACK - YOUR PREVIOUS DRAFT WAS REJECTED BY THE STRICT GATE. "
+            "FIX EVERY LISTED ISSUE AND REWRITE THE FULL JSON:\n"
+            f"{str(feedback).strip()}\n\n"
+            "Mandatory rules for the rewrite: EVERY spoken_hook is MAX 9 WORDS (one clear present-tense line, "
+            "no long sentence, no 'because'), taken from or tightly tied to the clip, with: 'you/your' in the "
+            "first 6 words; one exact number WITH UNIT from the clip or title (e.g. 15 wickets, 40%) or a proper name; one stake word "
+            "(lose/fail/wrong/mistake/risk/stop/never/waste/before; Tamil இழக்க/தவறு/ஆபத்து/வேண்டாம்/நிறுத்து); "
+            "a direct question ending '?' with why/how/what (Tamil ஏன்/எப்படி/என்ன). "
+            "Use only the channel's allowed script in every field (English channel = Latin only, no Tamil tag/stat_line)."
+        )
     return [{"role": "system", "content": system}, {"role": "user", "content": user}]
 
 
@@ -580,8 +673,11 @@ def write_hook_pack(
     video_meta: dict[str, Any],
     style_name: str | None = None,
     glossary: dict[str, Any] | None = None,
+    feedback: str | None = None,
 ) -> dict[str, Any]:
-    messages = build_hook_messages(moment, transcript, channel, video_meta, glossary=glossary, style_name=style_name)
+    messages = build_hook_messages(
+        moment, transcript, channel, video_meta, glossary=glossary, style_name=style_name, feedback=feedback
+    )
     raw = llm.chat_json(messages)
     if not isinstance(raw, dict):
         raw = {}
@@ -615,8 +711,7 @@ STEP 5 - HASHTAGS: 3-5 hashtags (each starts with #) related to the clip; always
 STEP 6 - "comment_bait": one line question inviting replies, grounded in the clip.
 
 LANGUAGE: Write title, description and comment_bait in {language_name}. Keep names/terms in English where people actually search in English. Tags can mix {language_name} and English keywords. Use the glossary spellings exactly (Tamil and English).
-
-Never invent a number, result, quote or source. Everything must be supported by the clip or the main video metadata.
+SCRIPT RULE: every field must use only the channel's allowed script (for English write Latin letters only - never put Tamil/Gurmukhi/other scripts in title, description, tags or comment_bait; for Tamil only Tamil + Latin). Never invent a number, result, quote or source. Everything must be supported by the clip or the main video metadata.
 {glossary_block}{extra}
 Return ONLY this JSON:
 {{
@@ -638,6 +733,7 @@ def build_metadata_messages(
     channel: dict,
     format_name: str,
     glossary: dict[str, Any] | None = None,
+    feedback: str | None = None,
 ) -> list[dict[str, str]]:
     prompts_cfg = channel.get("prompts") or {}
     meta_cfg = channel.get("metadata") or {}
@@ -674,6 +770,16 @@ def build_metadata_messages(
     )
     if len(ctx) <= 35000:
         user += f"\n\nFULL TRANSCRIPT (for names/context):\n{ctx}"
+    if feedback and str(feedback).strip():
+        user += (
+            "\n\nVALIDATOR FEEDBACK - YOUR PREVIOUS PACKAGING WAS REJECTED BY THE STRICT GATE. "
+            "FIX EVERY LISTED ISSUE AND REWRITE THE FULL JSON:\n"
+            f"{str(feedback).strip()}\n\n"
+            "Mandatory rules for the rewrite: use only the channel's allowed script in every field "
+            "(English channel = Latin only, no Tamil tags/title/description); canonical glossary spellings "
+            "only; titles under 60 chars; tags 10-15; include #shorts; no invented numbers/claims; "
+            "description must contain the full video URL and match the clip."
+        )
     return [{"role": "system", "content": system}, {"role": "user", "content": user}]
 
 
@@ -686,7 +792,10 @@ def write_metadata_raw(
     channel: dict,
     format_name: str,
     glossary: dict[str, Any] | None = None,
+    feedback: str | None = None,
 ) -> dict[str, Any]:
-    messages = build_metadata_messages(moment, hook_pack, transcript, video_meta, channel, format_name, glossary=glossary)
+    messages = build_metadata_messages(
+        moment, hook_pack, transcript, video_meta, channel, format_name, glossary=glossary, feedback=feedback
+    )
     raw = llm.chat_json(messages)
     return raw if isinstance(raw, dict) else {}

@@ -254,6 +254,17 @@ class TranscriptTests(unittest.TestCase):
         self.assertTrue(all(0.0 <= w.start < 5.1 for w in rebased))
         self.assertIn("series", tr.text_between(10.0, 20.0) + tr.text_between(20.0, 40.0))
 
+    def test_format_for_prompt_has_exact_sentence_seconds(self):
+        from tests.helpers import make_transcript
+
+        tr = make_transcript(10.0, 40.0)
+        prompt = tr.format_for_prompt()
+        sents = tr.sentences()
+        self.assertTrue(sents)
+        self.assertIn(f"({sents[0].start:.2f}-{sents[0].end:.2f}s)", prompt)
+        self.assertIn(f"({sents[-1].start:.2f}-{sents[-1].end:.2f}s)", prompt)
+        self.assertNotIn("...", prompt)
+
     def test_save_load_roundtrip(self):
         import tempfile
 

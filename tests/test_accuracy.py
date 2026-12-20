@@ -477,6 +477,59 @@ class AnalyseRuleTests(unittest.TestCase):
         self.assertIn("TRANSCRIPT CONTEXT (+/- 60 s", h_user)
         self.assertIn("*", h_user)
         self.assertIn("at most 24 characters", h_sys.lower())
+        # hook prompt spells out the exact strict-hook rules and carries gate feedback on retry
+        self.assertIn("MAX 9 WORDS", h_sys)
+        self.assertIn("SCRIPT RULE", h_sys)
+        hm2 = analyse.build_hook_messages(
+            moment, REAL_TR, ch, {"title": "INDIA SQUARE THE SERIES"}, style_name="news_clean",
+            feedback="- hook gate: needs WORKABLE >= 55; weakest link is BREVITY",
+        )
+        self.assertIn("VALIDATOR FEEDBACK", hm2[1]["content"])
+        self.assertIn("needs WORKABLE >= 55", hm2[1]["content"])
+        self.assertIn("MAX 9 WORDS", hm2[1]["content"])
+
+    def test_moment_prompt_prints_sentence_seconds_and_retries_once_with_reasons(self):
+        tmp = self.tmp_dir()
+        app = load_config(make_project(tmp))
+        ch = app.channels["savukku"]
+        msgs = analyse.build_moment_messages(
+            REAL_TR, {"title": "INDIA SQUARE THE SERIES", "description": "Review."}, ch, 12,
+            max_duration=60, min_duration=30,
+            feedback="- candidate 1-2s rejected: quote is not an exact substring of the transcript",
+        )
+        user = msgs[1]["content"]
+        self.assertRegex(user, r"\(\d+\.\d{2}-\d+\.\d{2}s\)")  # exact sentence start-end seconds
+        self.assertIn("VALIDATOR FEEDBACK", user)
+        self.assertIn("quote is not an exact substring", user)
+        self.assertIn("exactly", msgs[0]["content"].lower())
+        # first reply invalid -> reasons echoed once -> second reply valid
+        good = self.raw(12, 17)
+        bad = dict(self.raw(12, 14), quote="paraphrased quote from the clip")
+        calls: list[str] = []
+
+        def handler(messages):
+            calls.append(messages[-1]["content"])
+            return {"moments": [bad]} if len(calls) == 1 else {"moments": [good]}
+
+        rej: list[dict] = []
+        got = analyse.find_moments(FakeLLM(handler=handler), REAL_TR, {"title": "t"}, ch, rejected=rej)
+        self.assertEqual(len(calls), 2)
+        self.assertNotIn("VALIDATOR FEEDBACK", calls[0])
+        self.assertIn("VALIDATOR FEEDBACK", calls[1])
+        self.assertIn("exact substring", calls[1])
+        self.assertIn("too short", calls[1])
+        self.assertEqual(len(rej), 1)
+        self.assertEqual(got[0]["quote"], good["quote"])
+        # never more than one retry, even when both replies are invalid
+        calls2: list[str] = []
+
+        def always_bad(messages):
+            calls2.append(messages[-1]["content"])
+            return {"moments": [bad]}
+
+        got2 = analyse.find_moments(FakeLLM(handler=always_bad), REAL_TR, {"title": "t"}, ch)
+        self.assertEqual(len(calls2), 2)
+        self.assertEqual(got2, [])
 
     def tmp_dir(self) -> Path:
         if not hasattr(self, "_tmp"):
@@ -739,6 +792,11 @@ class AccuracyPipelineTests(TempDirMixin, unittest.TestCase):
         self.assertEqual(res["errors"], [])
         self.assertEqual(res["shorts_made"], 0)
         self.assertEqual(len(hook_calls), 2)  # generated, rejected by the gate, regenerated once, still rejected
+        hook_msgs = [c[-1]["content"] for c in llm.calls if "spoken_hooks" in c[0]["content"]]
+        self.assertEqual(len(hook_msgs), 2)
+        self.assertNotIn("VALIDATOR FEEDBACK", hook_msgs[0])
+        self.assertIn("VALIDATOR FEEDBACK", hook_msgs[1])
+        self.assertIn("MAX 9 WORDS", hook_msgs[1])
         why = " ".join(res["warnings"] + [str(c.get("warning") or "") for c in res["clips"]])
         self.assertIn("blocked after regenerate", why)
         self.assertIn("Amalraaj", why)
@@ -756,6 +814,9 @@ class AccuracyPipelineTests(TempDirMixin, unittest.TestCase):
         self.assertEqual(res["outcome"], "no_clips")
         self.assertEqual(res["errors"], [])
         self.assertEqual(len(hook_calls), 2)
+        hook_msgs = [c[-1]["content"] for c in llm.calls if "spoken_hooks" in c[0]["content"]]
+        self.assertIn("VALIDATOR FEEDBACK", hook_msgs[1])
+        self.assertIn("needs WORKABLE >= 55", hook_msgs[1])
         why = " ".join(res["warnings"] + [str(c.get("warning") or "") for c in res["clips"]])
         self.assertIn("blocked after regenerate", why)
         self.assertIn("hook gate", why)

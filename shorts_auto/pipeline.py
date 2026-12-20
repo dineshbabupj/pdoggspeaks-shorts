@@ -101,6 +101,33 @@ def apply_proofread_fields(
     return hp, raw
 
 
+def format_gate_feedback(
+    gate: dict[str, Any], style_name: str | None = None, language: str = "en"
+) -> str:
+    """Spell out the strict gate's rejection reasons + exact rules for the one retry."""
+    lines: list[str] = []
+    for msg in list(gate.get("blocking") or []):
+        lines.append(f"- {msg}")
+    for msg in list(gate.get("caption") or []):
+        lines.append(f"- {msg}")
+    if not lines:
+        return ""
+    lines.extend([
+        "Fix EVERY listed issue. Rules that will be checked literally by the unchanged strict gates:",
+        "- Spoken hook: MAX 9 WORDS, one clear present-tense line, no long sentence, taken from or tightly tied to the clip.",
+        "- Put 'you/your' (Tamil: நீங்கள்/உங்கள்/உன்னை) in the first 6 words.",
+        "- Include one exact number WITH ITS UNIT that appears in the clip quote or main video title "
+        "(e.g. 15 wickets, 6 years, 40%; bare numbers barely score) or a proper name; never invent.",
+        "- Include one stake word: lose/lost/fail/wrong/mistake/risk/stop/never/waste/before "
+        "(Tamil: இழக்க/தவறு/ஆபத்து/வேண்டாம்/நிறுத்து/தோற்க).",
+        "- Make it a direct question ending with '?' using why/how/what (Tamil: ஏன்/எப்படி/என்ன/யார்); no 'because'.",
+        "- On-screen hook must use DIFFERENT words from the spoken hook and fit the style's caption-size limit.",
+        "- Use only the channel's allowed script in EVERY field (English channel = Latin letters only, no Tamil anywhere; "
+        "Tamil channel = Tamil + Latin only). Use the glossary spellings exactly.",
+    ])
+    return "\n".join(lines)
+
+
 def corrected_text_view(hook_pack: dict[str, Any], meta: dict[str, Any]) -> dict[str, str]:
     return {
         "spoken_hook": str(hook_pack.get("spoken_hook") or ""),
@@ -517,24 +544,28 @@ class Pipeline:
         rate, pitch = tts_settings(self.app, channel)
         source_text = f"{quote} {info.get('title', '')}"
 
-        def _generate_hooks() -> dict[str, Any]:
+        def _generate_hooks(feedback: str = "") -> dict[str, Any]:
             """Hook pack from the LLM (deterministic fallback on error)."""
             try:
                 return analyse.write_hook_pack(
-                    self.llm, moment, transcript, channel, info, style_name=style_name, glossary=glossary
+                    self.llm, moment, transcript, channel, info,
+                    style_name=style_name, glossary=glossary, feedback=feedback or None,
                 )
             except Exception as exc:
                 log.warning("Hook writer failed (%s); using moment hooks", str(exc)[:150])
                 return analyse.hook_pack_from_raw({}, moment, source_text, style_name=style_name)
 
-        def _generate_meta(hp: dict[str, Any]) -> tuple[dict[str, Any], bool, dict[str, Any]]:
+        def _generate_meta(hp: dict[str, Any], feedback: str = "") -> tuple[dict[str, Any], bool, dict[str, Any]]:
             """Raw metadata from the LLM (deterministic fallback on error)."""
             mm = dict(moment)
             mm["hook_text"] = hp["on_screen_hook"]
             mm["hook_voice"] = hp["spoken_hook"]
             mm["on_screen_hook"] = hp["on_screen_hook"]
             try:
-                rm = analyse.write_metadata_raw(self.llm, mm, hp, transcript, info, channel, fmt, glossary=glossary)
+                rm = analyse.write_metadata_raw(
+                    self.llm, mm, hp, transcript, info, channel, fmt,
+                    glossary=glossary, feedback=feedback or None,
+                )
                 return rm, False, mm
             except Exception as exc:
                 log.warning("Metadata writer failed (%s); using fallback metadata", str(exc)[:150])
@@ -579,14 +610,15 @@ class Pipeline:
                     fmt_name = formats.pick_format(self.db, channel, self.app, ctx_local, tts_available=False, now=now)
             return fmt_name, vp, ivp, hv
 
-        # --- generate -> proofread -> validate; regenerate once on a glossary/hook failure
+        # --- generate -> proofread -> validate; regenerate once with the rejection reason
         gate_attempt = 0
+        gate_feedback = ""
         fmt: str | None = None
         voice_path: Path | None = None
         intro_voice_path: Path | None = None
         has_voice = False
         while True:
-            hook_pack = _generate_hooks()
+            hook_pack = _generate_hooks(gate_feedback)
             ctx = {"stat_line": hook_pack["stat_line"], "question_hook": hook_pack["question_hook"]}
             if fmt is None:
                 fmt = formats.pick_format(self.db, channel, self.app, ctx, tts_available=self._tts_ok(), now=now)
@@ -594,7 +626,7 @@ class Pipeline:
                     fmt = formats.pick_format(self.db, channel, self.app, ctx, tts_available=False, now=now)
                 work_dir = self.app.cache_dir / "work" / name / vid / f"{int(start)}_{fmt}"
                 work_dir.mkdir(parents=True, exist_ok=True)
-            raw_meta, meta_fallback, m2 = _generate_meta(hook_pack)
+            raw_meta, meta_fallback, m2 = _generate_meta(hook_pack, gate_feedback)
             hook_pack, raw_meta, proof = _proofread(hook_pack, raw_meta)
             # keep moment fields in sync with proofread-corrected hooks
             m2["hook_text"] = hook_pack["on_screen_hook"]
@@ -609,9 +641,10 @@ class Pipeline:
             if gate["ok"] or gate_attempt >= 1:
                 break
             log.warning(
-                "Glossary/hook gate rejected draft for %s @%ss (%s); regenerating once",
+                "Glossary/hook gate rejected draft for %s @%ss (%s); regenerating once with reasons",
                 vid, int(start), "; ".join(gate["blocking"])[:240],
             )
+            gate_feedback = format_gate_feedback(gate, style_name, language)
             gate_attempt += 1
 
         if not gate["ok"]:
