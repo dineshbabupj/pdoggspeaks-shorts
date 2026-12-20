@@ -239,6 +239,79 @@ class GlossaryTests(TempDirMixin, unittest.TestCase):
         self.assertTrue(res2["changes"])
 
 
+    def test_proofread_prompt_forbids_valid_word_substitution(self):
+        system = terms.build_proofread_messages({"commentary": "x"}, self.sav, "ta")[0]["content"]
+        self.assertIn("தவறுகளை", system)
+        self.assertIn("வழக்குகளை", system)
+        self.assertIn("strictly forbidden", system)
+        self.assertIn("NEVER replace a valid Tamil or English word", system)
+        self.assertIn("NOT proofreading", system)
+        self.assertNotIn("spelling, grammar", system)
+
+    def test_proofread_guard_rejects_valid_tamil_word_substitution(self):
+        original = "நீங்கள் 15 கோப்புகளை இழக்காமல் தவறுகளை தவிர்க்கப் போகிறீர்கள்?"
+        swapped = original.replace("தவறுகளை", "வழக்குகளை")
+        llm = FakeLLM(handler=lambda messages: {
+            "fields": {"spoken_hook": swapped, "commentary": swapped},
+            "changes": [
+                {"field": "spoken_hook", "from": original, "to": swapped, "reason": "context fit"},
+                {"field": "commentary", "from": original, "to": swapped, "reason": "context fit"},
+            ],
+        })
+        res = terms.proofread_fields(
+            llm, {"spoken_hook": original, "commentary": original}, self.sav, "ta"
+        )
+        self.assertEqual(res["fields"]["spoken_hook"], original)
+        self.assertEqual(res["fields"]["commentary"], original)
+        self.assertNotIn("வழக்குகளை", res["fields"]["spoken_hook"] + res["fields"]["commentary"])
+        self.assertEqual(res["changes"], [])  # rejected edits are not reported as applied changes
+        self.assertEqual(len(res["rejected"]), 2)
+        self.assertIn("தவறுகளை", res["rejected"][0]["from"])
+        self.assertIn("வழக்குகளை", res["rejected"][0]["to"])
+
+    def test_proofread_guard_allows_spelling_sandhi_and_corrupted_script_fixes(self):
+        fields = {
+            "spoken_hook": "இதை வாழ்கை என்று கொண்டு போகிறிர்கள்",
+            "commentary": "அமலராஜ் recieve N\u043e depth, 15 runs",
+            "title": "india review: Six bowlers",
+            "on_screen_hook": "No depth",
+        }
+        fixed = {
+            "spoken_hook": "இதை வாழ்க்கை என்றுகொண்டு போகிறீர்கள்",
+            "commentary": "அமல்ராஜ் receive No depth, 15 runs",
+            "title": "India review: Six bowlers",
+            "on_screen_hook": "No depth?",
+        }
+        res = terms.proofread_fields(
+            FakeLLM(handler=lambda messages: {"fields": fixed, "changes": []}),
+            fields, self.sav, "ta",
+        )
+        self.assertEqual(res["rejected"], [])
+        for key, expected in fixed.items():
+            self.assertEqual(res["fields"][key], expected, key)
+        # accepted edits are recorded even when the LLM omitted its changes list
+        self.assertEqual(
+            {c["field"] for c in res["changes"]}, set(fields)
+        )
+
+    def test_proofread_guard_rejects_number_changes_and_word_deletions(self):
+        original = "நீங்கள் 15 கோப்புகளை இழக்காமல் தவிர்க்கப் போகிறீர்கள்?"
+        cases = {
+            "number": original.replace("15", "16"),
+            "deletion": original.replace("கோப்புகளை ", ""),
+            "addition": original.replace("இழக்காமல்", "இழக்காமல் வேண்டாம்"),
+        }
+        for label, candidate in cases.items():
+            with self.subTest(label):
+                res = terms.proofread_fields(
+                    FakeLLM(handler=lambda messages, c=candidate: {"fields": {"spoken_hook": c}, "changes": []}),
+                    {"spoken_hook": original}, self.sav, "ta",
+                )
+                self.assertEqual(res["fields"]["spoken_hook"], original)
+                self.assertEqual(res["changes"], [])
+                self.assertEqual(len(res["rejected"]), 1)
+
+
 class SkillsGateTests(unittest.TestCase):
     def test_deadair_filler_only(self):
         self.assertTrue(skills.is_filler_only("um, uh, you know, like"))
@@ -873,6 +946,44 @@ class AccuracyPipelineTests(TempDirMixin, unittest.TestCase):
         self.assertEqual(self.db.uploads_with_clips("beta"), [])
         self.assertEqual(self.yt_created, [])
         self.assertEqual(self.render_calls, [])
+
+    def test_proofread_word_swap_is_reverted_before_gate_and_upload(self):
+        base = default_pipeline_llm()
+        original = "நீங்கள் கோப்புகளை இழக்காமல் தவறுகளை தவிர்த்துக்கொள்ள வேண்டும்."
+        seen_proof_keys: list[str] = []
+
+        def handler(messages):
+            system = messages[0]["content"]
+            user = messages[-1]["content"]
+            if "FIELDS TO PROOFREAD (JSON):" in user:
+                fields = json.loads(user.split("FIELDS TO PROOFREAD (JSON):", 1)[1].strip())
+                out_fields: dict[str, str] = {}
+                changes = []
+                for k, v in fields.items():
+                    if isinstance(v, str) and "தவறுகளை" in v:
+                        seen_proof_keys.append(k)
+                        nv = v.replace("தவறுகளை", "வழக்குகளை")
+                        out_fields[k] = nv
+                        changes.append({"field": k, "from": v, "to": nv, "reason": "context fit"})
+                    else:
+                        out_fields[k] = v
+                return {"fields": out_fields, "changes": changes}
+            out = base.handler(messages)
+            if "spoken_hooks" in system:
+                out = dict(out, commentary=original)
+            return out
+
+        llm = FakeLLM(handler=handler)
+        with self.assertLogs("shorts_auto.pipeline", level="WARNING") as cm:
+            res = self.make_pipe(llm=llm).run_channel(self.ch, dry_run=True, now=self.now)
+        self.assertEqual(res["outcome"], "ok", res)
+        self.assertEqual(res["errors"], [])
+        self.assertTrue(seen_proof_keys)
+        clip = res["clips"][0]
+        self.assertIn("தவறுகளை", clip["corrected_text"]["commentary"])
+        self.assertNotIn("வழக்குகளை", clip["corrected_text"]["commentary"])
+        self.assertEqual(clip["proofread_changes"], [])
+        self.assertTrue(any("Proofread guard rejected edit" in line for line in cm.output), cm.output)
 
     def test_crosspost_caption_is_checked_against_glossary(self):
         from shorts_auto import crosspost

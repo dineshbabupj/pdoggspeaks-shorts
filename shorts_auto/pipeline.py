@@ -582,6 +582,11 @@ class Pipeline:
                 return hp, rm, {"fields": {}, "changes": [], "ok": True}
             try:
                 pr = terms.proofread_fields(self.llm, fields, glossary, language)
+                for rej in pr.get("rejected") or []:
+                    log.warning(
+                        "Proofread guard rejected edit for %s field=%s reason=%s",
+                        vid, rej.get("field"), rej.get("reason"),
+                    )
             except Exception as exc:
                 log.warning("Proofread LLM failed (%s); applying glossary/Unicode baseline", str(exc)[:150])
                 base = {k: terms.correct_names(terms.normalize_text(v), glossary) for k, v in fields.items()}

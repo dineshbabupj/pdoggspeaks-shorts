@@ -10,6 +10,7 @@ forms (e.g. ``அம்பலராஜ்`` -> ``அமல்ராஜ்``).
 """
 from __future__ import annotations
 
+import difflib
 import re
 import unicodedata
 from pathlib import Path
@@ -337,13 +338,23 @@ def glossary_prompt_block(glossary: dict[str, Any]) -> str:
 
 # ------------------------------------------------------------------ proofread
 PROOFREAD_SYSTEM = """You are a strict {language_name} + English proofreader for a YouTube Shorts channel.
-Proofread every field for spelling, grammar, sandhi, spacing and Unicode normalisation in Tamil and English.
+Your ONLY job is a narrow mechanical correction pass:
+1. Spelling/typographical errors (for Tamil: wrong or missing vowel-length marks, missing pulli, missing consonant doubling; for English: ordinary typos).
+2. Tamil sandhi and word spacing (join or split words, correct whitespace) and Unicode NFC composition.
+3. Corrupted or wrong-script characters (garbled letters, mixed-script glitches) repaired back to the channel's allowed script.
+4. Canonical person-name spellings from the name glossary below.
+
+NEVER replace a valid Tamil or English word with another valid word of a different meaning, even if the other word seems to fit the context better.
+NEVER paraphrase, rephrase, rewrite, translate, reorder, add words, delete words, or "improve" style, facts, names, numbers or quotes.
+If a word is already a valid word in the text's language, keep it exactly as written; when in doubt, leave the original text unchanged.
+Forbidden example: changing தவறுகளை to வழக்குகளை is strictly forbidden. Both are valid Tamil words with different meanings (mistakes vs cases); that is a word substitution, NOT proofreading, so keep தவறுகளை exactly.
 Do NOT change the meaning, do NOT add facts, numbers, names or claims, and keep the same language.
 
 {glossary_block}HARD RULES:
 - Every person name must match the glossary exactly in Tamil and English; replace misheard spellings with the canonical spelling from the glossary.
 - Keep numbers, quotes and factual claims unchanged.
 - Fix Tamil sandhi/spacing/Unicode composition and English typos only.
+- Do not delete filler words, add words or swap valid words for synonyms.
 - Return the same keys you were given.
 
 Return ONLY this JSON shape:
@@ -366,6 +377,190 @@ def build_proofread_messages(fields: dict[str, str], glossary: dict[str, Any], l
     return [{"role": "system", "content": system}, {"role": "user", "content": user}]
 
 
+# ---- deterministic proofread guard -----------------------------------------
+# The LLM proofread pass may only fix spelling, sandhi/spacing, Unicode
+# composition, corrupted scripts and glossary names.  Any edit that replaces a
+# valid word with a different-meaning word (e.g. தவறுகளை -> வழக்குகளை) or alters
+# facts/numbers is rejected and the field falls back to the deterministic
+# baseline.
+_PROOF_TOKEN_RE = re.compile(r"[\w\u0B80-\u0BFF]+|[^\s]")
+_NUMBER_RE = re.compile(r"\d+(?:[.,]\d+)*")
+
+
+def _proof_tokens(text: str) -> list[str]:
+    return [m.group(0) for m in _PROOF_TOKEN_RE.finditer(text or "")]
+
+
+def _token_core(token: str) -> str:
+    """Word/akshara characters of a token without surrounding punctuation."""
+    return "".join(ch for ch in token if ch.isalnum() or "\u0B80" <= ch <= "\u0BFF")
+
+
+def _tamil_clusters(word: str) -> list[str]:
+    """Group Tamil base characters with their combining vowel signs/pulli."""
+    out: list[str] = []
+    for ch in word:
+        if unicodedata.category(ch) in ("Mn", "Mc") and out:
+            out[-1] += ch
+        else:
+            out.append(ch)
+    return out
+
+
+def _bad_script_or_char(text: str, language: str) -> bool:
+    """True when text has a disallowed script, mixed-script token or bad char."""
+    allowed = ALLOWED_SCRIPTS.get(str(language or "en").split("-")[0], {"latin"})
+    scripts: set[str] = set()
+    for ch in text or "":
+        if ch == "\ufffd":
+            return True
+        if unicodedata.category(ch) in ("Cc", "Cf") and ch not in "\n\r\t\u200c\u200d":
+            return True
+        if ch.isalpha():
+            sc = script_of(ch)
+            if sc not in allowed:
+                return True
+            if sc:
+                scripts.add(sc)
+    if "tamil" in scripts and len(scripts) > 1:
+        return True
+    return False
+
+
+def _glossary_lookup(glossary: dict[str, Any] | None) -> tuple[set[str], set[str]]:
+    canonical: set[str] = set()
+    misheard: set[str] = set()
+    for entry in (glossary or {}).get("names") or []:
+        if not isinstance(entry, dict):
+            continue
+        for key in ("tamil", "english"):
+            val = normalize_text(str(entry.get(key) or "")).strip()
+            if val:
+                canonical.add(val.lower())
+        for variant in entry.get("misheard") or []:
+            val = normalize_text(str(variant or "")).strip()
+            if val:
+                misheard.add(val.lower())
+    return canonical, misheard
+
+
+def _token_pair_allowed(
+    before: str,
+    after: str,
+    language: str,
+    canonical: set[str],
+    misheard: set[str],
+) -> bool:
+    if before == after:
+        return True
+    a, b = _token_core(before), _token_core(after)
+    if not a or not b:
+        return not a and not b  # pure punctuation edit is fine; never swap punctuation with a word
+    if a.lower() == b.lower():
+        return True  # capitalisation fix
+    if _bad_script_or_char(before, language) and not _bad_script_or_char(after, language):
+        return True  # corrupted/wrong-script character repaired
+    if b.lower() in canonical and a.lower() not in canonical:
+        if a.lower() in misheard or _levenshtein(a.lower(), b.lower(), limit=2) <= 2:
+            return True
+    a_tamil = bool(TAMIL_RE.search(a))
+    b_tamil = bool(TAMIL_RE.search(b))
+    if a_tamil != b_tamil:
+        return False  # never translate/transliterate between scripts
+    if a_tamil:
+        ca, cb = _tamil_clusters(a), _tamil_clusters(b)
+        if not ca or not cb or ca[0] != cb[0]:
+            return False
+        # One akshara-level spelling fix (missing pulli, missing consonant
+        # doubling, short/long vowel mark) in a word of 4+ aksharas.
+        return max(len(ca), len(cb)) >= 4 and _levenshtein(ca, cb, limit=1) <= 1
+    if not LATIN_RE.search(a) or not LATIN_RE.search(b):
+        return False  # numbers/symbol-only tokens must match exactly
+    if a[:1].lower() != b[:1].lower():
+        return False
+    dist = _levenshtein(a.lower(), b.lower(), limit=2)
+    if dist <= 1 and min(len(a), len(b)) >= 3:
+        return True
+    if dist <= 2 and min(len(a), len(b)) >= 5:
+        return difflib.SequenceMatcher(None, a.lower(), b.lower()).ratio() >= 0.8
+    return False
+
+
+def _proof_hunk_allowed(
+    a_tokens: list[str],
+    b_tokens: list[str],
+    language: str,
+    canonical: set[str],
+    misheard: set[str],
+) -> bool:
+    if not a_tokens and not b_tokens:
+        return True
+    if _NUMBER_RE.findall(" ".join(a_tokens)) != _NUMBER_RE.findall(" ".join(b_tokens)):
+        return False  # facts/numbers must stay identical
+    if "".join(a_tokens) == "".join(b_tokens):
+        return True  # whitespace / sandhi join-split only
+    a_core = "".join(_token_core(t) for t in a_tokens)
+    b_core = "".join(_token_core(t) for t in b_tokens)
+    if a_core == b_core:
+        return True  # punctuation-only edit
+    # Dynamic alignment so independent typo fixes and sandhi merges/splits
+    # inside one changed span can each be checked separately.
+    n, m = len(a_tokens), len(b_tokens)
+    memo: dict[tuple[int, int], bool] = {}
+
+    def ok(i: int, j: int) -> bool:
+        if i == n and j == m:
+            return True
+        key = (i, j)
+        if key in memo:
+            return memo[key]
+        res = False
+        if i < n and j < m:
+            if a_tokens[i] == b_tokens[j] or _token_pair_allowed(
+                a_tokens[i], b_tokens[j], language, canonical, misheard
+            ):
+                res = ok(i + 1, j + 1)
+            if not res:
+                for k in range(2, n - i + 1):
+                    if "".join(a_tokens[i : i + k]) == b_tokens[j] and ok(i + k, j + 1):
+                        res = True
+                        break
+            if not res:
+                for k in range(2, m - j + 1):
+                    if a_tokens[i] == "".join(b_tokens[j : j + k]) and ok(i + 1, j + k):
+                        res = True
+                        break
+        if not res and j < m and not _token_core(b_tokens[j]):
+            res = ok(i, j + 1)  # inserted punctuation token
+        if not res and i < n and not _token_core(a_tokens[i]):
+            res = ok(i + 1, j)  # deleted punctuation token
+        memo[key] = res
+        return res
+
+    return ok(0, 0)
+
+
+def _proofread_candidate_allowed(
+    baseline: str,
+    candidate: str,
+    language: str,
+    canonical: set[str],
+    misheard: set[str],
+) -> bool:
+    a_tokens, b_tokens = _proof_tokens(baseline), _proof_tokens(candidate)
+    if a_tokens == b_tokens:
+        return True
+    matcher = difflib.SequenceMatcher(None, a_tokens, b_tokens, autojunk=False)
+    for tag, i1, i2, j1, j2 in matcher.get_opcodes():
+        if tag == "equal":
+            continue
+        if not _proof_hunk_allowed(
+            a_tokens[i1:i2], b_tokens[j1:j2], language, canonical, misheard
+        ):
+            return False
+    return True
+
+
 def proofread_fields(
     llm: Any,
     fields: dict[str, str],
@@ -381,30 +576,64 @@ def proofread_fields(
     if not isinstance(raw, dict):
         raw = {}
     returned = raw.get("fields") if isinstance(raw.get("fields"), dict) else {}
+    canonical, misheard = _glossary_lookup(glossary)
     out = dict(baseline)
+    rejected: list[dict[str, str]] = []
     for k in list(out):
         val = returned.get(k)
-        if isinstance(val, str) and val.strip():
-            out[k] = normalize_text(val.strip())
+        if not (isinstance(val, str) and val.strip()):
+            continue
+        cand = normalize_text(val.strip())
+        if cand == baseline.get(k, ""):
+            out[k] = cand
+            continue
+        if _proofread_candidate_allowed(
+            baseline.get(k, ""), cand, language, canonical, misheard
+        ):
+            out[k] = cand
+        else:
+            rejected.append(
+                {
+                    "field": k,
+                    "from": baseline.get(k, ""),
+                    "to": cand,
+                    "reason": "proofread guard: edit is not a spelling/sandhi/Unicode/glossary fix",
+                }
+            )
     # LLM may return corrections for keys we didn't ask about; ignore unknown keys.
     changes = raw.get("changes") if isinstance(raw.get("changes"), list) else []
-    clean_changes = []
+    clean_changes: list[dict[str, str]] = []
     # Deterministic NFC / glossary fixes are part of the change list too.
     for k in out:
         if original.get(k, "") != baseline.get(k, ""):
             clean_changes.append(
                 {"field": k, "from": original.get(k, ""), "to": baseline.get(k, ""), "reason": "glossary/Unicode normalisation"}
             )
+    rejected_fields = {r["field"] for r in rejected}
     seen_changes = {(c["field"], c["to"]) for c in clean_changes}
     for ch in changes:
         if isinstance(ch, dict) and ch.get("field") in out:
+            field = str(ch.get("field"))
+            if field in rejected_fields:
+                continue
             item = {
-                "field": str(ch.get("field")),
+                "field": field,
                 "from": str(ch.get("from") or ""),
                 "to": str(ch.get("to") or ""),
                 "reason": str(ch.get("reason") or ""),
             }
+            # Keep only changes that match the field text actually kept
+            # (rejected edits were reverted to the baseline above).
+            if item["to"] != out.get(field, ""):
+                continue
             if (item["field"], item["to"]) not in seen_changes:
                 seen_changes.add((item["field"], item["to"]))
                 clean_changes.append(item)
-    return {"fields": out, "changes": clean_changes, "ok": True}
+    # Record accepted edits that the LLM applied but did not list.
+    listed = {(c["field"], c["to"]) for c in clean_changes}
+    for k in out:
+        if baseline.get(k, "") != out.get(k, "") and (k, out[k]) not in listed:
+            clean_changes.append(
+                {"field": k, "from": baseline.get(k, ""), "to": out[k], "reason": "proofread spelling/sandhi/Unicode fix"}
+            )
+    return {"fields": out, "changes": clean_changes, "ok": True, "rejected": rejected}
