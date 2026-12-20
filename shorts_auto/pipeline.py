@@ -122,6 +122,8 @@ def format_gate_feedback(
         "(Tamil: இழக்க/தவறு/ஆபத்து/வேண்டாம்/நிறுத்து/தோற்க).",
         "- Make it a direct question ending with '?' using why/how/what (Tamil: ஏன்/எப்படி/என்ன/யார்); no 'because'.",
         "- On-screen hook must use DIFFERENT words from the spoken hook and fit the style's caption-size limit.",
+        "- stat_line is optional: if its number cannot be written in the channel's allowed script "
+        "(e.g. English channel with a Tamil clip quote), return \"stat_line\": \"\" instead of copying Tamil text.",
         "- Use only the channel's allowed script in EVERY field (English channel = Latin letters only, no Tamil anywhere; "
         "Tamil channel = Tamil + Latin only). Use the glossary spellings exactly.",
     ])
@@ -553,7 +555,9 @@ class Pipeline:
                 )
             except Exception as exc:
                 log.warning("Hook writer failed (%s); using moment hooks", str(exc)[:150])
-                return analyse.hook_pack_from_raw({}, moment, source_text, style_name=style_name)
+                return analyse.hook_pack_from_raw(
+                    {}, moment, source_text, style_name=style_name, language=language
+                )
 
         def _generate_meta(hp: dict[str, Any], feedback: str = "") -> tuple[dict[str, Any], bool, dict[str, Any]]:
             """Raw metadata from the LLM (deterministic fallback on error)."""

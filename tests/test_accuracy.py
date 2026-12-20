@@ -296,6 +296,34 @@ class SkillsGateTests(unittest.TestCase):
         pack2 = analyse.hook_pack_from_raw(raw, moment, source, style_name="behindwoods_quote")
         self.assertFalse(terms.caption_size_issues(pack2["on_screen_hook"], "behindwoods_quote"))
 
+    def test_hook_pack_drops_stat_line_in_wrong_channel_script(self):
+        tamil_quote = (
+            "இப்போ ஃபார் எக்ஸாம்பிள் நம்ம ரொமாரியோ ஷெப்பர்ட் பத்தி நிறைய பேசுறோம். "
+            "ரொமாரியோ ஷெப்பர்ட் அவங்க பிளேயிங் 11ல ஸ்டார்டிங் லெவல்ல ஆடாமலே போலாம்."
+        )
+        moment = {"start": 4.2, "end": 34.7, "quote": tamil_quote, "hook": "Why will you drop Romario?",
+                  "on_screen_hook": "Missing Finisher?"}
+        raw = {
+            "spoken_hooks": [GOOD_SPOKEN],
+            "on_screen_hooks": ["Six bowlers. Zero depth?"],
+            "stat_line": "11ல ஸ்டார்டிங் லெவல்",
+            "question_hook": "Why does the plan fail?",
+            "commentary": "RCB can bench Romario and play Shahrukh Khan.",
+            "comment_bait": "Would you drop Romario?",
+        }
+        # English channel: never leak a Tamil-script stat_line derived from a Tamil quote
+        en_pack = analyse.hook_pack_from_raw(raw, moment, tamil_quote + " RCB plan", style_name="news_clean", language="en")
+        self.assertEqual(en_pack["stat_line"], "")
+        en_issues = terms.validate_fields({"stat_line": en_pack["stat_line"]}, {"names": []}, "en")
+        self.assertEqual(en_issues, [])
+        # an English stat_line around a real quote number is kept
+        raw_en = dict(raw, stat_line="Playing 11 at stake?")
+        en_pack2 = analyse.hook_pack_from_raw(raw_en, moment, tamil_quote + " RCB plan", style_name="news_clean", language="en")
+        self.assertEqual(en_pack2["stat_line"], "Playing 11 at stake?")
+        # Tamil channel keeps the Tamil stat_line
+        ta_pack = analyse.hook_pack_from_raw(raw, moment, tamil_quote, style_name="news_clean", language="ta")
+        self.assertIn("ஸ்டார்டிங்", ta_pack["stat_line"])
+
     def test_preupload_gate_checks_every_field(self):
         app = load_config(make_project(self.tmp_dir()))
         sav = terms.load_glossary(app.channels["savukku"])
@@ -502,6 +530,16 @@ class AnalyseRuleTests(unittest.TestCase):
         self.assertIn("VALIDATOR FEEDBACK", user)
         self.assertIn("quote is not an exact substring", user)
         self.assertIn("exactly", msgs[0]["content"].lower())
+        self.assertIn("uppercase", msgs[0]["content"].lower())
+        self.assertIn("overlap", msgs[0]["content"].lower())
+        self.assertIn("empty \"moments\" list", msgs[0]["content"])
+        frag_fb = analyse.build_moment_feedback(
+            [{"start": 5.06, "end": 59.74, "reason": "quote starts with a context-dependent fragment (not a topic boundary)",
+              "quote": "what is the backup for fast bowlers?"}]
+        )
+        self.assertIn("lowercase", frag_fb)
+        self.assertIn("uppercase", frag_fb)
+        self.assertIn("returned no moments", frag_fb)
         # first reply invalid -> reasons echoed once -> second reply valid
         good = self.raw(12, 17)
         bad = dict(self.raw(12, 14), quote="paraphrased quote from the clip")
@@ -530,6 +568,17 @@ class AnalyseRuleTests(unittest.TestCase):
         got2 = analyse.find_moments(FakeLLM(handler=always_bad), REAL_TR, {"title": "t"}, ch)
         self.assertEqual(len(calls2), 2)
         self.assertEqual(got2, [])
+        # an empty first reply gets the explicit no-moments instruction, then a valid reply is accepted
+        calls3: list[str] = []
+
+        def empty_then_good(messages):
+            calls3.append(messages[-1]["content"])
+            return {"moments": []} if len(calls3) == 1 else {"moments": [good]}
+
+        got3 = analyse.find_moments(FakeLLM(handler=empty_then_good), REAL_TR, {"title": "t"}, ch)
+        self.assertEqual(len(calls3), 2)
+        self.assertIn("returned no moments", calls3[1])
+        self.assertEqual(got3[0]["quote"], good["quote"])
 
     def tmp_dir(self) -> Path:
         if not hasattr(self, "_tmp"):

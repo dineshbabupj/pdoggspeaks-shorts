@@ -76,11 +76,12 @@ A Short is NOT "the best moment" - it is a moment that survives WITHOUT the vide
 
 CUT RULES (HARD - a candidate that breaks any of these is rejected):
 - Cuts happen ONLY on complete sentence / topic boundaries (semantic chaptering). Never cut by fixed seconds, loudness, motion or random timestamps.
-- NEVER start or end mid-sentence or mid-word. The first quote word must be the first word of a sentence and the last quote word must be the last word of a sentence.
-- Do not start on a context-dependent fragment (a sentence beginning with a lowercase continuation word like "but when..." or "like that.").
+- NEVER start or end mid-sentence or mid-word. The first quote word must be the first word of a sentence line and the last quote word must be the last word of a sentence line.
+- The FIRST word of your quote MUST begin with an uppercase letter or a digit - never start on a context-dependent fragment. If a sentence line starts with a lowercase word (e.g. "what...", "but when...", "like that."), do NOT start your quote on that line: include the sentence line before it, or start on a later sentence line whose first word is uppercase.
 - The FULL TRANSCRIPT below has ONE COMPLETE SENTENCE PER LINE in the form:
   [mm:ss.s] (exact_start-end s) exact sentence words
 - Pick 1 to 6 CONSECUTIVE complete sentence lines from that list.
+- Auto-caption line timings can overlap between lines; compute the clip length ONLY as the last selected line's printed end minus the first selected line's printed start. If any consecutive sentence lines span 30.0-59.5 s, you MUST return at least 1 candidate (never an empty "moments" list).
 - "quote" MUST be the exact, verbatim text of those sentence lines copied character-for-character (same spelling, casing, punctuation and word order), joined with single spaces. No ellipses ("..."), no paraphrase, no merging/splitting words, no added or dropped punctuation. If a validator feedback message lists a rejected quote/timecode, fix every listed error.
 - "start" MUST be copied from the "(exact_start-end s)" value of the FIRST sentence line of your quote (or the first word's timecode; it must match within 1.25 s). "end" MUST be copied from the end value of the LAST sentence line of your quote. Never estimate times from the clock; copy the printed seconds.
 - The span end-start MUST be {min_duration}-{max_duration} seconds (the validator adds ~0.4 s padding around your quote, so keep the printed quote span between {min_duration}.0 and {max_duration}.5 seconds).
@@ -185,7 +186,11 @@ def build_moment_messages(
             "Remember: copy \"quote\" word-for-word from complete sentence lines in FULL TRANSCRIPT; "
             "copy \"start\"/\"end\" seconds from the FIRST/LAST sentence line of that quote; never paraphrase "
             "and never estimate timecodes. The span must be "
-            f"{int(min_duration)}-{int(max_duration)} seconds and start/end on complete sentences.\n"
+            f"{int(min_duration)}-{int(max_duration)} seconds and start/end on complete sentences. "
+            "The quote's first word MUST be uppercase or a digit: if a sentence line starts lowercase, include "
+            "the previous sentence line(s) or start later at an uppercase line. If line timings overlap, use the "
+            "printed start of the first selected line and printed end of the last selected line. "
+            "Never return an empty moments list when a 30-60 s consecutive sentence span exists.\n"
         )
     user = (
         f"MAIN VIDEO TITLE: {video_title}\n"
@@ -427,6 +432,14 @@ def build_moment_feedback(rejected: list[dict[str, Any]]) -> str:
         "exact seconds printed in parentheses on the first/last sentence line of the quote.",
         "- 'quote starts/ends mid-sentence or mid-word' means you clipped a sentence: start on "
         "the first word of a sentence line and end on the last word of a sentence line.",
+        "- 'quote starts with a context-dependent fragment (not a topic boundary)' means the first word of "
+        "your quote begins with a lowercase letter (e.g. 'what...', 'but...'): start your quote at an EARLIER "
+        "sentence line whose first word is uppercase, or at a LATER sentence line that starts uppercase; keep "
+        "the last sentence line ending a sentence.",
+        "- If you returned no moments: pick 1-6 complete consecutive sentence lines whose printed span (last "
+        "line's printed end minus first line's printed start) is 30.0-59.5 s, copy their text exactly, and copy "
+        "the printed start/end seconds. Overlapping auto-caption line timings do not disqualify a span; never "
+        "return an empty list when such a span exists.",
         "- 'too short'/'too long' means the span (end-start) must be 30-60 seconds; combine or "
         "trim WHOLE sentences so the span is inside 30-60 s.",
     ])
@@ -498,7 +511,7 @@ For the clip below, write in {language_name}:
    - Tamil pattern example: "ஏன் நீங்கள் 15 விக்கெட்டுகளை இழக்கப் போகிறீர்கள்?" (uses ஏன் + நீங்கள் + 15 + இழக்க + ?).
    - Use a different hook type for the 5 lines (statistic, mistake, contrarian flip, reveal, direct question, warning, named result), but every line must still satisfy all five properties and the max-9-word limit.
 2. "on_screen_hooks": 5 short text overlays for the first 2 seconds (DIFFERENT words from the spoken hook - the screen should say what the voice does not; big, concrete, readable; this is the visual change marker for the first two seconds). HARD caption-size limit for this edit style: at most {max_chars} characters AND at most {max_words} words each.
-3. "stat_line": one short line (<= 12 words) built around a real number that is actually said in the clip, or "" if the clip has no number. Never invent a figure.
+3. "stat_line": one short line (<= 12 words) in {language_name} script built around a real number that actually appears as digits in the clip quote or main video title, or "" if no such grounded number can be written in {language_name}. Never invent a figure. On an English channel write English only (even if the clip quote is Tamil); if you cannot, return "".
 4. "question_hook": one question (<= 10 words) that the clip answers, or "" if none fits. It must end with "?".
 5. "commentary": a 2-sentence voiceover intro (<= 30 words) telling viewers why this clip matters and what they will learn - no clickbait, no invented facts.
 6. "comment_bait": one short question that invites replies (<= 12 words), grounded in the topic.
@@ -510,7 +523,7 @@ HARD RULES:
 - SCRIPT RULE: write EVERY field in {language_name} script only (for English write Latin letters only - never put Tamil or other scripts in spoken_hooks, on_screen_hooks, stat_line, question_hook, commentary or comment_bait).
 - No "welcome back", no channel name, no "subscribe", no "in this video".
 - Use the glossary spellings exactly (Tamil and English).
-- "stat_line" must use the same channel language/script as the rest of the reply (English channel = English only).
+- "stat_line" is optional and must use the same channel language/script as the rest of the reply (English channel = English only). If the clip's number is in another script or you cannot write it in {language_name}, set "stat_line" to "".
 {glossary_block}{extra}
 Return ONLY JSON with keys: spoken_hooks, on_screen_hooks, stat_line, question_hook, commentary, comment_bait."""
 
@@ -562,7 +575,8 @@ def build_hook_messages(
             "first 6 words; one exact number WITH UNIT from the clip or title (e.g. 15 wickets, 40%) or a proper name; one stake word "
             "(lose/fail/wrong/mistake/risk/stop/never/waste/before; Tamil இழக்க/தவறு/ஆபத்து/வேண்டாம்/நிறுத்து); "
             "a direct question ending '?' with why/how/what (Tamil ஏன்/எப்படி/என்ன). "
-            "Use only the channel's allowed script in every field (English channel = Latin only, no Tamil tag/stat_line)."
+            "Use only the channel's allowed script in every field (English channel = Latin only, no Tamil tag/stat_line); "
+            "if stat_line cannot be written in the channel's script from a grounded number, return \"stat_line\": \"\"."
         )
     return [{"role": "system", "content": system}, {"role": "user", "content": user}]
 
@@ -576,8 +590,15 @@ def _ensure_question(text: str) -> str:
     return t
 
 
-def _first_sentence_with_number(text: str, max_words: int = 14) -> str:
+def _language_ok(text: str, language: str | None) -> bool:
+    """True when text passes the channel-language script/Unicode gate rules."""
+    return not language or not terms.unicode_issues(text, language)
+
+
+def _first_sentence_with_number(text: str, max_words: int = 14, language: str | None = None) -> str:
     parts = [p.strip() for p in text.replace("?", ".").replace("!", ".").split(".") if p.strip()]
+    if language:
+        parts = [p for p in parts if _language_ok(p, language)]
     for p in parts:
         if has_number(p) and len(hookscore.words(p)) <= max_words + 4:
             return p + ("?" if text.strip().endswith("?") and p == parts[-1] else "")
@@ -593,6 +614,7 @@ def hook_pack_from_raw(
     moment: dict[str, Any],
     source_text: str,
     style_name: str | None = None,
+    language: str | None = None,
 ) -> dict[str, Any]:
     """Pick the best grounded hooks with the hook panel + style caption limits."""
     raw = raw or {}
@@ -625,10 +647,17 @@ def hook_pack_from_raw(
     on_size_issues = terms.caption_size_issues(on_screen, style_name) if style_name else []
 
     stat_raw = str(raw.get("stat_line") or "").strip()
-    if not (stat_raw and has_number(stat_raw) and numbers_grounded(stat_raw, source_text)):
-        stat_raw = _first_sentence_with_number(moment.get("quote", ""))
+    if not (
+        stat_raw
+        and has_number(stat_raw)
+        and numbers_grounded(stat_raw, source_text)
+        and _language_ok(stat_raw, language)
+    ):
+        stat_raw = _first_sentence_with_number(moment.get("quote", ""), language=language)
     if stat_raw:
         stat_raw = " ".join(stat_raw.split()[:14])
+    if stat_raw and not _language_ok(stat_raw, language):
+        stat_raw = ""
 
     q_raw = _ensure_question(str(raw.get("question_hook") or ""))
     if q_raw and not numbers_grounded(q_raw, source_text):
@@ -682,7 +711,9 @@ def write_hook_pack(
     if not isinstance(raw, dict):
         raw = {}
     source_text = f"{moment.get('quote', '')} {video_meta.get('title', '')}"
-    return hook_pack_from_raw(raw, moment, source_text, style_name=style_name)
+    return hook_pack_from_raw(
+        raw, moment, source_text, style_name=style_name, language=str(channel.get("language", "en") or "en")
+    )
 
 
 # ---------------------------------------------------------------------------
