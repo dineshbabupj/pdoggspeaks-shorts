@@ -1,8 +1,8 @@
 {
-  "generated_at": "2026-12-20T17:54:03Z",
-  "generated_at_local": "20 Dec 2026, 11:24 PM",
+  "generated_at": "2026-12-20T23:02:05Z",
+  "generated_at_local": "21 Dec 2026, 4:32 AM",
   "timezone": "Asia/Kolkata",
-  "today": "2026-12-20",
+  "today": "2026-12-21",
   "app": {
     "name": "shorts-auto",
     "llm_model": "deepseek-v4.1-flash-free",
@@ -19,7 +19,7 @@
     "short_today": 2,
     "cap_today": 4,
     "actions_minutes_month": 20.0,
-    "runs_today": 12
+    "runs_today": 2
   },
   "channels": [
     {
@@ -37,7 +37,7 @@
         "handle": "@pdoggspeaksshorts",
         "url": "https://www.youtube.com/channel/UCyW8Dh8yICriRekbwvBGjqg"
       },
-      "shorts_today": 1,
+      "shorts_today": 0,
       "cap_today": 2,
       "planned_today": [],
       "slots": [
@@ -92,9 +92,9 @@
         "limit": 10000,
         "remaining": 3600
       },
-      "last_checked": "2026-12-20T17:54:06Z",
-      "last_checked_local": "20 Dec 2026, 11:24 PM",
-      "last_run_local": "20 Dec 2026, 11:24 PM",
+      "last_checked": "2026-12-20T23:02:07Z",
+      "last_checked_local": "21 Dec 2026, 4:32 AM",
+      "last_run_local": "21 Dec 2026, 4:32 AM",
       "recent": [
         {
           "id": 13,
@@ -122,15 +122,15 @@
           "main_url": "https://www.youtube.com/watch?v=3GpAKEmh98k",
           "crossposts": {
             "facebook": {
-              "status": "pending",
+              "status": "failed",
               "remote_id": null,
-              "error": "MetaError: Any of the pages_read_engagement, pages_manage_metadata,\n        pages_read_user_content, pages_manage_ads, pages_show_list or\n        pages_messaging permission(s) must be granted before impersonating a\n        user's page. | code=190 | http=400 | fbtrace=A5-u4-HMKpmo5mx5jREe1nu",
+              "error": "MetaError: Any of the pages_read_engagement, pages_manage_metadata,\n        pages_read_user_content, pages_manage_ads, pages_show_list or\n        pages_messaging permission(s) must be granted before impersonating a\n        user's page. | code=190 | http=400 | fbtrace=A1V3uLPnZRWZqt7T979QWB1",
               "posted_at": null
             },
             "instagram": {
-              "status": "pending",
+              "status": "failed",
               "remote_id": null,
-              "error": "MetaError: Any of the pages_read_engagement, pages_manage_metadata,\n        pages_read_user_content, pages_manage_ads, pages_show_list or\n        pages_messaging permission(s) must be granted before impersonating a\n        user's page. | code=190 | http=400 | fbtrace=ADoPOqyksF58R5N15JWhgY3",
+              "error": "MetaError: Any of the pages_read_engagement, pages_manage_metadata,\n        pages_read_user_content, pages_manage_ads, pages_show_list or\n        pages_messaging permission(s) must be granted before impersonating a\n        user's page. | code=190 | http=400 | fbtrace=AtCU3LNKlDYGh1E6rNa80RP",
               "posted_at": null
             }
           }
@@ -281,8 +281,8 @@
         ],
         "summary": {
           "posted": 0,
-          "pending": 2,
-          "failed": 0
+          "pending": 0,
+          "failed": 2
         }
       },
       "failures": [
@@ -345,7 +345,7 @@
         "handle": "@SavukkuVagayara",
         "url": "https://www.youtube.com/channel/UCDPrvNpzQQduk80bJdcI0cQ"
       },
-      "shorts_today": 1,
+      "shorts_today": 2,
       "cap_today": 2,
       "planned_today": [],
       "slots": [
@@ -399,9 +399,9 @@
         "limit": 10000,
         "remaining": 3600
       },
-      "last_checked": "2026-12-20T17:54:06Z",
-      "last_checked_local": "20 Dec 2026, 11:24 PM",
-      "last_run_local": "20 Dec 2026, 11:24 PM",
+      "last_checked": "2026-12-20T23:02:07Z",
+      "last_checked_local": "21 Dec 2026, 4:32 AM",
+      "last_run_local": "21 Dec 2026, 4:32 AM",
       "recent": [
         {
           "id": 15,
@@ -507,13 +507,13 @@
           "main_url": "https://www.youtube.com/watch?v=yOBakhwF6io",
           "crossposts": {
             "facebook": {
-              "status": "pending",
+              "status": "failed",
               "remote_id": null,
-              "error": "MetaError: Cannot call API for app 1128681686875150 on behalf of user 122097499239594927 | code=200 | http=400 | fbtrace=AQQaNJT3uXZNdwUIj_GuXUx",
+              "error": "MetaError: Cannot call API for app 1128681686875150 on behalf of user 122097499239594927 | code=200 | http=400 | fbtrace=AQzXyz50NyrbhcJt8cssPmP",
               "posted_at": null
             },
             "instagram": {
-              "status": "pending",
+              "status": "failed",
               "remote_id": null,
               "error": "MetaError: could not listen on port 8791: [Errno 98] Address already in use",
               "posted_at": null
@@ -640,8 +640,8 @@
         ],
         "summary": {
           "posted": 0,
-          "pending": 6,
-          "failed": 0
+          "pending": 4,
+          "failed": 2
         }
       },
       "failures": [
@@ -655,12 +655,6 @@
     }
   ],
   "chart_7d": [
-    {
-      "date": "2026-12-14",
-      "label": "Mon",
-      "uploads": 0,
-      "views": 0
-    },
     {
       "date": "2026-12-15",
       "label": "Tue",
@@ -696,9 +690,43 @@
       "label": "Sun",
       "uploads": 2,
       "views": 0
+    },
+    {
+      "date": "2026-12-21",
+      "label": "Mon",
+      "uploads": 2,
+      "views": 0
     }
   ],
   "runs": [
+    {
+      "id": 42,
+      "channel": "savukku",
+      "dry_run": false,
+      "started_at": "2026-12-20T23:02:07Z",
+      "started_local": "21 Dec 2026, 4:32 AM",
+      "duration_sec": 0.0,
+      "outcome": "daily_cap_reached",
+      "new_videos": 0,
+      "shorts_made": 0,
+      "shorts_uploaded": 0,
+      "error": null,
+      "clips": []
+    },
+    {
+      "id": 41,
+      "channel": "pdoggspeaks",
+      "dry_run": false,
+      "started_at": "2026-12-20T23:02:07Z",
+      "started_local": "21 Dec 2026, 4:32 AM",
+      "duration_sec": 0.0,
+      "outcome": "idle",
+      "new_videos": 0,
+      "shorts_made": 0,
+      "shorts_uploaded": 0,
+      "error": null,
+      "clips": []
+    },
     {
       "id": 40,
       "channel": "savukku",
@@ -1345,59 +1373,6 @@
           "error": null
         }
       ]
-    },
-    {
-      "id": 17,
-      "channel": "pdoggspeaks",
-      "dry_run": false,
-      "started_at": "2026-12-18T23:19:17Z",
-      "started_local": "19 Dec 2026, 4:49 AM",
-      "duration_sec": 149.0,
-      "outcome": "ok",
-      "new_videos": 0,
-      "shorts_made": 2,
-      "shorts_uploaded": 2,
-      "error": "TOoNtvR6S4Y: TypeError: open() got an unexpected keyword argument 'metadata_errors'; NJaAOUdKPL8: TypeError: open() got an unexpected keyword argument 'metadata_errors'",
-      "clips": [
-        {
-          "clip_id": 8,
-          "video_id": "DT7FpbewS9E",
-          "format": "commentary_intro",
-          "style": "news_clean",
-          "title": "IND vs SL 3rd ODI preview: Why is the middle child ignored?",
-          "publish_at": "2026-12-19T06:30:00Z",
-          "file": "/data/shorts/repo/output/pdoggspeaks/2026-12-19/DT7FpbewS9E_500_commentary_intro.mp4",
-          "status": "scheduled",
-          "youtube_video_id": "Dnbl_sKANvg",
-          "error": null
-        },
-        {
-          "clip_id": 9,
-          "video_id": "DT7FpbewS9E",
-          "format": "hook_card",
-          "style": "news_clean",
-          "title": "Consistency vs pace: IND vs SL 3rd ODI preview",
-          "publish_at": "2026-12-19T13:30:00Z",
-          "file": "/data/shorts/repo/output/pdoggspeaks/2026-12-19/DT7FpbewS9E_1360_hook_card.mp4",
-          "status": "scheduled",
-          "youtube_video_id": "jtqO6pOdSbQ",
-          "error": null
-        }
-      ]
-    },
-    {
-      "id": 16,
-      "channel": "savukku",
-      "dry_run": false,
-      "started_at": "2026-12-18T18:18:13Z",
-      "started_local": "18 Dec 2026, 11:48 PM",
-      "duration_sec": 0.0,
-      "outcome": "daily_cap_reached",
-      "new_videos": 0,
-      "shorts_made": 0,
-      "shorts_uploaded": 0,
-      "error": null,
-      "clips": []
     }
   ],
   "failures": [
@@ -1505,55 +1480,27 @@
     }
   ],
   "latest_run": {
-    "id": 40,
+    "id": 42,
     "channel": "savukku",
     "dry_run": false,
-    "started_at": "2026-12-20T17:54:06Z",
-    "started_local": "20 Dec 2026, 11:24 PM",
-    "duration_sec": 66.0,
-    "outcome": "ok",
+    "started_at": "2026-12-20T23:02:07Z",
+    "started_local": "21 Dec 2026, 4:32 AM",
+    "duration_sec": 0.0,
+    "outcome": "daily_cap_reached",
     "new_videos": 0,
-    "shorts_made": 1,
-    "shorts_uploaded": 1,
-    "error": "s-395_y7MdM: skipped - no eligible 30-60s clip starting and ending on a complete sentence with an exact transcript quote (0.44-30.04s: too short: 29.97s < 30s minimum; 0.44-30.04s: too short: 29.97s < 30s minimum); upload skipped with warning",
-    "clips": [
-      {
-        "clip_id": 15,
-        "video_id": "pUJpLc7_hWs",
-        "format": "hook_card",
-        "style": "arasiyal_poster",
-        "title": "நார்வே பயணம்: ரூ.3.5 கோடி செலவு ஏன்?",
-        "publish_at": "2026-12-21T13:30:00Z",
-        "file": "/data/shorts/repo/output/savukku/2026-12-20/pUJpLc7_hWs_97_commentary_intro.mp4",
-        "status": "scheduled",
-        "youtube_video_id": "wdHKboFJDCE",
-        "error": null,
-        "start": 97.664,
-        "end": 150.032,
-        "length_sec": 52.368,
-        "quote": "ஃபர்ஸ்ட் கிளாஸ் கேபின் ரெண்டு அப் அண்ட் டவுன் ஒரு ஆளுக்கு 7 லட்சம் ரூபா. அது மட்டும் 14 லட்சம் ரூபா. அது விஷ்ணு அண்ணா, விஜய் அண்ணா ரெண்டு பேரும் அதுல போயிருக்காங்க. அண்ட் பிசினஸ் கிளாஸ்ல ஆறு பேர் போயிருக்காங்க. அப் அண்ட் டவுன் 3 லட்சத்து 25 ஆயிரம். அது ஒரு 19 லட்சத்து 50 ஆயிரம். எக்கானமில இந்த மத்த அல்ட்ரா சில்லறை எல்லாம் ஒரு 30 பேர் எக்கானமில போயிருக்காங்க. ஒரு 36 லட்சம். மொத்தமா சேர்த்து 69 லட்சத்து 50 ஆயிரம். கார் வாடகை, ஹோட்டல் செலவு, பிளைட் செலவு இது மட்டும் மூன்றரை கோடி. இது போக ஒரு நாளைக்கு டெய்லி அலவன்ஸ்னு உண்டு. இங்க இப்ப சென்னையில தங்கி இருக்க அரசு அதிகாரி திருநெல்வேலிக்கு ஒரு வேலைக்கு போனாலே டெய்லி அலவன்ஸ் உண்டு. ஃபாரின் எல்லாம் பெரிய அமௌன்ட் டாலர்ஸ் ஆர் யூரோஸ்ல கொடுப்பாங்க. அது என்னன்றது அது விவரம் அரசுக்கு தான் தெரியும் டெய்லி அலவன்ஸ் என்னன்றது. இது டென்டேட்டிவா மூன்றரை கோடி ரூபா வரி பணத்தை செலவு பண்ணி போய் தூங்கிட்டு வந்துருக்கீங்க.",
-        "corrected_text": {
-          "spoken_hook": "எப்படி நீங்கள் 69 லட்சத்து 50 ஆயிரம் செலவு செய்தீர்கள்?",
-          "on_screen_hook": "பயணத்தில் 30 பேர் எக்கானமியில் ரூ.36 லட்சத்திற்கு பயணம்!",
-          "commentary": "நார்வே பயணத்திற்கு அரசு சார்பில் செய்யப்பட்ட கோடிக்கணக்கான செலவு விவரங்களை இந்த வீடியோவில் சவுக்கு சங்கர் அம்பலப்படுத்துகிறார். விமானக் கட்டணம், ஹோட்டல் மற்றும் டெய்லி அலவன்ஸ் என வரிப் பணம் எப்படி வீணடிக்கப்பட்டது என்பதை இதில் பார்க்கலாம்.",
-          "title": "நார்வே பயணம்: ரூ.3.5 கோடி செலவு ஏன்?",
-          "description": "Savukku Shankar Norway hotel cost விவரங்களை அம்பலப்படுத்துகிறார்.\nவரிப் பணத்தில் மூன்றரை கோடி ரூபாய் எப்படி செலவிடப்பட்டது?\n\nநார்வே பயணத்தில் விமானக் கட்டணம், ஹோட்டல் வாடகை மற்றும் பிற செலவுகள் குறித்து சவுக்கு சங்கர் விரிவாகப் பேசுகிறார். வரிப் பணம் எப்படி வீணடிக்கப்பட்டது என்பதைத் தத்ரூபமாக விளக்கும் இந்தக் காணொளியைத் தவறாமல் பாருங்கள்.\n\n▶ Watch the full video: https://www.youtube.com/watch?v=pUJpLc7_hWs\nCredit: @savukkumedianetwork (Savukku Media Network) - watch the full video on the main channel.\nAI voice was used for the opening hook in this Short.\n\n#shorts #SavukkuShankar #SavukkuMedia #TamilNaduPolitics #TamilNews\n"
-        },
-        "proofread_changes": [],
-        "hook_verdict": 56,
-        "hook_ok": true,
-        "warnings": []
-      }
-    ]
+    "shorts_made": 0,
+    "shorts_uploaded": 0,
+    "error": null,
+    "clips": []
   },
   "weekly": {
-    "period_start": "2026-12-13T17:54:03Z",
-    "period_end": "2026-12-20T17:54:03Z",
+    "period_start": "2026-12-13T23:02:05Z",
+    "period_end": "2026-12-20T23:02:05Z",
     "uploads": 11,
     "views": 6290,
     "likes": 23,
     "failures": 8,
-    "runs": 39,
+    "runs": 41,
     "actions_minutes": 20.0,
     "channels": [
       {
@@ -1563,7 +1510,7 @@
         "views": 67,
         "likes": 0,
         "failures": 7,
-        "runs": 20,
+        "runs": 21,
         "actions_minutes": 11.7,
         "top": [
           {
@@ -1593,7 +1540,7 @@
         "views": 6223,
         "likes": 23,
         "failures": 1,
-        "runs": 19,
+        "runs": 20,
         "actions_minutes": 8.2,
         "top": [
           {
