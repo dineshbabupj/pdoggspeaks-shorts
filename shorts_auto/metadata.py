@@ -48,7 +48,23 @@ def normalize_hashtags(raw: Any, base: list[str]) -> list[str]:
     return out[:MAX_HASHTAGS]
 
 
-def normalize_tags(raw: Any, search_phrase: str, fallbacks: list[str]) -> list[str]:
+DEFAULT_GENERIC_TAGS = [
+    "shorts", "youtube shorts", "cricket analysis", "match review", "highlight",
+    "sports", "sports shorts", "viral shorts",
+]
+
+
+def normalize_tags(
+    raw: Any,
+    search_phrase: str,
+    fallbacks: list[str],
+    generics: list[str] | None = None,
+) -> list[str]:
+    """Normalise tags; ``generics`` lets a channel supply its own filler tags.
+
+    When ``generics`` is omitted the historical cricket/sports filler list is
+    kept so existing channels (Pdoggspeaks) produce identical tags.
+    """
     out: list[str] = []
     seen: set[str] = set()
 
@@ -72,7 +88,8 @@ def normalize_tags(raw: Any, search_phrase: str, fallbacks: list[str]) -> list[s
             break
         if fb and len(str(fb).strip()) >= 2:
             add(fb)
-    for generic in ["shorts", "youtube shorts", "cricket analysis", "match review", "highlight", "sports", "sports shorts", "viral shorts"]:
+    filler = list(generics) if generics else DEFAULT_GENERIC_TAGS
+    for generic in filler:
         if len(out) >= MIN_TAGS:
             break
         add(generic)
@@ -199,7 +216,8 @@ def build_metadata(
         handle.lstrip("@"),
         lang,
     ]
-    tags = normalize_tags(raw.get("tags"), search_phrase, fallback_tags)
+    tag_fallbacks = list(meta_cfg.get("tag_fallbacks") or [])
+    tags = normalize_tags(raw.get("tags"), search_phrase, fallback_tags, generics=tag_fallbacks or None)
 
     disclose_cfg = bool((channel.get("policy") or {}).get("disclose_synthetic_voice", True))
     disclosure = ""

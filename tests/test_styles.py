@@ -20,7 +20,7 @@ from tests.helpers import (
 )
 
 from shorts_auto import ass as assmod
-from shorts_auto import cli, dashboard, render, styles
+from shorts_auto import cli, dashboard, metadata, poster, render, styles
 from shorts_auto.captions import parse_json3
 from shorts_auto.config import AttrDict, load_config, validate_config
 from shorts_auto.db import DB
@@ -61,7 +61,7 @@ class StyleRegistryTests(TempDirMixin, unittest.TestCase):
     def test_at_least_three_named_styles_with_required_spec_fields(self):
         names = styles.style_names()
         self.assertGreaterEqual(len(names), 3)
-        for expected in ("news_clean", "behindwoods_quote", "gallata_headline", "podcast_highlight"):
+        for expected in ("news_clean", "behindwoods_quote", "gallata_headline", "podcast_highlight", "arasiyal_poster"):
             self.assertIn(expected, names)
         self.assertEqual(styles.get_style(None)["label"].lower().startswith("news clean"), True)
         self.assertEqual(styles.get_style("")["label"], styles.get_style("news_clean")["label"])
@@ -151,21 +151,64 @@ class StyleRegistryTests(TempDirMixin, unittest.TestCase):
     def test_project_channels_enable_owner_approved_rotation(self):
         app = load_config(make_project(self.tmp / "proj"))
         self.assertEqual(validate_config(app), [])
-        for name in ("savukku", "pdoggspeaks"):
-            ch = app.channels[name]
-            st = ch.get("styles")
-            self.assertIsInstance(st, dict)
-            self.assertTrue(bool(st.get("enabled")), f"{name}: live rotation must be enabled")
-            self.assertEqual(st.get("default"), "news_clean")
-            self.assertEqual(st.get("slot_rotation"), {"12:00": "news_clean", "19:00": "behindwoods_quote"})
-            self.assertEqual(st.get("weights"), {"news_clean": 0.5, "behindwoods_quote": 0.5})
-            self.assertEqual(ch.min_duration, 30)
-            self.assertEqual(ch.max_duration, 60)
-            self.assertEqual(styles.validate_style_config(name, st), [])
-        # all other styles are off for these channels
-        for name in ("savukku", "pdoggspeaks"):
-            st = app.channels[name].get("styles")
-            self.assertEqual(set(st.get("weights") or {}), {"news_clean", "behindwoods_quote"})
+        # Pdoggspeaks stays exactly on the previously approved two-style rotation.
+        dog = app.channels["pdoggspeaks"]
+        dog_st = dog.get("styles")
+        self.assertIsInstance(dog_st, dict)
+        self.assertTrue(bool(dog_st.get("enabled")), "pdoggspeaks: live rotation must be enabled")
+        self.assertEqual(dog_st.get("default"), "news_clean")
+        self.assertEqual(dog_st.get("slot_rotation"), {"12:00": "news_clean", "19:00": "behindwoods_quote"})
+        self.assertEqual(dog_st.get("weights"), {"news_clean": 0.5, "behindwoods_quote": 0.5})
+        self.assertEqual(dog.min_duration, 30)
+        self.assertEqual(dog.max_duration, 60)
+        self.assertEqual(styles.validate_style_config("pdoggspeaks", dog_st), [])
+        # Savukku moved to the free poster-panel look on both slots.
+        sav = app.channels["savukku"]
+        sav_st = sav.get("styles")
+        self.assertIsInstance(sav_st, dict)
+        self.assertTrue(bool(sav_st.get("enabled")), "savukku: rotation must be enabled")
+        self.assertEqual(sav_st.get("default"), "arasiyal_poster")
+        self.assertEqual(sav_st.get("slot_rotation"), {"12:00": "arasiyal_poster", "19:00": "arasiyal_poster"})
+        self.assertEqual(sav_st.get("weights"), {"arasiyal_poster": 1.0})
+        self.assertEqual(sav.min_duration, 30)
+        self.assertEqual(sav.max_duration, 60)
+        self.assertEqual(styles.validate_style_config("savukku", sav_st), [])
+        # all other styles are off for Pdoggspeaks; Savukku only enables the poster style.
+        self.assertEqual(set(dog_st.get("weights") or {}), {"news_clean", "behindwoods_quote"})
+        self.assertEqual(set(sav_st.get("weights") or {}), {"arasiyal_poster"})
+
+    def test_arasiyal_poster_spec_matches_free_poster_contract(self):
+        spec = styles.get_style("arasiyal_poster")
+        self.assertEqual(spec["layout"], "poster_panel")
+        self.assertFalse(spec["caption"]["enabled"])
+        self.assertEqual(spec["caption"]["max_chars"], 96)
+        self.assertEqual(spec["caption"]["max_words"], 16)
+        self.assertEqual(spec["zoom"]["pattern"][0], 1.0)
+        self.assertEqual(spec["transition"]["type"], "cut")
+        self.assertEqual(spec["overlays"], {"arrow": False, "stickers": False, "pull_quote": False})
+        poster = spec["poster"]
+        self.assertTrue(poster["enabled"])
+        self.assertEqual(poster["height"], 578)  # measured Variant A split: poster 0-578, video 578-1920
+        self.assertEqual(poster["brand"], "சவுக்கு வகையறா")
+        self.assertEqual(poster["handle"], "@SavukkuVagayara")
+        self.assertTrue(poster["watermark"])
+        self.assertTrue(poster["cutout"])
+        self.assertTrue(spec["uses_bundled_font"])
+        self.assertEqual(styles.resolve_layout("arasiyal_poster", "blur_frame"), "poster_panel")
+        self.assertEqual(styles.resolve_layout("arasiyal_poster", "cover"), "poster_panel")
+        # other styles keep resolving to the channel layout
+        self.assertEqual(styles.resolve_layout("news_clean", "blur_frame"), "blur_frame")
+
+    def test_on_screen_rule_is_style_aware(self):
+        default = styles.on_screen_hook_rule("news_clean", 24, 4)
+        self.assertIn("first 2 seconds", default)
+        self.assertIn("24 characters", default)
+        self.assertIn("4 words", default)
+        poster = styles.on_screen_hook_rule("arasiyal_poster", 96, 16)
+        self.assertIn("poster headlines", poster)
+        self.assertIn("96 characters", poster)
+        self.assertIn("16 words", poster)
+        self.assertNotIn("first 2 seconds", poster)
 
 
 class RotationTests(TempDirMixin, unittest.TestCase):
@@ -332,6 +375,60 @@ class AssStyleTests(TempDirMixin, unittest.TestCase):
         self.assertIn("StatCard", ass)
         self.assertIn("Noto Sans Tamil", ass)
 
+    def test_poster_ass_files_carry_own_brand_and_tamil_art(self):
+        lines = poster.choose_headline_lines(
+            {"on_screen_hook": "விஜய் கட்சியில் அதிகாரம் யாருக்கு? 78% புகார் விசாரணை"},
+            max_lines=4,
+        )
+        self.assertGreaterEqual(len(lines), 2)
+        self.assertLessEqual(len(lines), 4)
+        self.assertEqual(" ".join(lines), "விஜய் கட்சியில் அதிகாரம் யாருக்கு? 78% புகார் விசாரணை")
+        bg = poster.build_background_ass(1080, 578, seed=7)
+        self.assertIn("PlayResX: 1080", bg)
+        self.assertIn("PlayResY: 578", bg)
+        self.assertIn(r"\p1", bg)
+        art = poster.build_poster_ass(lines, width=1080, height=578, seed=7)
+        self.assertIn("Noto Sans Tamil", art)
+        self.assertIn("சவுக்கு வகையறா", art)
+        self.assertIn("@SavukkuVagayara", art)
+        self.assertIn(r"\p1", art)  # vector scales/gavel/brush strips/sparkles
+        self.assertLessEqual(art.count("Style: Headline"), 1)
+        self.assertEqual(art.count("Style: Headline,Noto Sans Tamil"), 1)
+        brand = poster.build_brand_ass(duration=42.5)
+        self.assertIn("@SavukkuVagayara", brand)
+        self.assertIn("சவுக்கு வகையறா", brand)
+        self.assertIn("\\1a&H3A&", brand)
+        for text in (art, brand):
+            lowered = text.lower()
+            self.assertNotIn("arasiyalx", lowered)
+            self.assertNotIn("thanks savukku media", lowered)
+        # unsafe override characters from model text are neutralised
+        dirty = poster.build_poster_ass(poster.choose_headline_lines({"on_screen_hook": "பாதுகாப்பு {\\b1} சோதனை"}))
+        self.assertNotIn("{\\b1}", dirty)
+        self.assertIn("பாதுகாப்பு", dirty)
+
+    def test_poster_headline_wraps_long_grounded_hook_and_respects_max_lines(self):
+        hook = "தமிழ்நாடு அரசியலில் விஜய் கட்சி மீது லஞ்ச ஒழிப்பு துறையில் புகார் மற்றும் போரூர் நில விவகாரம் குறித்து முழு விவரம்"
+        lines = poster.choose_headline_lines({"on_screen_hook": hook}, max_lines=4)
+        self.assertLessEqual(len(lines), 4)
+        self.assertEqual(" ".join(lines), hook)
+        self.assertTrue(all(len(ln) > 0 for ln in lines))
+        two = poster.choose_headline_lines({"on_screen_hook": "விஜய் மீது புகார்"}, max_lines=2)
+        self.assertEqual(len(two), 1)
+
+    def test_poster_short_hook_pulls_grounded_companion_fields_only(self):
+        overlay = {
+            "on_screen_hook": "அதிகாரம் யாருக்கு?",
+            "question_hook": "கட்சியில் இருந்து நீக்க யாருக்கு அதிகாரம் உள்ளது?",
+            "stat_line": "2025",
+            "spoken_hook": "எப்படி நீங்கள் ஏப்ரல் 2025 விதியை இழக்கிறீர்கள்?",
+        }
+        lines = poster.choose_headline_lines(overlay, max_lines=4)
+        joined = " ".join(lines)
+        self.assertIn("அதிகாரம் யாருக்கு?", joined)
+        self.assertIn("2025", joined)
+        self.assertLessEqual(len(lines), 4)
+
 
 class RenderCommandStyleTests(TempDirMixin, unittest.TestCase):
     def setUp(self):
@@ -403,6 +500,63 @@ class RenderCommandStyleTests(TempDirMixin, unittest.TestCase):
         with mock.patch.dict(styles.STYLE_SPECS, {"test_audio_style": custom}):
             f = self._filter(self._cmd(style="test_audio_style"))
         self.assertIn("loudnorm=I=-15.5:TP=-2.0:LRA=9", f)
+
+    def test_poster_panel_command_builds_top_poster_and_bottom_video(self):
+        cmd = self._cmd(
+            style="arasiyal_poster", layout="poster_panel", clip_dur=14.0, total_dur=14.0,
+            overlay_file=None, captions_file=None, extras_file="brand.ass",
+            fonts_dir="fonts", poster_file="poster.png",
+        )
+        f = self._filter(cmd)
+        # source input + looped poster input (no voice input for stat_card)
+        self.assertIn("poster.png", cmd)
+        self.assertIn("-loop", cmd)
+        # bottom video panel: 1920 - 578 = 1342 px tall, cover-cropped
+        self.assertIn("scale=1080:1342:force_original_aspect_ratio=increase,crop=1080:1342", f)
+        # poster is overlaid at the top-left over a full-frame canvas, video below
+        self.assertIn("color=c=black:s=1080x1920:r=30:d=14.000[pcanvas]", f)
+        self.assertIn("[pcanvas][basev]overlay=x=0:y=578:shortest=1[vpan]", f)
+        self.assertIn("scale=1080:578:flags=lanczos,format=yuv420p[pimg]", f)
+        self.assertIn("[vpan][pimg]overlay=x=0:y=0:shortest=1,format=yuv420p[pbase]", f)
+        # own-brand watermark applied over the composed frame
+        self.assertIn("[pbase]ass=filename=brand.ass:fontsdir=fonts[vout]", f)
+        # no hook card, no captions, no blur panel, no framing boxes/fades
+        self.assertNotIn("overlay.ass", f)
+        self.assertNotIn("captions.ass", f)
+        self.assertNotIn("boxblur", f)
+        self.assertNotIn("drawbox", f)
+        self.assertNotIn("fade=", f)
+        self.assertIn("loudnorm=I=-14.0:TP=-1.5:LRA=11", f)
+        # default news_clean graph is untouched by the new layout code
+        default_f = self._filter(self._cmd())
+        self.assertNotIn("pcanvas", default_f)
+        self.assertNotIn("brand.ass", default_f)
+
+    def test_poster_panel_dynamic_height_and_no_poster_solid_fallback(self):
+        f = self._filter(self._cmd(
+            style="arasiyal_poster", layout="poster_panel", poster_file=None,
+            overlay_file=None, captions_file=None, extras_file=None,
+        ))
+        self.assertIn("color=c=0x7A0B18:s=1080x578:r=30:d=14.000,format=yuv420p[pimg]", f)
+        self.assertIn("overlay=x=0:y=578:shortest=1[vpan]", f)
+        self.assertIn("[pbase]null[vout]", f)
+        self.assertNotIn("pimg", f.split("color=c=0x7A0B18")[0])
+
+    def test_tag_fallbacks_are_channel_aware_and_keep_cricket_default(self):
+        legacy = metadata.normalize_tags(
+            [], "IND vs SL", ["cricket"],
+        )
+        self.assertEqual(legacy, metadata.normalize_tags([], "IND vs SL", ["cricket"], generics=None))
+        # legacy filler list stays cricket/sports for channels without tag_fallbacks
+        self.assertIn("cricket analysis", legacy)
+        sav = load_config(make_project(self.tmp / "tags_proj")).channels["savukku"]
+        generics = list(sav.get_path("metadata.tag_fallbacks", []) or [])
+        self.assertTrue(generics)
+        self.assertNotIn("cricket analysis", generics)
+        sav_tags = metadata.normalize_tags([], "Savukku Shankar", ["tamilnews"], generics=generics)
+        self.assertNotIn("cricket analysis", sav_tags)
+        self.assertIn("tamil news", sav_tags)
+        self.assertGreaterEqual(len(sav_tags), metadata.MIN_TAGS)
 
 
 class StylePipelineTests(TempDirMixin, unittest.TestCase):
@@ -687,6 +841,45 @@ class StyleRenderIntegrationTests(TempDirMixin, unittest.TestCase):
         self.assertIn("PullQuote", (work / "extras.ass").read_text(encoding="utf-8-sig"))
         self.assertIn("ArrowAccent", (work / "extras.ass").read_text(encoding="utf-8-sig"))
         self.assertIn("Noto Sans Tamil", (work / "captions.ass").read_text(encoding="utf-8-sig"))
+
+    def test_arasiyal_poster_real_render_with_bundled_tamil_font(self):
+        import os
+        tamil_hook = "விஜய் கட்சியில் அதிகாரம் யாருக்கு? 78% புகார் விசாரணை"
+        overlay = dict(OVERLAY, on_screen_hook=tamil_hook)
+        out = self.tmp / "poster.mp4"
+        with mock.patch.dict(os.environ, {"SHORTS_POSTER_CUTOUT": "0"}):
+            res = render.render_short(
+                source_path=self.video, source_offset=0.0, duration=11.0, words=SAMPLE_WORDS,
+                format_name="question_hook", overlay=overlay, output_path=out,
+                work_dir=self.tmp / "work_poster", language="ta", accent="0xFFC107",
+                layout="blur_frame", brand="@test", render_cfg=self.app.render,
+                style="arasiyal_poster",
+            )
+        self.assertEqual(res["style"], "arasiyal_poster")
+        self.assertEqual(res["layout"], "poster_panel")
+        self.assertTrue(res["qc"]["passed"], format_check_report(res["qc"]))
+        media = probe_media(out)
+        self.assertEqual((media["width"], media["height"]), (1080, 1920))
+        self.assertEqual((media["vcodec"], media["acodec"]), ("h264", "aac"))
+        self.assertAlmostEqual(media["duration"], 11.0, delta=0.3)
+        work = self.tmp / "work_poster"
+        self.assertTrue((work / "fonts" / styles.BUNDLED_TAMIL_FONT.name).is_file())
+        self.assertTrue((work / "poster.png").is_file())
+        self.assertGreater((work / "poster.png").stat().st_size, 5000)
+        poster_media = probe_media(work / "poster.png")
+        self.assertEqual((poster_media["width"], poster_media["height"]), (1080, 578))
+        self.assertFalse((work / "captions.ass").exists())
+        self.assertFalse((work / "overlay.ass").exists())
+        self.assertFalse((work / "extras.ass").exists())  # icon extras replaced by poster
+        self.assertTrue((work / "brand.ass").is_file())
+        brand_ass = (work / "brand.ass").read_text(encoding="utf-8-sig")
+        self.assertIn("@SavukkuVagayara", brand_ass)
+        self.assertIn("சவுக்கு வகையறா", brand_ass)
+        art = (work / "poster_art.ass").read_text(encoding="utf-8-sig")
+        self.assertIn("Noto Sans Tamil", art)
+        self.assertIn(tamil_hook.split()[0], art)
+        self.assertTrue(res["poster"]["headline"])
+        self.assertEqual(res["poster"]["height"], 578)
 
     def test_gallata_headline_real_render(self):
         out = self.tmp / "gal.mp4"

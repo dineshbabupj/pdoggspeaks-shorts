@@ -56,17 +56,17 @@ captions:
 formats:
   enabled: [hook_card, stat_card, question_hook, commentary_intro]
 
-# Visual edit styles (shorts_auto/styles/): two-slot rotation.
-# 12:00 -> news_clean, 19:00 -> behindwoods_quote (only these two styles are used).
+# Visual edit styles (shorts_auto/styles/): both publish slots use the free
+# arasiyal-style poster-panel look (static crimson/Tamil poster top ~30% +
+# zoomed source video below, no burned-in captions, own-brand watermark).
 styles:
   enabled: true
-  default: news_clean
+  default: arasiyal_poster
   slot_rotation:
-    "12:00": news_clean
-    "19:00": behindwoods_quote
+    "12:00": arasiyal_poster
+    "19:00": arasiyal_poster
   weights:
-    news_clean: 0.5
-    behindwoods_quote: 0.5
+    arasiyal_poster: 1.0
 
 metadata:
   search_phrase_hints:
@@ -77,7 +77,20 @@ metadata:
     - "DMK AIADMK"
   credit: "Credit: @savukkumedianetwork (Savukku Media Network) - watch the full video on the main channel."
   channel_handle: "@savukkumedianetwork"
-  hashtags_base: ["#shorts", "#savukkushankar", "#savukkumedia", "#tamilnews"]
+  hashtags_base: ["#shorts", "#savukkushankar", "#savukkumedia", "#tamilnews", "#tamilnadupolitics"]
+  tag_fallbacks:
+    - "tamil news"
+    - "tamil nadu news"
+    - "tamil nadu politics"
+    - "savukku shankar"
+    - "savukku media"
+    - "breaking news tamil"
+    - "dmk"
+    - "aiadmk"
+    - "tvk"
+    - "political news"
+    - "tamil shorts"
+    - "news shorts"
 
 prompts:
   extra_instructions: >-
@@ -85,9 +98,16 @@ prompts:
     (Savukku Shankar and guests). The audience is Tamil-speaking viewers who type
     queries like "Savukku Shankar latest", "Vijay TVK news", "DMK AIADMK politics".
     Keep every name, place, party, case number, figure and quote exactly as spoken
-    in the clip/main video; never add facts that are not in the transcript.
+    in the clip/main video title; never add facts that are not in the transcript.
     Write the title, description and comment in Tamil, keeping names and search
     terms in English where Tamil viewers actually search in English.
+    For this poster style, write hashtag-friendly Tamil news packaging: title
+    options start with a crisp grounded Tamil headline naming the person/party/issue
+    (one hook word: question or grounded number, under 60 characters) and the
+    description hook reads like a bold poster caption. Do not invent facts for a
+    hashtag or headline; only use hashtags that match the clip topic (for example
+    #SavukkuShankar #TamilNaduPolitics #TVK #DMK #AIADMK #TamilNews). Avoid cricket
+    tags unless the clip itself is about cricket.
   voice_profile: >-
     Sharp, direct, factual Tamil news commentary. Short sentences, plain Tamil.
     Attribute allegations and criticism to the speaker; no sensationalism the

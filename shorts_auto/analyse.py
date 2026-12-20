@@ -510,7 +510,7 @@ For the clip below, write in {language_name}:
    - Passing pattern example: "Why will you lose 15 wickets with this plan?" (9 words: you + 15 + lose + Why + ?).
    - Tamil pattern example: "ஏன் நீங்கள் 15 விக்கெட்டுகளை இழக்கப் போகிறீர்கள்?" (uses ஏன் + நீங்கள் + 15 + இழக்க + ?).
    - Use a different hook type for the 5 lines (statistic, mistake, contrarian flip, reveal, direct question, warning, named result), but every line must still satisfy all five properties and the max-9-word limit.
-2. "on_screen_hooks": 5 short text overlays for the first 2 seconds (DIFFERENT words from the spoken hook - the screen should say what the voice does not; big, concrete, readable; this is the visual change marker for the first two seconds). HARD caption-size limit for this edit style: at most {max_chars} characters AND at most {max_words} words each.
+{on_screen_rule}
 3. "stat_line": one short line (<= 12 words) in {language_name} script built around a real number that actually appears as digits in the clip quote or main video title, or "" if no such grounded number can be written in {language_name}. Never invent a figure. On an English channel write English only (even if the clip quote is Tamil); if you cannot, return "".
 4. "question_hook": one question (<= 10 words) that the clip answers, or "" if none fits. It must end with "?".
 5. "commentary": a 2-sentence voiceover intro (<= 30 words) telling viewers why this clip matters and what they will learn - no clickbait, no invented facts.
@@ -547,11 +547,14 @@ def build_hook_messages(
         extra += f"NEVER: {prompts_cfg['forbidden_claims'].strip()}\n"
     gloss = _glossary_for(channel, glossary)
     caption_spec = styles_mod.get_style(style_name).get("caption") or {}
+    max_chars = int(caption_spec.get("max_chars") or 24)
+    max_words = int(caption_spec.get("max_words") or 4)
     system = HOOK_SYSTEM.format(
         language_name=_language_name(channel.get("language", "en")),
         glossary_block=terms.glossary_prompt_block(gloss),
-        max_chars=int(caption_spec.get("max_chars") or 24),
-        max_words=int(caption_spec.get("max_words") or 4),
+        max_chars=max_chars,
+        max_words=max_words,
+        on_screen_rule=styles_mod.on_screen_hook_rule(style_name, max_chars, max_words),
         extra=extra,
     )
     context = ""

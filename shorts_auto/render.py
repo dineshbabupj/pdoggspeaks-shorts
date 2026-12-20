@@ -10,6 +10,7 @@ from pathlib import Path
 from typing import Any
 
 from . import ass as assmod
+from . import poster as poster_mod
 from . import styles as styles_mod
 from .probe import CommandError, check_short, format_check_report, probe_media, run_cmd
 from .transcript import Word
@@ -74,6 +75,7 @@ def _video_chain(
     style: str | None = None,
     is_first: bool = True,
     is_last: bool = True,
+    poster_h: int | None = None,
 ) -> str:
     """Filter chain for one shot, from split outputs [vi] to [vci] + label names."""
     s, e, z = shot["start"], shot["end"], float(shot["zoom"])
@@ -86,6 +88,17 @@ def _video_chain(
         if abs(z - 1.0) > 1e-3:
             zw, zh = int(round(w * z / 2) * 2), int(round(h * z / 2) * 2)
             chain += f",scale={zw}:{zh}:flags=bicubic,crop={w}:{h}:(iw-{w})/2:(ih-{h})*0.32"
+        chain += f",fps={fps},setsar=1,format=yuv420p{fade}"
+        return f"[v{idx}]{chain}[vc{idx}]"
+    if layout == "poster_panel":
+        # Static poster occupies the top poster_h px; the source video is
+        # cover-cropped (zoomed) into the remaining lower panel.
+        ph = int(poster_h or poster_mod.poster_height(styles_mod.get_style(style).get("poster") or {}, h))
+        vh = max(2, h - ph)
+        chain = f"trim=start={s}:end={e},setpts=PTS-STARTPTS,scale={w}:{vh}:force_original_aspect_ratio=increase,crop={w}:{vh}"
+        if abs(z - 1.0) > 1e-3:
+            zw, zh = int(round(w * z / 2) * 2), int(round(vh * z / 2) * 2)
+            chain += f",scale={zw}:{zh}:flags=bicubic,crop={w}:{vh}:(iw-{w})/2:(ih-{vh})*0.32"
         chain += f",fps={fps},setsar=1,format=yuv420p{fade}"
         return f"[v{idx}]{chain}[vc{idx}]"
     # blur_frame: original picture in a centred 16:9 panel over a blurred, darkened backdrop
@@ -112,6 +125,9 @@ def _frame_boxes(layout: str, render_cfg: Any, accent_hex: str, style: str | Non
     """Drawbox filters for panel accent lines and style framing bars."""
     boxes: list[str] = []
     spec = styles_mod.get_style(style)
+    if layout == "poster_panel":
+        # The poster carries its own seam/rules; no blur-panel accent lines.
+        return boxes
     if layout != "cover":
         ph = int(render_cfg.get_path("panel_height", 608))
         py = int(render_cfg.get_path("panel_y", 596))
@@ -159,6 +175,7 @@ def build_render_command(
     style: str | None = None,
     extras_file: str | None = None,
     fonts_dir: str | None = None,
+    poster_file: str | None = None,
 ) -> list[str]:
     fps = int(render_cfg.get_path("fps", 30))
     crf = int(render_cfg.get_path("crf", 20))
@@ -179,20 +196,34 @@ def build_render_command(
     def ass_filter(name: str) -> str:
         return f"ass=filename={name}" + (f":fontsdir={fonts_dir}" if fonts_dir else "")
 
+    w = int(render_cfg.get_path("width", 1080))
+    h = int(render_cfg.get_path("height", 1920))
     shots = plan_shots(clip_dur, style)
     n = len(shots)
     inputs: list[str] = ["-ss", f"{source_offset:.3f}", "-t", f"{clip_dur:.3f}", "-i", source_name]
+    input_count = 1
     if format_name == "commentary_intro":
         inputs += ["-i", intro_voice_name or "intro_voice.mp3"]
+        input_count += 1
     elif format_name == "hook_card" and voice_name:
         inputs += ["-i", voice_name]
+        input_count += 1
+    poster_idx: int | None = None
+    if layout == "poster_panel" and poster_file:
+        poster_idx = input_count
+        inputs += ["-loop", "1", "-framerate", str(fps), "-i", poster_file]
+        input_count += 1
+    poster_h = poster_mod.poster_height(spec.get("poster") or {}, h) if layout == "poster_panel" else 0
 
     parts: list[str] = []
     parts.append(f"[0:v]split={n}" + "".join(f"[v{i}]" for i in range(n)))
     parts.append(f"[0:a]asplit={n}" + "".join(f"[a{i}]" for i in range(n)))
     vc_names: list[str] = []
     for i, shot in enumerate(shots):
-        parts.append(_video_chain(shot, i, layout, render_cfg, style=style, is_first=(i == 0), is_last=(i == n - 1)))
+        parts.append(_video_chain(
+            shot, i, layout, render_cfg, style=style, is_first=(i == 0), is_last=(i == n - 1),
+            poster_h=poster_h or None,
+        ))
         boxes = _frame_boxes(layout, render_cfg, accent_hex, style)
         if boxes:
             parts.append(f"[vc{i}]" + ",".join(boxes) + f"[vcx{i}]")
@@ -205,6 +236,21 @@ def build_render_command(
     # concat inputs in order
     concat_in = "".join(f"[{vc_names[i]}][ac{i}]" for i in range(n))
     parts.append(f"{concat_in}concat=n={n}:v=1:a=1[basev][basea]")
+
+    base_label = "[basev]"
+    if layout == "poster_panel" and format_name != "commentary_intro":
+        # Compose the static top poster + cover-cropped source video below it.
+        if poster_idx is not None:
+            parts.append(
+                f"[{poster_idx}:v]trim=duration={total_dur:.3f}:start=0,setpts=PTS-STARTPTS,"
+                f"fps={fps},scale={w}:{poster_h}:flags=lanczos,format=yuv420p[pimg]"
+            )
+        else:
+            parts.append(f"color=c=0x7A0B18:s={w}x{poster_h}:r={fps}:d={total_dur:.3f},format=yuv420p[pimg]")
+        parts.append(f"color=c=black:s={w}x{h}:r={fps}:d={total_dur:.3f}[pcanvas]")
+        parts.append(f"[pcanvas][basev]overlay=x=0:y={poster_h}:shortest=1[vpan]")
+        parts.append(f"[vpan][pimg]overlay=x=0:y=0:shortest=1,format=yuv420p[pbase]")
+        base_label = "[pbase]"
 
     if format_name == "commentary_intro":
         ass_chain = []
@@ -239,9 +285,9 @@ def build_render_command(
             labels.append(("cap", captions_file))
         if extras_file:
             labels.append(("ext", extras_file))
-        cur = "[basev]"
+        cur = base_label
         if not labels:
-            parts.append("[basev]null[vout]")
+            parts.append(f"{base_label}null[vout]")
         for k, (lab, fname) in enumerate(labels):
             out_label = "[vout]" if k == len(labels) - 1 else f"[{lab}]"
             parts.append(f"{cur}{ass_filter(fname)}{out_label}")
@@ -307,6 +353,8 @@ def render_short(
     out_path = Path(output_path)
     out_path.parent.mkdir(parents=True, exist_ok=True)
     layout = styles_mod.resolve_layout(style_name, layout)
+    poster_cfg = spec.get("poster") or {}
+    is_poster_layout = layout == "poster_panel"
     fonts_ready = styles_mod.prepare_fonts(style_name, work)
     fonts_dir = "fonts" if fonts_ready else None
 
@@ -322,7 +370,7 @@ def render_short(
     overlay_file: str | None = None
     effective_format = format_name
 
-    if format_name == "commentary_intro" and intro_voice_path and Path(intro_voice_path).exists():
+    if format_name == "commentary_intro" and intro_voice_path and Path(intro_voice_path).exists() and not is_poster_layout:
         intro_voice_name = "intro_voice" + (Path(intro_voice_path).suffix or ".mp3")
         _copy_if_needed(intro_voice_path, work / intro_voice_name)
         intro_dur = round(probe_media(work / intro_voice_name).get("duration", 4.0) + 0.55, 2)
@@ -345,8 +393,9 @@ def render_short(
         if effective_format not in ("hook_card", "stat_card", "question_hook"):
             effective_format = "hook_card"
         card_dur = 3.0 if effective_format == "stat_card" else 2.8
-        # Styles with a pull-quote overlay replace the top hook card with the quote card.
-        if not bool((spec.get("overlays") or {}).get("pull_quote")):
+        # Styles with a pull-quote overlay replace the top hook card with the quote card;
+        # the poster style replaces the hook card entirely with the static poster panel.
+        if not bool((spec.get("overlays") or {}).get("pull_quote")) and not is_poster_layout:
             assmod.write_ass(
                 str(work / "overlay.ass"),
                 assmod.build_hook_overlay_ass(
@@ -368,20 +417,24 @@ def render_short(
     ]
     # shift times when clip is shorter than the original moment window
     cap = spec.get("caption") or {}
-    if is_default_style:
-        margin_v = int(render_cfg.get_path("caption_margin_v", 430)) if layout == "cover" else 235
-        font_size = int(render_cfg.get_path("caption_font_size", 78)) if layout == "cover" else int(render_cfg.get_path("caption_font_size_panel", 70))
-    elif layout == "cover":
-        mv = cap.get("margin_v_cover")
-        margin_v = int(mv if mv is not None else cap.get("margin_v_panel", 235))
-        font_size = int(cap.get("font_size_cover") or 78)
-    else:
-        margin_v = int(cap.get("margin_v_panel") or 235)
-        font_size = int(cap.get("font_size_panel") or 70)
-    assmod.write_ass(
-        str(work / "captions.ass"),
-        assmod.build_captions_ass(local_words, language, accent, margin_v, font_size, render_cfg, style=style_name),
-    )
+    caption_enabled = bool(cap.get("enabled", True))
+    captions_file: str | None = None
+    if caption_enabled:
+        if is_default_style:
+            margin_v = int(render_cfg.get_path("caption_margin_v", 430)) if layout == "cover" else 235
+            font_size = int(render_cfg.get_path("caption_font_size", 78)) if layout == "cover" else int(render_cfg.get_path("caption_font_size_panel", 70))
+        elif layout == "cover":
+            mv = cap.get("margin_v_cover")
+            margin_v = int(mv if mv is not None else cap.get("margin_v_panel", 235))
+            font_size = int(cap.get("font_size_cover") or 78)
+        else:
+            margin_v = int(cap.get("margin_v_panel") or 235)
+            font_size = int(cap.get("font_size_panel") or 70)
+        assmod.write_ass(
+            str(work / "captions.ass"),
+            assmod.build_captions_ass(local_words, language, accent, margin_v, font_size, render_cfg, style=style_name),
+        )
+        captions_file = "captions.ass"
     shots = plan_shots(clip_dur, style_name)
     extras_file: str | None = None
     if styles_mod.style_has_overlays(style_name):
@@ -391,6 +444,42 @@ def render_short(
         if extras_text:
             assmod.write_ass(str(work / "extras.ass"), extras_text)
             extras_file = "extras.ass"
+
+    # --- free procedural poster + own-brand watermark (arasiyal_poster style)
+    poster_file: str | None = None
+    poster_info: dict[str, Any] = {}
+    if is_poster_layout:
+        if bool(poster_cfg.get("watermark", True)):
+            assmod.write_ass(
+                str(work / "brand.ass"),
+                poster_mod.build_brand_ass(
+                    brand=str(poster_cfg.get("brand") or "சவுக்கு வகையறா"),
+                    handle=str(poster_cfg.get("handle") or "@SavukkuVagayara"),
+                    duration=total_dur,
+                ),
+            )
+            extras_file = "brand.ass"
+        try:
+            poster_info = poster_mod.render_poster(
+                work,
+                source_path=source_path,
+                source_offset=source_offset,
+                clip_dur=clip_dur,
+                overlay=overlay,
+                style_name=style_name,
+                render_cfg=render_cfg,
+                fonts_dir=fonts_dir,
+            )
+            if poster_info.get("path"):
+                poster_file = "poster.png"
+        except Exception as exc:
+            log.warning(
+                "Poster render failed for %s (%s); falling back to blur_frame layout",
+                out_path.name, str(exc)[:220],
+            )
+            layout = "blur_frame"
+            is_poster_layout = False
+            poster_file = None
 
     source_abs = str(Path(source_path).resolve())
     # ffmpeg runs in work_dir; an absolute Windows path cannot go inside a filter,
@@ -411,11 +500,12 @@ def render_short(
         total_dur=total_dur,
         out_name="out.mp4",
         overlay_file=overlay_file,
-        captions_file="captions.ass",
+        captions_file=captions_file,
         intro_file=intro_file,
         style=style_name,
         extras_file=extras_file,
         fonts_dir=fonts_dir,
+        poster_file=poster_file,
     )
     log.info("Rendering %s (%s, style=%s, %.1fs -> %s)", out_path.name, effective_format, style_name, total_dur, layout)
     try:
@@ -440,6 +530,7 @@ def render_short(
         "format": effective_format,
         "style": style_name,
         "layout": layout,
+        "poster": poster_info or None,
         "qc": qc,
         "shots": shots,
     }

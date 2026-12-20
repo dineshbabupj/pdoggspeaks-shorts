@@ -128,6 +128,23 @@ licence; consult the linked repositories before reusing their material.
     FFmpeg/libass can resolve the family via `fontsdir`; the font is not sold
     and is used solely to render captions.
 
+## Optional local matting model (runtime download, not bundled)
+
+The `arasiyal_poster` edit style can optionally cut out the speaker for its
+poster panel using a local ONNX model:
+
+- **MODNet** (`Xenova/modnet` ONNX export on HuggingFace, `onnx/model.onnx`,
+  ~25.9 MB) — original research/code by Zhanghan Ke et al.
+  (https://github.com/ZHKKKe/MODNet), Apache License 2.0; the ONNX export is
+  from https://huggingface.co/Xenova/modnet.
+- The model file is **not stored in this repository**. It is downloaded once at
+  runtime to the git-ignored `cache/models/modnet.onnx` when
+  `numpy` + `onnxruntime` are importable; otherwise the poster renders
+  procedural-only. `SHORTS_POSTER_MODEL` can point at a local copy,
+  `SHORTS_POSTER_CUTOUT=0` / `SHORTS_POSTER_CUTOUT_DOWNLOAD=0` disable the
+  cutout / download. Inference is local CPU only; no API or paid service is
+  called.
+
 ## Runtime dependencies
 
 Installed from PyPI or the operating system, under their own licences:
@@ -137,7 +154,7 @@ Installed from PyPI or the operating system, under their own licences:
 | FFmpeg / ffprobe | cutting, compositing, captions (libass), loudness normalisation, QC probing |
 | yt-dlp | metadata, captions and section downloads (owner's own videos only) |
 | edge-tts | free, keyless neural text-to-speech for hook / commentary voices (uses Microsoft Edge's online read-aloud service; voices remain Microsoft's) |
-| faster-whisper | offline fallback transcription (model: `small`) when a video has no captions |
+| faster-whisper | offline fallback transcription (model: `small`) when a video has no captions (also brings `numpy` + `onnxruntime`, reused by the optional poster cutout) |
 | google-api-python-client, google-auth, google-auth-oauthlib | YouTube Data API v3 upload, comments and stats |
 | PyYAML, requests, tzdata | configuration, HTTP, time zones |
 

@@ -460,16 +460,20 @@ class SkillsGateTests(unittest.TestCase):
         app = load_config(make_project(self.tmp_dir()))
         slot_1200 = datetime(2026, 12, 18, 6, 30, tzinfo=UTC)   # 12:00 IST
         slot_1900 = datetime(2026, 12, 18, 13, 30, tzinfo=UTC)  # 19:00 IST
-        for name in ("savukku", "pdoggspeaks"):
+        expected = {
+            "savukku": ("arasiyal_poster", "arasiyal_poster", {"arasiyal_poster": 1.0}),
+            "pdoggspeaks": ("news_clean", "behindwoods_quote", {"news_clean": 0.5, "behindwoods_quote": 0.5}),
+        }
+        for name, (s12, s19, weights) in expected.items():
             ch = app.channels[name]
             self.assertEqual(ch.min_duration, 30)
             self.assertEqual(ch.max_duration, 60)
-            self.assertEqual(styles.resolve_style(ch, app, slot=slot_1200), "news_clean")
-            self.assertEqual(styles.resolve_style(ch, app, slot=slot_1900), "behindwoods_quote")
+            self.assertEqual(styles.resolve_style(ch, app, slot=slot_1200), s12)
+            self.assertEqual(styles.resolve_style(ch, app, slot=slot_1900), s19)
             st = ch.get("styles")
             self.assertTrue(st["enabled"])
-            self.assertEqual(st["weights"], {"news_clean": 0.5, "behindwoods_quote": 0.5})
-            self.assertEqual(set(st["slot_rotation"].values()), {"news_clean", "behindwoods_quote"})
+            self.assertEqual(st["weights"], weights)
+            self.assertEqual(set(st["slot_rotation"].values()), {s12, s19})
             # override still wins
             self.assertEqual(styles.resolve_style(ch, app, slot=slot_1200, override="behindwoods_quote"), "behindwoods_quote")
 

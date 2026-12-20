@@ -36,6 +36,7 @@ different style.
 | `behindwoods_quote` | Behindwoods-style quote | `cover` (vertical crop) | Big bold yellow/white Tamil lower-third captions (sizes 86/82), pull-quote card at the top for the first ~3.4 s, red arrow pointing at the speaker, quicker punch-in zooms (2.8–3.6 s shots), short dip-to-black transitions. |
 | `gallata_headline` | Gallata-style headline | `blur_frame` | Bold dark Tamil headline on a yellow strip at the top, black 120 px framing bars with yellow accent lines, sparkle + lightning vector stickers alternating left/right every shot, fast cuts (2.0–2.8 s shots) with white-flash transitions. |
 | `podcast_highlight` | Podcast highlight | channel layout | Cyan topic chip at the top, bold white/cyan captions (74/80), thin cyan bottom bar, slow punch-ins (3.8–5.0 s shots), hard cuts. |
+| `arasiyal_poster` | Arasiyal-style poster panel | `poster_panel` (fixed) | Static free procedural crimson/Tamil poster on top ~30% (`0–578 px`) with brush-strip headline, vector scales/gavel icons, own-brand chip and optional local ONNX cutout; cover-cropped source video below (`578–1920 px`), slow punch-ins (3.2–4.4 s shots), hard cuts, **no burned-in captions**, own-brand watermark bottom-right. Enabled for **Savukku only**. |
 
 ### What each style changes
 
@@ -45,6 +46,7 @@ different style.
 | `behindwoods_quote` | Bundled `Noto Sans Tamil` Bold (Indic) | Yellow `&H0000E6FF` + white, dark outline 8 | off | none | `[1.0, 1.14, 1.06, 1.18, 1.03, 1.11]`, 2.8–3.6 s | dip to black, 0.14 s | pull-quote card, red vector arrow | −14 LUFS / −1.5 dBTP / LRA 11 |
 | `gallata_headline` | Bundled `Noto Sans Tamil` Bold (Indic) | Yellow `&H0000EBFF` + white, outline 8 | yellow box `0xFFD400`, size 64, y=155 | top/bottom 120 px black + 8 px accent line | `[1.0, 1.10, 1.16, 1.04, 1.12, 1.02]`, 2.0–2.8 s | white flash, 0.12 s | sparkle + bolt stickers per shot | −14 LUFS / −1.5 dBTP / LRA 11 |
 | `podcast_highlight` | Bundled `Noto Sans Tamil` Bold (Indic) | Cyan `&H00FFE500` + white, outline 7 | cyan box `0x00E5FF`, size 50, y=120 | 8 px cyan bottom bar | `[1.0, 1.05, 1.0, 1.08, 1.02]`, 3.8–5.0 s | cut | none | −14 LUFS / −1.5 dBTP / LRA 11 |
+| `arasiyal_poster` | Off (poster headline, bundled `Noto Sans Tamil` Bold) | Yellow / white / red brush strips drawn in ASS | Poster panel itself (brand chip + headline strips) | none | `[1.0, 1.04, 1.0, 1.06, 1.02, 1.05]`, 3.2–4.4 s | cut | poster top panel + own-brand watermark | −14 LUFS / −1.5 dBTP / LRA 11 |
 
 Caption sizes are written as `font_size_cover / font_size_panel` (cover layout
 uses the vertical-crop size; `blur_frame` uses the panel size). Colours are ASS
@@ -54,8 +56,9 @@ bars, boxes and stickers' companion accents.
 Each style also carries an on-screen hook caption-size budget
 (`caption.max_chars` / `caption.max_words`): **news_clean 24 chars / 4 words**,
 **behindwoods_quote 18 chars / 3 words**, `gallata_headline` 20 / 4,
-`podcast_highlight` 24 / 4. The hook writer is told the limit, prefers a fitting
-on-screen hook, and any overflow is reported as a warning before upload
+`podcast_highlight` 24 / 4, `arasiyal_poster` 96 / 16 (a multi-line poster
+headline, not a 2-second caption). The hook writer is told the limit, prefers a
+fitting on-screen hook, and any overflow is reported as a warning before upload
 (see `shorts_auto/terms.py::caption_size_issues`).
 
 Styles are defined in [`shorts_auto/styles/__init__.py`](../shorts_auto/styles/__init__.py)
@@ -73,20 +76,19 @@ Each channel YAML has an optional `styles` block, and `config.yaml` carries the
 defaults under `channel_defaults.styles`:
 
 ```yaml
-# channels/savukku.yaml (current — owner-approved two-style rotation)
+# channels/savukku.yaml (current — Savukku-only free poster look on both slots)
 styles:
   enabled: true
-  default: news_clean
+  default: arasiyal_poster
   slot_rotation:              # local HH:MM publish slot -> style (12:00 / 19:00 IST)
-    "12:00": news_clean
-    "19:00": behindwoods_quote
-  weights:                    # both enabled styles, 50/50 fallback when no slot matches
-    news_clean: 0.5
-    behindwoods_quote: 0.5
+    "12:00": arasiyal_poster
+    "19:00": arasiyal_poster
+  weights:                    # only enabled style
+    arasiyal_poster: 1.0
 ```
 
 ```yaml
-# channels/pdoggspeaks.yaml (current — same two-style rotation)
+# channels/pdoggspeaks.yaml (unchanged — two-style rotation, does NOT use arasiyal_poster)
 styles:
   enabled: true
   default: news_clean
@@ -98,11 +100,13 @@ styles:
     behindwoods_quote: 0.5
 ```
 
-Only `news_clean` and `behindwoods_quote` are enabled for these two channels;
-`gallata_headline` and `podcast_highlight` stay in the library but are **off**
-(not in `slot_rotation` or `weights`) and can only be previewed with an explicit
-`--style` override. Both channels have `limits.min_duration_sec: 30` and
-`limits.max_duration_sec: 60`.
+Scope: **`arasiyal_poster` is enabled for the `savukku` channel only**
+(2026-12-20 owner decision). `channels/pdoggspeaks.yaml` is untouched and keeps
+its existing `news_clean` (12:00) / `behindwoods_quote` (19:00) rotation, so
+Pdoggspeaks Shorts render exactly as before. `gallata_headline` and
+`podcast_highlight` stay in the library but are **off** for both channels (and
+can only be previewed with an explicit `--style` override). Both channels keep
+`limits.min_duration_sec: 30` and `limits.max_duration_sec: 60`.
 
 How a style is resolved (`shorts_auto.styles.resolve_style`), in order:
 
@@ -111,8 +115,8 @@ How a style is resolved (`shorts_auto.styles.resolve_style`), in order:
    channel's `styles.default` is used for every clip.
 3. **`slot_rotation`** when enabled — the style mapped to the publish slot's
    local `HH:MM` (in the channel's `schedule.timezone`, e.g. 12:00 IST or
-   19:00 IST). So the 12:00 slot renders `news_clean` and the 19:00 slot renders
-   `behindwoods_quote` on both channels.
+   19:00 IST). Savukku renders `arasiyal_poster` on both slots; Pdoggspeaks
+   still renders `news_clean` at 12:00 and `behindwoods_quote` at 19:00.
 4. **`weights`** when enabled and no slot matches — deterministic weighted pick
    seeded by `channel:local-date-time`, so the same slot always resolves to the
    same style.
@@ -122,10 +126,12 @@ Publish slot selection already happens in `Pipeline._make_clip` **before**
 rendering, so the style is chosen for the actual slot the Short will occupy,
 then passed to `render_short`.
 
-> **Live rotation is enabled** for both channels (`savukku` and `pdoggspeaks`)
-> with the owner-approved `news_clean` (12:00) / `behindwoods_quote` (19:00)
-> schedule; the 30–45 s demo renders for both styles are listed in section 5.
-> Changing the schedule only needs a channel YAML edit plus `check-config`.
+> **Live rotation is enabled** for both channels (`savukku` and `pdoggspeaks`):
+> Savukku uses `arasiyal_poster` on both slots; Pdoggspeaks stays on the
+> owner-approved `news_clean` (12:00) / `behindwoods_quote` (19:00) schedule.
+> The 30–45 s demo renders and the 32.39 s demo-fixture renders are listed in
+> section 5. Changing the schedule only needs a channel YAML edit plus
+> `check-config`.
 
 `config.py` validates every channel's `styles` block (`validate_style_config`):
 unknown style names, malformed `HH:MM` slot keys, non-numeric or non-positive
@@ -140,7 +146,7 @@ weights are config errors.
 python -m shorts_auto run --dry-run --channel pdoggspeaks --style gallata_headline
 
 # Force one style for a single channel / all channels
-python -m shorts_auto run --channel savukku --style behindwoods_quote
+python -m shorts_auto run --channel savukku --style arasiyal_poster
 
 # Unknown style -> exit code 2 before anything runs
 python -m shorts_auto run --style unknown
@@ -174,7 +180,7 @@ and whether rotation is enabled (`+rotation` plus the slot map when present).
   bundling the font keeps the bold Tamil look identical everywhere without a
   system install.
 - **How it is applied:** for styles that request `bundled_tamil`
-  (`behindwoods_quote`, `gallata_headline`, `podcast_highlight`),
+  (`behindwoods_quote`, `gallata_headline`, `podcast_highlight`, `arasiyal_poster`),
   `styles.prepare_fonts(style, work_dir)` copies the `.ttf` into
   `<work_dir>/fonts/`, and the FFmpeg `ass` filter gets `fontsdir=fonts`
   (`ass=filename=captions.ass:fontsdir=fonts`). `build_captions_ass` /
@@ -190,6 +196,62 @@ and whether rotation is enabled (`+rotation` plus the slot map when present).
 
 ---
 
+## 4.1 `arasiyal_poster`: free poster panel + optional local cutout
+
+Engineered to recreate the @arasiyalxai **Variant A** layout (measured geometry:
+static poster top `0–578 px` ≈ 30%, anchor/source video `578–1920 px` ≈ 70%, no
+burned-in captions) with **zero paid APIs** and **zero new mandatory
+dependencies**. Implementation: `shorts_auto/poster.py` (+ poster branch in
+`shorts_auto/render.py`).
+
+- **Poster (top panel)**: rendered once as `poster.png` at `1080 × poster.height`
+  (`shorts_auto/styles/__init__.py` → `arasiyal_poster.poster.height`, default
+  `578`, clamped to leave room for the video panel). Built from:
+  1. a crimson radial + grunge background via FFmpeg `geq` + `noise` + `vignette`
+     (`poster_bg.ass` adds translucent light beams, glow discs and halftone dots);
+  2. vector ASS `\p1` drawings (`poster_art.ass`): yellow brand chip with
+     `சவுக்கு வகையறா` + black `@SavukkuVagayara` chip top-left, scales-of-justice
+     and gavel icons, jagged brush strips, sparkles, seam rule at the
+     poster/video boundary;
+  3. the **headline** (up to `poster.max_lines` = 4 lines, balanced wraps) built
+     from the grounded hook fields (`on_screen_hook`, then non-duplicate,
+     non-number-repeating companion fields `question_hook` / `stat_line` /
+     `spoken_hook` only when the primary hook is short). No new facts, names or
+     numbers are generated. Tamil is shaped by libass + bundled `Noto Sans Tamil`
+     Bold, so vowel signs/pulli compose even when Pillow/raqm is unavailable.
+  4. optional **local cutout** of the speaker (below).
+- **Local cutout (optional, free)**: `poster._try_make_cutout` extracts a crisp
+  source frame with FFmpeg, runs the MIT-licensed MODNet ONNX matting model on
+  CPU with `numpy` + `onnxruntime` (already installed transitively by
+  `faster-whisper`; no pip install step), and composites the RGBA cutout behind
+  the vector headline. The 25.9 MB model is downloaded **once at runtime** to
+  `cache/models/modnet.onnx` (git-ignored; HuggingFace `Xenova/modnet`), not
+  committed. If `numpy`/`onnxruntime`/the model/network/source frame are
+  unavailable, or `SHORTS_POSTER_CUTOUT=0` / `SHORTS_POSTER_CUTOUT_DOWNLOAD=0`
+  is set, the poster silently falls back to the procedural-only design (the
+  render still succeeds). `SHORTS_POSTER_MODEL` overrides the model path.
+  `--style arasiyal_poster` render results include `poster` info
+  (`headline`, `brand`, `handle`, `height`, `cutout`, optional
+  `cutout_frame_time`). If the poster image ever fails to build, `render_short`
+  falls back to the `blur_frame` layout with a warning instead of aborting.
+- **Video (bottom panel)**: the source clip is cover-cropped (zoomed) into
+  `1080 × (1920 − poster_height)` (`1080×1342` at default height) with the style's
+  slow punch-in plan and hard cuts; the poster is overlaid at `(0, 0)` over a
+  black full-frame canvas, then the own-brand watermark is applied.
+- **No hook card, no karaoke captions**: `caption.enabled: false` (no
+  `overlay.ass` / `captions.ass`), matching the reference.
+- **Own-brand only**: chip `சவுக்கு வகையறா` + `@SavukkuVagayara`; bottom-right
+  translucent ASS watermark `brand.ass` (white brand + yellow handle, applied
+  over the whole frame). No third-party channel logo/watermark/branding.
+- **Packaging per channel**: `savukku.yaml` carries Tamil political-news
+  `tag_fallbacks` (Tamil news/politics filler tags instead of the historical
+  cricket filler list) and poster/hashtag-friendly prompt guidance. Channels
+  without `tag_fallbacks` keep the historical tag output byte-for-byte.
+- **Guide only**: no paid image generation (Gemini/OpenRouter image models are
+  not used); see the feasibility note in section 5.
+
+---
+
 ## 5. Demos
 
 `scripts/make_demo.py` renders one real **30–45 s** demo Short per style through
@@ -198,13 +260,14 @@ hook panel + title lint, glossary + proofread gate, FFmpeg, karaoke captions, QC
 gate, loudness check). The demo moment is sentences 12–17 of the caption fixture
 (`43.66–76.05 s`, **32.39 s**) and its exact verbatim quote; the cached 32.7 s
 section starts at `43.6 s` in the source video. `--style` overrides the throw-away
-project's style only; the repo's live config is untouched. Both live styles
-(`news_clean` and `behindwoods_quote`, the only two enabled for the two channels)
-were regenerated on this build:
+project's style only; the repo's live config is untouched. Both the original
+live-style demos (`news_clean` and `behindwoods_quote`; Pdoggspeaks' unchanged
+rotation plus earlier builds) were regenerated, and the Savukku-only
+`arasiyal_poster` look is rendered with the same CLI:
 
 ```bash
 # on the cloud machine (repo at /data/shorts/repo)
-for s in news_clean behindwoods_quote; do
+for s in news_clean behindwoods_quote arasiyal_poster; do
   /data/shorts/venv/bin/python scripts/make_demo.py \
     --style "$s" --out "output/demo/styles/$s"
 done
@@ -220,6 +283,7 @@ Each output folder contains `demo_short.mp4`, `demo_<style>.mp4`,
 |---|---|---|
 | `news_clean` | `output/demo/styles/news_clean/demo_news_clean.mp4` | `output/demo/styles/news_clean/demo_news_clean.mp4` |
 | `behindwoods_quote` | `output/demo/styles/behindwoods_quote/demo_behindwoods_quote.mp4` | `output/demo/styles/behindwoods_quote/demo_behindwoods_quote.mp4` |
+| `arasiyal_poster` (Savukku) | `output/demo/styles/arasiyal_poster/demo_arasiyal_poster.mp4` | `output/demo/styles/arasiyal_poster/demo_arasiyal_poster.mp4` |
 
 `gallata_headline` and `podcast_highlight` remain in the library but are **off**
 for both channels; preview one only with an explicit override
@@ -232,6 +296,25 @@ rows (including `duration_min` 30.0 s and `duration_max` 60.0 s), the exact
 transcript quote, the hook panel verdict and the corrected text for
 `spoken_hook`, `on_screen_hook`, `commentary`, `title` and `description`.
 
+### 5.1 `arasiyal_poster` render verification (2026-12-20)
+
+Verified with real FFmpeg on a cached 40.8 s source clip (`40.0 s` duration,
+`question_hook`, Tamil hook fields, `SHORTS_POSTER_CUTOUT=0` to exercise the
+procedural-only fallback):
+
+- Output `1080×1920`, 30 fps, `h264/yuv420p` + `aac` 48 kHz stereo, **40.00 s**,
+  **−13.7 LUFS** integrated, true peak **−1.5 dBFS**, QC **PASS** (10/10 checks
+  incl. duration 30–60 s and loudness target −14 LUFS).
+- `poster.png` is `1080×578`; frames show the poster top `0–578 px` (brand chip
+  `சவுக்கு வகையறா` / `@SavukkuVagayara`, scales + gavel vectors, 2–4 balanced
+  Tamil headline strips) and the cover-cropped video `578–1920 px`.
+- No `overlay.ass`, no `captions.ass`, no `extras.ass`; `brand.ass` carries the
+  bottom-right translucent `சவுக்கு வகையறா` / `@SavukkuVagayara` watermark.
+- With `numpy` + `onnxruntime` + the local MODNet model available (checked with
+  the cached model via `SHORTS_POSTER_MODEL`), `poster.png` additionally
+  contains the speaker cutout (`cutout: true`); when the runtime/model is absent
+  the same render succeeds with `cutout: false` / procedural-only poster.
+
 ---
 
 ## 6. Tests
@@ -243,17 +326,24 @@ transcript quote, the hook panel verdict and the corrected text for
   / `gallata_headline`; shots cover the full clip)
 - rotation: disabled → default, slot rotation by local publish time, deterministic
   weights covering both styles, fallback, `--style` override precedence
-- config validation issues and committed channel config (`styles.enabled: true`,
-  12:00 `news_clean` / 19:00 `behindwoods_quote`, 0.5/0.5 weights, 30–60 s limits
-  for `savukku` and `pdoggspeaks`)
+- config validation issues and committed channel config (`styles.enabled: true`;
+  Savukku `default`/both slots `arasiyal_poster` + weight 1.0; Pdoggspeaks untouched
+  12:00 `news_clean` / 19:00 `behindwoods_quote` 0.5/0.5; 30–60 s limits)
 - ASS builders: `news_clean` identical to legacy output, yellow Tamil captions,
   fallback font when the bundled file is missing, pull-quote + arrow, headline
-  strip + stickers, podcast cyan strip, styled hook overlay
+  strip + stickers, podcast cyan strip, styled hook overlay; poster ASS
+  (`poster_bg.ass`, `poster_art.ass`, `brand.ass`) carrying own brand/handle,
+  `\p1` vector art, no third-party branding, headline wrapping/companion rules
 - FFmpeg command builder: `news_clean` graph identical with/without explicit
   style; dip-to-black/fade, white flash, framing drawboxes, `fontsdir=fonts`,
-  audio normalisation read from the style spec
+  audio normalisation read from the style spec; `poster_panel` graph (poster
+  still overlay + bottom cover-crop panel, solid fallback, no captions/hook
+  card/blur/boxes/fades); tag fallbacks channel-aware with legacy cricket
+  default kept; style-aware on-screen hook rule
 - real FFmpeg renders for `behindwoods_quote` (bundled font copied, no hook
-  overlay, pull-quote/arrow present, QC pass) and `gallata_headline`
+  overlay, pull-quote/arrow present, QC pass), `gallata_headline`, and
+  `arasiyal_poster` (1080×578 poster.png, no captions/overlay/extras,
+  brand.ass watermark, QC pass)
 - pipeline: `--style` reaches the renderer, DB `clips.style`, meta
   `render.style`, sidecar, dashboard recent/planned; disabled vs enabled slot
   rotation across 12:00/19:00 IST

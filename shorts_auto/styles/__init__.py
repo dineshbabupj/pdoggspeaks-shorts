@@ -248,7 +248,88 @@ STYLE_SPECS: dict[str, dict[str, Any]] = {
         "audio": dict(_AUDIO),
         "uses_bundled_font": True,
     },
+    "arasiyal_poster": {
+        "label": "Arasiyal-style poster panel",
+        "description": (
+            "Free Tamil political-news poster look: a static crimson/red procedural poster "
+            "collage with brush-strip Tamil headline and local cutout on top (~30%), zoomed "
+            "source video below, slow punch-ins, hard cuts, no burned-in captions and our own "
+            "'சவுக்கு வகையறா' / @SavukkuVagayara brand watermark."
+        ),
+        "layout": "poster_panel",
+        "caption": {
+            # Captions are intentionally not rendered for this style; the caption
+            # block still carries the on-screen headline budget used by the hook
+            # writer and pre-upload gate.
+            "enabled": False,
+            "font": "bundled_tamil",
+            "font_size_panel": 60,
+            "font_size_cover": 60,
+            "margin_v_panel": 235,
+            "margin_v_cover": None,
+            "primary": "&H0000D4FF",  # yellow (0xFFD400)
+            "secondary": "&H00FFFFFF",
+            "outline_colour": "&H00140A14",
+            "back_colour": "&H96000000",
+            "outline": 6,
+            "shadow": 2,
+            "bold": -1,
+            "max_chars": 96,
+            "max_words": 16,
+            "margin_l": 70,
+            "margin_r": 70,
+        },
+        "poster": {
+            "enabled": True,
+            # Measured @arasiyalxai Variant A geometry: static poster top 0-578 (~30%),
+            # anchor/source video 578-1920 (~70%). Configurable per channel/style.
+            "height": 578,
+            "brand": "சவுக்கு வகையறா",
+            "handle": "@SavukkuVagayara",
+            "watermark": True,
+            "cutout": True,
+            "max_lines": 4,
+        },
+        "on_screen_rule": (
+            '2. "on_screen_hooks": 5 bold poster headlines for the static top poster panel '
+            "(the poster replaces the old 2-second overlay and stays visible for the whole Short). "
+            "Each headline must use DIFFERENT words from the spoken hook and work as a complete "
+            "2-4 line Tamil news poster headline when wrapped automatically: big, concrete, "
+            "readable, naming the people/party/issue and a grounded number if the quote has one. "
+            "HARD poster-size limit for this edit style: at most {max_chars} characters AND at most "
+            "{max_words} words each. No new facts, names or numbers that are not in the clip quote "
+            "or main video title."
+        ),
+        "headline_strip": _no_headline(),
+        "framing_bars": _empty_bars(),
+        "zoom": {
+            "pattern": [1.0, 1.04, 1.0, 1.06, 1.02, 1.05],
+            "shot_lengths": [3.4, 4.0, 3.2, 4.4, 3.6, 3.8],
+        },
+        "transition": {"type": "cut", "duration": 0.0},
+        "overlays": {"arrow": False, "stickers": False, "pull_quote": False},
+        "audio": dict(_AUDIO),
+        "uses_bundled_font": True,
+    },
 }
+
+DEFAULT_ON_SCREEN_RULE = (
+    '2. "on_screen_hooks": 5 short text overlays for the first 2 seconds (DIFFERENT words '
+    "from the spoken hook - the screen should say what the voice does not; big, concrete, "
+    "readable; this is the visual change marker for the first two seconds). HARD caption-size "
+    "limit for this edit style: at most {max_chars} characters AND at most {max_words} words each."
+)
+
+
+def on_screen_hook_rule(style_name: str | None, max_chars: int, max_words: int) -> str:
+    """Prompt text for the hook writer's on-screen candidates (style-aware).
+
+    Default styles keep the original "first 2 seconds" wording; the poster
+    style replaces it with a poster-headline instruction.
+    """
+    spec = get_style(style_name)
+    template = spec.get("on_screen_rule") or DEFAULT_ON_SCREEN_RULE
+    return str(template).format(max_chars=int(max_chars), max_words=int(max_words))
 
 
 def style_names() -> list[str]:

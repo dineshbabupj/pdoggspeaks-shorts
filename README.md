@@ -28,11 +28,14 @@ Configured channels (adding a channel = one YAML file + one machine secret, no c
   (full transcript + ±60 s context sent to the LLM); if the source cannot supply
   a 30 s span, or has no usable transcript, the run is skipped with a warning.
 - **Edit styles:** template library in `shorts_auto/styles/` (`news_clean` default,
-  `behindwoods_quote`, `gallata_headline`, optional `podcast_highlight`), per-slot style
-  rotation in each channel YAML, bundled Noto Sans Tamil Bold (OFL) with safe fallback,
-  `run --style` override; see [`docs/styles.md`](docs/styles.md). Both channels are
-  live with only two styles: **12:00 IST → `news_clean`, 19:00 IST →
-  `behindwoods_quote`** (50/50 weights, other styles off).
+  `behindwoods_quote`, `gallata_headline`, optional `podcast_highlight`, plus the
+  free Savukku poster look `arasiyal_poster`), per-slot style rotation in each
+  channel YAML, bundled Noto Sans Tamil Bold (OFL) with safe fallback,
+  `run --style` override; see [`docs/styles.md`](docs/styles.md). **Savukku only**
+  uses `arasiyal_poster` on both slots (static crimson/Tamil poster top ~30% +
+  zoomed source video below, optional local MODNet cutout, no burned-in captions,
+  own-brand watermark); **Pdoggspeaks is untouched**: 12:00 IST → `news_clean`,
+  19:00 IST → `behindwoods_quote` (50/50 weights).
 - **Name/spelling accuracy:** channel glossaries at `channels/terms/<channel>.yaml`
   (canonical Tamil + English names, aliases, misheard forms) are sent to every LLM
   prompt; a proofread LLM pass (Tamil + English spelling/grammar/sandhi, corrected
@@ -106,21 +109,27 @@ Independent of the format, a channel can pick a visual template from
 `shorts_auto/styles/`: caption font/size/colours, headline strip, framing bars,
 zoom plan, overlays (pull-quote, arrow, stickers), shot transitions and audio
 normalisation. Styles: `news_clean` (default = unchanged look),
-`behindwoods_quote`, `gallata_headline` and optional `podcast_highlight`. The
-bundled bold Tamil font is copied into each render's `fonts/` folder for
-FFmpeg/libass, with a safe fallback to the config/system font if missing.
-Pick per slot via `styles.slot_rotation` (12:00 / 19:00 IST), override once with
+`behindwoods_quote`, `gallata_headline`, optional `podcast_highlight`, and the
+free Savukku poster look `arasiyal_poster`. The bundled bold Tamil font is
+copied into each render's `fonts/` folder for FFmpeg/libass, with a safe
+fallback to the config/system font if missing. Pick per slot via
+`styles.slot_rotation` (12:00 / 19:00 IST), override once with
 `run --style <name>`, and see [`docs/styles.md`](docs/styles.md) for config,
 persistence (DB `clips.style`, metadata, sidecar, dashboard) and demo clips.
-**Live rotation is enabled** for both channels: 12:00 IST → `news_clean`,
-19:00 IST → `behindwoods_quote`, 0.5/0.5 weights; `gallata_headline` and
-`podcast_highlight` stay off. Both live-style demos are rendered at 32.39 s
-(`43.66–76.05 s`), inside the 30–60 s contract.
+**Live config:** Savukku uses `arasiyal_poster` on both slots (static free
+crimson/Tamil poster top `0–578 px` with brush-strip headline, vector icons and
+optional local ONNX cutout; cover-cropped source video `578–1920 px`; no
+burned-in captions; own-brand `சவுக்கு வகையறா` / `@SavukkuVagayara` watermark).
+**Pdoggspeaks is unchanged**: 12:00 IST → `news_clean`, 19:00 IST →
+`behindwoods_quote`, 0.5/0.5 weights. `gallata_headline` and
+`podcast_highlight` stay off. The 32.39 s fixture demos
+(`43.66–76.05 s`) fit the 30–60 s contract.
 
 **Accuracy gates before upload (both channels):** every clip is cut on sentence
 boundaries from an exact transcript quote and must be 30–60 s; on-screen hooks
 fit the style's caption-size budget (24 chars / 4 words for `news_clean`,
-18 chars / 3 words for `behindwoods_quote`). Person names are checked against
+18 chars / 3 words for `behindwoods_quote`, 96 chars / 16 words for the poster
+headline `arasiyal_poster`). Person names are checked against
 `channels/terms/<channel>.yaml` plus a proofread LLM pass; spoken hooks and
 titles run through the bundled open-source skill gates (`shorts_auto/skills/`).
 Wrong names, mixed/unexpected scripts, low-scoring hooks or a failed delivered
@@ -203,8 +212,8 @@ python -m unittest discover -s tests -t .
 #    real dashboard JSON.
 python scripts/make_demo.py
 
-# 3) One demo per live edit style (see docs/styles.md; real 32.39 s clip + real pipeline)
-foreach ($s in @("news_clean","behindwoods_quote")) {
+# 3) One demo per edit style (see docs/styles.md; real 32.39 s clip + real pipeline)
+foreach ($s in @("news_clean","behindwoods_quote","arasiyal_poster")) {
   python scripts/make_demo.py --style $s --out "output/demo/styles/$s"
 }
 ```
@@ -623,7 +632,7 @@ views in 90 days). Start with one channel, prove it, then add more.
 | `alerts.*` | env-var names for Telegram/SMTP |
 | `channel_defaults.*` | defaults merged into every `channels/<name>.yaml` (including captions, formats, metadata, prompts, policy, crosspost) |
 | `channel_defaults.crosspost.*` | Facebook/Instagram cross-posting: `enabled`, `platforms`, `retry_limit`, `caption_suffix`, `facebook.{page_id_secret,token_secret,graph_version}`, `instagram.{user_id_secret,token_secret,share_to_feed,graph_version}` — see [`docs/crossposting.md`](docs/crossposting.md) |
-| per-channel `styles.*` | Edit-style template selection: `enabled` (live `true` for both channels; false = default only), `default` (`news_clean`), `slot_rotation` (local `HH:MM` → style: 12:00 `news_clean`, 19:00 `behindwoods_quote`), `weights` (`news_clean: 0.5`, `behindwoods_quote: 0.5`) — see [`docs/styles.md`](docs/styles.md) |
+| per-channel `styles.*` | Edit-style template selection: `enabled` (live `true` for both channels; false = default only), `default` (`news_clean`; `arasiyal_poster` for Savukku), `slot_rotation` (local `HH:MM` → style: Savukku `arasiyal_poster` at both 12:00/19:00; Pdoggspeaks unchanged 12:00 `news_clean`, 19:00 `behindwoods_quote`), `weights` (Savukku `arasiyal_poster: 1.0`; Pdoggspeaks 0.5/0.5) — see [`docs/styles.md`](docs/styles.md) |
 | per-channel `terms` / `channels/terms/<channel>.yaml` | Name/spelling glossary: `names[]` with `tamil`, `english`, `aliases`, `misheard`; loaded automatically per channel and injected into every LLM prompt. `language: ta` allows Tamil + Latin, `en` allows Latin only; caption-size limits live on each style (`caption.max_chars` / `max_words`) |
 
 Per-channel YAML overrides any of these (same keys). `prompts.extra_instructions`,
@@ -721,11 +730,13 @@ consistent across hosts.
   mismatch refusal, failures + alerts, multi-channel), cross-posting (Facebook Reel
   start/upload/finish, Instagram container/poll/publish + errors/timeouts, Graph rate
   limit retry, Range-supporting media server, credential check, queue/retry/failed
-  transitions), dashboard and CLI, edit styles (registry, enabled rotation, slot map
-  12:00 `news_clean` / 19:00 `behindwoods_quote`, 0.5/0.5 weights, CLI `--style`,
+  transitions), dashboard and CLI, edit styles (registry incl. `arasiyal_poster`,
+  Savukku `arasiyal_poster` both slots, Pdoggspeaks unchanged 12:00 `news_clean` /
+  19:00 `behindwoods_quote` 0.5/0.5 weights, CLI `--style`,
   bundled Tamil font + fallback, style ASS overlays, filter-graph transitions/framing/
-  fontsdir, style persistence in DB/meta/sidecar/dashboard, real FFmpeg renders for the
-  styled templates and unchanged `news_clean` output), plus **25 accuracy tests**
+  fontsdir, poster-panel graph + poster ASS/headline/tag fallbacks, style persistence
+  in DB/meta/sidecar/dashboard, real FFmpeg renders for the styled templates incl.
+  `arasiyal_poster` and unchanged `news_clean` output), plus **25 accuracy tests**
   (`tests/test_accuracy.py`): glossary name correction (Tamil + English, misheard +
   fuzzy misspellings), NFC / mixed-script / unexpected-script rejection, per-style
   caption-size budgets, proofread pass + change list, exact-quote / word-timecode /
