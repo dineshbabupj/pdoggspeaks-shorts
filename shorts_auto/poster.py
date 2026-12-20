@@ -592,10 +592,12 @@ def build_poster_ass(
             outline = max(2.0, round(fr.s(fs) * 0.085, 1))
             shadow = max(1.5, round(fr.s(fs) * 0.055, 1))
             tx, ty = fr.p(540, cy - 1.0)
+            # No \fsp here: libass skips complex shaping when letter-spacing is
+            # non-zero, which breaks Tamil vowel signs into dotted circles.
             text_tags = (
                 r"{\an5\pos(" + f"{tx:.1f},{ty:.1f}" + r")\fs" + str(max(10, int(round(fr.s(fs)))))
                 + r"\c" + _bgr(text_colour) + r"\3c" + _bgr(outline_colour)
-                + r"\bord" + f"{outline:g}" + r"\shad" + f"{shadow:g}" + r"\b1\fsp0.4}"
+                + r"\bord" + f"{outline:g}" + r"\shad" + f"{shadow:g}" + r"\b1}"
             )
             events.append(_dialogue(5, "Headline", text_tags + ln))
             # sparkle near the start/end of the first/last strips

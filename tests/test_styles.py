@@ -877,6 +877,7 @@ class StyleRenderIntegrationTests(TempDirMixin, unittest.TestCase):
         self.assertIn("சவுக்கு வகையறா", brand_ass)
         art = (work / "poster_art.ass").read_text(encoding="utf-8-sig")
         self.assertIn("Noto Sans Tamil", art)
+        self.assertNotIn("\\fsp", art)  # libass skips Tamil shaping when letter-spacing is set
         self.assertIn(tamil_hook.split()[0], art)
         self.assertTrue(res["poster"]["headline"])
         self.assertEqual(res["poster"]["height"], 578)
