@@ -1,31 +1,31 @@
 # Weekly report - Auto Shorts
 
-Period: 2026-12-12T22:44:19Z -> 2026-12-19T22:44:19Z
+Period: 2026-12-13T03:28:18Z -> 2026-12-20T03:28:18Z
 
 | Metric | Value |
 |---|---|
 | Shorts uploaded | 9 |
-| Views | 3028 |
-| Likes | 9 |
+| Views | 6290 |
+| Likes | 23 |
 | Failures | 8 |
-| Workflow runs | 29 |
-| GitHub Actions minutes used | 14.1 |
+| Workflow runs | 31 |
+| GitHub Actions minutes used | 14.8 |
 
 ## Channels
 
 | Channel | Uploads | Views | Likes | Failures | Runs | Actions minutes |
 |---|---:|---:|---:|---:|---:|---:|
-| Pdoggspeaks Shorts (`pdoggspeaks`) | 5 | 29 | 0 | 7 | 15 | 10.5 |
-| Savukku Vagayara (`savukku`) | 4 | 2999 | 9 | 1 | 14 | 3.6 |
+| Pdoggspeaks Shorts (`pdoggspeaks`) | 5 | 67 | 0 | 7 | 16 | 10.5 |
+| Savukku Vagayara (`savukku`) | 4 | 6223 | 23 | 1 | 15 | 4.3 |
 
 ## Top Shorts this week
 
-- `pdoggspeaks` CSK IPL 2027 auction review: Did they miss key bids? - 15 views - https://youtube.com/shorts/QwnZGby84Ec
-- `pdoggspeaks` RCB IPL 2027 post auction review: Can they win 3-peat? - 8 views - https://youtube.com/shorts/lRnKyTt2E1g
-- `pdoggspeaks` CSK IPL 2027 auction review: Can they make playoffs? - 6 views - https://youtube.com/shorts/5AGlysCr1qg
-- `savukku` Veeramani case-ல் நீதிமன்றம் கேள்வி கேட்கலாமா? - 1724 views - https://youtube.com/shorts/KyIVn7GhShw
-- `savukku` Savukku Shankar கேள்வி: அரசுக்கு பெயரைக் கூற ஏன் கசக்கிறது? - 1275 views - https://youtube.com/shorts/RHQGuPcevB0
-- `savukku` TVK Vijay election: எலக்ஷன் வச்சா 150 சீட் அடிப்பாரா? - 0 views - https://youtube.com/shorts/ERBVsfunm48
+- `pdoggspeaks` CSK IPL 2027 auction review: Did they miss key bids? - 25 views - https://youtube.com/shorts/QwnZGby84Ec
+- `pdoggspeaks` RCB IPL 2027 post auction review: Can they win 3-peat? - 25 views - https://youtube.com/shorts/lRnKyTt2E1g
+- `pdoggspeaks` IND vs SL 3rd ODI preview: Why is the middle child ignored? - 8 views - https://youtube.com/shorts/Dnbl_sKANvg
+- `savukku` Veeramani case-ல் நீதிமன்றம் கேள்வி கேட்கலாமா? - 2213 views - https://youtube.com/shorts/KyIVn7GhShw
+- `savukku` TVK Vijay election: எலக்ஷன் வச்சா 150 சீட் அடிப்பாரா? - 1367 views - https://youtube.com/shorts/ERBVsfunm48
+- `savukku` Savukku Shankar: அமைச்சரே லஞ்சம் கொடுத்ததாகச் சொல்லிய - 1343 views - https://youtube.com/shorts/DDtWVa-YHnU
 
 ## Failures this week
 
