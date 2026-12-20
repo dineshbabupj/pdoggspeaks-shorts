@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-20T12:46:07Z",
-  "generated_at_local": "20 Dec 2026, 6:16 PM",
+  "generated_at": "2026-12-20T16:44:42Z",
+  "generated_at_local": "20 Dec 2026, 10:14 PM",
   "timezone": "Asia/Kolkata",
   "today": "2026-12-20",
   "app": {
@@ -18,8 +18,8 @@
     "likes": 23,
     "short_today": 2,
     "cap_today": 4,
-    "actions_minutes_month": 17.9,
-    "runs_today": 8
+    "actions_minutes_month": 18.9,
+    "runs_today": 10
   },
   "channels": [
     {
@@ -58,11 +58,6 @@
       },
       "next_slots": [
         {
-          "at": "2026-12-20T13:30:00Z",
-          "local": "2026-12-20 19:00",
-          "state": "booked"
-        },
-        {
           "at": "2026-12-21T06:30:00Z",
           "local": "2026-12-21 12:00",
           "state": "free"
@@ -75,6 +70,11 @@
         {
           "at": "2026-12-22T06:30:00Z",
           "local": "2026-12-22 12:00",
+          "state": "free"
+        },
+        {
+          "at": "2026-12-22T13:30:00Z",
+          "local": "2026-12-22 19:00",
           "state": "free"
         }
       ],
@@ -92,17 +92,17 @@
         "limit": 10000,
         "remaining": 5200
       },
-      "last_checked": "2026-12-20T12:46:07Z",
-      "last_checked_local": "20 Dec 2026, 6:16 PM",
-      "last_run_local": "20 Dec 2026, 6:16 PM",
+      "last_checked": "2026-12-20T16:44:45Z",
+      "last_checked_local": "20 Dec 2026, 10:14 PM",
+      "last_run_local": "20 Dec 2026, 10:14 PM",
       "recent": [
         {
           "id": 13,
           "title": "GT IPL 2027 post auction review: Smart buy in Anrich Nortje?",
           "youtube_video_id": "L9ZzvuHVjEo",
           "youtube_url": "https://youtube.com/shorts/L9ZzvuHVjEo",
-          "status": "scheduled",
-          "status_label": "Scheduled",
+          "status": "uploaded",
+          "status_label": "Published",
           "publish_at": "2026-12-20T13:30:00Z",
           "publish_at_local": "20 Dec 2026, 7:00 PM",
           "uploaded_at_local": "20 Dec 2026, 6:17 PM",
@@ -124,13 +124,13 @@
             "facebook": {
               "status": "pending",
               "remote_id": null,
-              "error": null,
+              "error": "MetaError: Any of the pages_read_engagement, pages_manage_metadata,\n        pages_read_user_content, pages_manage_ads, pages_show_list or\n        pages_messaging permission(s) must be granted before impersonating a\n        user's page. | code=190 | http=400 | fbtrace=AP5_us88L3dPEoQoOM7t5Ww",
               "posted_at": null
             },
             "instagram": {
               "status": "pending",
               "remote_id": null,
-              "error": null,
+              "error": "MetaError: Any of the pages_read_engagement, pages_manage_metadata,\n        pages_read_user_content, pages_manage_ads, pages_show_list or\n        pages_messaging permission(s) must be granted before impersonating a\n        user's page. | code=190 | http=400 | fbtrace=Ank7xJoJuf1fWgLPzYZH71Q",
               "posted_at": null
             }
           }
@@ -366,11 +366,6 @@
       },
       "next_slots": [
         {
-          "at": "2026-12-20T13:30:00Z",
-          "local": "2026-12-20 19:00",
-          "state": "booked"
-        },
-        {
           "at": "2026-12-21T06:30:00Z",
           "local": "2026-12-21 12:00",
           "state": "booked"
@@ -383,6 +378,11 @@
         {
           "at": "2026-12-22T06:30:00Z",
           "local": "2026-12-22 12:00",
+          "state": "free"
+        },
+        {
+          "at": "2026-12-22T13:30:00Z",
+          "local": "2026-12-22 19:00",
           "state": "free"
         }
       ],
@@ -400,9 +400,9 @@
         "limit": 10000,
         "remaining": 5200
       },
-      "last_checked": "2026-12-20T12:47:20Z",
-      "last_checked_local": "20 Dec 2026, 6:17 PM",
-      "last_run_local": "20 Dec 2026, 6:17 PM",
+      "last_checked": "2026-12-20T16:44:45Z",
+      "last_checked_local": "20 Dec 2026, 10:14 PM",
+      "last_run_local": "20 Dec 2026, 10:14 PM",
       "recent": [
         {
           "id": 14,
@@ -448,8 +448,8 @@
           "title": "Vijay மீதான ஊழல் புகார் என்ன? போரூர் நில விவகாரம்",
           "youtube_video_id": "_koawi9TkHM",
           "youtube_url": "https://youtube.com/shorts/_koawi9TkHM",
-          "status": "scheduled",
-          "status_label": "Scheduled",
+          "status": "uploaded",
+          "status_label": "Published",
           "publish_at": "2026-12-20T13:30:00Z",
           "publish_at_local": "20 Dec 2026, 7:00 PM",
           "uploaded_at_local": "20 Dec 2026, 3:25 PM",
@@ -471,13 +471,13 @@
             "facebook": {
               "status": "pending",
               "remote_id": null,
-              "error": null,
+              "error": "MetaError: Cannot call API for app 1128681686875150 on behalf of user 122097499239594927 | code=200 | http=400 | fbtrace=AeK3XGRcWpbLDLdaNNLS-ph",
               "posted_at": null
             },
             "instagram": {
               "status": "pending",
               "remote_id": null,
-              "error": null,
+              "error": "MetaError: could not listen on port 8791: [Errno 98] Address already in use",
               "posted_at": null
             }
           }
@@ -661,6 +661,81 @@
     }
   ],
   "runs": [
+    {
+      "id": 38,
+      "channel": "savukku",
+      "dry_run": false,
+      "started_at": "2026-12-20T16:44:45Z",
+      "started_local": "20 Dec 2026, 10:14 PM",
+      "duration_sec": 55.0,
+      "outcome": "no_clips",
+      "new_videos": 0,
+      "shorts_made": 0,
+      "shorts_uploaded": 0,
+      "error": "3nfBsIxqAMc @57s: upload blocked after regenerate - glossary/spelling/hook gate: hook gate: spoken hook scored 52 (WEAK) - needs WORKABLE >= 55; weakest SPECIFICITY: swap one adjective for a number, a name or a date; sfLZGMpM_WQ @53s: upload blocked after regenerate - glossary/spelling/hook gate: hook gate: spoken hook scored 52 (WEAK) - needs WORKABLE >= 55; weakest SPECIFICITY: swap one adjective for a number, a name or a date",
+      "clips": [
+        {
+          "video_id": "3nfBsIxqAMc",
+          "style": "behindwoods_quote",
+          "format": "commentary_intro",
+          "start": 57.311,
+          "end": 106.14,
+          "title": "TN Police ID card issue: காவல்துறை நிர்வாகத்தின் குளறுபடி?",
+          "status": "blocked",
+          "status_detail": "gate",
+          "error": null,
+          "warning": "3nfBsIxqAMc @57s: upload blocked after regenerate - glossary/spelling/hook gate: hook gate: spoken hook scored 52 (WEAK) - needs WORKABLE >= 55; weakest SPECIFICITY: swap one adjective for a number, a name or a date",
+          "warnings": [
+            "3nfBsIxqAMc @57s: upload blocked after regenerate - glossary/spelling/hook gate: hook gate: spoken hook scored 52 (WEAK) - needs WORKABLE >= 55; weakest SPECIFICITY: swap one adjective for a number, a name or a date"
+          ],
+          "proofread_changes": [],
+          "corrected_text": {
+            "spoken_hook": "ஏன் நீங்கள் அமல்ராஜ் விவகாரத்தில் பதவியை இழக்கிறீர்கள்?",
+            "on_screen_hook": "நிர்வாகத் தவறு",
+            "commentary": "காவல்துறையில் அடையாள அட்டைகள் வழங்கப்படாதது மற்றும் பதவி உயர்வுகளில் நிலவும் சிக்கல்கள் குறித்து சவுக்கு சங்கர் இந்தக் காணொளியில் கடுமையாக விமர்சிக்கிறார். நிர்வாகத் திறமையின்மை எவ்வாறு துறையின் வீழ்ச்சிக்குக் காரணமாக அமைகிறது என்பதை இதில் அறியலாம்.",
+            "title": "TN Police ID card issue: காவல்துறை நிர்வாகத்தின் குளறுபடி?",
+            "description": "Savukku Shankar exposes TN Police ID card issues and administrative failure.\nTamil Nadu police department faces serious questions over promotion and ID cards.\n\nகாவல்துறையினருக்கு அடையாள அட்டை வழங்க நிதி ஒதுக்கப்பட்டுியும் ஏன் இன்னும் கொடுக்கப்படவில்லை என்று சவுக்கு சங்கர் கேள்வி எழுப்புகிறார். உயர் அதிகாரிகள் பதவி மற்றும் போஸ்டிங் மோதல்களில் மட்டுமே கவனம் செலுத்துவதாகவும் விமர்சிக்கிறார்.\n\n▶ Watch the full video: https://www.youtube.com/watch?v=3nfBsIxqAMc\nCredit: @savukkumedianetwork (Savukku Media Network) - watch the full video on the main channel.\nAI voice was used for the opening hook in this Short.\n\n#shorts #SavukkuShankar #TNPolice #SavukkuMedia #tamilnews\n"
+          }
+        },
+        {
+          "video_id": "sfLZGMpM_WQ",
+          "style": "behindwoods_quote",
+          "format": "commentary_intro",
+          "start": 53.98,
+          "end": 107.55,
+          "title": "கோர்ட் வாதங்களை மாற்றுவது எப்படி? Savukku Shankar",
+          "status": "blocked",
+          "status_detail": "gate",
+          "error": null,
+          "warning": "sfLZGMpM_WQ @53s: upload blocked after regenerate - glossary/spelling/hook gate: hook gate: spoken hook scored 52 (WEAK) - needs WORKABLE >= 55; weakest SPECIFICITY: swap one adjective for a number, a name or a date",
+          "warnings": [
+            "sfLZGMpM_WQ @53s: upload blocked after regenerate - glossary/spelling/hook gate: hook gate: spoken hook scored 52 (WEAK) - needs WORKABLE >= 55; weakest SPECIFICITY: swap one adjective for a number, a name or a date"
+          ],
+          "proofread_changes": [],
+          "corrected_text": {
+            "spoken_hook": "எப்படி நீங்கள் சுப்ரீம் கோர்ட்டில் பெரிய தவறை இழக்கிறீர்கள்?",
+            "on_screen_hook": "கோர்ட் வாதங்கள்",
+            "commentary": "சுப்ரீம் கோர்ட்டில் தாக்கல் செய்யப்பட்ட மனுவில் உள்ள வாசகங்கள் மற்றும் ஏஐ புகைப்படம் குறித்து நீதிபதிகள் எழுப்பும் கேள்விகளை இந்த வீடியோ அலசுகிறது. நீதிமன்றத்தில் அரசு தரப்பு வாதங்களுக்கும் நீதிபதியின் கோபத்திற்கும் இடையிலான விவாதங்களை இதில் தெரிந்து கொள்ளலாம்.",
+            "title": "கோர்ட் வாதங்களை மாற்றுவது எப்படி? Savukku Shankar",
+            "description": "Savukku Shankar latest commentary on AI photo issue in Supreme Court arguments.\nSupreme Court கேள்விக்கு எப்படி பதில் சொல்வது? முழு விவரம்.\n\nசுப்ரீம் கோர்ட்டில் சமர்ப்பிக்கப்பட்ட ஏஐ புகைப்படம் மற்றும் வாதங்கள் குறித்து சவுக்கு சங்கர் விவாதிக்கிறார். நீதிபதிகளின் கேள்விகளை எதிர்கொள்ளும் விதம் குறித்து அலசப்படுகிறது.\n\n▶ Watch the full video: https://www.youtube.com/watch?v=sfLZGMpM_WQ\nCredit: @savukkumedianetwork (Savukku Media Network) - watch the full video on the main channel.\nAI voice was used for the opening hook in this Short.\n\n#shorts #SavukkuShankar #SavukkuMedia #SupremeCourt #TamilNadu\n"
+          }
+        }
+      ]
+    },
+    {
+      "id": 37,
+      "channel": "pdoggspeaks",
+      "dry_run": false,
+      "started_at": "2026-12-20T16:44:44Z",
+      "started_local": "20 Dec 2026, 10:14 PM",
+      "duration_sec": 1.0,
+      "outcome": "idle",
+      "new_videos": 0,
+      "shorts_made": 0,
+      "shorts_uploaded": 0,
+      "error": null,
+      "clips": []
+    },
     {
       "id": 36,
       "channel": "savukku",
@@ -1257,34 +1332,6 @@
       "shorts_uploaded": 0,
       "error": null,
       "clips": []
-    },
-    {
-      "id": 13,
-      "channel": "pdoggspeaks",
-      "dry_run": false,
-      "started_at": "2026-12-18T17:19:53Z",
-      "started_local": "18 Dec 2026, 10:49 PM",
-      "duration_sec": 0.0,
-      "outcome": "daily_cap_reached",
-      "new_videos": 2,
-      "shorts_made": 0,
-      "shorts_uploaded": 0,
-      "error": null,
-      "clips": []
-    },
-    {
-      "id": 12,
-      "channel": "savukku",
-      "dry_run": false,
-      "started_at": "2026-12-18T13:12:49Z",
-      "started_local": "18 Dec 2026, 6:42 PM",
-      "duration_sec": 0.0,
-      "outcome": "daily_cap_reached",
-      "new_videos": 4,
-      "shorts_made": 0,
-      "shorts_uploaded": 0,
-      "error": null,
-      "clips": []
     }
   ],
   "failures": [
@@ -1371,11 +1418,6 @@
   ],
   "next_slots": [
     {
-      "at": "2026-12-20T13:30:00Z",
-      "local": "2026-12-20 19:00",
-      "state": "booked"
-    },
-    {
       "at": "2026-12-21T06:30:00Z",
       "local": "2026-12-21 12:00",
       "state": "free"
@@ -1389,68 +1431,92 @@
       "at": "2026-12-22T06:30:00Z",
       "local": "2026-12-22 12:00",
       "state": "free"
+    },
+    {
+      "at": "2026-12-22T13:30:00Z",
+      "local": "2026-12-22 19:00",
+      "state": "free"
     }
   ],
   "latest_run": {
-    "id": 36,
+    "id": 38,
     "channel": "savukku",
     "dry_run": false,
-    "started_at": "2026-12-20T12:47:20Z",
-    "started_local": "20 Dec 2026, 6:17 PM",
-    "duration_sec": 41.0,
-    "outcome": "ok",
-    "new_videos": 1,
-    "shorts_made": 1,
-    "shorts_uploaded": 1,
-    "error": null,
+    "started_at": "2026-12-20T16:44:45Z",
+    "started_local": "20 Dec 2026, 10:14 PM",
+    "duration_sec": 55.0,
+    "outcome": "no_clips",
+    "new_videos": 0,
+    "shorts_made": 0,
+    "shorts_uploaded": 0,
+    "error": "3nfBsIxqAMc @57s: upload blocked after regenerate - glossary/spelling/hook gate: hook gate: spoken hook scored 52 (WEAK) - needs WORKABLE >= 55; weakest SPECIFICITY: swap one adjective for a number, a name or a date; sfLZGMpM_WQ @53s: upload blocked after regenerate - glossary/spelling/hook gate: hook gate: spoken hook scored 52 (WEAK) - needs WORKABLE >= 55; weakest SPECIFICITY: swap one adjective for a number, a name or a date",
     "clips": [
       {
-        "clip_id": 14,
-        "video_id": "MlycCwgk9wc",
-        "format": "question_hook",
-        "style": "news_clean",
-        "title": "விஜய் கட்சியில் நடப்பது என்ன? | TVK news",
-        "publish_at": "2026-12-21T06:30:00Z",
-        "file": "/data/shorts/repo/output/savukku/2026-12-20/MlycCwgk9wc_76_question_hook.mp4",
-        "status": "scheduled",
-        "youtube_video_id": "tjf_rOcmeu4",
+        "video_id": "3nfBsIxqAMc",
+        "style": "behindwoods_quote",
+        "format": "commentary_intro",
+        "start": 57.311,
+        "end": 106.14,
+        "title": "TN Police ID card issue: காவல்துறை நிர்வாகத்தின் குளறுபடி?",
+        "status": "blocked",
+        "status_detail": "gate",
         "error": null,
-        "start": 76.82,
-        "end": 123.58,
-        "length_sec": 46.76,
-        "quote": ">> யார் இப்ப நீக்குனது? >> மாவட்ட செயலாளர். >> ஒரு கட்சியில இருந்து ஒருத்தர் மீது நடவடிக்கை எடுப்பதற்கு அதிகாரம் படைத்த பதவி யாருக்கு? திமுகல ஒருத்தர நீக்குறாங்க. யார் நீக்குவா? >> பொதுச் செயலாளர் துரைமுருகன் அவர்கள். >> ஆதிமுகல >> எடப்பாடி பழனிச்சாமி அவர்கள். >> இங்க யார் நீக்குனது? >> மாவட்ட செயலாளர். >> என்ன கணக்கு இது? >> புசி தான் நீக்கி இருக்கணும். >> வர்றேன். கடந்த ஏப்ரல் 2025 இல் தாவிக்கேவின் தலைவர் உங்க விஜய் ஒரு அறிவிப்பை வெளியிடுகிறார். கழக விதிகளின்படி விதிகள் எல்லாம் வச்சிருக்காங்க போல இருக்கு. விதிகளின்படி தாவிக்கே தலைவரே தலைமை ஒழுங்கு நடவடிக்கை குழுவின் தலைவர் ஆவார். ஒழுங்கு நடவடிக்கை குழு. இதன் படி பின்வரும் தோழர்களை கழக தலைமை ஒழுங்கு நடவடிக்கை குழுவின் உறுப்பினர்களாக நியமனம் செய்கிறது.",
-        "corrected_text": {
-          "spoken_hook": "எப்படி நீங்கள் ஏப்ரல் 2025 விதியை இழக்கிறீர்கள்?",
-          "on_screen_hook": "அதிகாரம் யாருக்கு?",
-          "commentary": "தவெக கட்சியில் ஒழுங்கு நடவடிக்கை எடுப்பது குறித்து சவுக்கு சங்கர் எழுப்பும் கேள்விகள் விவாதத்தை ஏற்படுத்துகின்றன. கட்சியில் விதிகளின்படி யார் நடவடிக்கை எடுக்க வேண்டும் என்பதை இந்த வீடியோ விளக்குகிறது.",
-          "title": "விஜய் கட்சியில் நடப்பது என்ன? | TVK news",
-          "description": "TVK news குறித்து சவுக்கு சங்கர் எழுப்பும் அதிரடி கேள்விகளை உடனே பாருங்கள்.\nவிஜய் கட்சியின் விதிமுறைகள் மற்றும் மாவட்ட செயலாளரின் நடவடிக்கை பற்றிய முக்கிய அலசல்.\n\nதவெகவில் ஒழுங்கு நடவடிக்கை எடுப்பது யார் என்ற கேள்விக்கு சவுக்கு சங்கர் பதிலளிக்கிறார். கட்சி விதிகளின்படி தலைவர் விஜய் அறிவித்த ஒழுங்கு நடவடிக்கை குழு குறித்தும், மாவட்ட செயலாளர் நீக்கியது பற்றியும் விவாதிக்கிறார்கள்.\n\n▶ Watch the full video: https://www.youtube.com/watch?v=MlycCwgk9wc\nCredit: @savukkumedianetwork (Savukku Media Network) - watch the full video on the main channel.\n\n#shorts #TVKnews #SavukkuShankar #Vijay #SavukkuMedia\n"
-        },
+        "warning": "3nfBsIxqAMc @57s: upload blocked after regenerate - glossary/spelling/hook gate: hook gate: spoken hook scored 52 (WEAK) - needs WORKABLE >= 55; weakest SPECIFICITY: swap one adjective for a number, a name or a date",
+        "warnings": [
+          "3nfBsIxqAMc @57s: upload blocked after regenerate - glossary/spelling/hook gate: hook gate: spoken hook scored 52 (WEAK) - needs WORKABLE >= 55; weakest SPECIFICITY: swap one adjective for a number, a name or a date"
+        ],
         "proofread_changes": [],
-        "hook_verdict": 65,
-        "hook_ok": true,
-        "warnings": []
+        "corrected_text": {
+          "spoken_hook": "ஏன் நீங்கள் அமல்ராஜ் விவகாரத்தில் பதவியை இழக்கிறீர்கள்?",
+          "on_screen_hook": "நிர்வாகத் தவறு",
+          "commentary": "காவல்துறையில் அடையாள அட்டைகள் வழங்கப்படாதது மற்றும் பதவி உயர்வுகளில் நிலவும் சிக்கல்கள் குறித்து சவுக்கு சங்கர் இந்தக் காணொளியில் கடுமையாக விமர்சிக்கிறார். நிர்வாகத் திறமையின்மை எவ்வாறு துறையின் வீழ்ச்சிக்குக் காரணமாக அமைகிறது என்பதை இதில் அறியலாம்.",
+          "title": "TN Police ID card issue: காவல்துறை நிர்வாகத்தின் குளறுபடி?",
+          "description": "Savukku Shankar exposes TN Police ID card issues and administrative failure.\nTamil Nadu police department faces serious questions over promotion and ID cards.\n\nகாவல்துறையினருக்கு அடையாள அட்டை வழங்க நிதி ஒதுக்கப்பட்டுியும் ஏன் இன்னும் கொடுக்கப்படவில்லை என்று சவுக்கு சங்கர் கேள்வி எழுப்புகிறார். உயர் அதிகாரிகள் பதவி மற்றும் போஸ்டிங் மோதல்களில் மட்டுமே கவனம் செலுத்துவதாகவும் விமர்சிக்கிறார்.\n\n▶ Watch the full video: https://www.youtube.com/watch?v=3nfBsIxqAMc\nCredit: @savukkumedianetwork (Savukku Media Network) - watch the full video on the main channel.\nAI voice was used for the opening hook in this Short.\n\n#shorts #SavukkuShankar #TNPolice #SavukkuMedia #tamilnews\n"
+        }
+      },
+      {
+        "video_id": "sfLZGMpM_WQ",
+        "style": "behindwoods_quote",
+        "format": "commentary_intro",
+        "start": 53.98,
+        "end": 107.55,
+        "title": "கோர்ட் வாதங்களை மாற்றுவது எப்படி? Savukku Shankar",
+        "status": "blocked",
+        "status_detail": "gate",
+        "error": null,
+        "warning": "sfLZGMpM_WQ @53s: upload blocked after regenerate - glossary/spelling/hook gate: hook gate: spoken hook scored 52 (WEAK) - needs WORKABLE >= 55; weakest SPECIFICITY: swap one adjective for a number, a name or a date",
+        "warnings": [
+          "sfLZGMpM_WQ @53s: upload blocked after regenerate - glossary/spelling/hook gate: hook gate: spoken hook scored 52 (WEAK) - needs WORKABLE >= 55; weakest SPECIFICITY: swap one adjective for a number, a name or a date"
+        ],
+        "proofread_changes": [],
+        "corrected_text": {
+          "spoken_hook": "எப்படி நீங்கள் சுப்ரீம் கோர்ட்டில் பெரிய தவறை இழக்கிறீர்கள்?",
+          "on_screen_hook": "கோர்ட் வாதங்கள்",
+          "commentary": "சுப்ரீம் கோர்ட்டில் தாக்கல் செய்யப்பட்ட மனுவில் உள்ள வாசகங்கள் மற்றும் ஏஐ புகைப்படம் குறித்து நீதிபதிகள் எழுப்பும் கேள்விகளை இந்த வீடியோ அலசுகிறது. நீதிமன்றத்தில் அரசு தரப்பு வாதங்களுக்கும் நீதிபதியின் கோபத்திற்கும் இடையிலான விவாதங்களை இதில் தெரிந்து கொள்ளலாம்.",
+          "title": "கோர்ட் வாதங்களை மாற்றுவது எப்படி? Savukku Shankar",
+          "description": "Savukku Shankar latest commentary on AI photo issue in Supreme Court arguments.\nSupreme Court கேள்விக்கு எப்படி பதில் சொல்வது? முழு விவரம்.\n\nசுப்ரீம் கோர்ட்டில் சமர்ப்பிக்கப்பட்ட ஏஐ புகைப்படம் மற்றும் வாதங்கள் குறித்து சவுக்கு சங்கர் விவாதிக்கிறார். நீதிபதிகளின் கேள்விகளை எதிர்கொள்ளும் விதம் குறித்து அலசப்படுகிறது.\n\n▶ Watch the full video: https://www.youtube.com/watch?v=sfLZGMpM_WQ\nCredit: @savukkumedianetwork (Savukku Media Network) - watch the full video on the main channel.\nAI voice was used for the opening hook in this Short.\n\n#shorts #SavukkuShankar #SavukkuMedia #SupremeCourt #TamilNadu\n"
+        }
       }
     ]
   },
   "weekly": {
-    "period_start": "2026-12-13T12:46:07Z",
-    "period_end": "2026-12-20T12:46:07Z",
-    "uploads": 9,
+    "period_start": "2026-12-13T16:44:42Z",
+    "period_end": "2026-12-20T16:44:42Z",
+    "uploads": 11,
     "views": 6290,
     "likes": 23,
     "failures": 8,
-    "runs": 35,
-    "actions_minutes": 17.9,
+    "runs": 37,
+    "actions_minutes": 18.9,
     "channels": [
       {
         "name": "pdoggspeaks",
         "display_name": "Pdoggspeaks Shorts",
-        "uploads": 5,
+        "uploads": 6,
         "views": 67,
         "likes": 0,
         "failures": 7,
-        "runs": 18,
+        "runs": 19,
         "actions_minutes": 11.7,
         "top": [
           {
@@ -1476,12 +1542,12 @@
       {
         "name": "savukku",
         "display_name": "Savukku Vagayara",
-        "uploads": 4,
+        "uploads": 5,
         "views": 6223,
         "likes": 23,
         "failures": 1,
-        "runs": 17,
-        "actions_minutes": 6.2,
+        "runs": 18,
+        "actions_minutes": 7.1,
         "top": [
           {
             "title": "Veeramani case-ல் நீதிமன்றம் கேள்வி கேட்கலாமா?",
