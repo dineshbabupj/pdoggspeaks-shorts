@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-20T16:44:42Z",
-  "generated_at_local": "20 Dec 2026, 10:14 PM",
+  "generated_at": "2026-12-20T17:54:03Z",
+  "generated_at_local": "20 Dec 2026, 11:24 PM",
   "timezone": "Asia/Kolkata",
   "today": "2026-12-20",
   "app": {
@@ -11,15 +11,15 @@
   "totals": {
     "channels": 2,
     "enabled_channels": 2,
-    "uploads": 12,
-    "clips": 12,
-    "clips_7d": 12,
+    "uploads": 13,
+    "clips": 13,
+    "clips_7d": 13,
     "views": 6290,
     "likes": 23,
     "short_today": 2,
     "cap_today": 4,
-    "actions_minutes_month": 18.9,
-    "runs_today": 10
+    "actions_minutes_month": 20.0,
+    "runs_today": 12
   },
   "channels": [
     {
@@ -88,13 +88,13 @@
       "quota": {
         "day": "2026-12-20",
         "project": "youtube",
-        "used": 4800,
+        "used": 6400,
         "limit": 10000,
-        "remaining": 5200
+        "remaining": 3600
       },
-      "last_checked": "2026-12-20T16:44:45Z",
-      "last_checked_local": "20 Dec 2026, 10:14 PM",
-      "last_run_local": "20 Dec 2026, 10:14 PM",
+      "last_checked": "2026-12-20T17:54:06Z",
+      "last_checked_local": "20 Dec 2026, 11:24 PM",
+      "last_run_local": "20 Dec 2026, 11:24 PM",
       "recent": [
         {
           "id": 13,
@@ -124,13 +124,13 @@
             "facebook": {
               "status": "pending",
               "remote_id": null,
-              "error": "MetaError: Any of the pages_read_engagement, pages_manage_metadata,\n        pages_read_user_content, pages_manage_ads, pages_show_list or\n        pages_messaging permission(s) must be granted before impersonating a\n        user's page. | code=190 | http=400 | fbtrace=AP5_us88L3dPEoQoOM7t5Ww",
+              "error": "MetaError: Any of the pages_read_engagement, pages_manage_metadata,\n        pages_read_user_content, pages_manage_ads, pages_show_list or\n        pages_messaging permission(s) must be granted before impersonating a\n        user's page. | code=190 | http=400 | fbtrace=A5-u4-HMKpmo5mx5jREe1nu",
               "posted_at": null
             },
             "instagram": {
               "status": "pending",
               "remote_id": null,
-              "error": "MetaError: Any of the pages_read_engagement, pages_manage_metadata,\n        pages_read_user_content, pages_manage_ads, pages_show_list or\n        pages_messaging permission(s) must be granted before impersonating a\n        user's page. | code=190 | http=400 | fbtrace=Ank7xJoJuf1fWgLPzYZH71Q",
+              "error": "MetaError: Any of the pages_read_engagement, pages_manage_metadata,\n        pages_read_user_content, pages_manage_ads, pages_show_list or\n        pages_messaging permission(s) must be granted before impersonating a\n        user's page. | code=190 | http=400 | fbtrace=ADoPOqyksF58R5N15JWhgY3",
               "posted_at": null
             }
           }
@@ -354,14 +354,13 @@
       ],
       "styles": {
         "enabled": true,
-        "default": "news_clean",
+        "default": "arasiyal_poster",
         "slot_rotation": {
-          "12:00": "news_clean",
-          "19:00": "behindwoods_quote"
+          "12:00": "arasiyal_poster",
+          "19:00": "arasiyal_poster"
         },
         "weights": {
-          "news_clean": 0.5,
-          "behindwoods_quote": 0.5
+          "arasiyal_poster": 1.0
         }
       },
       "next_slots": [
@@ -373,7 +372,7 @@
         {
           "at": "2026-12-21T13:30:00Z",
           "local": "2026-12-21 19:00",
-          "state": "free"
+          "state": "booked"
         },
         {
           "at": "2026-12-22T06:30:00Z",
@@ -387,23 +386,62 @@
         }
       ],
       "totals": {
-        "uploads": 6,
-        "clips": 6,
-        "clips_7d": 6,
+        "uploads": 7,
+        "clips": 7,
+        "clips_7d": 7,
         "views": 6223,
         "likes": 23
       },
       "quota": {
         "day": "2026-12-20",
         "project": "youtube",
-        "used": 4800,
+        "used": 6400,
         "limit": 10000,
-        "remaining": 5200
+        "remaining": 3600
       },
-      "last_checked": "2026-12-20T16:44:45Z",
-      "last_checked_local": "20 Dec 2026, 10:14 PM",
-      "last_run_local": "20 Dec 2026, 10:14 PM",
+      "last_checked": "2026-12-20T17:54:06Z",
+      "last_checked_local": "20 Dec 2026, 11:24 PM",
+      "last_run_local": "20 Dec 2026, 11:24 PM",
       "recent": [
+        {
+          "id": 15,
+          "title": "நார்வே பயணம்: ரூ.3.5 கோடி செலவு ஏன்?",
+          "youtube_video_id": "wdHKboFJDCE",
+          "youtube_url": "https://youtube.com/shorts/wdHKboFJDCE",
+          "status": "scheduled",
+          "status_label": "Scheduled",
+          "publish_at": "2026-12-21T13:30:00Z",
+          "publish_at_local": "21 Dec 2026, 7:00 PM",
+          "uploaded_at_local": "20 Dec 2026, 11:25 PM",
+          "format": "hook_card",
+          "style": "arasiyal_poster",
+          "style_label": "Arasiyal-style poster panel",
+          "source_title": "நார்வேயின் ஹோட்டல் செலவு.. #savukkushankar #tvk",
+          "source_video_id": "pUJpLc7_hWs",
+          "source_url": "https://www.youtube.com/watch?v=pUJpLc7_hWs",
+          "quote": "ஃபர்ஸ்ட் கிளாஸ் கேபின் ரெண்டு அப் அண்ட் டவுன் ஒரு ஆளுக்கு 7 லட்சம் ரூபா. அது மட்டும் 14 லட்சம் ரூபா. அது விஷ்ணு அண்ணா, விஜய் அண்ணா ரெண்டு பேரும் அதுல போயிருக்காங்க. அண்ட் பிசினஸ் கிளாஸ்ல ஆறு பேர் போயிருக்காங்க. அப் அண்ட் டவுன் 3 லட்சத்து 25 ஆயிரம். அது ஒரு 19 லட்சத்து 50 ஆயிரம். எக்கானமில இந்த மத்த அல்ட்ரா சில்லறை எல்லாம் ஒரு 30 பேர் எக்கானமில போயிருக்காங்க. ஒரு 36 லட்சம். மொத்தமா சேர்த்து 69 லட்சத்து 50 ஆயிரம். கார் வாடகை, ஹோட்டல் செலவு, பிளைட் செலவு இது மட்டும் மூன்றரை கோடி. இது போக ஒரு நாளைக்கு டெய்லி அலவன்ஸ்னு உண்டு. இங்க இப்ப சென்னையில தங்கி இருக்க அரசு அதிகாரி திருநெல்வேலிக்கு ஒரு வேலைக்கு போனாலே டெய்லி அலவன்ஸ் உண்டு. ஃபாரின் எல்லாம் பெரிய அமௌன்ட் டாலர்ஸ் ஆர் யூரோஸ்ல கொடுப்பாங்க. அது என்னன்றது அது விவரம் அரசுக்கு தான் தெரியும் டெய்லி அலவன்ஸ் என்னன்றது. இது டென்டேட்டிவா மூன்றரை கோடி ரூபா வரி பணத்தை செலவு பண்ணி போய் தூங்கிட்டு வந்துருக்கீங்க.",
+          "hook": "பயணத்தில் 30 பேர் எக்கானமியில் ரூ.36 லட்சத்திற்கு பயணம்!",
+          "search_phrase": "Savukku Shankar Norway hotel cost",
+          "views": null,
+          "likes": null,
+          "error": null,
+          "has_synthetic_voice": true,
+          "main_url": "https://www.youtube.com/watch?v=pUJpLc7_hWs",
+          "crossposts": {
+            "facebook": {
+              "status": "pending",
+              "remote_id": null,
+              "error": null,
+              "posted_at": null
+            },
+            "instagram": {
+              "status": "pending",
+              "remote_id": null,
+              "error": null,
+              "posted_at": null
+            }
+          }
+        },
         {
           "id": 14,
           "title": "விஜய் கட்சியில் நடப்பது என்ன? | TVK news",
@@ -471,7 +509,7 @@
             "facebook": {
               "status": "pending",
               "remote_id": null,
-              "error": "MetaError: Cannot call API for app 1128681686875150 on behalf of user 122097499239594927 | code=200 | http=400 | fbtrace=AeK3XGRcWpbLDLdaNNLS-ph",
+              "error": "MetaError: Cannot call API for app 1128681686875150 on behalf of user 122097499239594927 | code=200 | http=400 | fbtrace=AQQaNJT3uXZNdwUIj_GuXUx",
               "posted_at": null
             },
             "instagram": {
@@ -602,7 +640,7 @@
         ],
         "summary": {
           "posted": 0,
-          "pending": 4,
+          "pending": 6,
           "failed": 0
         }
       },
@@ -661,6 +699,62 @@
     }
   ],
   "runs": [
+    {
+      "id": 40,
+      "channel": "savukku",
+      "dry_run": false,
+      "started_at": "2026-12-20T17:54:06Z",
+      "started_local": "20 Dec 2026, 11:24 PM",
+      "duration_sec": 66.0,
+      "outcome": "ok",
+      "new_videos": 0,
+      "shorts_made": 1,
+      "shorts_uploaded": 1,
+      "error": "s-395_y7MdM: skipped - no eligible 30-60s clip starting and ending on a complete sentence with an exact transcript quote (0.44-30.04s: too short: 29.97s < 30s minimum; 0.44-30.04s: too short: 29.97s < 30s minimum); upload skipped with warning",
+      "clips": [
+        {
+          "clip_id": 15,
+          "video_id": "pUJpLc7_hWs",
+          "format": "hook_card",
+          "style": "arasiyal_poster",
+          "title": "நார்வே பயணம்: ரூ.3.5 கோடி செலவு ஏன்?",
+          "publish_at": "2026-12-21T13:30:00Z",
+          "file": "/data/shorts/repo/output/savukku/2026-12-20/pUJpLc7_hWs_97_commentary_intro.mp4",
+          "status": "scheduled",
+          "youtube_video_id": "wdHKboFJDCE",
+          "error": null,
+          "start": 97.664,
+          "end": 150.032,
+          "length_sec": 52.368,
+          "quote": "ஃபர்ஸ்ட் கிளாஸ் கேபின் ரெண்டு அப் அண்ட் டவுன் ஒரு ஆளுக்கு 7 லட்சம் ரூபா. அது மட்டும் 14 லட்சம் ரூபா. அது விஷ்ணு அண்ணா, விஜய் அண்ணா ரெண்டு பேரும் அதுல போயிருக்காங்க. அண்ட் பிசினஸ் கிளாஸ்ல ஆறு பேர் போயிருக்காங்க. அப் அண்ட் டவுன் 3 லட்சத்து 25 ஆயிரம். அது ஒரு 19 லட்சத்து 50 ஆயிரம். எக்கானமில இந்த மத்த அல்ட்ரா சில்லறை எல்லாம் ஒரு 30 பேர் எக்கானமில போயிருக்காங்க. ஒரு 36 லட்சம். மொத்தமா சேர்த்து 69 லட்சத்து 50 ஆயிரம். கார் வாடகை, ஹோட்டல் செலவு, பிளைட் செலவு இது மட்டும் மூன்றரை கோடி. இது போக ஒரு நாளைக்கு டெய்லி அலவன்ஸ்னு உண்டு. இங்க இப்ப சென்னையில தங்கி இருக்க அரசு அதிகாரி திருநெல்வேலிக்கு ஒரு வேலைக்கு போனாலே டெய்லி அலவன்ஸ் உண்டு. ஃபாரின் எல்லாம் பெரிய அமௌன்ட் டாலர்ஸ் ஆர் யூரோஸ்ல கொடுப்பாங்க. அது என்னன்றது அது விவரம் அரசுக்கு தான் தெரியும் டெய்லி அலவன்ஸ் என்னன்றது. இது டென்டேட்டிவா மூன்றரை கோடி ரூபா வரி பணத்தை செலவு பண்ணி போய் தூங்கிட்டு வந்துருக்கீங்க.",
+          "corrected_text": {
+            "spoken_hook": "எப்படி நீங்கள் 69 லட்சத்து 50 ஆயிரம் செலவு செய்தீர்கள்?",
+            "on_screen_hook": "பயணத்தில் 30 பேர் எக்கானமியில் ரூ.36 லட்சத்திற்கு பயணம்!",
+            "commentary": "நார்வே பயணத்திற்கு அரசு சார்பில் செய்யப்பட்ட கோடிக்கணக்கான செலவு விவரங்களை இந்த வீடியோவில் சவுக்கு சங்கர் அம்பலப்படுத்துகிறார். விமானக் கட்டணம், ஹோட்டல் மற்றும் டெய்லி அலவன்ஸ் என வரிப் பணம் எப்படி வீணடிக்கப்பட்டது என்பதை இதில் பார்க்கலாம்.",
+            "title": "நார்வே பயணம்: ரூ.3.5 கோடி செலவு ஏன்?",
+            "description": "Savukku Shankar Norway hotel cost விவரங்களை அம்பலப்படுத்துகிறார்.\nவரிப் பணத்தில் மூன்றரை கோடி ரூபாய் எப்படி செலவிடப்பட்டது?\n\nநார்வே பயணத்தில் விமானக் கட்டணம், ஹோட்டல் வாடகை மற்றும் பிற செலவுகள் குறித்து சவுக்கு சங்கர் விரிவாகப் பேசுகிறார். வரிப் பணம் எப்படி வீணடிக்கப்பட்டது என்பதைத் தத்ரூபமாக விளக்கும் இந்தக் காணொளியைத் தவறாமல் பாருங்கள்.\n\n▶ Watch the full video: https://www.youtube.com/watch?v=pUJpLc7_hWs\nCredit: @savukkumedianetwork (Savukku Media Network) - watch the full video on the main channel.\nAI voice was used for the opening hook in this Short.\n\n#shorts #SavukkuShankar #SavukkuMedia #TamilNaduPolitics #TamilNews\n"
+          },
+          "proofread_changes": [],
+          "hook_verdict": 56,
+          "hook_ok": true,
+          "warnings": []
+        }
+      ]
+    },
+    {
+      "id": 39,
+      "channel": "pdoggspeaks",
+      "dry_run": false,
+      "started_at": "2026-12-20T17:54:06Z",
+      "started_local": "20 Dec 2026, 11:24 PM",
+      "duration_sec": 0.0,
+      "outcome": "idle",
+      "new_videos": 0,
+      "shorts_made": 0,
+      "shorts_uploaded": 0,
+      "error": null,
+      "clips": []
+    },
     {
       "id": 38,
       "channel": "savukku",
@@ -1304,34 +1398,6 @@
       "shorts_uploaded": 0,
       "error": null,
       "clips": []
-    },
-    {
-      "id": 15,
-      "channel": "pdoggspeaks",
-      "dry_run": false,
-      "started_at": "2026-12-18T18:18:13Z",
-      "started_local": "18 Dec 2026, 11:48 PM",
-      "duration_sec": 0.0,
-      "outcome": "daily_cap_reached",
-      "new_videos": 0,
-      "shorts_made": 0,
-      "shorts_uploaded": 0,
-      "error": null,
-      "clips": []
-    },
-    {
-      "id": 14,
-      "channel": "savukku",
-      "dry_run": false,
-      "started_at": "2026-12-18T17:19:53Z",
-      "started_local": "18 Dec 2026, 10:49 PM",
-      "duration_sec": 0.0,
-      "outcome": "daily_cap_reached",
-      "new_videos": 3,
-      "shorts_made": 0,
-      "shorts_uploaded": 0,
-      "error": null,
-      "clips": []
     }
   ],
   "failures": [
@@ -1404,16 +1470,16 @@
     {
       "day": "2026-12-20",
       "project": "youtube",
-      "used": 4800,
+      "used": 6400,
       "limit": 10000,
-      "remaining": 5200
+      "remaining": 3600
     },
     {
       "day": "2026-12-20",
       "project": "youtube",
-      "used": 4800,
+      "used": 6400,
       "limit": 10000,
-      "remaining": 5200
+      "remaining": 3600
     }
   ],
   "next_slots": [
@@ -1439,75 +1505,56 @@
     }
   ],
   "latest_run": {
-    "id": 38,
+    "id": 40,
     "channel": "savukku",
     "dry_run": false,
-    "started_at": "2026-12-20T16:44:45Z",
-    "started_local": "20 Dec 2026, 10:14 PM",
-    "duration_sec": 55.0,
-    "outcome": "no_clips",
+    "started_at": "2026-12-20T17:54:06Z",
+    "started_local": "20 Dec 2026, 11:24 PM",
+    "duration_sec": 66.0,
+    "outcome": "ok",
     "new_videos": 0,
-    "shorts_made": 0,
-    "shorts_uploaded": 0,
-    "error": "3nfBsIxqAMc @57s: upload blocked after regenerate - glossary/spelling/hook gate: hook gate: spoken hook scored 52 (WEAK) - needs WORKABLE >= 55; weakest SPECIFICITY: swap one adjective for a number, a name or a date; sfLZGMpM_WQ @53s: upload blocked after regenerate - glossary/spelling/hook gate: hook gate: spoken hook scored 52 (WEAK) - needs WORKABLE >= 55; weakest SPECIFICITY: swap one adjective for a number, a name or a date",
+    "shorts_made": 1,
+    "shorts_uploaded": 1,
+    "error": "s-395_y7MdM: skipped - no eligible 30-60s clip starting and ending on a complete sentence with an exact transcript quote (0.44-30.04s: too short: 29.97s < 30s minimum; 0.44-30.04s: too short: 29.97s < 30s minimum); upload skipped with warning",
     "clips": [
       {
-        "video_id": "3nfBsIxqAMc",
-        "style": "behindwoods_quote",
-        "format": "commentary_intro",
-        "start": 57.311,
-        "end": 106.14,
-        "title": "TN Police ID card issue: காவல்துறை நிர்வாகத்தின் குளறுபடி?",
-        "status": "blocked",
-        "status_detail": "gate",
+        "clip_id": 15,
+        "video_id": "pUJpLc7_hWs",
+        "format": "hook_card",
+        "style": "arasiyal_poster",
+        "title": "நார்வே பயணம்: ரூ.3.5 கோடி செலவு ஏன்?",
+        "publish_at": "2026-12-21T13:30:00Z",
+        "file": "/data/shorts/repo/output/savukku/2026-12-20/pUJpLc7_hWs_97_commentary_intro.mp4",
+        "status": "scheduled",
+        "youtube_video_id": "wdHKboFJDCE",
         "error": null,
-        "warning": "3nfBsIxqAMc @57s: upload blocked after regenerate - glossary/spelling/hook gate: hook gate: spoken hook scored 52 (WEAK) - needs WORKABLE >= 55; weakest SPECIFICITY: swap one adjective for a number, a name or a date",
-        "warnings": [
-          "3nfBsIxqAMc @57s: upload blocked after regenerate - glossary/spelling/hook gate: hook gate: spoken hook scored 52 (WEAK) - needs WORKABLE >= 55; weakest SPECIFICITY: swap one adjective for a number, a name or a date"
-        ],
-        "proofread_changes": [],
+        "start": 97.664,
+        "end": 150.032,
+        "length_sec": 52.368,
+        "quote": "ஃபர்ஸ்ட் கிளாஸ் கேபின் ரெண்டு அப் அண்ட் டவுன் ஒரு ஆளுக்கு 7 லட்சம் ரூபா. அது மட்டும் 14 லட்சம் ரூபா. அது விஷ்ணு அண்ணா, விஜய் அண்ணா ரெண்டு பேரும் அதுல போயிருக்காங்க. அண்ட் பிசினஸ் கிளாஸ்ல ஆறு பேர் போயிருக்காங்க. அப் அண்ட் டவுன் 3 லட்சத்து 25 ஆயிரம். அது ஒரு 19 லட்சத்து 50 ஆயிரம். எக்கானமில இந்த மத்த அல்ட்ரா சில்லறை எல்லாம் ஒரு 30 பேர் எக்கானமில போயிருக்காங்க. ஒரு 36 லட்சம். மொத்தமா சேர்த்து 69 லட்சத்து 50 ஆயிரம். கார் வாடகை, ஹோட்டல் செலவு, பிளைட் செலவு இது மட்டும் மூன்றரை கோடி. இது போக ஒரு நாளைக்கு டெய்லி அலவன்ஸ்னு உண்டு. இங்க இப்ப சென்னையில தங்கி இருக்க அரசு அதிகாரி திருநெல்வேலிக்கு ஒரு வேலைக்கு போனாலே டெய்லி அலவன்ஸ் உண்டு. ஃபாரின் எல்லாம் பெரிய அமௌன்ட் டாலர்ஸ் ஆர் யூரோஸ்ல கொடுப்பாங்க. அது என்னன்றது அது விவரம் அரசுக்கு தான் தெரியும் டெய்லி அலவன்ஸ் என்னன்றது. இது டென்டேட்டிவா மூன்றரை கோடி ரூபா வரி பணத்தை செலவு பண்ணி போய் தூங்கிட்டு வந்துருக்கீங்க.",
         "corrected_text": {
-          "spoken_hook": "ஏன் நீங்கள் அமல்ராஜ் விவகாரத்தில் பதவியை இழக்கிறீர்கள்?",
-          "on_screen_hook": "நிர்வாகத் தவறு",
-          "commentary": "காவல்துறையில் அடையாள அட்டைகள் வழங்கப்படாதது மற்றும் பதவி உயர்வுகளில் நிலவும் சிக்கல்கள் குறித்து சவுக்கு சங்கர் இந்தக் காணொளியில் கடுமையாக விமர்சிக்கிறார். நிர்வாகத் திறமையின்மை எவ்வாறு துறையின் வீழ்ச்சிக்குக் காரணமாக அமைகிறது என்பதை இதில் அறியலாம்.",
-          "title": "TN Police ID card issue: காவல்துறை நிர்வாகத்தின் குளறுபடி?",
-          "description": "Savukku Shankar exposes TN Police ID card issues and administrative failure.\nTamil Nadu police department faces serious questions over promotion and ID cards.\n\nகாவல்துறையினருக்கு அடையாள அட்டை வழங்க நிதி ஒதுக்கப்பட்டுியும் ஏன் இன்னும் கொடுக்கப்படவில்லை என்று சவுக்கு சங்கர் கேள்வி எழுப்புகிறார். உயர் அதிகாரிகள் பதவி மற்றும் போஸ்டிங் மோதல்களில் மட்டுமே கவனம் செலுத்துவதாகவும் விமர்சிக்கிறார்.\n\n▶ Watch the full video: https://www.youtube.com/watch?v=3nfBsIxqAMc\nCredit: @savukkumedianetwork (Savukku Media Network) - watch the full video on the main channel.\nAI voice was used for the opening hook in this Short.\n\n#shorts #SavukkuShankar #TNPolice #SavukkuMedia #tamilnews\n"
-        }
-      },
-      {
-        "video_id": "sfLZGMpM_WQ",
-        "style": "behindwoods_quote",
-        "format": "commentary_intro",
-        "start": 53.98,
-        "end": 107.55,
-        "title": "கோர்ட் வாதங்களை மாற்றுவது எப்படி? Savukku Shankar",
-        "status": "blocked",
-        "status_detail": "gate",
-        "error": null,
-        "warning": "sfLZGMpM_WQ @53s: upload blocked after regenerate - glossary/spelling/hook gate: hook gate: spoken hook scored 52 (WEAK) - needs WORKABLE >= 55; weakest SPECIFICITY: swap one adjective for a number, a name or a date",
-        "warnings": [
-          "sfLZGMpM_WQ @53s: upload blocked after regenerate - glossary/spelling/hook gate: hook gate: spoken hook scored 52 (WEAK) - needs WORKABLE >= 55; weakest SPECIFICITY: swap one adjective for a number, a name or a date"
-        ],
+          "spoken_hook": "எப்படி நீங்கள் 69 லட்சத்து 50 ஆயிரம் செலவு செய்தீர்கள்?",
+          "on_screen_hook": "பயணத்தில் 30 பேர் எக்கானமியில் ரூ.36 லட்சத்திற்கு பயணம்!",
+          "commentary": "நார்வே பயணத்திற்கு அரசு சார்பில் செய்யப்பட்ட கோடிக்கணக்கான செலவு விவரங்களை இந்த வீடியோவில் சவுக்கு சங்கர் அம்பலப்படுத்துகிறார். விமானக் கட்டணம், ஹோட்டல் மற்றும் டெய்லி அலவன்ஸ் என வரிப் பணம் எப்படி வீணடிக்கப்பட்டது என்பதை இதில் பார்க்கலாம்.",
+          "title": "நார்வே பயணம்: ரூ.3.5 கோடி செலவு ஏன்?",
+          "description": "Savukku Shankar Norway hotel cost விவரங்களை அம்பலப்படுத்துகிறார்.\nவரிப் பணத்தில் மூன்றரை கோடி ரூபாய் எப்படி செலவிடப்பட்டது?\n\nநார்வே பயணத்தில் விமானக் கட்டணம், ஹோட்டல் வாடகை மற்றும் பிற செலவுகள் குறித்து சவுக்கு சங்கர் விரிவாகப் பேசுகிறார். வரிப் பணம் எப்படி வீணடிக்கப்பட்டது என்பதைத் தத்ரூபமாக விளக்கும் இந்தக் காணொளியைத் தவறாமல் பாருங்கள்.\n\n▶ Watch the full video: https://www.youtube.com/watch?v=pUJpLc7_hWs\nCredit: @savukkumedianetwork (Savukku Media Network) - watch the full video on the main channel.\nAI voice was used for the opening hook in this Short.\n\n#shorts #SavukkuShankar #SavukkuMedia #TamilNaduPolitics #TamilNews\n"
+        },
         "proofread_changes": [],
-        "corrected_text": {
-          "spoken_hook": "எப்படி நீங்கள் சுப்ரீம் கோர்ட்டில் பெரிய தவறை இழக்கிறீர்கள்?",
-          "on_screen_hook": "கோர்ட் வாதங்கள்",
-          "commentary": "சுப்ரீம் கோர்ட்டில் தாக்கல் செய்யப்பட்ட மனுவில் உள்ள வாசகங்கள் மற்றும் ஏஐ புகைப்படம் குறித்து நீதிபதிகள் எழுப்பும் கேள்விகளை இந்த வீடியோ அலசுகிறது. நீதிமன்றத்தில் அரசு தரப்பு வாதங்களுக்கும் நீதிபதியின் கோபத்திற்கும் இடையிலான விவாதங்களை இதில் தெரிந்து கொள்ளலாம்.",
-          "title": "கோர்ட் வாதங்களை மாற்றுவது எப்படி? Savukku Shankar",
-          "description": "Savukku Shankar latest commentary on AI photo issue in Supreme Court arguments.\nSupreme Court கேள்விக்கு எப்படி பதில் சொல்வது? முழு விவரம்.\n\nசுப்ரீம் கோர்ட்டில் சமர்ப்பிக்கப்பட்ட ஏஐ புகைப்படம் மற்றும் வாதங்கள் குறித்து சவுக்கு சங்கர் விவாதிக்கிறார். நீதிபதிகளின் கேள்விகளை எதிர்கொள்ளும் விதம் குறித்து அலசப்படுகிறது.\n\n▶ Watch the full video: https://www.youtube.com/watch?v=sfLZGMpM_WQ\nCredit: @savukkumedianetwork (Savukku Media Network) - watch the full video on the main channel.\nAI voice was used for the opening hook in this Short.\n\n#shorts #SavukkuShankar #SavukkuMedia #SupremeCourt #TamilNadu\n"
-        }
+        "hook_verdict": 56,
+        "hook_ok": true,
+        "warnings": []
       }
     ]
   },
   "weekly": {
-    "period_start": "2026-12-13T16:44:42Z",
-    "period_end": "2026-12-20T16:44:42Z",
+    "period_start": "2026-12-13T17:54:03Z",
+    "period_end": "2026-12-20T17:54:03Z",
     "uploads": 11,
     "views": 6290,
     "likes": 23,
     "failures": 8,
-    "runs": 37,
-    "actions_minutes": 18.9,
+    "runs": 39,
+    "actions_minutes": 20.0,
     "channels": [
       {
         "name": "pdoggspeaks",
@@ -1516,7 +1563,7 @@
         "views": 67,
         "likes": 0,
         "failures": 7,
-        "runs": 19,
+        "runs": 20,
         "actions_minutes": 11.7,
         "top": [
           {
@@ -1546,8 +1593,8 @@
         "views": 6223,
         "likes": 23,
         "failures": 1,
-        "runs": 18,
-        "actions_minutes": 7.1,
+        "runs": 19,
+        "actions_minutes": 8.2,
         "top": [
           {
             "title": "Veeramani case-ல் நீதிமன்றம் கேள்வி கேட்கலாமா?",
