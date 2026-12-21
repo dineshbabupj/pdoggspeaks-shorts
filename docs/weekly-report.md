@@ -1,31 +1,31 @@
 # Weekly report - Auto Shorts
 
-Period: 2026-12-13T23:02:05Z -> 2026-12-20T23:02:05Z
+Period: 2026-12-14T03:46:56Z -> 2026-12-21T03:46:56Z
 
 | Metric | Value |
 |---|---|
 | Shorts uploaded | 11 |
-| Views | 6290 |
-| Likes | 23 |
+| Views | 9428 |
+| Likes | 32 |
 | Failures | 8 |
-| Workflow runs | 41 |
+| Workflow runs | 43 |
 | GitHub Actions minutes used | 20.0 |
 
 ## Channels
 
 | Channel | Uploads | Views | Likes | Failures | Runs | Actions minutes |
 |---|---:|---:|---:|---:|---:|---:|
-| Pdoggspeaks Shorts (`pdoggspeaks`) | 6 | 67 | 0 | 7 | 21 | 11.7 |
-| Savukku Vagayara (`savukku`) | 5 | 6223 | 23 | 1 | 20 | 8.2 |
+| Pdoggspeaks Shorts (`pdoggspeaks`) | 6 | 108 | 0 | 7 | 22 | 11.7 |
+| Savukku Vagayara (`savukku`) | 5 | 9320 | 32 | 1 | 21 | 8.2 |
 
 ## Top Shorts this week
 
-- `pdoggspeaks` CSK IPL 2027 auction review: Did they miss key bids? - 25 views - https://youtube.com/shorts/QwnZGby84Ec
-- `pdoggspeaks` RCB IPL 2027 post auction review: Can they win 3-peat? - 25 views - https://youtube.com/shorts/lRnKyTt2E1g
-- `pdoggspeaks` IND vs SL 3rd ODI preview: Why is the middle child ignored? - 8 views - https://youtube.com/shorts/Dnbl_sKANvg
-- `savukku` Veeramani case-ல் நீதிமன்றம் கேள்வி கேட்கலாமா? - 2213 views - https://youtube.com/shorts/KyIVn7GhShw
-- `savukku` TVK Vijay election: எலக்ஷன் வச்சா 150 சீட் அடிப்பாரா? - 1367 views - https://youtube.com/shorts/ERBVsfunm48
-- `savukku` Savukku Shankar: அமைச்சரே லஞ்சம் கொடுத்ததாகச் சொல்லிய - 1343 views - https://youtube.com/shorts/DDtWVa-YHnU
+- `pdoggspeaks` RCB IPL 2027 post auction review: Can they win 3-peat? - 61 views - https://youtube.com/shorts/lRnKyTt2E1g
+- `pdoggspeaks` CSK IPL 2027 auction review: Did they miss key bids? - 27 views - https://youtube.com/shorts/QwnZGby84Ec
+- `pdoggspeaks` IND vs SL 3rd ODI preview: Why is the middle child ignored? - 9 views - https://youtube.com/shorts/Dnbl_sKANvg
+- `savukku` Veeramani case-ல் நீதிமன்றம் கேள்வி கேட்கலாமா? - 2505 views - https://youtube.com/shorts/KyIVn7GhShw
+- `savukku` Savukku Shankar: அமைச்சரே லஞ்சம் கொடுத்ததாகச் சொல்லிய - 2195 views - https://youtube.com/shorts/DDtWVa-YHnU
+- `savukku` Vijay மீதான ஊழல் புகார் என்ன? போரூர் நில விவகாரம் - 1812 views - https://youtube.com/shorts/_koawi9TkHM
 
 ## Failures this week
 

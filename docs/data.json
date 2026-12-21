@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-20T23:02:05Z",
-  "generated_at_local": "21 Dec 2026, 4:32 AM",
+  "generated_at": "2026-12-21T03:46:56Z",
+  "generated_at_local": "21 Dec 2026, 9:16 AM",
   "timezone": "Asia/Kolkata",
   "today": "2026-12-21",
   "app": {
@@ -14,12 +14,12 @@
     "uploads": 13,
     "clips": 13,
     "clips_7d": 13,
-    "views": 6290,
-    "likes": 23,
+    "views": 9428,
+    "likes": 32,
     "short_today": 2,
     "cap_today": 4,
     "actions_minutes_month": 20.0,
-    "runs_today": 2
+    "runs_today": 4
   },
   "channels": [
     {
@@ -82,19 +82,19 @@
         "uploads": 6,
         "clips": 6,
         "clips_7d": 6,
-        "views": 67,
+        "views": 108,
         "likes": 0
       },
       "quota": {
         "day": "2026-12-20",
         "project": "youtube",
-        "used": 6400,
+        "used": 6402,
         "limit": 10000,
-        "remaining": 3600
+        "remaining": 3598
       },
       "last_checked": "2026-12-20T23:02:07Z",
       "last_checked_local": "21 Dec 2026, 4:32 AM",
-      "last_run_local": "21 Dec 2026, 4:32 AM",
+      "last_run_local": "21 Dec 2026, 9:16 AM",
       "recent": [
         {
           "id": 13,
@@ -115,8 +115,8 @@
           "quote": "தே வான்ட் டு ஹேவ் எ பேக்கப் அஸ் குட் அஸ் ககிசோ ரபாடா. பட் என்ன ஆச்சு? மத்த இவங்க எல்லாம் வந்து இஷ்டத்துக்கு 24, 28 ஏகப்பட்ட ஆட்டக்காரன் கேப்பான் பாருங்க. மேல 30 ரூபா வை இல்லன்னா நான் வரமாட்டேன் அப்படின்னு சொல்லுவாங்க பாருங்க. அந்த மாதிரி ஆயிடுச்சு. குயட்டா இருந்துட்டு கரெக்டா ககிசோ ரபாடா ஓட ஆப்டேன் பேச மேட்ச் பண்ற மாதிரி ஒருத்தர் எடுக்கணும். நமக்கு இவ்வளவுதான் பணம் இருக்கும்போது பியூட்டிஃபுல்லா பிளான் பண்ணி எடுத்த ஆண்ட்ரிக் தொங்கு மீச நார்க்கியே அவருதான் குட் ஷிப்ட் என்ன பவர் பிளேயர் இந்த ஆக்ஷன்ல அப்படின்னு நான் நினைக்கிறேன் விக்கி.",
           "hook": "Nortje joins GT!",
           "search_phrase": "GT IPL 2027 post auction review",
-          "views": null,
-          "likes": null,
+          "views": 2,
+          "likes": 0,
           "error": null,
           "has_synthetic_voice": false,
           "main_url": "https://www.youtube.com/watch?v=3GpAKEmh98k",
@@ -180,7 +180,7 @@
           "quote": "சார். என் பிரண்டுக்கு வந்து மூணு குழந்தைங்க ஓகே. முதல் குழந்தை வந்து அப்பா செல்லம் ஏன்னா முதல் குழந்தை அப்படின்றதுனால. கடைசி குழந்தை கடைக்குட்டின்றதுனால அம்மா செல்லம். அதனால என்ன பண்ணுவாங்க இந்த ரெண்டாவது இருக்கு பாருங்க நடுவுல வந்து மாட்டிக்கிட்டு அதுக்கு வந்து அந்த பஞ்சு மிட்டாய் கொடுக்க மாட்டாங்களாம். ரெண்டு இருந்ததுன்னா முதல் செல்லத்துக்கும் கடைசி செல்லத்துக்கும் கொடுத்துட்டு ரெண்டாவது வந்து வேடிக்கை பார்த்துட்டு இருக்குமாம். அந்த மாதிரி இருக்கு நீங்க சொல்றது. யோ மூணு உன் குழந்தை தான்யா பிச்சு குடு புரியுதா? So that is what exactly it is. Before that பவன் ரத்னா ஏக்கோட செட்டப் பொசிஷனை பத்தி நான் சொன்னேன். ஓகே இப்படி குனிஞ்சு நிக்கிறாரு. மாருக்கு போட்டீங்கன்னா கபால்னு வாங்கி பாரு அப்படின்னு நிறைய பேர் வியூவர்ஸ் என்ன இது பண்ணிருக்காங்க. நீங்க ஒரு ஃபுல் ஷாட்லாம் அடிச்சு பார்த்தது இல்லையா அப்படின்னு",
           "hook": "Why Is He Being Ignored?",
           "search_phrase": "IND vs SL 3rd ODI preview",
-          "views": 8,
+          "views": 9,
           "likes": 0,
           "error": null,
           "has_synthetic_voice": true,
@@ -206,7 +206,7 @@
           "quote": "அப்படின்னா ஜோஷ் ஹேசில்வுட் இருக்கும்போதே போல்ட்டுக்கு அவங்க போயிருக்கணும் அப்படின்னு சொன்னேன் நானு. போல்ட் 5.2 கிரோர்ஸ்க்கு போனாரு பிபிகேஎஸ்க்கு. இப்ப ஏன் வந்துட்டு அவங்க வந்து ஹார்டா பிட் பண்ணல அப்படின்னு தெரியல. இதுல ஒன்னே ஒன்னு இருக்கு. சீ யூ ஷுட் ஒன்லி பி பாதர்ட் வென் யூ பினிஷ் இன் தி பாட்டம் த்ரீ. நீ ரெண்டு தடவை ஜெயிச்சிருக்க கன்வின்சிங்கா ஜெயிச்சிருக்க இந்த காம்பினேஷன் வொர்க் அவுட் ஆயிருக்கு மெகா ஆக்ஷன்ல நீ சீல் பண்ணிட்ட அப்படிங்கும் போது இதுல பிரச்சனைன்னு யோசிக்கிறதுக்கு எதுவுமே",
           "hook": "Did RCB make a mega auction mistake?",
           "search_phrase": "RCB IPL 2027 post auction review",
-          "views": 25,
+          "views": 61,
           "likes": 0,
           "error": null,
           "has_synthetic_voice": false,
@@ -232,7 +232,7 @@
           "quote": "போட்டேன் ஓகே. It is not about the price, it's about where you fit the player inன்னு. அந்த பிளேயர ரிலீஸ் பண்ணி அதே பிளேயர 30 லட்சத்துக்கு எடுத்துருக்காங்க. தி சேம் லாஜிக் வுட் அப்ளை டு கார்த்திக் சர்மா. ஆனா 19 கோடி ரூபா வீட்டுக்கு எடுத்துட்டு போயிருக்காங்க. அதுக்கப்புறம் கார்த்திக் சர்மாவ ரிலீஸ் பண்ணி என்ன பிரயோஜனம்? ஓகே. இங்க அவங்க என்ன பண்ணி இருக்கணும்? என்ன பொறுத்தவரைக்கும் நான் எப்படி யோசிச்சிருப்பேன் உங்களுக்கு இந்த லெப்ட் ஹேண்டர் கான்ட்ரம்கான் தான் அவங்க பேசிட்டே இருந்தாங்க. ரெண்டு கோடிக்கு தூக்கிட்டு போனான் சிம்ரன் எட்மயர் எஸ்ஆர்ஹ்ச். பிட்டு போடுவாங்க போடுவாங்கன்னு பாக்குறேன். அவங்க பிட்டே போடல. பிரஷாந்த் வீர உள்ள வச்சிருக்காங்க. அவர் உள்ள ஆடுவாரா? ஆட மாட்டாரு. ஓகே",
           "hook": "Why take 19 Crore back?",
           "search_phrase": "CSK IPL 2027 auction review",
-          "views": 25,
+          "views": 27,
           "likes": 0,
           "error": null,
           "has_synthetic_voice": false,
@@ -389,19 +389,19 @@
         "uploads": 7,
         "clips": 7,
         "clips_7d": 7,
-        "views": 6223,
-        "likes": 23
+        "views": 9320,
+        "likes": 32
       },
       "quota": {
         "day": "2026-12-20",
         "project": "youtube",
-        "used": 6400,
+        "used": 6402,
         "limit": 10000,
-        "remaining": 3600
+        "remaining": 3598
       },
-      "last_checked": "2026-12-20T23:02:07Z",
-      "last_checked_local": "21 Dec 2026, 4:32 AM",
-      "last_run_local": "21 Dec 2026, 4:32 AM",
+      "last_checked": "2026-12-21T03:46:56Z",
+      "last_checked_local": "21 Dec 2026, 9:16 AM",
+      "last_run_local": "21 Dec 2026, 9:16 AM",
       "recent": [
         {
           "id": 15,
@@ -422,8 +422,8 @@
           "quote": "ஃபர்ஸ்ட் கிளாஸ் கேபின் ரெண்டு அப் அண்ட் டவுன் ஒரு ஆளுக்கு 7 லட்சம் ரூபா. அது மட்டும் 14 லட்சம் ரூபா. அது விஷ்ணு அண்ணா, விஜய் அண்ணா ரெண்டு பேரும் அதுல போயிருக்காங்க. அண்ட் பிசினஸ் கிளாஸ்ல ஆறு பேர் போயிருக்காங்க. அப் அண்ட் டவுன் 3 லட்சத்து 25 ஆயிரம். அது ஒரு 19 லட்சத்து 50 ஆயிரம். எக்கானமில இந்த மத்த அல்ட்ரா சில்லறை எல்லாம் ஒரு 30 பேர் எக்கானமில போயிருக்காங்க. ஒரு 36 லட்சம். மொத்தமா சேர்த்து 69 லட்சத்து 50 ஆயிரம். கார் வாடகை, ஹோட்டல் செலவு, பிளைட் செலவு இது மட்டும் மூன்றரை கோடி. இது போக ஒரு நாளைக்கு டெய்லி அலவன்ஸ்னு உண்டு. இங்க இப்ப சென்னையில தங்கி இருக்க அரசு அதிகாரி திருநெல்வேலிக்கு ஒரு வேலைக்கு போனாலே டெய்லி அலவன்ஸ் உண்டு. ஃபாரின் எல்லாம் பெரிய அமௌன்ட் டாலர்ஸ் ஆர் யூரோஸ்ல கொடுப்பாங்க. அது என்னன்றது அது விவரம் அரசுக்கு தான் தெரியும் டெய்லி அலவன்ஸ் என்னன்றது. இது டென்டேட்டிவா மூன்றரை கோடி ரூபா வரி பணத்தை செலவு பண்ணி போய் தூங்கிட்டு வந்துருக்கீங்க.",
           "hook": "பயணத்தில் 30 பேர் எக்கானமியில் ரூ.36 லட்சத்திற்கு பயணம்!",
           "search_phrase": "Savukku Shankar Norway hotel cost",
-          "views": null,
-          "likes": null,
+          "views": 0,
+          "likes": 0,
           "error": null,
           "has_synthetic_voice": true,
           "main_url": "https://www.youtube.com/watch?v=pUJpLc7_hWs",
@@ -461,8 +461,8 @@
           "quote": ">> யார் இப்ப நீக்குனது? >> மாவட்ட செயலாளர். >> ஒரு கட்சியில இருந்து ஒருத்தர் மீது நடவடிக்கை எடுப்பதற்கு அதிகாரம் படைத்த பதவி யாருக்கு? திமுகல ஒருத்தர நீக்குறாங்க. யார் நீக்குவா? >> பொதுச் செயலாளர் துரைமுருகன் அவர்கள். >> ஆதிமுகல >> எடப்பாடி பழனிச்சாமி அவர்கள். >> இங்க யார் நீக்குனது? >> மாவட்ட செயலாளர். >> என்ன கணக்கு இது? >> புசி தான் நீக்கி இருக்கணும். >> வர்றேன். கடந்த ஏப்ரல் 2025 இல் தாவிக்கேவின் தலைவர் உங்க விஜய் ஒரு அறிவிப்பை வெளியிடுகிறார். கழக விதிகளின்படி விதிகள் எல்லாம் வச்சிருக்காங்க போல இருக்கு. விதிகளின்படி தாவிக்கே தலைவரே தலைமை ஒழுங்கு நடவடிக்கை குழுவின் தலைவர் ஆவார். ஒழுங்கு நடவடிக்கை குழு. இதன் படி பின்வரும் தோழர்களை கழக தலைமை ஒழுங்கு நடவடிக்கை குழுவின் உறுப்பினர்களாக நியமனம் செய்கிறது.",
           "hook": "அதிகாரம் யாருக்கு?",
           "search_phrase": "TVK news",
-          "views": null,
-          "likes": null,
+          "views": 0,
+          "likes": 0,
           "error": null,
           "has_synthetic_voice": false,
           "main_url": "https://www.youtube.com/watch?v=MlycCwgk9wc",
@@ -500,8 +500,8 @@
           "quote": "நம்ம அறிவாலய ஏட்டையா லஞ்ச ஒழிப்பு துறைக்கு புகார் அனுப்பி இருக்கிறார். முதல்வர் விஜய் மற்றும் உணவுத்துறை அமைச்சர் வெங்கடா ரமணன் மீது லஞ்ச ஒழிப்பு சட்டத்தின் கீழ் வழக்கு பதிவு செய்து விசாரணை நடத்த வேண்டும் என்று அந்த புகார் தெரிவிக்கிறது. என்ன இஸ்யூனா 78 சென்ட் லேண்ட் போரூர்ல இருக்கு. விஜய் வந்து அவரோட அஃபிடவிட்ல டிக்ளேர் பண்ணிருக்காரு. இந்த நிலம் ஒரிஜினலாக வீட்டு வசதி வாரியத்திற்கு சொந்தமானது. வீட்டு வசதி வாரியத்திடம் இருந்து 2004 ஆம் ஆண்டு ரமேஷ் பாபு என்பவர் இந்த நிலத்தை வாங்குகிறார். 2010 இல் விஜய் அவர்கள் ரமேஷ் பாபுவிடம் இருந்து ஏழரை கோடி ரூபாய்க்கு இந்த நிலத்தை வாங்குகிறார். வாங்கிவிட்டு அந்த இடத்தில் கட்டிடம் கட்டுவதற்காக ஏப்ரல் 2018 இல் தமிழக வீட்டு வசதி வாரியத்திடம் விஜய் அவர்கள் விண்ணப்பிக்கிறார்.",
           "hook": "விஜய் மீது புகார்",
           "search_phrase": "Vijay land corruption complaint",
-          "views": null,
-          "likes": null,
+          "views": 1812,
+          "likes": 7,
           "error": null,
           "has_synthetic_voice": false,
           "main_url": "https://www.youtube.com/watch?v=yOBakhwF6io",
@@ -539,8 +539,8 @@
           "quote": "சார். >> அப்போ, உங்க கவர்மெண்ட்ல ஒரு மந்திரி நானே பாதிக்கப்பட்டு இருக்கேன், நானே லஞ்சம் கொடுத்திருக்கேன்னு சொல்லிருக்காரு. அவர நீ ஏன் கம்ப்ளைன்ட் குடுக்கல? யார்ட்ட குடுத்த லஞ்சம்? அரசுக்குமாண்ட குடுத்தியா? முத்துக்குமாண்ட குடுத்தியா? இல்ல துணிக்கடையில குடுத்தியா? என்று அழைத்து இந்நேரம் விசாரித்திருக்க வேண்டுமா, வேண்டாமா? அப்ப என்ன விசாரணை நடத்துறீங்க நீங்க? ஆ? நான் பலமுறை சொல்லி இருக்கிறேன். நீதிபதிகளும் இந்த உலகத்தில் தான் வாழ்கிறார்கள். மனிதர்கள் தான் இங்கே தான் வாழ்கிறார்கள். சுற்றி என்ன நடக்கிறது என்பது தெரியுமா, தெரியாதா? எப்படி சரியான கேள்வி எழுப்பி இருக்கிறார்கள். நாம எழுப்பிய இந்த கேள்வி நீதிபதிகளுக்கும் தெரியுமா, தெரியாதா?",
           "hook": "மந்திரி லஞ்சம் கொடுத்ததா சொன்னது ஏன் விசாரிக்கல?",
           "search_phrase": "Savukku Shankar latest",
-          "views": 1343,
-          "likes": 8,
+          "views": 2195,
+          "likes": 10,
           "error": null,
           "has_synthetic_voice": true,
           "main_url": "https://www.youtube.com/watch?v=r1YZtuRmDFY",
@@ -565,7 +565,7 @@
           "quote": ">> அவங்க ஜாலியா இருக்கு போல இருக்கு சார் குழந்தைங்கள விளையாட விட்டு பாத்துிட்டு இருக்க மாதிரி பாத்துட்டு இருக்காங்கன்னு நினைக்கிறேன் மேல இடத்துல இவங்க எதுக்கு சார் பயப்படுறாங்க திரு விஜய் அவர்களுக்கு இருக்க கரிஷ்மாக்கு ஆட்சிய கலைச்சிட்டு திரும்ப எலக்சன் வச்சா கூட 200 வேணாம் ஒரு 150வது அடிப்பாங்க சார். >> தெருத்தெருவா அலைஞ்ச முருங்கைக்காய் பறிச்சவருக்கு தானமா தெரியும். கரிஷ்மாவா",
           "hook": "விஜய் எலக்ஷன் வச்சா 150 சீட் அடிப்பார்!",
           "search_phrase": "TVK Vijay election",
-          "views": 1367,
+          "views": 1491,
           "likes": 5,
           "error": null,
           "has_synthetic_voice": true,
@@ -591,7 +591,7 @@
           "quote": ">> ஆமா. ஏழு காவல்துறை அதிகாரிகள் எந்த அளவுக்கு டிபார்ட்மென்ட் மேல பாசத்தோட இருக்கறாங்க. எப்படி இந்த விசாரணை ஒழுங்கா நடக்கும்? அந்த அதிகாரிகளோட பேரை கூட சொல்லக்கூடாதுன்னு அமல்ராஜுக்கு அப்படி அழுத்தம் தருவது யார்? பேரு சொல்றதுக்கே இப்படி கசக்குது உங்களுக்கு. அரசு எப்படியா பண்ணுவீங்க நீங்க? இந்த பேரை வழக்கில் சேர்ப்பதற்கு இரண்டு",
           "hook": "அதிகாரிகள் மீது இவ்வளவு பாசமா?",
           "search_phrase": "Savukku Shankar latest",
-          "views": 1300,
+          "views": 1317,
           "likes": 5,
           "error": null,
           "has_synthetic_voice": false,
@@ -617,7 +617,7 @@
           "quote": ">> குறைஞ்சபட்சம் சஸ்பெண்டாவது பண்றீங்களா? காத்துல பொறுப்பு பட்டியல்ல. >> சம்பளம் கொடுத்துட்டு இருக்கீங்களே நீங்க. மக்கள் வரிப்பணம் சம்பளமா போகுது. யாஸ்மினுக்கு, அருணுக்கு எல்லாருக்கும். எப்படி உங்களை நம்புறது? நீதிமன்றம் கேள்வி கேட்காவிட்டால் அருண் பேர்ல எஃப்ஐஆர் போட்டு இருப்பாங்கன்னு நம்புறியா நீ? >> அதான் முன்னாடி நாள் தான போடுறாங்க. >> ஆ",
           "hook": "அரசின் தயக்கம் ஏன்?",
           "search_phrase": "Veeramani case Savukku Shankar",
-          "views": 2213,
+          "views": 2505,
           "likes": 5,
           "error": null,
           "has_synthetic_voice": true,
@@ -677,19 +677,19 @@
       "date": "2026-12-18",
       "label": "Fri",
       "uploads": 4,
-      "views": 3563
+      "views": 3910
     },
     {
       "date": "2026-12-19",
       "label": "Sat",
       "uploads": 4,
-      "views": 2720
+      "views": 3697
     },
     {
       "date": "2026-12-20",
       "label": "Sun",
       "uploads": 2,
-      "views": 0
+      "views": 1814
     },
     {
       "date": "2026-12-21",
@@ -699,6 +699,34 @@
     }
   ],
   "runs": [
+    {
+      "id": 44,
+      "channel": "savukku",
+      "dry_run": false,
+      "started_at": "2026-12-21T03:46:56Z",
+      "started_local": "21 Dec 2026, 9:16 AM",
+      "duration_sec": 0.0,
+      "outcome": "daily_cap_reached",
+      "new_videos": 0,
+      "shorts_made": 0,
+      "shorts_uploaded": 0,
+      "error": null,
+      "clips": []
+    },
+    {
+      "id": 43,
+      "channel": "pdoggspeaks",
+      "dry_run": false,
+      "started_at": "2026-12-21T03:46:56Z",
+      "started_local": "21 Dec 2026, 9:16 AM",
+      "duration_sec": 0.0,
+      "outcome": "idle",
+      "new_videos": 0,
+      "shorts_made": 0,
+      "shorts_uploaded": 0,
+      "error": null,
+      "clips": []
+    },
     {
       "id": 42,
       "channel": "savukku",
@@ -1320,59 +1348,6 @@
       "shorts_uploaded": 0,
       "error": null,
       "clips": []
-    },
-    {
-      "id": 19,
-      "channel": "pdoggspeaks",
-      "dry_run": false,
-      "started_at": "2026-12-19T03:41:42Z",
-      "started_local": "19 Dec 2026, 9:11 AM",
-      "duration_sec": 0.0,
-      "outcome": "daily_cap_reached",
-      "new_videos": 1,
-      "shorts_made": 0,
-      "shorts_uploaded": 0,
-      "error": null,
-      "clips": []
-    },
-    {
-      "id": 18,
-      "channel": "savukku",
-      "dry_run": false,
-      "started_at": "2026-12-18T23:21:46Z",
-      "started_local": "19 Dec 2026, 4:51 AM",
-      "duration_sec": 61.0,
-      "outcome": "ok",
-      "new_videos": 0,
-      "shorts_made": 2,
-      "shorts_uploaded": 2,
-      "error": null,
-      "clips": [
-        {
-          "clip_id": 10,
-          "video_id": "XP773RRgaSI",
-          "format": "commentary_intro",
-          "style": "news_clean",
-          "title": "TVK Vijay election: எலக்ஷன் வச்சா 150 சீட் அடிப்பாரா?",
-          "publish_at": "2026-12-19T06:30:00Z",
-          "file": "/data/shorts/repo/output/savukku/2026-12-19/XP773RRgaSI_23_commentary_intro.mp4",
-          "status": "scheduled",
-          "youtube_video_id": "ERBVsfunm48",
-          "error": null
-        },
-        {
-          "clip_id": 11,
-          "video_id": "r1YZtuRmDFY",
-          "format": "hook_card",
-          "style": "news_clean",
-          "title": "Savukku Shankar: அமைச்சரே லஞ்சம் கொடுத்ததாகச் சொல்லிய",
-          "publish_at": "2026-12-19T13:30:00Z",
-          "file": "/data/shorts/repo/output/savukku/2026-12-19/r1YZtuRmDFY_17_hook_card.mp4",
-          "status": "scheduled",
-          "youtube_video_id": "DDtWVa-YHnU",
-          "error": null
-        }
-      ]
     }
   ],
   "failures": [
@@ -1445,16 +1420,16 @@
     {
       "day": "2026-12-20",
       "project": "youtube",
-      "used": 6400,
+      "used": 6402,
       "limit": 10000,
-      "remaining": 3600
+      "remaining": 3598
     },
     {
       "day": "2026-12-20",
       "project": "youtube",
-      "used": 6400,
+      "used": 6402,
       "limit": 10000,
-      "remaining": 3600
+      "remaining": 3598
     }
   ],
   "next_slots": [
@@ -1480,11 +1455,11 @@
     }
   ],
   "latest_run": {
-    "id": 42,
+    "id": 44,
     "channel": "savukku",
     "dry_run": false,
-    "started_at": "2026-12-20T23:02:07Z",
-    "started_local": "21 Dec 2026, 4:32 AM",
+    "started_at": "2026-12-21T03:46:56Z",
+    "started_local": "21 Dec 2026, 9:16 AM",
     "duration_sec": 0.0,
     "outcome": "daily_cap_reached",
     "new_videos": 0,
@@ -1494,40 +1469,40 @@
     "clips": []
   },
   "weekly": {
-    "period_start": "2026-12-13T23:02:05Z",
-    "period_end": "2026-12-20T23:02:05Z",
+    "period_start": "2026-12-14T03:46:56Z",
+    "period_end": "2026-12-21T03:46:56Z",
     "uploads": 11,
-    "views": 6290,
-    "likes": 23,
+    "views": 9428,
+    "likes": 32,
     "failures": 8,
-    "runs": 41,
+    "runs": 43,
     "actions_minutes": 20.0,
     "channels": [
       {
         "name": "pdoggspeaks",
         "display_name": "Pdoggspeaks Shorts",
         "uploads": 6,
-        "views": 67,
+        "views": 108,
         "likes": 0,
         "failures": 7,
-        "runs": 21,
+        "runs": 22,
         "actions_minutes": 11.7,
         "top": [
           {
-            "title": "CSK IPL 2027 auction review: Did they miss key bids?",
-            "views": 25,
-            "youtube_url": "https://youtube.com/shorts/QwnZGby84Ec",
-            "publish_at": "2026-12-18T06:30:00Z"
-          },
-          {
             "title": "RCB IPL 2027 post auction review: Can they win 3-peat?",
-            "views": 25,
+            "views": 61,
             "youtube_url": "https://youtube.com/shorts/lRnKyTt2E1g",
             "publish_at": "2026-12-18T13:30:00Z"
           },
           {
+            "title": "CSK IPL 2027 auction review: Did they miss key bids?",
+            "views": 27,
+            "youtube_url": "https://youtube.com/shorts/QwnZGby84Ec",
+            "publish_at": "2026-12-18T06:30:00Z"
+          },
+          {
             "title": "IND vs SL 3rd ODI preview: Why is the middle child ignored?",
-            "views": 8,
+            "views": 9,
             "youtube_url": "https://youtube.com/shorts/Dnbl_sKANvg",
             "publish_at": "2026-12-19T06:30:00Z"
           }
@@ -1537,29 +1512,29 @@
         "name": "savukku",
         "display_name": "Savukku Vagayara",
         "uploads": 5,
-        "views": 6223,
-        "likes": 23,
+        "views": 9320,
+        "likes": 32,
         "failures": 1,
-        "runs": 20,
+        "runs": 21,
         "actions_minutes": 8.2,
         "top": [
           {
             "title": "Veeramani case-ல் நீதிமன்றம் கேள்வி கேட்கலாமா?",
-            "views": 2213,
+            "views": 2505,
             "youtube_url": "https://youtube.com/shorts/KyIVn7GhShw",
             "publish_at": "2026-12-18T06:30:00Z"
           },
           {
-            "title": "TVK Vijay election: எலக்ஷன் வச்சா 150 சீட் அடிப்பாரா?",
-            "views": 1367,
-            "youtube_url": "https://youtube.com/shorts/ERBVsfunm48",
-            "publish_at": "2026-12-19T06:30:00Z"
-          },
-          {
             "title": "Savukku Shankar: அமைச்சரே லஞ்சம் கொடுத்ததாகச் சொல்லிய",
-            "views": 1343,
+            "views": 2195,
             "youtube_url": "https://youtube.com/shorts/DDtWVa-YHnU",
             "publish_at": "2026-12-19T13:30:00Z"
+          },
+          {
+            "title": "Vijay மீதான ஊழல் புகார் என்ன? போரூர் நில விவகாரம்",
+            "views": 1812,
+            "youtube_url": "https://youtube.com/shorts/_koawi9TkHM",
+            "publish_at": "2026-12-20T13:30:00Z"
           }
         ]
       }
