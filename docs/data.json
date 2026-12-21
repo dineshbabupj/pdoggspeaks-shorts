@@ -1,8 +1,8 @@
 {
-  "generated_at": "2026-12-21T15:58:15Z",
-  "generated_at_local": "21 Dec 2026, 9:28 PM",
+  "generated_at": "2026-12-21T20:44:31Z",
+  "generated_at_local": "22 Dec 2026, 2:14 AM",
   "timezone": "Asia/Kolkata",
-  "today": "2026-12-21",
+  "today": "2026-12-22",
   "app": {
     "name": "shorts-auto",
     "llm_model": "deepseek-v4.1-flash-free",
@@ -11,15 +11,15 @@
   "totals": {
     "channels": 2,
     "enabled_channels": 2,
-    "uploads": 15,
-    "clips": 15,
-    "clips_7d": 15,
+    "uploads": 16,
+    "clips": 16,
+    "clips_7d": 16,
     "views": 9428,
     "likes": 32,
-    "short_today": 3,
+    "short_today": 2,
     "cap_today": 4,
-    "actions_minutes_month": 23.1,
-    "runs_today": 8
+    "actions_minutes_month": 24.4,
+    "runs_today": 2
   },
   "channels": [
     {
@@ -88,13 +88,13 @@
       "quota": {
         "day": "2026-12-21",
         "project": "youtube",
-        "used": 3200,
+        "used": 4800,
         "limit": 10000,
-        "remaining": 6800
+        "remaining": 5200
       },
-      "last_checked": "2026-12-21T15:58:18Z",
-      "last_checked_local": "21 Dec 2026, 9:28 PM",
-      "last_run_local": "21 Dec 2026, 9:28 PM",
+      "last_checked": "2026-12-21T20:44:33Z",
+      "last_checked_local": "22 Dec 2026, 2:14 AM",
+      "last_run_local": "22 Dec 2026, 2:14 AM",
       "recent": [
         {
           "id": 17,
@@ -163,13 +163,13 @@
             "facebook": {
               "status": "pending",
               "remote_id": null,
-              "error": "MetaError: Any of the pages_read_engagement, pages_manage_metadata,\n        pages_read_user_content, pages_manage_ads, pages_show_list or\n        pages_messaging permission(s) must be granted before impersonating a\n        user's page. | code=190 | http=400 | fbtrace=A-yyPfZYZ8Jh8Iqv_mZ-Lmf",
+              "error": "MetaError: Any of the pages_read_engagement, pages_manage_metadata,\n        pages_read_user_content, pages_manage_ads, pages_show_list or\n        pages_messaging permission(s) must be granted before impersonating a\n        user's page. | code=190 | http=400 | fbtrace=AAb1PCyAVG21baKB6fDJV-2",
               "posted_at": null
             },
             "instagram": {
               "status": "pending",
               "remote_id": null,
-              "error": "MetaError: Any of the pages_read_engagement, pages_manage_metadata,\n        pages_read_user_content, pages_manage_ads, pages_show_list or\n        pages_messaging permission(s) must be granted before impersonating a\n        user's page. | code=190 | http=400 | fbtrace=AFLGkuLy0nXs2-4lEfKcHEY",
+              "error": "MetaError: Any of the pages_read_engagement, pages_manage_metadata,\n        pages_read_user_content, pages_manage_ads, pages_show_list or\n        pages_messaging permission(s) must be granted before impersonating a\n        user's page. | code=190 | http=400 | fbtrace=A_2UwJP2vFbE7Q8OxBcAYwQ",
               "posted_at": null
             }
           }
@@ -429,7 +429,7 @@
         "handle": "@SavukkuVagayara",
         "url": "https://www.youtube.com/channel/UCDPrvNpzQQduk80bJdcI0cQ"
       },
-      "shorts_today": 2,
+      "shorts_today": 1,
       "cap_today": 2,
       "planned_today": [],
       "slots": [
@@ -451,7 +451,7 @@
         {
           "at": "2026-12-22T06:30:00Z",
           "local": "2026-12-22 12:00",
-          "state": "free"
+          "state": "booked"
         },
         {
           "at": "2026-12-22T13:30:00Z",
@@ -470,23 +470,62 @@
         }
       ],
       "totals": {
-        "uploads": 7,
-        "clips": 7,
-        "clips_7d": 7,
+        "uploads": 8,
+        "clips": 8,
+        "clips_7d": 8,
         "views": 9320,
         "likes": 32
       },
       "quota": {
         "day": "2026-12-21",
         "project": "youtube",
-        "used": 3200,
+        "used": 4800,
         "limit": 10000,
-        "remaining": 6800
+        "remaining": 5200
       },
-      "last_checked": "2026-12-21T15:58:44Z",
-      "last_checked_local": "21 Dec 2026, 9:28 PM",
-      "last_run_local": "21 Dec 2026, 9:28 PM",
+      "last_checked": "2026-12-21T20:44:34Z",
+      "last_checked_local": "22 Dec 2026, 2:14 AM",
+      "last_run_local": "22 Dec 2026, 2:14 AM",
       "recent": [
+        {
+          "id": 18,
+          "title": "TASMAC bar news: 3 முக்கிய கோரிக்கைகள் என்ன?",
+          "youtube_video_id": "Hklwx_zQ6T8",
+          "youtube_url": "https://youtube.com/shorts/Hklwx_zQ6T8",
+          "status": "scheduled",
+          "status_label": "Scheduled",
+          "publish_at": "2026-12-22T06:30:00Z",
+          "publish_at_local": "22 Dec 2026, 12:00 PM",
+          "uploaded_at_local": "22 Dec 2026, 2:15 AM",
+          "format": "stat_card",
+          "style": "arasiyal_poster",
+          "style_label": "Arasiyal-style poster panel",
+          "source_title": "TASMAC - TVK GOVERNMENT | #savukkumedia",
+          "source_video_id": "5kUgBVAlgO0",
+          "source_url": "https://www.youtube.com/watch?v=5kUgBVAlgO0",
+          "quote": "பார் மற்றும் கட்டட உரிமையாளர்கள் நலச்சங்கத்தின் சார்பில் சென்னையில் ஒரு கூட்டம் நடைபெற்றுள்ளது. அந்த கூட்டத்தில் மூன்று தீர்மானங்கள் ஏற்றப்பட்டு டாஸ்மாக் நிர்வாகத்திற்கு இது அனுப்பப்பட்டிருக்கிறது. கடையிலிருந்து 100 மீட்டருக்குள் பார் வைக்கலாம் என்ற சட்டத்தை ரத்து செய்ய வேண்டும். டாஸ்மாக் கடையுடன் இயங்கும் மதுக்கூடத்திற்கு டெண்டர் முறையை ரத்து செய்ய வேண்டும். இவங்க அடிப்படைய்க்கே போயிட்டாங்க. டெண்டரே விடாத நீ. >> ஆமா, டாஸ்மாக் இது சட்டம் என்ன சொல்லுது? >> ம். ஜிஎஸ்டி கட்டாயம் என்ற உத்தரவை ரத்து செய்ய வேண்டும். பார் இயங்கும் இடத்திற்கு உண்டான அட்வான்ஸ் மற்றும் வாடகை, மின்சார கட்டணம், அரசு சம்பந்தப்பட்ட வரிகள் நாங்கள் கட்டும் பொழுது டாஸ்மாக் நிர்வாகம் அதற்கு கடுமையான கட்டுப்பாடுகளை விதிக்கிறது. குறைந்தபட்சம் எங்களுக்கு மாதாந்திர தொகையை குறைத்துக் கொடுக்க நடவடிக்கை எடுக்க வேண்டும்.",
+          "hook": "100 மீட்டருக்குள் பார் விதிகளை ரத்து செய்ய கோரிக்கை!",
+          "search_phrase": "TASMAK bar news",
+          "views": null,
+          "likes": null,
+          "error": null,
+          "has_synthetic_voice": false,
+          "main_url": "https://www.youtube.com/watch?v=5kUgBVAlgO0",
+          "crossposts": {
+            "facebook": {
+              "status": "pending",
+              "remote_id": null,
+              "error": null,
+              "posted_at": null
+            },
+            "instagram": {
+              "status": "pending",
+              "remote_id": null,
+              "error": null,
+              "posted_at": null
+            }
+          }
+        },
         {
           "id": 15,
           "title": "நார்வே பயணம்: ரூ.3.5 கோடி செலவு ஏன்?",
@@ -515,7 +554,7 @@
             "facebook": {
               "status": "pending",
               "remote_id": null,
-              "error": "MetaError: Cannot call API for app 1128681686875150 on behalf of user 122097499239594927 | code=200 | http=400 | fbtrace=ARImZLiygJNefwEClKBMRKE",
+              "error": "MetaError: Cannot call API for app 1128681686875150 on behalf of user 122097499239594927 | code=200 | http=400 | fbtrace=AdFNDIrsNFV27NthzMG_1We",
               "posted_at": null
             },
             "instagram": {
@@ -552,13 +591,13 @@
           "main_url": "https://www.youtube.com/watch?v=MlycCwgk9wc",
           "crossposts": {
             "facebook": {
-              "status": "pending",
+              "status": "failed",
               "remote_id": null,
-              "error": "MetaError: Cannot call API for app 1128681686875150 on behalf of user 122097499239594927 | code=200 | http=400 | fbtrace=AQxWUZJ6lQNOM2hhClmh5Uj",
+              "error": "MetaError: Cannot call API for app 1128681686875150 on behalf of user 122097499239594927 | code=200 | http=400 | fbtrace=A15QO2WYOk0ilbLWaVBzjXw",
               "posted_at": null
             },
             "instagram": {
-              "status": "pending",
+              "status": "failed",
               "remote_id": null,
               "error": "MetaError: could not listen on port 8791: [Errno 98] Address already in use",
               "posted_at": null
@@ -725,7 +764,7 @@
         "summary": {
           "posted": 0,
           "pending": 4,
-          "failed": 2
+          "failed": 4
         }
       },
       "failures": [
@@ -739,12 +778,6 @@
     }
   ],
   "chart_7d": [
-    {
-      "date": "2026-12-15",
-      "label": "Tue",
-      "uploads": 0,
-      "views": 0
-    },
     {
       "date": "2026-12-16",
       "label": "Wed",
@@ -780,9 +813,94 @@
       "label": "Mon",
       "uploads": 3,
       "views": 0
+    },
+    {
+      "date": "2026-12-22",
+      "label": "Tue",
+      "uploads": 2,
+      "views": 0
     }
   ],
   "runs": [
+    {
+      "id": 50,
+      "channel": "savukku",
+      "dry_run": false,
+      "started_at": "2026-12-21T20:44:33Z",
+      "started_local": "22 Dec 2026, 2:14 AM",
+      "duration_sec": 76.0,
+      "outcome": "ok",
+      "new_videos": 0,
+      "shorts_made": 1,
+      "shorts_uploaded": 1,
+      "error": "5kUgBVAlgO0 @41s: upload blocked after regenerate - glossary/spelling/hook gate: hook gate: spoken hook scored 34 (WEAK) - needs WORKABLE >= 55; weakest STAKES: name what it costs them to keep doing it the current way",
+      "clips": [
+        {
+          "clip_id": 18,
+          "video_id": "5kUgBVAlgO0",
+          "format": "stat_card",
+          "style": "arasiyal_poster",
+          "title": "TASMAC bar news: 3 முக்கிய கோரிக்கைகள் என்ன?",
+          "publish_at": "2026-12-22T06:30:00Z",
+          "file": "/data/shorts/repo/output/savukku/2026-12-22/5kUgBVAlgO0_0_stat_card.mp4",
+          "status": "scheduled",
+          "youtube_video_id": "Hklwx_zQ6T8",
+          "error": null,
+          "start": 0.0,
+          "end": 41.977,
+          "length_sec": 41.977,
+          "quote": "பார் மற்றும் கட்டட உரிமையாளர்கள் நலச்சங்கத்தின் சார்பில் சென்னையில் ஒரு கூட்டம் நடைபெற்றுள்ளது. அந்த கூட்டத்தில் மூன்று தீர்மானங்கள் ஏற்றப்பட்டு டாஸ்மாக் நிர்வாகத்திற்கு இது அனுப்பப்பட்டிருக்கிறது. கடையிலிருந்து 100 மீட்டருக்குள் பார் வைக்கலாம் என்ற சட்டத்தை ரத்து செய்ய வேண்டும். டாஸ்மாக் கடையுடன் இயங்கும் மதுக்கூடத்திற்கு டெண்டர் முறையை ரத்து செய்ய வேண்டும். இவங்க அடிப்படைய்க்கே போயிட்டாங்க. டெண்டரே விடாத நீ. >> ஆமா, டாஸ்மாக் இது சட்டம் என்ன சொல்லுது? >> ம். ஜிஎஸ்டி கட்டாயம் என்ற உத்தரவை ரத்து செய்ய வேண்டும். பார் இயங்கும் இடத்திற்கு உண்டான அட்வான்ஸ் மற்றும் வாடகை, மின்சார கட்டணம், அரசு சம்பந்தப்பட்ட வரிகள் நாங்கள் கட்டும் பொழுது டாஸ்மாக் நிர்வாகம் அதற்கு கடுமையான கட்டுப்பாடுகளை விதிக்கிறது. குறைந்தபட்சம் எங்களுக்கு மாதாந்திர தொகையை குறைத்துக் கொடுக்க நடவடிக்கை எடுக்க வேண்டும்.",
+          "corrected_text": {
+            "spoken_hook": "ஏன் நீங்கள் 100 மீட்டருக்குள் பார் விதியை இழக்கிறீர்கள்?",
+            "on_screen_hook": "100 மீட்டருக்குள் பார் விதிகளை ரத்து செய்ய கோரிக்கை!",
+            "commentary": "சென்னையில் நடைபெற்ற கூட்டத்தில் டாஸ்மாக் பார் உரிமையாளர்கள் மூன்று தீர்மானங்களை நிறைவேற்றியுள்ளனர். கடையிலிருந்து 100 மீட்டருக்குள் பார் விதியை ரத்து செய்ய கோரியது பற்றிய விவரங்களை இதில் பார்க்கலாம்.",
+            "title": "TASMAC bar news: 3 முக்கிய கோரிக்கைகள் என்ன?",
+            "description": "TASMAC bar news: பார் உரிமையாளர்களின் முக்கிய கோரிக்கைகள் மற்றும் புதிய தீர்மானங்கள்.\n100 மீட்டர் விதி மற்றும் டெண்டர் முறைக்கு எதிராக பார் உரிமையாளர்கள் வைக்கும் குற்றச்சாட்டுகள்.\n\nசென்னையில் நடைபெற்ற பார் மற்றும் கட்டட உரிமையாளர்கள் நலச்சங்க கூட்டத்தில் நிறைவேற்றப்பட்ட மூன்று முக்கிய தீர்மானங்கள் மற்றும் டாஸ்மாக் நிர்வாகத்திற்கு விடுக்கப்பட்ட கோரிக்கைகள் குறித்து விவரிக்கிறது.\n\n▶ Watch the full video: https://www.youtube.com/watch?v=5kUgBVAlgO0\nCredit: @savukkumedianetwork (Savukku Media Network) - watch the full video on the main channel.\n\n#shorts #TASMAC #SavukkuShankar #TamilNaduPolitics #TamilNews\n"
+          },
+          "proofread_changes": [],
+          "hook_verdict": 65,
+          "hook_ok": true,
+          "warnings": []
+        },
+        {
+          "video_id": "5kUgBVAlgO0",
+          "style": "arasiyal_poster",
+          "format": "commentary_intro",
+          "start": 41.607,
+          "end": 79.82,
+          "title": "TASMAC bar 1.8% கட்டணத்தால் இழப்பு ஏன்?",
+          "status": "blocked",
+          "status_detail": "gate",
+          "error": null,
+          "warning": "5kUgBVAlgO0 @41s: upload blocked after regenerate - glossary/spelling/hook gate: hook gate: spoken hook scored 34 (WEAK) - needs WORKABLE >= 55; weakest STAKES: name what it costs them to keep doing it the current way",
+          "warnings": [
+            "5kUgBVAlgO0 @41s: upload blocked after regenerate - glossary/spelling/hook gate: hook gate: spoken hook scored 34 (WEAK) - needs WORKABLE >= 55; weakest STAKES: name what it costs them to keep doing it the current way"
+          ],
+          "proofread_changes": [],
+          "corrected_text": {
+            "spoken_hook": "டாஸ்மாக் கடையை மூடி சாவியை ஒப்படைக்கும் எச்சரிக்கை!",
+            "on_screen_hook": "டாஸ்மாக் பார் கட்டணத்தில் இழப்பு ஏன்?",
+            "commentary": "டாஸ்மாக் பார் கட்டணத்தில் இழப்பு ஏன்?. அதாவது இப்ப பார் நடத்துற",
+            "title": "TASMAC bar 1.8% கட்டணத்தால் இழப்பு ஏன்?",
+            "description": "TASMAC bar கட்டணப் பிரச்சனை மற்றும் அதன் பின்னணியை உடனே பாருங்கள்.\n1.8% கட்டணம் குறைக்கப்படாவிட்டால் கடை சாவியை ஒப்படைக்கும் எச்சரிக்கை!\n\nடாஸ்மாக் பார் மற்றும் கட்டட உரிமையாளர்கள் சங்கம் சார்பில் மது பாட்டில் விலை உயர்வுக்குப் பிறகு 1.8% கட்டணத்தை குறைக்க வேண்டும் இல்லையெனில் கடையை மூடி சாவியை ஒப்படைப்போம் என்று கோரிக்கை விடுக்கப்பட்டுள்ளது.\n\n▶ Watch the full video: https://www.youtube.com/watch?v=5kUgBVAlgO0\nCredit: @savukkumedianetwork (Savukku Media Network) - watch the full video on the main channel.\nAI voice was used for the opening hook in this Short.\n\n#shorts #TASMAC #SavukkuMedia #TamilNaduPolitics #TamilNews\n"
+          }
+        }
+      ]
+    },
+    {
+      "id": 49,
+      "channel": "pdoggspeaks",
+      "dry_run": false,
+      "started_at": "2026-12-21T20:44:33Z",
+      "started_local": "22 Dec 2026, 2:14 AM",
+      "duration_sec": 0.0,
+      "outcome": "idle",
+      "new_videos": 0,
+      "shorts_made": 0,
+      "shorts_uploaded": 0,
+      "error": null,
+      "clips": []
+    },
     {
       "id": 48,
       "channel": "savukku",
@@ -1459,34 +1577,6 @@
       "shorts_uploaded": 0,
       "error": null,
       "clips": []
-    },
-    {
-      "id": 25,
-      "channel": "pdoggspeaks",
-      "dry_run": false,
-      "started_at": "2026-12-19T16:27:42Z",
-      "started_local": "19 Dec 2026, 9:57 PM",
-      "duration_sec": 0.0,
-      "outcome": "daily_cap_reached",
-      "new_videos": 1,
-      "shorts_made": 0,
-      "shorts_uploaded": 0,
-      "error": null,
-      "clips": []
-    },
-    {
-      "id": 24,
-      "channel": "savukku",
-      "dry_run": false,
-      "started_at": "2026-12-19T12:39:32Z",
-      "started_local": "19 Dec 2026, 6:09 PM",
-      "duration_sec": 1.0,
-      "outcome": "daily_cap_reached",
-      "new_videos": 2,
-      "shorts_made": 0,
-      "shorts_uploaded": 0,
-      "error": null,
-      "clips": []
     }
   ],
   "failures": [
@@ -1567,16 +1657,16 @@
     {
       "day": "2026-12-21",
       "project": "youtube",
-      "used": 3200,
+      "used": 4800,
       "limit": 10000,
-      "remaining": 6800
+      "remaining": 5200
     },
     {
       "day": "2026-12-21",
       "project": "youtube",
-      "used": 3200,
+      "used": 4800,
       "limit": 10000,
-      "remaining": 6800
+      "remaining": 5200
     }
   ],
   "next_slots": [
@@ -1602,28 +1692,79 @@
     }
   ],
   "latest_run": {
-    "id": 48,
+    "id": 50,
     "channel": "savukku",
     "dry_run": false,
-    "started_at": "2026-12-21T15:58:44Z",
-    "started_local": "21 Dec 2026, 9:28 PM",
-    "duration_sec": 0.0,
-    "outcome": "daily_cap_reached",
-    "new_videos": 1,
-    "shorts_made": 0,
-    "shorts_uploaded": 0,
-    "error": null,
-    "clips": []
+    "started_at": "2026-12-21T20:44:33Z",
+    "started_local": "22 Dec 2026, 2:14 AM",
+    "duration_sec": 76.0,
+    "outcome": "ok",
+    "new_videos": 0,
+    "shorts_made": 1,
+    "shorts_uploaded": 1,
+    "error": "5kUgBVAlgO0 @41s: upload blocked after regenerate - glossary/spelling/hook gate: hook gate: spoken hook scored 34 (WEAK) - needs WORKABLE >= 55; weakest STAKES: name what it costs them to keep doing it the current way",
+    "clips": [
+      {
+        "clip_id": 18,
+        "video_id": "5kUgBVAlgO0",
+        "format": "stat_card",
+        "style": "arasiyal_poster",
+        "title": "TASMAC bar news: 3 முக்கிய கோரிக்கைகள் என்ன?",
+        "publish_at": "2026-12-22T06:30:00Z",
+        "file": "/data/shorts/repo/output/savukku/2026-12-22/5kUgBVAlgO0_0_stat_card.mp4",
+        "status": "scheduled",
+        "youtube_video_id": "Hklwx_zQ6T8",
+        "error": null,
+        "start": 0.0,
+        "end": 41.977,
+        "length_sec": 41.977,
+        "quote": "பார் மற்றும் கட்டட உரிமையாளர்கள் நலச்சங்கத்தின் சார்பில் சென்னையில் ஒரு கூட்டம் நடைபெற்றுள்ளது. அந்த கூட்டத்தில் மூன்று தீர்மானங்கள் ஏற்றப்பட்டு டாஸ்மாக் நிர்வாகத்திற்கு இது அனுப்பப்பட்டிருக்கிறது. கடையிலிருந்து 100 மீட்டருக்குள் பார் வைக்கலாம் என்ற சட்டத்தை ரத்து செய்ய வேண்டும். டாஸ்மாக் கடையுடன் இயங்கும் மதுக்கூடத்திற்கு டெண்டர் முறையை ரத்து செய்ய வேண்டும். இவங்க அடிப்படைய்க்கே போயிட்டாங்க. டெண்டரே விடாத நீ. >> ஆமா, டாஸ்மாக் இது சட்டம் என்ன சொல்லுது? >> ம். ஜிஎஸ்டி கட்டாயம் என்ற உத்தரவை ரத்து செய்ய வேண்டும். பார் இயங்கும் இடத்திற்கு உண்டான அட்வான்ஸ் மற்றும் வாடகை, மின்சார கட்டணம், அரசு சம்பந்தப்பட்ட வரிகள் நாங்கள் கட்டும் பொழுது டாஸ்மாக் நிர்வாகம் அதற்கு கடுமையான கட்டுப்பாடுகளை விதிக்கிறது. குறைந்தபட்சம் எங்களுக்கு மாதாந்திர தொகையை குறைத்துக் கொடுக்க நடவடிக்கை எடுக்க வேண்டும்.",
+        "corrected_text": {
+          "spoken_hook": "ஏன் நீங்கள் 100 மீட்டருக்குள் பார் விதியை இழக்கிறீர்கள்?",
+          "on_screen_hook": "100 மீட்டருக்குள் பார் விதிகளை ரத்து செய்ய கோரிக்கை!",
+          "commentary": "சென்னையில் நடைபெற்ற கூட்டத்தில் டாஸ்மாக் பார் உரிமையாளர்கள் மூன்று தீர்மானங்களை நிறைவேற்றியுள்ளனர். கடையிலிருந்து 100 மீட்டருக்குள் பார் விதியை ரத்து செய்ய கோரியது பற்றிய விவரங்களை இதில் பார்க்கலாம்.",
+          "title": "TASMAC bar news: 3 முக்கிய கோரிக்கைகள் என்ன?",
+          "description": "TASMAC bar news: பார் உரிமையாளர்களின் முக்கிய கோரிக்கைகள் மற்றும் புதிய தீர்மானங்கள்.\n100 மீட்டர் விதி மற்றும் டெண்டர் முறைக்கு எதிராக பார் உரிமையாளர்கள் வைக்கும் குற்றச்சாட்டுகள்.\n\nசென்னையில் நடைபெற்ற பார் மற்றும் கட்டட உரிமையாளர்கள் நலச்சங்க கூட்டத்தில் நிறைவேற்றப்பட்ட மூன்று முக்கிய தீர்மானங்கள் மற்றும் டாஸ்மாக் நிர்வாகத்திற்கு விடுக்கப்பட்ட கோரிக்கைகள் குறித்து விவரிக்கிறது.\n\n▶ Watch the full video: https://www.youtube.com/watch?v=5kUgBVAlgO0\nCredit: @savukkumedianetwork (Savukku Media Network) - watch the full video on the main channel.\n\n#shorts #TASMAC #SavukkuShankar #TamilNaduPolitics #TamilNews\n"
+        },
+        "proofread_changes": [],
+        "hook_verdict": 65,
+        "hook_ok": true,
+        "warnings": []
+      },
+      {
+        "video_id": "5kUgBVAlgO0",
+        "style": "arasiyal_poster",
+        "format": "commentary_intro",
+        "start": 41.607,
+        "end": 79.82,
+        "title": "TASMAC bar 1.8% கட்டணத்தால் இழப்பு ஏன்?",
+        "status": "blocked",
+        "status_detail": "gate",
+        "error": null,
+        "warning": "5kUgBVAlgO0 @41s: upload blocked after regenerate - glossary/spelling/hook gate: hook gate: spoken hook scored 34 (WEAK) - needs WORKABLE >= 55; weakest STAKES: name what it costs them to keep doing it the current way",
+        "warnings": [
+          "5kUgBVAlgO0 @41s: upload blocked after regenerate - glossary/spelling/hook gate: hook gate: spoken hook scored 34 (WEAK) - needs WORKABLE >= 55; weakest STAKES: name what it costs them to keep doing it the current way"
+        ],
+        "proofread_changes": [],
+        "corrected_text": {
+          "spoken_hook": "டாஸ்மாக் கடையை மூடி சாவியை ஒப்படைக்கும் எச்சரிக்கை!",
+          "on_screen_hook": "டாஸ்மாக் பார் கட்டணத்தில் இழப்பு ஏன்?",
+          "commentary": "டாஸ்மாக் பார் கட்டணத்தில் இழப்பு ஏன்?. அதாவது இப்ப பார் நடத்துற",
+          "title": "TASMAC bar 1.8% கட்டணத்தால் இழப்பு ஏன்?",
+          "description": "TASMAC bar கட்டணப் பிரச்சனை மற்றும் அதன் பின்னணியை உடனே பாருங்கள்.\n1.8% கட்டணம் குறைக்கப்படாவிட்டால் கடை சாவியை ஒப்படைக்கும் எச்சரிக்கை!\n\nடாஸ்மாக் பார் மற்றும் கட்டட உரிமையாளர்கள் சங்கம் சார்பில் மது பாட்டில் விலை உயர்வுக்குப் பிறகு 1.8% கட்டணத்தை குறைக்க வேண்டும் இல்லையெனில் கடையை மூடி சாவியை ஒப்படைப்போம் என்று கோரிக்கை விடுக்கப்பட்டுள்ளது.\n\n▶ Watch the full video: https://www.youtube.com/watch?v=5kUgBVAlgO0\nCredit: @savukkumedianetwork (Savukku Media Network) - watch the full video on the main channel.\nAI voice was used for the opening hook in this Short.\n\n#shorts #TASMAC #SavukkuMedia #TamilNaduPolitics #TamilNews\n"
+        }
+      }
+    ]
   },
   "weekly": {
-    "period_start": "2026-12-14T15:58:15Z",
-    "period_end": "2026-12-21T15:58:15Z",
+    "period_start": "2026-12-14T20:44:31Z",
+    "period_end": "2026-12-21T20:44:31Z",
     "uploads": 14,
     "views": 9428,
     "likes": 32,
     "failures": 9,
-    "runs": 47,
-    "actions_minutes": 23.1,
+    "runs": 49,
+    "actions_minutes": 24.4,
     "channels": [
       {
         "name": "pdoggspeaks",
@@ -1632,7 +1773,7 @@
         "views": 108,
         "likes": 0,
         "failures": 8,
-        "runs": 24,
+        "runs": 25,
         "actions_minutes": 14.8,
         "top": [
           {
@@ -1662,8 +1803,8 @@
         "views": 9320,
         "likes": 32,
         "failures": 1,
-        "runs": 23,
-        "actions_minutes": 8.2,
+        "runs": 24,
+        "actions_minutes": 9.5,
         "top": [
           {
             "title": "Veeramani case-ல் நீதிமன்றம் கேள்வி கேட்கலாமா?",

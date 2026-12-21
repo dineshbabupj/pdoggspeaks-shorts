@@ -1,6 +1,6 @@
 # Weekly report - Auto Shorts
 
-Period: 2026-12-14T15:58:15Z -> 2026-12-21T15:58:15Z
+Period: 2026-12-14T20:44:31Z -> 2026-12-21T20:44:31Z
 
 | Metric | Value |
 |---|---|
@@ -8,15 +8,15 @@ Period: 2026-12-14T15:58:15Z -> 2026-12-21T15:58:15Z
 | Views | 9428 |
 | Likes | 32 |
 | Failures | 9 |
-| Workflow runs | 47 |
-| GitHub Actions minutes used | 23.1 |
+| Workflow runs | 49 |
+| GitHub Actions minutes used | 24.4 |
 
 ## Channels
 
 | Channel | Uploads | Views | Likes | Failures | Runs | Actions minutes |
 |---|---:|---:|---:|---:|---:|---:|
-| Pdoggspeaks Shorts (`pdoggspeaks`) | 7 | 108 | 0 | 8 | 24 | 14.8 |
-| Savukku Vagayara (`savukku`) | 7 | 9320 | 32 | 1 | 23 | 8.2 |
+| Pdoggspeaks Shorts (`pdoggspeaks`) | 7 | 108 | 0 | 8 | 25 | 14.8 |
+| Savukku Vagayara (`savukku`) | 7 | 9320 | 32 | 1 | 24 | 9.5 |
 
 ## Top Shorts this week
 
