@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-21T11:28:33Z",
-  "generated_at_local": "21 Dec 2026, 4:58 PM",
+  "generated_at": "2026-12-21T15:58:15Z",
+  "generated_at_local": "21 Dec 2026, 9:28 PM",
   "timezone": "Asia/Kolkata",
   "today": "2026-12-21",
   "app": {
@@ -18,8 +18,8 @@
     "likes": 32,
     "short_today": 3,
     "cap_today": 4,
-    "actions_minutes_month": 22.6,
-    "runs_today": 6
+    "actions_minutes_month": 23.1,
+    "runs_today": 8
   },
   "channels": [
     {
@@ -58,11 +58,6 @@
       },
       "next_slots": [
         {
-          "at": "2026-12-21T13:30:00Z",
-          "local": "2026-12-21 19:00",
-          "state": "booked"
-        },
-        {
           "at": "2026-12-22T06:30:00Z",
           "local": "2026-12-22 12:00",
           "state": "booked"
@@ -75,6 +70,11 @@
         {
           "at": "2026-12-23T06:30:00Z",
           "local": "2026-12-23 12:00",
+          "state": "free"
+        },
+        {
+          "at": "2026-12-23T13:30:00Z",
+          "local": "2026-12-23 19:00",
           "state": "free"
         }
       ],
@@ -92,9 +92,9 @@
         "limit": 10000,
         "remaining": 6800
       },
-      "last_checked": "2026-12-21T11:28:35Z",
-      "last_checked_local": "21 Dec 2026, 4:58 PM",
-      "last_run_local": "21 Dec 2026, 4:58 PM",
+      "last_checked": "2026-12-21T15:58:18Z",
+      "last_checked_local": "21 Dec 2026, 9:28 PM",
+      "last_run_local": "21 Dec 2026, 9:28 PM",
       "recent": [
         {
           "id": 17,
@@ -140,8 +140,8 @@
           "title": "IND vs SL 1st T20I preview: Why is Shivam Dube still here?",
           "youtube_video_id": "IebOSRCxop4",
           "youtube_url": "https://youtube.com/shorts/IebOSRCxop4",
-          "status": "scheduled",
-          "status_label": "Scheduled",
+          "status": "uploaded",
+          "status_label": "Published",
           "publish_at": "2026-12-21T13:30:00Z",
           "publish_at_local": "21 Dec 2026, 7:00 PM",
           "uploaded_at_local": "21 Dec 2026, 5:00 PM",
@@ -163,13 +163,13 @@
             "facebook": {
               "status": "pending",
               "remote_id": null,
-              "error": null,
+              "error": "MetaError: Any of the pages_read_engagement, pages_manage_metadata,\n        pages_read_user_content, pages_manage_ads, pages_show_list or\n        pages_messaging permission(s) must be granted before impersonating a\n        user's page. | code=190 | http=400 | fbtrace=A-yyPfZYZ8Jh8Iqv_mZ-Lmf",
               "posted_at": null
             },
             "instagram": {
               "status": "pending",
               "remote_id": null,
-              "error": null,
+              "error": "MetaError: Any of the pages_read_engagement, pages_manage_metadata,\n        pages_read_user_content, pages_manage_ads, pages_show_list or\n        pages_messaging permission(s) must be granted before impersonating a\n        user's page. | code=190 | http=400 | fbtrace=AFLGkuLy0nXs2-4lEfKcHEY",
               "posted_at": null
             }
           }
@@ -366,6 +366,12 @@
       "failures": [
         {
           "kind": "video",
+          "subject": "₹19.75 CR ON SIDDHARTH JOON & ₹16.8 CR UNSPENT! | LSG IPL 2027 Post-Auction Review | Pdoggspeaks",
+          "error": "LLMError: All LLM attempts failed: HTTP 503 from https://generativelanguage.googleapis.com/v1beta/openai/chat/completions: [{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n]",
+          "at_local": "21 Dec 2026, 9:28 PM"
+        },
+        {
+          "kind": "video",
           "subject": "Rohit Sharma back as captain + Pollard in the nets = MI playoffs! #shorts #cricket #ipl",
           "error": "TypeError: open() got an unexpected keyword argument 'metadata_errors'",
           "at_local": "19 Dec 2026, 9:57 PM"
@@ -443,11 +449,6 @@
       },
       "next_slots": [
         {
-          "at": "2026-12-21T13:30:00Z",
-          "local": "2026-12-21 19:00",
-          "state": "booked"
-        },
-        {
           "at": "2026-12-22T06:30:00Z",
           "local": "2026-12-22 12:00",
           "state": "free"
@@ -460,6 +461,11 @@
         {
           "at": "2026-12-23T06:30:00Z",
           "local": "2026-12-23 12:00",
+          "state": "free"
+        },
+        {
+          "at": "2026-12-23T13:30:00Z",
+          "local": "2026-12-23 19:00",
           "state": "free"
         }
       ],
@@ -477,17 +483,17 @@
         "limit": 10000,
         "remaining": 6800
       },
-      "last_checked": "2026-12-21T11:31:15Z",
-      "last_checked_local": "21 Dec 2026, 5:01 PM",
-      "last_run_local": "21 Dec 2026, 5:01 PM",
+      "last_checked": "2026-12-21T15:58:44Z",
+      "last_checked_local": "21 Dec 2026, 9:28 PM",
+      "last_run_local": "21 Dec 2026, 9:28 PM",
       "recent": [
         {
           "id": 15,
           "title": "நார்வே பயணம்: ரூ.3.5 கோடி செலவு ஏன்?",
           "youtube_video_id": "wdHKboFJDCE",
           "youtube_url": "https://youtube.com/shorts/wdHKboFJDCE",
-          "status": "scheduled",
-          "status_label": "Scheduled",
+          "status": "uploaded",
+          "status_label": "Published",
           "publish_at": "2026-12-21T13:30:00Z",
           "publish_at_local": "21 Dec 2026, 7:00 PM",
           "uploaded_at_local": "20 Dec 2026, 11:25 PM",
@@ -509,13 +515,13 @@
             "facebook": {
               "status": "pending",
               "remote_id": null,
-              "error": null,
+              "error": "MetaError: Cannot call API for app 1128681686875150 on behalf of user 122097499239594927 | code=200 | http=400 | fbtrace=ARImZLiygJNefwEClKBMRKE",
               "posted_at": null
             },
             "instagram": {
               "status": "pending",
               "remote_id": null,
-              "error": null,
+              "error": "MetaError: could not listen on port 8791: [Errno 98] Address already in use",
               "posted_at": null
             }
           }
@@ -548,13 +554,13 @@
             "facebook": {
               "status": "pending",
               "remote_id": null,
-              "error": "MetaError: Cannot call API for app 1128681686875150 on behalf of user 122097499239594927 | code=200 | http=400 | fbtrace=A00JhzsKGJUoHGMRi5a-r1m",
+              "error": "MetaError: Cannot call API for app 1128681686875150 on behalf of user 122097499239594927 | code=200 | http=400 | fbtrace=AQxWUZJ6lQNOM2hhClmh5Uj",
               "posted_at": null
             },
             "instagram": {
               "status": "pending",
               "remote_id": null,
-              "error": "MetaError: API access blocked. | code=200 | subcode=5258005 | http=400 | fbtrace=AafB8dFwwiAqU_TLIyxk9cr",
+              "error": "MetaError: could not listen on port 8791: [Errno 98] Address already in use",
               "posted_at": null
             }
           }
@@ -777,6 +783,34 @@
     }
   ],
   "runs": [
+    {
+      "id": 48,
+      "channel": "savukku",
+      "dry_run": false,
+      "started_at": "2026-12-21T15:58:44Z",
+      "started_local": "21 Dec 2026, 9:28 PM",
+      "duration_sec": 0.0,
+      "outcome": "daily_cap_reached",
+      "new_videos": 1,
+      "shorts_made": 0,
+      "shorts_uploaded": 0,
+      "error": null,
+      "clips": []
+    },
+    {
+      "id": 47,
+      "channel": "pdoggspeaks",
+      "dry_run": false,
+      "started_at": "2026-12-21T15:58:17Z",
+      "started_local": "21 Dec 2026, 9:28 PM",
+      "duration_sec": 27.0,
+      "outcome": "failed",
+      "new_videos": 1,
+      "shorts_made": 0,
+      "shorts_uploaded": 0,
+      "error": "04ecNOj3KHs: LLMError: All LLM attempts failed: HTTP 503 from https://generativelanguage.googleapis.com/v1beta/openai/chat/completions: [{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n]",
+      "clips": []
+    },
     {
       "id": 46,
       "channel": "savukku",
@@ -1453,37 +1487,17 @@
       "shorts_uploaded": 0,
       "error": null,
       "clips": []
-    },
-    {
-      "id": 23,
-      "channel": "pdoggspeaks",
-      "dry_run": false,
-      "started_at": "2026-12-19T12:39:32Z",
-      "started_local": "19 Dec 2026, 6:09 PM",
-      "duration_sec": 0.0,
-      "outcome": "daily_cap_reached",
-      "new_videos": 1,
-      "shorts_made": 0,
-      "shorts_uploaded": 0,
-      "error": null,
-      "clips": []
-    },
-    {
-      "id": 22,
-      "channel": "savukku",
-      "dry_run": false,
-      "started_at": "2026-12-19T09:50:34Z",
-      "started_local": "19 Dec 2026, 3:20 PM",
-      "duration_sec": 1.0,
-      "outcome": "daily_cap_reached",
-      "new_videos": 3,
-      "shorts_made": 0,
-      "shorts_uploaded": 0,
-      "error": null,
-      "clips": []
     }
   ],
   "failures": [
+    {
+      "kind": "video",
+      "channel": "pdoggspeaks",
+      "subject": "₹19.75 CR ON SIDDHARTH JOON & ₹16.8 CR UNSPENT! | LSG IPL 2027 Post-Auction Review | Pdoggspeaks",
+      "error": "LLMError: All LLM attempts failed: HTTP 503 from https://generativelanguage.googleapis.com/v1beta/openai/chat/completions: [{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n]",
+      "at": "2026-12-21T15:58:18Z",
+      "at_local": "21 Dec 2026, 9:28 PM"
+    },
     {
       "kind": "video",
       "channel": "pdoggspeaks",
@@ -1567,11 +1581,6 @@
   ],
   "next_slots": [
     {
-      "at": "2026-12-21T13:30:00Z",
-      "local": "2026-12-21 19:00",
-      "state": "booked"
-    },
-    {
       "at": "2026-12-22T06:30:00Z",
       "local": "2026-12-22 12:00",
       "state": "booked"
@@ -1585,41 +1594,46 @@
       "at": "2026-12-23T06:30:00Z",
       "local": "2026-12-23 12:00",
       "state": "free"
+    },
+    {
+      "at": "2026-12-23T13:30:00Z",
+      "local": "2026-12-23 19:00",
+      "state": "free"
     }
   ],
   "latest_run": {
-    "id": 46,
+    "id": 48,
     "channel": "savukku",
     "dry_run": false,
-    "started_at": "2026-12-21T11:31:15Z",
-    "started_local": "21 Dec 2026, 5:01 PM",
+    "started_at": "2026-12-21T15:58:44Z",
+    "started_local": "21 Dec 2026, 9:28 PM",
     "duration_sec": 0.0,
     "outcome": "daily_cap_reached",
-    "new_videos": 9,
+    "new_videos": 1,
     "shorts_made": 0,
     "shorts_uploaded": 0,
     "error": null,
     "clips": []
   },
   "weekly": {
-    "period_start": "2026-12-14T11:28:33Z",
-    "period_end": "2026-12-21T11:28:33Z",
-    "uploads": 12,
+    "period_start": "2026-12-14T15:58:15Z",
+    "period_end": "2026-12-21T15:58:15Z",
+    "uploads": 14,
     "views": 9428,
     "likes": 32,
-    "failures": 8,
-    "runs": 45,
-    "actions_minutes": 22.6,
+    "failures": 9,
+    "runs": 47,
+    "actions_minutes": 23.1,
     "channels": [
       {
         "name": "pdoggspeaks",
         "display_name": "Pdoggspeaks Shorts",
-        "uploads": 6,
+        "uploads": 7,
         "views": 108,
         "likes": 0,
-        "failures": 7,
-        "runs": 23,
-        "actions_minutes": 14.4,
+        "failures": 8,
+        "runs": 24,
+        "actions_minutes": 14.8,
         "top": [
           {
             "title": "RCB IPL 2027 post auction review: Can they win 3-peat?",
@@ -1644,11 +1658,11 @@
       {
         "name": "savukku",
         "display_name": "Savukku Vagayara",
-        "uploads": 6,
+        "uploads": 7,
         "views": 9320,
         "likes": 32,
         "failures": 1,
-        "runs": 22,
+        "runs": 23,
         "actions_minutes": 8.2,
         "top": [
           {
@@ -1673,6 +1687,13 @@
       }
     ],
     "failure_items": [
+      {
+        "kind": "video",
+        "channel": "pdoggspeaks",
+        "subject": "₹19.75 CR ON SIDDHARTH JOON & ₹16.8 CR UNSPENT! | LSG IPL 2027 Post-Auction Review | Pdoggspeaks",
+        "error": "LLMError: All LLM attempts failed: HTTP 503 from https://generativelanguage.googleapis.com/v1beta/openai/chat/completions: [{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n]",
+        "at": "2026-12-21T15:58:18Z"
+      },
       {
         "kind": "video",
         "channel": "pdoggspeaks",

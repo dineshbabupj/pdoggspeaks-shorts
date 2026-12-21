@@ -1,22 +1,22 @@
 # Weekly report - Auto Shorts
 
-Period: 2026-12-14T11:28:33Z -> 2026-12-21T11:28:33Z
+Period: 2026-12-14T15:58:15Z -> 2026-12-21T15:58:15Z
 
 | Metric | Value |
 |---|---|
-| Shorts uploaded | 12 |
+| Shorts uploaded | 14 |
 | Views | 9428 |
 | Likes | 32 |
-| Failures | 8 |
-| Workflow runs | 45 |
-| GitHub Actions minutes used | 22.6 |
+| Failures | 9 |
+| Workflow runs | 47 |
+| GitHub Actions minutes used | 23.1 |
 
 ## Channels
 
 | Channel | Uploads | Views | Likes | Failures | Runs | Actions minutes |
 |---|---:|---:|---:|---:|---:|---:|
-| Pdoggspeaks Shorts (`pdoggspeaks`) | 6 | 108 | 0 | 7 | 23 | 14.4 |
-| Savukku Vagayara (`savukku`) | 6 | 9320 | 32 | 1 | 22 | 8.2 |
+| Pdoggspeaks Shorts (`pdoggspeaks`) | 7 | 108 | 0 | 8 | 24 | 14.8 |
+| Savukku Vagayara (`savukku`) | 7 | 9320 | 32 | 1 | 23 | 8.2 |
 
 ## Top Shorts this week
 
@@ -29,6 +29,10 @@ Period: 2026-12-14T11:28:33Z -> 2026-12-21T11:28:33Z
 
 ## Failures this week
 
+- [2026-12-21T15:58:18Z] `pdoggspeaks` video: ₹19.75 CR ON SIDDHARTH JOON & ₹16.8 CR UNSPENT! | LSG IPL 2027 Post-Auction Review | Pdoggspeaks - LLMError: All LLM attempts failed: HTTP 503 from https://generativelanguage.googleapis.com/v1beta/openai/chat/completions: [{
+  "error": {
+    "code": 503,
+    "message": "This model is currently expe
 - [2026-12-19T16:27:42Z] `pdoggspeaks` video: Rohit Sharma back as captain + Pollard in the nets = MI playoffs! #shorts #cricket #ipl - TypeError: open() got an unexpected keyword argument 'metadata_errors'
 - [2026-12-19T12:39:32Z] `pdoggspeaks` video: PDogg's heartfelt tribute to Sri Lanka & its cricket legends #shorts #cricket #srilanka - TypeError: open() got an unexpected keyword argument 'metadata_errors'
 - [2026-12-19T09:50:34Z] `pdoggspeaks` video: PDogg: CSK used Pathirana wrongly — MI just unlocked a cheat code! #shorts #cricket #ipl - TypeError: open() got an unexpected keyword argument 'metadata_errors'
