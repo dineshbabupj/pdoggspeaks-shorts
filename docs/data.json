@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-21T03:46:56Z",
-  "generated_at_local": "21 Dec 2026, 9:16 AM",
+  "generated_at": "2026-12-21T11:28:33Z",
+  "generated_at_local": "21 Dec 2026, 4:58 PM",
   "timezone": "Asia/Kolkata",
   "today": "2026-12-21",
   "app": {
@@ -11,15 +11,15 @@
   "totals": {
     "channels": 2,
     "enabled_channels": 2,
-    "uploads": 13,
-    "clips": 13,
-    "clips_7d": 13,
+    "uploads": 15,
+    "clips": 15,
+    "clips_7d": 15,
     "views": 9428,
     "likes": 32,
-    "short_today": 2,
+    "short_today": 3,
     "cap_today": 4,
-    "actions_minutes_month": 20.0,
-    "runs_today": 4
+    "actions_minutes_month": 22.6,
+    "runs_today": 6
   },
   "channels": [
     {
@@ -37,7 +37,7 @@
         "handle": "@pdoggspeaksshorts",
         "url": "https://www.youtube.com/channel/UCyW8Dh8yICriRekbwvBGjqg"
       },
-      "shorts_today": 0,
+      "shorts_today": 1,
       "cap_today": 2,
       "planned_today": [],
       "slots": [
@@ -58,44 +58,122 @@
       },
       "next_slots": [
         {
-          "at": "2026-12-21T06:30:00Z",
-          "local": "2026-12-21 12:00",
-          "state": "free"
-        },
-        {
           "at": "2026-12-21T13:30:00Z",
           "local": "2026-12-21 19:00",
-          "state": "free"
+          "state": "booked"
         },
         {
           "at": "2026-12-22T06:30:00Z",
           "local": "2026-12-22 12:00",
-          "state": "free"
+          "state": "booked"
         },
         {
           "at": "2026-12-22T13:30:00Z",
           "local": "2026-12-22 19:00",
           "state": "free"
+        },
+        {
+          "at": "2026-12-23T06:30:00Z",
+          "local": "2026-12-23 12:00",
+          "state": "free"
         }
       ],
       "totals": {
-        "uploads": 6,
-        "clips": 6,
-        "clips_7d": 6,
+        "uploads": 8,
+        "clips": 8,
+        "clips_7d": 8,
         "views": 108,
         "likes": 0
       },
       "quota": {
-        "day": "2026-12-20",
+        "day": "2026-12-21",
         "project": "youtube",
-        "used": 6402,
+        "used": 3200,
         "limit": 10000,
-        "remaining": 3598
+        "remaining": 6800
       },
-      "last_checked": "2026-12-20T23:02:07Z",
-      "last_checked_local": "21 Dec 2026, 4:32 AM",
-      "last_run_local": "21 Dec 2026, 9:16 AM",
+      "last_checked": "2026-12-21T11:28:35Z",
+      "last_checked_local": "21 Dec 2026, 4:58 PM",
+      "last_run_local": "21 Dec 2026, 4:58 PM",
       "recent": [
+        {
+          "id": 17,
+          "title": "Biggest risk in IND vs SL 1st T20I preview",
+          "youtube_video_id": "e0Z6CcKnCYg",
+          "youtube_url": "https://youtube.com/shorts/e0Z6CcKnCYg",
+          "status": "scheduled",
+          "status_label": "Scheduled",
+          "publish_at": "2026-12-22T06:30:00Z",
+          "publish_at_local": "22 Dec 2026, 12:00 PM",
+          "uploaded_at_local": "21 Dec 2026, 5:01 PM",
+          "format": "stat_card",
+          "style": "news_clean",
+          "style_label": "News clean (default)",
+          "source_title": "NEW FORMAT, NEW FIREWORKS! | IND vs SL 1st T20I Match Preview: Rajkot Showdown | Pdoggspeaks",
+          "source_video_id": "SC3-7a-_IWA",
+          "source_url": "https://www.youtube.com/watch?v=SC3-7a-_IWA",
+          "quote": "அதுல எந்த சார் பர்டிகுலர்லி ஐ வான் ஸ்ரீலங்கா you know to get the winning momentum. பாப்போம் என்ன நடக்குதுன்னு. டெபனிட்லி இந்தியா வில் ஸ்டார்ட் அஸ் ஃபேவரட்ஸ். நான் ஒரு சின்ன எட்ஜ் கொடுத்திருக்கேன். என்னோட கொஞ்சம் பெரிய எட்ஜ் விக்கி கொடுத்திருக்காரு. Let us see whether India is going to make our predictions right and go one nil up in Rajkot. இல்லன்னா வழக்கம் போல ஏன்டா நீங்க சொல்லி எதிரா நடந்திருக்கு அப்படின்ற மாதிரி அந்த பக்கம் ஆப்போசிட் ஆயிடுமான்னு. இந்தியா இஸ் எக்ஸ்பெக்டட் டு வின் தி சீரிஸ் அகைன் அதுல எந்த சந்தேகமும் கிடையாது. பட் டேக்கிங் ஸ்ரீலங்கா லைட்லி இஸ் தி பிக்கஸ்ட் ரிஸ்க் யூ கேன் எவர் டேக் இன் லைஃப். தே ஆர் எட் டு ஃபைட். தே ஆர் ரியலி கோயிங் டு புட் தி பிரஷர் ஆன் இந்தியா பட் இந்தியா இஸ் எக்ஸ்பெக்டட் டு கம் ட்ரம்பன். சரி பாப்போம். ஐ வில் கம் பேக் அண்ட் டூ எ டீடைல் ரிவ்யூ ஆன் தி ரிசல்ட் ஒன்ஸ் தி மேட்ச் கெட்டிங் கன்குளூடட் வித் எ வெரி ஓன் 100% அக்யூரேட் பிளாஸ்ட் வித் நேஷன். அன்டில் தென் தேங்க்ஸ் எ லாட் அண்ட் பாய் பாய்.",
+          "hook": "BIGGEST RISK!",
+          "search_phrase": "IND vs SL 1st T20I preview",
+          "views": null,
+          "likes": null,
+          "error": null,
+          "has_synthetic_voice": false,
+          "main_url": "https://www.youtube.com/watch?v=SC3-7a-_IWA",
+          "crossposts": {
+            "facebook": {
+              "status": "pending",
+              "remote_id": null,
+              "error": null,
+              "posted_at": null
+            },
+            "instagram": {
+              "status": "pending",
+              "remote_id": null,
+              "error": null,
+              "posted_at": null
+            }
+          }
+        },
+        {
+          "id": 16,
+          "title": "IND vs SL 1st T20I preview: Why is Shivam Dube still here?",
+          "youtube_video_id": "IebOSRCxop4",
+          "youtube_url": "https://youtube.com/shorts/IebOSRCxop4",
+          "status": "scheduled",
+          "status_label": "Scheduled",
+          "publish_at": "2026-12-21T13:30:00Z",
+          "publish_at_local": "21 Dec 2026, 7:00 PM",
+          "uploaded_at_local": "21 Dec 2026, 5:00 PM",
+          "format": "commentary_intro",
+          "style": "behindwoods_quote",
+          "style_label": "Behindwoods-style quote",
+          "source_title": "NEW FORMAT, NEW FIREWORKS! | IND vs SL 1st T20I Match Preview: Rajkot Showdown | Pdoggspeaks",
+          "source_video_id": "SC3-7a-_IWA",
+          "source_url": "https://www.youtube.com/watch?v=SC3-7a-_IWA",
+          "quote": "அந்த டாப் சிக்ஸ் வந்து இங்கயுமே நல்லா செட் ஆயிடுச்சு. அதுல எந்த விதமான சந்தேகமுமே கிடையாது. ஒரே ஒரு ப்ராப்ளம் என்னன்னா சிவம் துபே இன்னுமும் சிவம் துபே அப்படியே அந்த மிக்ஸ்க்குள்ள இருந்துட்டே இருக்காரு. எனக்கு அதுல ஐ டோன்ட் நோ வாட் இஸ் த ரீசனிங் பிஹைண்ட் இட். மே பி அந்த ஒரு லெஃப்ட் ஹேண்டட் லாங் லீவர் உள்ள ஒரு பிளேயர் டெபனிட்டா தேவைப்படுறதுக்கு வாய்ப்புகள் இருக்கு வேர்ல்ட் கப்ல அப்படின்ற ஒரு ஆப்ஷனுக்காக லெட்ஸ் கீப் ஹிம் வார்ம் வித் லாட் ஆப் கேம்ஸ்ன்றதுதான் அந்த ஆங்கிள்ல எடுத்துட்டு போறாங்கன்னு நினைக்கிறேன். நமன்தீர் ஹஸ் பீன் ரெவலேஷன். அதுல எந்த விதமான சந்தேகமுமே கிடையாது. நீங்க சொல்லிட்டீங்க ரெண்டு ஸ்பின், பிரண்ட்லைன் பௌலிங்கும் சொல்லிட்டீங்க, பேக்கப் ஆப்ஷனும் சொல்லிட்டீங்க. இதுதான் இந்தியாவோட லெவனா இருக்க போகுது. ப்ராபபிலி இதுல இருந்து எந்த சர்ப்ரைஸும் கிடைக்க போறது இல்ல நம்மளுக்குன்னு நான் நினைக்கிறேன் பர்சனலி. நீங்களுமே அதான் சொல்லிருக்கீங்க.",
+          "hook": "WORLD CUP RISK",
+          "search_phrase": "IND vs SL 1st T20I preview",
+          "views": null,
+          "likes": null,
+          "error": null,
+          "has_synthetic_voice": true,
+          "main_url": "https://www.youtube.com/watch?v=SC3-7a-_IWA",
+          "crossposts": {
+            "facebook": {
+              "status": "pending",
+              "remote_id": null,
+              "error": null,
+              "posted_at": null
+            },
+            "instagram": {
+              "status": "pending",
+              "remote_id": null,
+              "error": null,
+              "posted_at": null
+            }
+          }
+        },
         {
           "id": 13,
           "title": "GT IPL 2027 post auction review: Smart buy in Anrich Nortje?",
@@ -281,7 +359,7 @@
         ],
         "summary": {
           "posted": 0,
-          "pending": 0,
+          "pending": 4,
           "failed": 2
         }
       },
@@ -365,11 +443,6 @@
       },
       "next_slots": [
         {
-          "at": "2026-12-21T06:30:00Z",
-          "local": "2026-12-21 12:00",
-          "state": "booked"
-        },
-        {
           "at": "2026-12-21T13:30:00Z",
           "local": "2026-12-21 19:00",
           "state": "booked"
@@ -383,6 +456,11 @@
           "at": "2026-12-22T13:30:00Z",
           "local": "2026-12-22 19:00",
           "state": "free"
+        },
+        {
+          "at": "2026-12-23T06:30:00Z",
+          "local": "2026-12-23 12:00",
+          "state": "free"
         }
       ],
       "totals": {
@@ -393,15 +471,15 @@
         "likes": 32
       },
       "quota": {
-        "day": "2026-12-20",
+        "day": "2026-12-21",
         "project": "youtube",
-        "used": 6402,
+        "used": 3200,
         "limit": 10000,
-        "remaining": 3598
+        "remaining": 6800
       },
-      "last_checked": "2026-12-21T03:46:56Z",
-      "last_checked_local": "21 Dec 2026, 9:16 AM",
-      "last_run_local": "21 Dec 2026, 9:16 AM",
+      "last_checked": "2026-12-21T11:31:15Z",
+      "last_checked_local": "21 Dec 2026, 5:01 PM",
+      "last_run_local": "21 Dec 2026, 5:01 PM",
       "recent": [
         {
           "id": 15,
@@ -447,8 +525,8 @@
           "title": "விஜய் கட்சியில் நடப்பது என்ன? | TVK news",
           "youtube_video_id": "tjf_rOcmeu4",
           "youtube_url": "https://youtube.com/shorts/tjf_rOcmeu4",
-          "status": "scheduled",
-          "status_label": "Scheduled",
+          "status": "uploaded",
+          "status_label": "Published",
           "publish_at": "2026-12-21T06:30:00Z",
           "publish_at_local": "21 Dec 2026, 12:00 PM",
           "uploaded_at_local": "20 Dec 2026, 6:17 PM",
@@ -470,13 +548,13 @@
             "facebook": {
               "status": "pending",
               "remote_id": null,
-              "error": null,
+              "error": "MetaError: Cannot call API for app 1128681686875150 on behalf of user 122097499239594927 | code=200 | http=400 | fbtrace=A00JhzsKGJUoHGMRi5a-r1m",
               "posted_at": null
             },
             "instagram": {
               "status": "pending",
               "remote_id": null,
-              "error": null,
+              "error": "MetaError: API access blocked. | code=200 | subcode=5258005 | http=400 | fbtrace=AafB8dFwwiAqU_TLIyxk9cr",
               "posted_at": null
             }
           }
@@ -694,11 +772,94 @@
     {
       "date": "2026-12-21",
       "label": "Mon",
-      "uploads": 2,
+      "uploads": 3,
       "views": 0
     }
   ],
   "runs": [
+    {
+      "id": 46,
+      "channel": "savukku",
+      "dry_run": false,
+      "started_at": "2026-12-21T11:31:15Z",
+      "started_local": "21 Dec 2026, 5:01 PM",
+      "duration_sec": 0.0,
+      "outcome": "daily_cap_reached",
+      "new_videos": 9,
+      "shorts_made": 0,
+      "shorts_uploaded": 0,
+      "error": null,
+      "clips": []
+    },
+    {
+      "id": 45,
+      "channel": "pdoggspeaks",
+      "dry_run": false,
+      "started_at": "2026-12-21T11:28:35Z",
+      "started_local": "21 Dec 2026, 4:58 PM",
+      "duration_sec": 160.0,
+      "outcome": "ok",
+      "new_videos": 1,
+      "shorts_made": 2,
+      "shorts_uploaded": 2,
+      "error": null,
+      "clips": [
+        {
+          "clip_id": 16,
+          "video_id": "SC3-7a-_IWA",
+          "format": "commentary_intro",
+          "style": "behindwoods_quote",
+          "title": "IND vs SL 1st T20I preview: Why is Shivam Dube still here?",
+          "publish_at": "2026-12-21T13:30:00Z",
+          "file": "/data/shorts/repo/output/pdoggspeaks/2026-12-21/SC3-7a-_IWA_538_commentary_intro.mp4",
+          "status": "scheduled",
+          "youtube_video_id": "IebOSRCxop4",
+          "error": null,
+          "start": 538.687,
+          "end": 580.235,
+          "length_sec": 54.888,
+          "quote": "அந்த டாப் சிக்ஸ் வந்து இங்கயுமே நல்லா செட் ஆயிடுச்சு. அதுல எந்த விதமான சந்தேகமுமே கிடையாது. ஒரே ஒரு ப்ராப்ளம் என்னன்னா சிவம் துபே இன்னுமும் சிவம் துபே அப்படியே அந்த மிக்ஸ்க்குள்ள இருந்துட்டே இருக்காரு. எனக்கு அதுல ஐ டோன்ட் நோ வாட் இஸ் த ரீசனிங் பிஹைண்ட் இட். மே பி அந்த ஒரு லெஃப்ட் ஹேண்டட் லாங் லீவர் உள்ள ஒரு பிளேயர் டெபனிட்டா தேவைப்படுறதுக்கு வாய்ப்புகள் இருக்கு வேர்ல்ட் கப்ல அப்படின்ற ஒரு ஆப்ஷனுக்காக லெட்ஸ் கீப் ஹிம் வார்ம் வித் லாட் ஆப் கேம்ஸ்ன்றதுதான் அந்த ஆங்கிள்ல எடுத்துட்டு போறாங்கன்னு நினைக்கிறேன். நமன்தீர் ஹஸ் பீன் ரெவலேஷன். அதுல எந்த விதமான சந்தேகமுமே கிடையாது. நீங்க சொல்லிட்டீங்க ரெண்டு ஸ்பின், பிரண்ட்லைன் பௌலிங்கும் சொல்லிட்டீங்க, பேக்கப் ஆப்ஷனும் சொல்லிட்டீங்க. இதுதான் இந்தியாவோட லெவனா இருக்க போகுது. ப்ராபபிலி இதுல இருந்து எந்த சர்ப்ரைஸும் கிடைக்க போறது இல்ல நம்மளுக்குன்னு நான் நினைக்கிறேன் பர்சனலி. நீங்களுமே அதான் சொல்லிருக்கீங்க.",
+          "corrected_text": {
+            "spoken_hook": "How can you risk your squad before World Cup?",
+            "on_screen_hook": "WORLD CUP RISK",
+            "commentary": "Prasanna Agoram analyzes India's playing eleven and the tactical reasoning behind keeping certain players in the mix. You will learn how team combinations are locked in for upcoming series.",
+            "title": "IND vs SL 1st T20I preview: Why is Shivam Dube still here?",
+            "description": "IND vs SL 1st T20I preview: Prasanna Agoram and Vignesh break down India's squad.\nWhy does Shivam Dube keep getting picked in the mix ahead of the World Cup?\n\nPrasanna Agoram analyzes India's playing XI for the Rajkot T20I clash. The top six is settled, but Shivam Dube's continued selection raises tactical questions. Watch to see how India shapes up.\n\n▶ Watch the full video: https://www.youtube.com/watch?v=SC3-7a-_IWA\nCredit: @Pdoggspeaks (Prasanna Agoram) - full analysis on the main channel.\nAI voice was used for the opening hook in this Short.\n\n#shorts #INDvsSL #RajkotT20 #TeamIndia #CricketAnalysis\n"
+          },
+          "proofread_changes": [],
+          "hook_verdict": 65,
+          "hook_ok": true,
+          "warnings": []
+        },
+        {
+          "clip_id": 17,
+          "video_id": "SC3-7a-_IWA",
+          "format": "stat_card",
+          "style": "news_clean",
+          "title": "Biggest risk in IND vs SL 1st T20I preview",
+          "publish_at": "2026-12-22T06:30:00Z",
+          "file": "/data/shorts/repo/output/pdoggspeaks/2026-12-21/SC3-7a-_IWA_1323_stat_card.mp4",
+          "status": "scheduled",
+          "youtube_video_id": "e0Z6CcKnCYg",
+          "error": null,
+          "start": 1323.179,
+          "end": 1374.146,
+          "length_sec": 50.967,
+          "quote": "அதுல எந்த சார் பர்டிகுலர்லி ஐ வான் ஸ்ரீலங்கா you know to get the winning momentum. பாப்போம் என்ன நடக்குதுன்னு. டெபனிட்லி இந்தியா வில் ஸ்டார்ட் அஸ் ஃபேவரட்ஸ். நான் ஒரு சின்ன எட்ஜ் கொடுத்திருக்கேன். என்னோட கொஞ்சம் பெரிய எட்ஜ் விக்கி கொடுத்திருக்காரு. Let us see whether India is going to make our predictions right and go one nil up in Rajkot. இல்லன்னா வழக்கம் போல ஏன்டா நீங்க சொல்லி எதிரா நடந்திருக்கு அப்படின்ற மாதிரி அந்த பக்கம் ஆப்போசிட் ஆயிடுமான்னு. இந்தியா இஸ் எக்ஸ்பெக்டட் டு வின் தி சீரிஸ் அகைன் அதுல எந்த சந்தேகமும் கிடையாது. பட் டேக்கிங் ஸ்ரீலங்கா லைட்லி இஸ் தி பிக்கஸ்ட் ரிஸ்க் யூ கேன் எவர் டேக் இன் லைஃப். தே ஆர் எட் டு ஃபைட். தே ஆர் ரியலி கோயிங் டு புட் தி பிரஷர் ஆன் இந்தியா பட் இந்தியா இஸ் எக்ஸ்பெக்டட் டு கம் ட்ரம்பன். சரி பாப்போம். ஐ வில் கம் பேக் அண்ட் டூ எ டீடைல் ரிவ்யூ ஆன் தி ரிசல்ட் ஒன்ஸ் தி மேட்ச் கெட்டிங் கன்குளூடட் வித் எ வெரி ஓன் 100% அக்யூரேட் பிளாஸ்ட் வித் நேஷன். அன்டில் தென் தேங்க்ஸ் எ லாட் அண்ட் பாய் பாய்.",
+          "corrected_text": {
+            "spoken_hook": "Why do you risk a mistake against Sri Lanka?",
+            "on_screen_hook": "BIGGEST RISK!",
+            "commentary": "Prasanna Agoram analyzes the IND vs SL series opener in Rajkot. You will learn why taking Sri Lanka lightly is a massive risk.",
+            "title": "Biggest risk in IND vs SL 1st T20I preview",
+            "description": "IND vs SL 1st T20I preview in Rajkot with Prasanna Agoram and Vignesh.\nTaking Sri Lanka lightly is the biggest risk India can ever take.\n\nPrasanna Agoram breaks down the IND vs SL 1st T20I in Rajkot, warning that taking Sri Lanka lightly is a massive risk. India starts as favorites to go 1-0 up, but Sri Lanka's fighting unit will apply heavy pressure. Watch the full preview for expert analysis.\n\n▶ Watch the full video: https://www.youtube.com/watch?v=SC3-7a-_IWA\nCredit: @Pdoggspeaks (Prasanna Agoram) - full analysis on the main channel.\n\n#shorts #INDvsSL #T20I #TeamIndia #Pdoggspeaks\n"
+          },
+          "proofread_changes": [],
+          "hook_verdict": 61,
+          "hook_ok": true,
+          "warnings": []
+        }
+      ]
+    },
     {
       "id": 44,
       "channel": "savukku",
@@ -1320,34 +1481,6 @@
       "shorts_uploaded": 0,
       "error": null,
       "clips": []
-    },
-    {
-      "id": 21,
-      "channel": "pdoggspeaks",
-      "dry_run": false,
-      "started_at": "2026-12-19T09:50:34Z",
-      "started_local": "19 Dec 2026, 3:20 PM",
-      "duration_sec": 0.0,
-      "outcome": "daily_cap_reached",
-      "new_videos": 2,
-      "shorts_made": 0,
-      "shorts_uploaded": 0,
-      "error": null,
-      "clips": []
-    },
-    {
-      "id": 20,
-      "channel": "savukku",
-      "dry_run": false,
-      "started_at": "2026-12-19T03:41:42Z",
-      "started_local": "19 Dec 2026, 9:11 AM",
-      "duration_sec": 0.0,
-      "outcome": "daily_cap_reached",
-      "new_videos": 0,
-      "shorts_made": 0,
-      "shorts_uploaded": 0,
-      "error": null,
-      "clips": []
     }
   ],
   "failures": [
@@ -1418,65 +1551,65 @@
   ],
   "quota": [
     {
-      "day": "2026-12-20",
+      "day": "2026-12-21",
       "project": "youtube",
-      "used": 6402,
+      "used": 3200,
       "limit": 10000,
-      "remaining": 3598
+      "remaining": 6800
     },
     {
-      "day": "2026-12-20",
+      "day": "2026-12-21",
       "project": "youtube",
-      "used": 6402,
+      "used": 3200,
       "limit": 10000,
-      "remaining": 3598
+      "remaining": 6800
     }
   ],
   "next_slots": [
     {
-      "at": "2026-12-21T06:30:00Z",
-      "local": "2026-12-21 12:00",
-      "state": "free"
-    },
-    {
       "at": "2026-12-21T13:30:00Z",
       "local": "2026-12-21 19:00",
-      "state": "free"
+      "state": "booked"
     },
     {
       "at": "2026-12-22T06:30:00Z",
       "local": "2026-12-22 12:00",
-      "state": "free"
+      "state": "booked"
     },
     {
       "at": "2026-12-22T13:30:00Z",
       "local": "2026-12-22 19:00",
       "state": "free"
+    },
+    {
+      "at": "2026-12-23T06:30:00Z",
+      "local": "2026-12-23 12:00",
+      "state": "free"
     }
   ],
   "latest_run": {
-    "id": 44,
+    "id": 46,
     "channel": "savukku",
     "dry_run": false,
-    "started_at": "2026-12-21T03:46:56Z",
-    "started_local": "21 Dec 2026, 9:16 AM",
+    "started_at": "2026-12-21T11:31:15Z",
+    "started_local": "21 Dec 2026, 5:01 PM",
     "duration_sec": 0.0,
     "outcome": "daily_cap_reached",
-    "new_videos": 0,
+    "new_videos": 9,
     "shorts_made": 0,
     "shorts_uploaded": 0,
     "error": null,
     "clips": []
   },
   "weekly": {
-    "period_start": "2026-12-14T03:46:56Z",
-    "period_end": "2026-12-21T03:46:56Z",
-    "uploads": 11,
+    "period_start": "2026-12-14T11:28:33Z",
+    "period_end": "2026-12-21T11:28:33Z",
+    "uploads": 12,
     "views": 9428,
     "likes": 32,
     "failures": 8,
-    "runs": 43,
-    "actions_minutes": 20.0,
+    "runs": 45,
+    "actions_minutes": 22.6,
     "channels": [
       {
         "name": "pdoggspeaks",
@@ -1485,8 +1618,8 @@
         "views": 108,
         "likes": 0,
         "failures": 7,
-        "runs": 22,
-        "actions_minutes": 11.7,
+        "runs": 23,
+        "actions_minutes": 14.4,
         "top": [
           {
             "title": "RCB IPL 2027 post auction review: Can they win 3-peat?",
@@ -1511,11 +1644,11 @@
       {
         "name": "savukku",
         "display_name": "Savukku Vagayara",
-        "uploads": 5,
+        "uploads": 6,
         "views": 9320,
         "likes": 32,
         "failures": 1,
-        "runs": 21,
+        "runs": 22,
         "actions_minutes": 8.2,
         "top": [
           {
