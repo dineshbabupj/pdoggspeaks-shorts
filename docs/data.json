@@ -1,8 +1,8 @@
 {
-  "generated_at": "2026-12-22T15:31:36Z",
-  "generated_at_local": "22 Dec 2026, 9:01 PM",
+  "generated_at": "2026-12-22T21:13:46Z",
+  "generated_at_local": "23 Dec 2026, 2:43 AM",
   "timezone": "Asia/Kolkata",
-  "today": "2026-12-22",
+  "today": "2026-12-23",
   "app": {
     "name": "shorts-auto",
     "llm_model": "deepseek-v4.1-flash-free",
@@ -11,15 +11,15 @@
   "totals": {
     "channels": 2,
     "enabled_channels": 2,
-    "uploads": 18,
-    "clips": 18,
-    "clips_7d": 18,
+    "uploads": 19,
+    "clips": 19,
+    "clips_7d": 19,
     "views": 17662,
     "likes": 94,
-    "short_today": 3,
+    "short_today": 2,
     "cap_today": 4,
-    "actions_minutes_month": 30.4,
-    "runs_today": 8
+    "actions_minutes_month": 32.5,
+    "runs_today": 2
   },
   "channels": [
     {
@@ -88,13 +88,13 @@
       "quota": {
         "day": "2026-12-22",
         "project": "youtube",
-        "used": 1600,
+        "used": 3200,
         "limit": 10000,
-        "remaining": 8400
+        "remaining": 6800
       },
-      "last_checked": "2026-12-22T15:31:38Z",
-      "last_checked_local": "22 Dec 2026, 9:01 PM",
-      "last_run_local": "22 Dec 2026, 9:01 PM",
+      "last_checked": "2026-12-22T21:13:49Z",
+      "last_checked_local": "23 Dec 2026, 2:43 AM",
+      "last_run_local": "23 Dec 2026, 2:43 AM",
       "recent": [
         {
           "id": 20,
@@ -161,15 +161,15 @@
           "main_url": "https://www.youtube.com/watch?v=SC3-7a-_IWA",
           "crossposts": {
             "facebook": {
-              "status": "pending",
+              "status": "failed",
               "remote_id": null,
-              "error": "MetaError: Any of the pages_read_engagement, pages_manage_metadata,\n        pages_read_user_content, pages_manage_ads, pages_show_list or\n        pages_messaging permission(s) must be granted before impersonating a\n        user's page. | code=190 | http=400 | fbtrace=AKDD99ghjPX7A2yoGLu2rhH",
+              "error": "MetaError: Any of the pages_read_engagement, pages_manage_metadata,\n        pages_read_user_content, pages_manage_ads, pages_show_list or\n        pages_messaging permission(s) must be granted before impersonating a\n        user's page. | code=190 | http=400 | fbtrace=Agvs6Ai1j3IOcaAjjdIXmBB",
               "posted_at": null
             },
             "instagram": {
-              "status": "pending",
+              "status": "failed",
               "remote_id": null,
-              "error": "MetaError: Any of the pages_read_engagement, pages_manage_metadata,\n        pages_read_user_content, pages_manage_ads, pages_show_list or\n        pages_messaging permission(s) must be granted before impersonating a\n        user's page. | code=190 | http=400 | fbtrace=AzRrxiznOgopUtu9-bzrEg9",
+              "error": "MetaError: Any of the pages_read_engagement, pages_manage_metadata,\n        pages_read_user_content, pages_manage_ads, pages_show_list or\n        pages_messaging permission(s) must be granted before impersonating a\n        user's page. | code=190 | http=400 | fbtrace=AD8YUkAvfHyFy_GBkSKXC-L",
               "posted_at": null
             }
           }
@@ -398,8 +398,8 @@
         ],
         "summary": {
           "posted": 0,
-          "pending": 4,
-          "failed": 4
+          "pending": 2,
+          "failed": 6
         }
       },
       "failures": [
@@ -468,7 +468,7 @@
         "handle": "@SavukkuVagayara",
         "url": "https://www.youtube.com/channel/UCDPrvNpzQQduk80bJdcI0cQ"
       },
-      "shorts_today": 2,
+      "shorts_today": 1,
       "cap_today": 2,
       "planned_today": [],
       "slots": [
@@ -490,7 +490,7 @@
         {
           "at": "2026-12-23T06:30:00Z",
           "local": "2026-12-23 12:00",
-          "state": "free"
+          "state": "booked"
         },
         {
           "at": "2026-12-23T13:30:00Z",
@@ -509,23 +509,62 @@
         }
       ],
       "totals": {
-        "uploads": 9,
-        "clips": 9,
-        "clips_7d": 9,
+        "uploads": 10,
+        "clips": 10,
+        "clips_7d": 10,
         "views": 17508,
         "likes": 93
       },
       "quota": {
         "day": "2026-12-22",
         "project": "youtube",
-        "used": 1600,
+        "used": 3200,
         "limit": 10000,
-        "remaining": 8400
+        "remaining": 6800
       },
-      "last_checked": "2026-12-22T15:32:29Z",
-      "last_checked_local": "22 Dec 2026, 9:02 PM",
-      "last_run_local": "22 Dec 2026, 9:02 PM",
+      "last_checked": "2026-12-22T21:13:49Z",
+      "last_checked_local": "23 Dec 2026, 2:43 AM",
+      "last_run_local": "23 Dec 2026, 2:43 AM",
       "recent": [
+        {
+          "id": 21,
+          "title": "காங்கிரஸ் மற்றும் TVK நிலைப்பாடு என்ன?",
+          "youtube_video_id": "Bly7WiFeRrM",
+          "youtube_url": "https://youtube.com/shorts/Bly7WiFeRrM",
+          "status": "scheduled",
+          "status_label": "Scheduled",
+          "publish_at": "2026-12-23T06:30:00Z",
+          "publish_at_local": "23 Dec 2026, 12:00 PM",
+          "uploaded_at_local": "23 Dec 2026, 2:45 AM",
+          "format": "hook_card",
+          "style": "arasiyal_poster",
+          "style_label": "Arasiyal-style poster panel",
+          "source_title": "தமிழகத்தில் கால் பதிக்கப்போகிறதா பாஜக? #BJP #TVK #DMK #savukkushankar",
+          "source_video_id": "yMFSiF6WrVw",
+          "source_url": "https://www.youtube.com/watch?v=yMFSiF6WrVw",
+          "quote": "காங்கிரஸ் மற்றும் தாவேக்காவின் நிலைப்பாடு இந்த தொகுதி மறுசீரமைப்பு தவறு. பிஜேபி பின்புற வாசல் வழியாக இந்த சட்டத்தை நிறைவேற்றி இருக்கிறது. அப்படின்றதுதான் அவங்க நிலைப்பாடு இல்லையா? காங்கிரஸ் கட்சி ஒரு கருத்தரங்கு நடக்குது அதுல போய் கலந்துக்கிட்டாங்களாப்பா? வீதி வீதிக்கு நீங்க பிரச்சாரம் பண்ணனும். பிஜேபி உங்களது எதிரியாக நீங்கள் கருதினால் மறுவரை மசோதா தமிழகத்துக்கு எதிரானது என்று நீங்கள் கருதினால் ஏன் எதிரானது? என்பதை நீங்கள் தான் விளக்க வேண்டிய நிலையில் இருக்கிறீர்கள். வெற்றி பெற்றவர்கள் எந்த விளக்கமும் சொல்ல வேண்டியது இல்லை.",
+          "hook": "காங்கிரஸ் மற்றும் தவெக நிலைப்பாடு என்ன?",
+          "search_phrase": "Savukku Shankar Tamil Nadu politics",
+          "views": null,
+          "likes": null,
+          "error": null,
+          "has_synthetic_voice": true,
+          "main_url": "https://www.youtube.com/watch?v=yMFSiF6WrVw",
+          "crossposts": {
+            "facebook": {
+              "status": "pending",
+              "remote_id": null,
+              "error": null,
+              "posted_at": null
+            },
+            "instagram": {
+              "status": "pending",
+              "remote_id": null,
+              "error": null,
+              "posted_at": null
+            }
+          }
+        },
         {
           "id": 19,
           "title": "Vijay TVK கார் வாடகை 56 லட்சமா? விவரம் இதோ",
@@ -552,13 +591,13 @@
           "main_url": "https://www.youtube.com/watch?v=cofGJOBKjEg",
           "crossposts": {
             "facebook": {
-              "status": "pending",
+              "status": "failed",
               "remote_id": null,
-              "error": "MetaError: Cannot call API for app 1128681686875150 on behalf of user 122097499239594927 | code=200 | http=400 | fbtrace=ARWxPEUAAZTlov0cLqYyOOU",
+              "error": "MetaError: Cannot call API for app 1128681686875150 on behalf of user 122097499239594927 | code=200 | http=400 | fbtrace=A_3Pm5wd3orERlxKlL3FwnJ",
               "posted_at": null
             },
             "instagram": {
-              "status": "pending",
+              "status": "failed",
               "remote_id": null,
               "error": "MetaError: could not listen on port 8791: [Errno 98] Address already in use",
               "posted_at": null
@@ -591,13 +630,13 @@
           "main_url": "https://www.youtube.com/watch?v=5kUgBVAlgO0",
           "crossposts": {
             "facebook": {
-              "status": "pending",
+              "status": "failed",
               "remote_id": null,
-              "error": "MetaError: Cannot call API for app 1128681686875150 on behalf of user 122097499239594927 | code=200 | http=400 | fbtrace=AwxU_pS5FRQOjgKnZwkYcfL",
+              "error": "MetaError: Cannot call API for app 1128681686875150 on behalf of user 122097499239594927 | code=200 | http=400 | fbtrace=ADHJaSgYuqf6fANs4iEH-_S",
               "posted_at": null
             },
             "instagram": {
-              "status": "pending",
+              "status": "failed",
               "remote_id": null,
               "error": "MetaError: could not listen on port 8791: [Errno 98] Address already in use",
               "posted_at": null
@@ -841,8 +880,8 @@
         ],
         "summary": {
           "posted": 0,
-          "pending": 4,
-          "failed": 6
+          "pending": 2,
+          "failed": 10
         }
       },
       "failures": [
@@ -856,12 +895,6 @@
     }
   ],
   "chart_7d": [
-    {
-      "date": "2026-12-16",
-      "label": "Wed",
-      "uploads": 0,
-      "views": 0
-    },
     {
       "date": "2026-12-17",
       "label": "Thu",
@@ -897,9 +930,94 @@
       "label": "Tue",
       "uploads": 3,
       "views": 0
+    },
+    {
+      "date": "2026-12-23",
+      "label": "Wed",
+      "uploads": 2,
+      "views": 0
     }
   ],
   "runs": [
+    {
+      "id": 58,
+      "channel": "savukku",
+      "dry_run": false,
+      "started_at": "2026-12-22T21:13:49Z",
+      "started_local": "23 Dec 2026, 2:43 AM",
+      "duration_sec": 126.0,
+      "outcome": "ok",
+      "new_videos": 0,
+      "shorts_made": 1,
+      "shorts_uploaded": 1,
+      "error": "5P9CY5I3n9U @31s: upload blocked after regenerate - glossary/spelling/hook gate: hook gate: spoken hook scored 38 (WEAK) - needs WORKABLE >= 55; weakest STAKES: name what it costs them to keep doing it the current way",
+      "clips": [
+        {
+          "video_id": "5P9CY5I3n9U",
+          "style": "arasiyal_poster",
+          "format": "commentary_intro",
+          "start": 31.753,
+          "end": 69.79,
+          "title": "புலி எப்படி தப்பியது? பரபரப்பு கேள்வி",
+          "status": "blocked",
+          "status_detail": "gate",
+          "error": null,
+          "warning": "5P9CY5I3n9U @31s: upload blocked after regenerate - glossary/spelling/hook gate: hook gate: spoken hook scored 38 (WEAK) - needs WORKABLE >= 55; weakest STAKES: name what it costs them to keep doing it the current way",
+          "warnings": [
+            "5P9CY5I3n9U @31s: upload blocked after regenerate - glossary/spelling/hook gate: hook gate: spoken hook scored 38 (WEAK) - needs WORKABLE >= 55; weakest STAKES: name what it costs them to keep doing it the current way"
+          ],
+          "proofread_changes": [],
+          "corrected_text": {
+            "spoken_hook": "இவ்வளவு வருஷமா போகாத புலி திடீர்னு எப்படி தப்பிச்சுது?",
+            "on_screen_hook": "இரும்பு கேட் எப்படி திறந்தது? சதி சந்தேகம் என்ன?",
+            "commentary": "புலி தப்பிய விவகாரத்தில் எதிர்க்கட்சி மீது சதி சந்தேகம் எழுந்துள்ளது. இதுகுறித்து சிபிசிஐடி விசாரணை நடத்த வேண்டும் என்று கோரப்படும் நியாயமான கோரிக்கையை இந்த வீடியோவில் பார்க்கலாம்.",
+            "title": "புலி எப்படி தப்பியது? பரபரப்பு கேள்வி",
+            "description": "Savukku Shankar latest analysis on how the tiger escaped from the zoo safely.\nTamil Nadu politics heat up over the suspicious zoo escape and CBI-CID probe demand.\n\nபுலி தப்பிய விவகாரத்தில் இரும்பு கேட் எப்படி திறந்தது என்றும், மடைமாற்றம் செய்ய கூண்டை திறந்து விட்டார்களா என்றும் எழுப்பப்படும் கேள்விகள் மற்றும் சர்ச்சைகள் பற்றிய விவாதம்.\n\n▶ Watch the full video: https://www.youtube.com/watch?v=5P9CY5I3n9U\nCredit: @savukkumedianetwork (Savukku Media Network) - watch the full video on the main channel.\nAI voice was used for the opening hook in this Short.\n\n#shorts #SavukkuShankar #TamilNaduPolitics #TamilNews #SavukkuMedia\n"
+          }
+        },
+        {
+          "clip_id": 21,
+          "video_id": "yMFSiF6WrVw",
+          "format": "hook_card",
+          "style": "arasiyal_poster",
+          "title": "காங்கிரஸ் மற்றும் TVK நிலைப்பாடு என்ன?",
+          "publish_at": "2026-12-23T06:30:00Z",
+          "file": "/data/shorts/repo/output/savukku/2026-12-23/yMFSiF6WrVw_63_commentary_intro.mp4",
+          "status": "scheduled",
+          "youtube_video_id": "Bly7WiFeRrM",
+          "error": null,
+          "start": 63.37,
+          "end": 94.35,
+          "length_sec": 30.98,
+          "quote": "காங்கிரஸ் மற்றும் தாவேக்காவின் நிலைப்பாடு இந்த தொகுதி மறுசீரமைப்பு தவறு. பிஜேபி பின்புற வாசல் வழியாக இந்த சட்டத்தை நிறைவேற்றி இருக்கிறது. அப்படின்றதுதான் அவங்க நிலைப்பாடு இல்லையா? காங்கிரஸ் கட்சி ஒரு கருத்தரங்கு நடக்குது அதுல போய் கலந்துக்கிட்டாங்களாப்பா? வீதி வீதிக்கு நீங்க பிரச்சாரம் பண்ணனும். பிஜேபி உங்களது எதிரியாக நீங்கள் கருதினால் மறுவரை மசோதா தமிழகத்துக்கு எதிரானது என்று நீங்கள் கருதினால் ஏன் எதிரானது? என்பதை நீங்கள் தான் விளக்க வேண்டிய நிலையில் இருக்கிறீர்கள். வெற்றி பெற்றவர்கள் எந்த விளக்கமும் சொல்ல வேண்டியது இல்லை.",
+          "corrected_text": {
+            "spoken_hook": "ஏன் நீங்கள் பிஜேபி தவறு என இழக்கிறீர்கள்?",
+            "on_screen_hook": "காங்கிரஸ் மற்றும் தவெக நிலைப்பாடு என்ன?",
+            "commentary": "தொகுதி மறுசீரமைப்பு விவகாரத்தில் காங்கிரஸ் மற்றும் தவெகவின் மௌனம் குறித்து அலசப்படுகிறது. எதிர்ப்பை வீதி வீதியாக கொண்டு செல்ல வேண்டிய அவசியத்தை இமகிழ்ச்சி விளக்குகிறது.",
+            "title": "காங்கிரஸ் மற்றும் TVK நிலைப்பாடு என்ன?",
+            "description": "Savukku Shankar Tamil Nadu politics விவாதத்தில் தொகுதி மறுசீரமைப்பு குறித்த முக்கிய கருத்து.\nகாங்கிரஸ் மற்றும் TVK கட்சிகளின் மௌனம் என்ன விலையை கொடுக்கப் போகிறது?\n\nதொகுதி மறுசீரமைப்பு விவகாரத்தில் காங்கிரஸ் மற்றும் TVK கட்சிகளின் நிலைப்பாடு என்ன என்பதை சவுக்கு சங்கர் இந்த கிளிப்பில் கேள்வி கேட்கிறார். எதிர்க்கட்சிகள் வீதி வீதியாக பிரச்சாரம் செய்ய வேண்டிய அவசியத்தை அலசுகிறது.\n\n▶ Watch the full video: https://www.youtube.com/watch?v=yMFSiF6WrVw\nCredit: @savukkumedianetwork (Savukku Media Network) - watch the full video on the main channel.\nAI voice was used for the opening hook in this Short.\n\n#shorts #SavukkuShankar #TamilNaduPolitics #TVK #DMK\n"
+          },
+          "proofread_changes": [],
+          "hook_verdict": 55,
+          "hook_ok": true,
+          "warnings": []
+        }
+      ]
+    },
+    {
+      "id": 57,
+      "channel": "pdoggspeaks",
+      "dry_run": false,
+      "started_at": "2026-12-22T21:13:49Z",
+      "started_local": "23 Dec 2026, 2:43 AM",
+      "duration_sec": 0.0,
+      "outcome": "idle",
+      "new_videos": 0,
+      "shorts_made": 0,
+      "shorts_uploaded": 0,
+      "error": null,
+      "clips": []
+    },
     {
       "id": 56,
       "channel": "savukku",
@@ -1612,81 +1730,6 @@
           "warnings": []
         }
       ]
-    },
-    {
-      "id": 33,
-      "channel": "pdoggspeaks",
-      "dry_run": false,
-      "started_at": "2026-12-20T09:53:49Z",
-      "started_local": "20 Dec 2026, 3:23 PM",
-      "duration_sec": 0.0,
-      "outcome": "idle",
-      "new_videos": 0,
-      "shorts_made": 0,
-      "shorts_uploaded": 0,
-      "error": null,
-      "clips": []
-    },
-    {
-      "id": 32,
-      "channel": "savukku",
-      "dry_run": false,
-      "started_at": "2026-12-20T03:28:18Z",
-      "started_local": "20 Dec 2026, 8:58 AM",
-      "duration_sec": 41.0,
-      "outcome": "no_clips",
-      "new_videos": 0,
-      "shorts_made": 0,
-      "shorts_uploaded": 0,
-      "error": "c_DcqxX0NVg @111s: upload blocked after regenerate - glossary/spelling/hook gate: hook gate: spoken hook scored 32 (WEAK) - needs WORKABLE >= 55; weakest BREVITY: 9 to 24 words. Read it out loud and stop where you run out of breath; oZCgNSfScLo @0s: upload blocked after regenerate - glossary/spelling/hook gate: tags: unexpected/mixed script(s): cyrillic (allowed: latin, tamil); hook gate: spoken hook scored 28 (WEAK) - needs WORKABLE >= 55; weakest BREVITY: 9 to 24 words. Read it out loud and stop where you run out of breath",
-      "clips": [
-        {
-          "video_id": "c_DcqxX0NVg",
-          "style": "news_clean",
-          "format": "stat_card",
-          "start": 111.1,
-          "end": 143.842,
-          "title": "ஏஐ போட்டோ வச்சு இவ்வளவு சேட்டையா? - Savukku Shankar",
-          "status": "blocked",
-          "status_detail": "gate",
-          "error": null,
-          "warning": "c_DcqxX0NVg @111s: upload blocked after regenerate - glossary/spelling/hook gate: hook gate: spoken hook scored 32 (WEAK) - needs WORKABLE >= 55; weakest BREVITY: 9 to 24 words. Read it out loud and stop where you run out of breath",
-          "warnings": [
-            "c_DcqxX0NVg @111s: upload blocked after regenerate - glossary/spelling/hook gate: hook gate: spoken hook scored 32 (WEAK) - needs WORKABLE >= 55; weakest BREVITY: 9 to 24 words. Read it out loud and stop where you run out of breath"
-          ],
-          "proofread_changes": [],
-          "corrected_text": {
-            "spoken_hook": "27/11 விசாரணையிலும் சரி, நேற்றைக்கு முன்தினம் நடந்த விசாரணையிலும் சரி, கோர்ட்டில் ஏஐ போட்டோவை வச்சு நீங்க பண்ற சேட்டை இருக்கே, அதோட பர்பஸ் என்னன்னு 27/11 விசாரணையிலும் சரி...",
-            "on_screen_hook": "சவுக்கு சங்கர் கேள்வி!",
-            "commentary": "உச்சநீதிமன்றத்தில் சமர்ப்பிக்கப்பட்ட AI புகைப்படம் குறித்து சவுக்கு சங்கர் எழுப்பும் கேள்விகள் மற்றும் வாதங்களை இந்த வீடியோ விளக்குகிறது. நீதிமன்ற விசாரணையின் போது என்ன நடக்கிறது என்பதை இதில் பார்க்கவும்.",
-            "title": "ஏஐ போட்டோ வச்சு இவ்வளவு சேட்டையா? - Savukku Shankar",
-            "description": "Savukku Shankar AI photo விவகாரம் குறித்து உச்சநீதிமன்ற விசாரணையை கிண்டல் செய்கிறார்.\nகோர்ட்டில் ஏஐ புகைப்படம் கொடுத்து சிக்கிக்கொண்டதன் நோக்கம் என்ன?\n\nஉச்சநீதிமன்றத்தில் விளக்கு ஏற்றுவது தொடர்பாக ஏஐ புகைப்படம் தாக்கல் செய்தது ஏன் என்று சவுக்கு சங்கர் கேள்வி எழுப்புகிறார். நீதிமன்ற விசாரணையில் தமிழக அரசு தரப்பு வாதங்களையும் அதன் லாஜிக்கையும் சுட்டிக்காட்டி கிண்டல் செய்யும் வீடியோ.\n\n▶ Watch the full video: https://www.youtube.com/watch?v=c_DcqxX0NVg\nCredit: @savukkumedianetwork (Savukku Media Network) - watch the full video on the main channel.\n\n#shorts #SavukkuShankar #SavukkuMedia #TamilNaduPolitics #tamilnews\n"
-          }
-        },
-        {
-          "video_id": "oZCgNSfScLo",
-          "style": "news_clean",
-          "format": "stat_card",
-          "start": 0.02,
-          "end": 53.7,
-          "title": "XB Mall பின்னணியில் 200 கோடி? | Savukku Shankar",
-          "status": "blocked",
-          "status_detail": "gate",
-          "error": null,
-          "warning": "oZCgNSfScLo @0s: upload blocked after regenerate - glossary/spelling/hook gate: tags: unexpected/mixed script(s): cyrillic (allowed: latin, tamil); hook gate: spoken hook scored 28 (WEAK) - needs WORKABLE >= 55; weakest BREVITY: 9 to 24 words. Read it out loud and stop where you run out of breath",
-          "warnings": [
-            "oZCgNSfScLo @0s: upload blocked after regenerate - glossary/spelling/hook gate: tags: unexpected/mixed script(s): cyrillic (allowed: latin, tamil); hook gate: spoken hook scored 28 (WEAK) - needs WORKABLE >= 55; weakest BREVITY: 9 to 24 words. Read it out loud and stop where you run out of breath"
-          ],
-          "proofread_changes": [],
-          "corrected_text": {
-            "spoken_hook": "உங்களுக்குத் தெரியுமா, வேலச்சேரியில் சமீபத்தில் திறக்கப்பட்ட XB மால் கட்டுமானத்திற்கு வெளிநாட்டிலிருந்து 200 கோடி ரூபாய் வந்திருப்பதாக உளவுத்துறை சந்தேகிப்பதை?",
-            "on_screen_hook": "200 கோடி வெளிநாட்டு நிதி",
-            "commentary": "வேலச்சேரியில் திறக்கப்பட்ட XB மால் மற்றும் அதன் பின்னணி குறித்து விகடன் வெளியிட்டுள்ள தகவல்களை சவுக்கு சங்கர் விவரிக்கிறார். வெளிநாட்டு நிதி மற்றும் உளவுத்துறையின் சந்தேகங்கள் என்ன என்பதைப் பார்ப்போம்.",
-            "title": "XB Mall பின்னணியில் 200 கோடி? | Savukku Shankar",
-            "description": "Savukku Shankar XB Mall பற்றிய விகடன் செய்தி குறித்த முக்கிய தகவல்களைப் பாருங்கள்.\nவேலச்சேரி மால் பின்னால் இருக்கும் 200 கோடி வெளிநாட்டு நிதி சர்ச்சை என்ன?\n\nவேலச்சேரியில் சமீபத்தில் திறக்கப்பட்ட XB மால் மற்றும் சேவியர் பிரிட்டோ குறித்து விகடன் வெளியிட்டுள்ள தகவல்களை Savukku Shankar விவரிக்கிறார். மத மாற்றத்திற்காக வெளிநாட்டிலிருந்து வந்த 200 கோடி ரூபாயை கொண்டு இந்த மால் கட்டப்பட்டுள்ளதாக மத்திய உளவு அமைப்புகள் சந்தேகிக்கின்றன.\n\n▶ Watch the full video: https://www.youtube.com/watch?v=oZCgNSfScLo\nCredit: @savukkumedianetwork (Savukku Media Network) - watch the full video on the main channel.\n\n#shorts #SavukkuShankar #XBMall #SavukkuMedia #Vijay\n"
-          }
-        }
-      ]
     }
   ],
   "failures": [
@@ -1767,16 +1810,16 @@
     {
       "day": "2026-12-22",
       "project": "youtube",
-      "used": 1600,
+      "used": 3200,
       "limit": 10000,
-      "remaining": 8400
+      "remaining": 6800
     },
     {
       "day": "2026-12-22",
       "project": "youtube",
-      "used": 1600,
+      "used": 3200,
       "limit": 10000,
-      "remaining": 8400
+      "remaining": 6800
     }
   ],
   "next_slots": [
@@ -1802,28 +1845,79 @@
     }
   ],
   "latest_run": {
-    "id": 56,
+    "id": 58,
     "channel": "savukku",
     "dry_run": false,
-    "started_at": "2026-12-22T15:32:29Z",
-    "started_local": "22 Dec 2026, 9:02 PM",
-    "duration_sec": 0.0,
-    "outcome": "daily_cap_reached",
+    "started_at": "2026-12-22T21:13:49Z",
+    "started_local": "23 Dec 2026, 2:43 AM",
+    "duration_sec": 126.0,
+    "outcome": "ok",
     "new_videos": 0,
-    "shorts_made": 0,
-    "shorts_uploaded": 0,
-    "error": null,
-    "clips": []
+    "shorts_made": 1,
+    "shorts_uploaded": 1,
+    "error": "5P9CY5I3n9U @31s: upload blocked after regenerate - glossary/spelling/hook gate: hook gate: spoken hook scored 38 (WEAK) - needs WORKABLE >= 55; weakest STAKES: name what it costs them to keep doing it the current way",
+    "clips": [
+      {
+        "video_id": "5P9CY5I3n9U",
+        "style": "arasiyal_poster",
+        "format": "commentary_intro",
+        "start": 31.753,
+        "end": 69.79,
+        "title": "புலி எப்படி தப்பியது? பரபரப்பு கேள்வி",
+        "status": "blocked",
+        "status_detail": "gate",
+        "error": null,
+        "warning": "5P9CY5I3n9U @31s: upload blocked after regenerate - glossary/spelling/hook gate: hook gate: spoken hook scored 38 (WEAK) - needs WORKABLE >= 55; weakest STAKES: name what it costs them to keep doing it the current way",
+        "warnings": [
+          "5P9CY5I3n9U @31s: upload blocked after regenerate - glossary/spelling/hook gate: hook gate: spoken hook scored 38 (WEAK) - needs WORKABLE >= 55; weakest STAKES: name what it costs them to keep doing it the current way"
+        ],
+        "proofread_changes": [],
+        "corrected_text": {
+          "spoken_hook": "இவ்வளவு வருஷமா போகாத புலி திடீர்னு எப்படி தப்பிச்சுது?",
+          "on_screen_hook": "இரும்பு கேட் எப்படி திறந்தது? சதி சந்தேகம் என்ன?",
+          "commentary": "புலி தப்பிய விவகாரத்தில் எதிர்க்கட்சி மீது சதி சந்தேகம் எழுந்துள்ளது. இதுகுறித்து சிபிசிஐடி விசாரணை நடத்த வேண்டும் என்று கோரப்படும் நியாயமான கோரிக்கையை இந்த வீடியோவில் பார்க்கலாம்.",
+          "title": "புலி எப்படி தப்பியது? பரபரப்பு கேள்வி",
+          "description": "Savukku Shankar latest analysis on how the tiger escaped from the zoo safely.\nTamil Nadu politics heat up over the suspicious zoo escape and CBI-CID probe demand.\n\nபுலி தப்பிய விவகாரத்தில் இரும்பு கேட் எப்படி திறந்தது என்றும், மடைமாற்றம் செய்ய கூண்டை திறந்து விட்டார்களா என்றும் எழுப்பப்படும் கேள்விகள் மற்றும் சர்ச்சைகள் பற்றிய விவாதம்.\n\n▶ Watch the full video: https://www.youtube.com/watch?v=5P9CY5I3n9U\nCredit: @savukkumedianetwork (Savukku Media Network) - watch the full video on the main channel.\nAI voice was used for the opening hook in this Short.\n\n#shorts #SavukkuShankar #TamilNaduPolitics #TamilNews #SavukkuMedia\n"
+        }
+      },
+      {
+        "clip_id": 21,
+        "video_id": "yMFSiF6WrVw",
+        "format": "hook_card",
+        "style": "arasiyal_poster",
+        "title": "காங்கிரஸ் மற்றும் TVK நிலைப்பாடு என்ன?",
+        "publish_at": "2026-12-23T06:30:00Z",
+        "file": "/data/shorts/repo/output/savukku/2026-12-23/yMFSiF6WrVw_63_commentary_intro.mp4",
+        "status": "scheduled",
+        "youtube_video_id": "Bly7WiFeRrM",
+        "error": null,
+        "start": 63.37,
+        "end": 94.35,
+        "length_sec": 30.98,
+        "quote": "காங்கிரஸ் மற்றும் தாவேக்காவின் நிலைப்பாடு இந்த தொகுதி மறுசீரமைப்பு தவறு. பிஜேபி பின்புற வாசல் வழியாக இந்த சட்டத்தை நிறைவேற்றி இருக்கிறது. அப்படின்றதுதான் அவங்க நிலைப்பாடு இல்லையா? காங்கிரஸ் கட்சி ஒரு கருத்தரங்கு நடக்குது அதுல போய் கலந்துக்கிட்டாங்களாப்பா? வீதி வீதிக்கு நீங்க பிரச்சாரம் பண்ணனும். பிஜேபி உங்களது எதிரியாக நீங்கள் கருதினால் மறுவரை மசோதா தமிழகத்துக்கு எதிரானது என்று நீங்கள் கருதினால் ஏன் எதிரானது? என்பதை நீங்கள் தான் விளக்க வேண்டிய நிலையில் இருக்கிறீர்கள். வெற்றி பெற்றவர்கள் எந்த விளக்கமும் சொல்ல வேண்டியது இல்லை.",
+        "corrected_text": {
+          "spoken_hook": "ஏன் நீங்கள் பிஜேபி தவறு என இழக்கிறீர்கள்?",
+          "on_screen_hook": "காங்கிரஸ் மற்றும் தவெக நிலைப்பாடு என்ன?",
+          "commentary": "தொகுதி மறுசீரமைப்பு விவகாரத்தில் காங்கிரஸ் மற்றும் தவெகவின் மௌனம் குறித்து அலசப்படுகிறது. எதிர்ப்பை வீதி வீதியாக கொண்டு செல்ல வேண்டிய அவசியத்தை இமகிழ்ச்சி விளக்குகிறது.",
+          "title": "காங்கிரஸ் மற்றும் TVK நிலைப்பாடு என்ன?",
+          "description": "Savukku Shankar Tamil Nadu politics விவாதத்தில் தொகுதி மறுசீரமைப்பு குறித்த முக்கிய கருத்து.\nகாங்கிரஸ் மற்றும் TVK கட்சிகளின் மௌனம் என்ன விலையை கொடுக்கப் போகிறது?\n\nதொகுதி மறுசீரமைப்பு விவகாரத்தில் காங்கிரஸ் மற்றும் TVK கட்சிகளின் நிலைப்பாடு என்ன என்பதை சவுக்கு சங்கர் இந்த கிளிப்பில் கேள்வி கேட்கிறார். எதிர்க்கட்சிகள் வீதி வீதியாக பிரச்சாரம் செய்ய வேண்டிய அவசியத்தை அலசுகிறது.\n\n▶ Watch the full video: https://www.youtube.com/watch?v=yMFSiF6WrVw\nCredit: @savukkumedianetwork (Savukku Media Network) - watch the full video on the main channel.\nAI voice was used for the opening hook in this Short.\n\n#shorts #SavukkuShankar #TamilNaduPolitics #TVK #DMK\n"
+        },
+        "proofread_changes": [],
+        "hook_verdict": 55,
+        "hook_ok": true,
+        "warnings": []
+      }
+    ]
   },
   "weekly": {
-    "period_start": "2026-12-15T15:31:36Z",
-    "period_end": "2026-12-22T15:31:36Z",
+    "period_start": "2026-12-15T21:13:46Z",
+    "period_end": "2026-12-22T21:13:46Z",
     "uploads": 17,
     "views": 17662,
     "likes": 94,
     "failures": 9,
-    "runs": 55,
-    "actions_minutes": 30.4,
+    "runs": 57,
+    "actions_minutes": 32.5,
     "channels": [
       {
         "name": "pdoggspeaks",
@@ -1832,7 +1926,7 @@
         "views": 154,
         "likes": 1,
         "failures": 8,
-        "runs": 28,
+        "runs": 29,
         "actions_minutes": 18.8,
         "top": [
           {
@@ -1862,8 +1956,8 @@
         "views": 17508,
         "likes": 93,
         "failures": 1,
-        "runs": 27,
-        "actions_minutes": 11.6,
+        "runs": 28,
+        "actions_minutes": 13.7,
         "top": [
           {
             "title": "Vijay மீதான ஊழல் புகார் என்ன? போரூர் நில விவகாரம்",
