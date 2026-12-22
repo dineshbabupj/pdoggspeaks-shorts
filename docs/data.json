@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-22T14:29:59Z",
-  "generated_at_local": "22 Dec 2026, 7:59 PM",
+  "generated_at": "2026-12-22T15:31:36Z",
+  "generated_at_local": "22 Dec 2026, 9:01 PM",
   "timezone": "Asia/Kolkata",
   "today": "2026-12-22",
   "app": {
@@ -18,8 +18,8 @@
     "likes": 94,
     "short_today": 3,
     "cap_today": 4,
-    "actions_minutes_month": 29.6,
-    "runs_today": 6
+    "actions_minutes_month": 30.4,
+    "runs_today": 8
   },
   "channels": [
     {
@@ -92,9 +92,9 @@
         "limit": 10000,
         "remaining": 8400
       },
-      "last_checked": "2026-12-22T14:30:02Z",
-      "last_checked_local": "22 Dec 2026, 8:00 PM",
-      "last_run_local": "22 Dec 2026, 8:00 PM",
+      "last_checked": "2026-12-22T15:31:38Z",
+      "last_checked_local": "22 Dec 2026, 9:01 PM",
+      "last_run_local": "22 Dec 2026, 9:01 PM",
       "recent": [
         {
           "id": 20,
@@ -163,13 +163,13 @@
             "facebook": {
               "status": "pending",
               "remote_id": null,
-              "error": "MetaError: Any of the pages_read_engagement, pages_manage_metadata,\n        pages_read_user_content, pages_manage_ads, pages_show_list or\n        pages_messaging permission(s) must be granted before impersonating a\n        user's page. | code=190 | http=400 | fbtrace=AHHad4KEMbPosNYdB0Ek8h7",
+              "error": "MetaError: Any of the pages_read_engagement, pages_manage_metadata,\n        pages_read_user_content, pages_manage_ads, pages_show_list or\n        pages_messaging permission(s) must be granted before impersonating a\n        user's page. | code=190 | http=400 | fbtrace=AKDD99ghjPX7A2yoGLu2rhH",
               "posted_at": null
             },
             "instagram": {
               "status": "pending",
               "remote_id": null,
-              "error": "MetaError: Any of the pages_read_engagement, pages_manage_metadata,\n        pages_read_user_content, pages_manage_ads, pages_show_list or\n        pages_messaging permission(s) must be granted before impersonating a\n        user's page. | code=190 | http=400 | fbtrace=AP2tLDLEjpzvLzakWllprt1",
+              "error": "MetaError: Any of the pages_read_engagement, pages_manage_metadata,\n        pages_read_user_content, pages_manage_ads, pages_show_list or\n        pages_messaging permission(s) must be granted before impersonating a\n        user's page. | code=190 | http=400 | fbtrace=AzRrxiznOgopUtu9-bzrEg9",
               "posted_at": null
             }
           }
@@ -522,9 +522,9 @@
         "limit": 10000,
         "remaining": 8400
       },
-      "last_checked": "2026-12-22T14:33:07Z",
-      "last_checked_local": "22 Dec 2026, 8:03 PM",
-      "last_run_local": "22 Dec 2026, 8:03 PM",
+      "last_checked": "2026-12-22T15:32:29Z",
+      "last_checked_local": "22 Dec 2026, 9:02 PM",
+      "last_run_local": "22 Dec 2026, 9:02 PM",
       "recent": [
         {
           "id": 19,
@@ -554,7 +554,7 @@
             "facebook": {
               "status": "pending",
               "remote_id": null,
-              "error": "MetaError: Cannot call API for app 1128681686875150 on behalf of user 122097499239594927 | code=200 | http=400 | fbtrace=AELXXwLmbF5LNp8tLDUk_7d",
+              "error": "MetaError: Cannot call API for app 1128681686875150 on behalf of user 122097499239594927 | code=200 | http=400 | fbtrace=ARWxPEUAAZTlov0cLqYyOOU",
               "posted_at": null
             },
             "instagram": {
@@ -593,7 +593,7 @@
             "facebook": {
               "status": "pending",
               "remote_id": null,
-              "error": "MetaError: Cannot call API for app 1128681686875150 on behalf of user 122097499239594927 | code=200 | http=400 | fbtrace=AEeuV5etPCLLT4xfuhBlSYP",
+              "error": "MetaError: Cannot call API for app 1128681686875150 on behalf of user 122097499239594927 | code=200 | http=400 | fbtrace=AwxU_pS5FRQOjgKnZwkYcfL",
               "posted_at": null
             },
             "instagram": {
@@ -900,6 +900,58 @@
     }
   ],
   "runs": [
+    {
+      "id": 56,
+      "channel": "savukku",
+      "dry_run": false,
+      "started_at": "2026-12-22T15:32:29Z",
+      "started_local": "22 Dec 2026, 9:02 PM",
+      "duration_sec": 0.0,
+      "outcome": "daily_cap_reached",
+      "new_videos": 0,
+      "shorts_made": 0,
+      "shorts_uploaded": 0,
+      "error": null,
+      "clips": []
+    },
+    {
+      "id": 55,
+      "channel": "pdoggspeaks",
+      "dry_run": false,
+      "started_at": "2026-12-22T15:31:38Z",
+      "started_local": "22 Dec 2026, 9:01 PM",
+      "duration_sec": 51.0,
+      "outcome": "no_clips",
+      "new_videos": 1,
+      "shorts_made": 0,
+      "shorts_uploaded": 0,
+      "error": "cMypbwLztNM @0s: upload blocked after regenerate - glossary/spelling/hook gate: hook gate: spoken hook scored 36 (WEAK) - needs WORKABLE >= 55; weakest STAKES: name what it costs them to keep doing it the current way",
+      "clips": [
+        {
+          "video_id": "cMypbwLztNM",
+          "style": "behindwoods_quote",
+          "format": "question_hook",
+          "start": 0.0,
+          "end": 35.39,
+          "title": "LSG squad analysis: Why 3 overseas players risk playoffs",
+          "status": "blocked",
+          "status_detail": "gate",
+          "error": null,
+          "warning": "cMypbwLztNM @0s: upload blocked after regenerate - glossary/spelling/hook gate: hook gate: spoken hook scored 36 (WEAK) - needs WORKABLE >= 55; weakest STAKES: name what it costs them to keep doing it the current way",
+          "warnings": [
+            "cMypbwLztNM @0s: upload blocked after regenerate - glossary/spelling/hook gate: hook gate: spoken hook scored 36 (WEAK) - needs WORKABLE >= 55; weakest STAKES: name what it costs them to keep doing it the current way"
+          ],
+          "proofread_changes": [],
+          "corrected_text": {
+            "spoken_hook": "Why LSG's squad planning guarantees they will miss the playoffs.",
+            "on_screen_hook": "Playoff Risk!",
+            "commentary": "Prasanna Agoram breaks down why a team playing with three overseas players is bound to struggle. You will see how wasted overseas slots hurt their playoff chances.",
+            "title": "LSG squad analysis: Why 3 overseas players risk playoffs",
+            "description": "LSG squad analysis: Prasanna Agoram explains why Lucknow risk missing IPL playoffs.\nSee why wasted overseas slots and squad planning mistakes cost them the season.\n\nPrasanna Agoram breaks down why Lucknow Super Giants are heading toward an early exit. He highlights how relying on Abdul Samad while missing out on elite options like Ben Stokes or Shimron Hetmyer leaves overseas slots wasted. Watch till the end for the brutal playoff prediction.\n\n▶ Watch the full video: https://www.youtube.com/watch?v=cMypbwLztNM\nCredit: @Pdoggspeaks (Prasanna Agoram) - full analysis on the main channel.\n\n#shorts #LSG #IPLAuction #CricketAnalysis #IPL2027\n"
+          }
+        }
+      ]
+    },
     {
       "id": 54,
       "channel": "savukku",
@@ -1635,81 +1687,6 @@
           }
         }
       ]
-    },
-    {
-      "id": 31,
-      "channel": "pdoggspeaks",
-      "dry_run": false,
-      "started_at": "2026-12-20T03:28:18Z",
-      "started_local": "20 Dec 2026, 8:58 AM",
-      "duration_sec": 0.0,
-      "outcome": "idle",
-      "new_videos": 0,
-      "shorts_made": 0,
-      "shorts_uploaded": 0,
-      "error": null,
-      "clips": []
-    },
-    {
-      "id": 30,
-      "channel": "savukku",
-      "dry_run": false,
-      "started_at": "2026-12-19T22:46:13Z",
-      "started_local": "20 Dec 2026, 4:16 AM",
-      "duration_sec": 61.0,
-      "outcome": "failed",
-      "new_videos": 0,
-      "shorts_made": 0,
-      "shorts_uploaded": 0,
-      "error": "PCZXxGBOYgw: TypeError: open() got an unexpected keyword argument 'metadata_errors'; xvChaDQ7R9U: skipped - no eligible 30-60s clip starting and ending on a complete sentence with an exact transcript quote (0.1-34.9s: end 34.90s does not match quote word timecode 38.02s; 34.9-59.3s: quote starts mid-sentence or mid-word); upload skipped with warning; gu8mXWeHSTs: skipped - no eligible 30-60s clip starting and ending on a complete sentence with an exact transcript quote; upload skipped with warning; uMjU2BMkCgQ: skipped - no eligible 30-60s clip starting and ending on a complete sentence with an exact transcript quote (0.2-60.9s: quote is not an exact substring of the transcript); upload skipped with warning; xDW_u-F4Sqk: skipped - no eligible 30-60s clip starting and ending on a complete sentence with an exact transcript quote (0.3-56.4s: end 56.40s does not match quote word timecode 60.88s); upload skipped with warning; OJWJsjvVcX4 @33s: upload blocked after regenerate - glossary/spelling/hook gate: tags: unexpected/mixed script(s): bengali, malayalam (allowed: latin, tamil); hook gate: spoken hook scored 28 (WEAK) - needs WORKABLE >= 55; weakest BREVITY: 9 to 24 words. Read it out loud and stop where you run out of breath; OJWJsjvVcX4 @0s: upload blocked after regenerate - glossary/spelling/hook gate: hook gate: spoken hook scored 30 (WEAK) - needs WORKABLE >= 55; weakest BREVITY: 9 to 24 words. Read it out loud and stop where you run out of breath",
-      "clips": [
-        {
-          "video_id": "OJWJsjvVcX4",
-          "style": "news_clean",
-          "format": "stat_card",
-          "start": 33.12,
-          "end": 73.64,
-          "title": "Savukku Shankar: சந்திரபாபு நாயுடு போல இருக்க முடியுமா?",
-          "status": "blocked",
-          "status_detail": "gate",
-          "error": null,
-          "warning": "OJWJsjvVcX4 @33s: upload blocked after regenerate - glossary/spelling/hook gate: tags: unexpected/mixed script(s): bengali, malayalam (allowed: latin, tamil); hook gate: spoken hook scored 28 (WEAK) - needs WORKABLE >= 55; weakest BREVITY: 9 to 24 words. Read it out loud and stop where you run out of breath",
-          "warnings": [
-            "OJWJsjvVcX4 @33s: upload blocked after regenerate - glossary/spelling/hook gate: tags: unexpected/mixed script(s): bengali, malayalam (allowed: latin, tamil); hook gate: spoken hook scored 28 (WEAK) - needs WORKABLE >= 55; weakest BREVITY: 9 to 24 words. Read it out loud and stop where you run out of breath"
-          ],
-          "proofread_changes": [],
-          "corrected_text": {
-            "spoken_hook": "உங்களுக்கு என்ன நடக்குதுன்னே தெரியாம ரோட் ஷோ போறதை மட்டுமே வேலையாக வச்சிருக்கும் முதல்வரை நினைத்து அதிகாரிகள் நடுங்குவார்களா?",
-            "on_screen_hook": "ரோட் ஷோ வேலை மட்டுமா?",
-            "commentary": "சந்திரபாபு நாயுடுவின் செயல்பாடுகளைச் சுட்டிக்காட்டி ஒரு தலைவனின் பொறுப்புணர்வு குறித்து சவுக்கு சங்கர் விளக்குகிறார். அதிகாரிகளைக் கட்டுப்படுத்த ஒரு நிர்வாகி எப்படி இருக்க வேண்டும் என்பதை இந்த வீடியோவில் பார்க்கிறோம்.",
-            "title": "Savukku Shankar: சந்திரபாபு நாயுடு போல இருக்க முடியுமா?",
-            "description": "Savukku Shankar about Chandrababu Naidu administration style and Tamil Nadu politics.\nஅதிகாரிகளுக்கு முதல்வர் மீது அச்சம் வருமா? சவுக்கு சங்கர் எழுப்பும் அதிரடி கேள்விகள்.\n\nஆந்திர முதலமைச்சர் சந்திரபாபு நாயுடுவின் ஆட்சிமுறை மற்றும் அதிகாரிகளை கண்டிக்கும் விதத்தை சவுக்கு சங்கர் சுட்டிக்காட்டுகிறார். ஒரு சிறிய நிறுவனத்துக்கே இவ்வளவு பொறுப்பு தேவைப்படும்போது, மாநில முதலமைச்சரின் செயல்பாடு எப்படி இருக்க வேண்டும் என்று கேள்வி எழுப்புகிறார்.\n\n▶ Watch the full video: https://www.youtube.com/watch?v=OJWJsjvVcX4\nCredit: @savukkumedianetwork (Savukku Media Network) - watch the full video on the main channel.\n\n#shorts #SavukkuShankar #SavukkuMedia #ChandrababuNaidu #TamilNaduPolitics\n"
-          }
-        },
-        {
-          "video_id": "OJWJsjvVcX4",
-          "style": "news_clean",
-          "format": "stat_card",
-          "start": 0.44,
-          "end": 36.05,
-          "title": "Savukku Shankar latest: சந்திரபாபு நாயுடு நிர்வாகம்",
-          "status": "blocked",
-          "status_detail": "gate",
-          "error": null,
-          "warning": "OJWJsjvVcX4 @0s: upload blocked after regenerate - glossary/spelling/hook gate: hook gate: spoken hook scored 30 (WEAK) - needs WORKABLE >= 55; weakest BREVITY: 9 to 24 words. Read it out loud and stop where you run out of breath",
-          "warnings": [
-            "OJWJsjvVcX4 @0s: upload blocked after regenerate - glossary/spelling/hook gate: hook gate: spoken hook scored 30 (WEAK) - needs WORKABLE >= 55; weakest BREVITY: 9 to 24 words. Read it out loud and stop where you run out of breath"
-          ],
-          "proofread_changes": [],
-          "corrected_text": {
-            "spoken_hook": "உங்களிடம் 15 ஃபைல் பெண்டிங்கா இருக்கு என்று அதிகாரிகளை பகிரங்கமாக கேள்வி கேட்ட ஆந்திர முதலமைச்சர் சந்திரபாபு நாயுடுவின் செயல் என்ன, ஆந்திர முதலமைச்சர்",
-            "on_screen_hook": "நீ என்ன பிஏவா?",
-            "commentary": "ஆந்திர முதலமைச்சர் சந்திரபாபு நாயுடு நடத்திய மாவட்ட ஆட்சியர்கள் மாநாட்டுப் பேச்சு குறித்து சவுக்கு சங்கர் இந்த வீடியோவில் விவரிக்கிறார். அதிகாரிகள் மற்றும் நிர்வாகத்தின் மீதான முறையான கட்டுப்பாடுகள் குறித்து அவர் பேசுவதை இதில் அறியலாம்.",
-            "title": "Savukku Shankar latest: சந்திரபாபு நாயுடு நிர்வாகம்",
-            "description": "Savukku Shankar latest analysis on Andhra CM Chandrababu Naidu and administrative control.\nஅதிகாரிகளை பகிரங்கமாக கேள்வி கேட்ட சந்திரபாபு நாயுடுவின் செயல் குறித்து சவுக்கு சங்கர் தரும் விமர்சனம்.\n\nமாவட்ட ஆட்சியர்கள் மாநாட்டில் அதிகாரிகளை கண்டித்து சந்திரபாபு நாயுடு பேசிய காணொளியை சவுக்கு சங்கர் விளக்குகிறார். ஃபைல் பெண்டிங் மற்றும் பொறுப்பற்ற அதிகாரிகளை கண்டிக்கும் விதம் குறித்து விவாதிக்கப்படுகிறது.\n\n▶ Watch the full video: https://www.youtube.com/watch?v=OJWJsjvVcX4\nCredit: @savukkumedianetwork (Savukku Media Network) - watch the full video on the main channel.\n\n#shorts #SavukkuShankar #SavukkuMedia #ChandrababuNaidu #tamilnews\n"
-          }
-        }
-      ]
     }
   ],
   "failures": [
@@ -1825,28 +1802,28 @@
     }
   ],
   "latest_run": {
-    "id": 54,
+    "id": 56,
     "channel": "savukku",
     "dry_run": false,
-    "started_at": "2026-12-22T14:33:07Z",
-    "started_local": "22 Dec 2026, 8:03 PM",
+    "started_at": "2026-12-22T15:32:29Z",
+    "started_local": "22 Dec 2026, 9:02 PM",
     "duration_sec": 0.0,
     "outcome": "daily_cap_reached",
-    "new_videos": 1,
+    "new_videos": 0,
     "shorts_made": 0,
     "shorts_uploaded": 0,
     "error": null,
     "clips": []
   },
   "weekly": {
-    "period_start": "2026-12-15T14:29:59Z",
-    "period_end": "2026-12-22T14:29:59Z",
+    "period_start": "2026-12-15T15:31:36Z",
+    "period_end": "2026-12-22T15:31:36Z",
     "uploads": 17,
     "views": 17662,
     "likes": 94,
     "failures": 9,
-    "runs": 53,
-    "actions_minutes": 29.6,
+    "runs": 55,
+    "actions_minutes": 30.4,
     "channels": [
       {
         "name": "pdoggspeaks",
@@ -1855,8 +1832,8 @@
         "views": 154,
         "likes": 1,
         "failures": 8,
-        "runs": 27,
-        "actions_minutes": 17.9,
+        "runs": 28,
+        "actions_minutes": 18.8,
         "top": [
           {
             "title": "RCB IPL 2027 post auction review: Can they win 3-peat?",
@@ -1885,7 +1862,7 @@
         "views": 17508,
         "likes": 93,
         "failures": 1,
-        "runs": 26,
+        "runs": 27,
         "actions_minutes": 11.6,
         "top": [
           {
