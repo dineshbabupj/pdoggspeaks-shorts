@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-22T05:21:02Z",
-  "generated_at_local": "22 Dec 2026, 10:51 AM",
+  "generated_at": "2026-12-22T14:29:59Z",
+  "generated_at_local": "22 Dec 2026, 7:59 PM",
   "timezone": "Asia/Kolkata",
   "today": "2026-12-22",
   "app": {
@@ -11,15 +11,15 @@
   "totals": {
     "channels": 2,
     "enabled_channels": 2,
-    "uploads": 17,
-    "clips": 17,
-    "clips_7d": 17,
+    "uploads": 18,
+    "clips": 18,
+    "clips_7d": 18,
     "views": 17662,
     "likes": 94,
     "short_today": 3,
     "cap_today": 4,
-    "actions_minutes_month": 26.5,
-    "runs_today": 4
+    "actions_minutes_month": 29.6,
+    "runs_today": 6
   },
   "channels": [
     {
@@ -58,51 +58,90 @@
       },
       "next_slots": [
         {
-          "at": "2026-12-22T06:30:00Z",
-          "local": "2026-12-22 12:00",
-          "state": "booked"
-        },
-        {
-          "at": "2026-12-22T13:30:00Z",
-          "local": "2026-12-22 19:00",
-          "state": "free"
-        },
-        {
           "at": "2026-12-23T06:30:00Z",
           "local": "2026-12-23 12:00",
-          "state": "free"
+          "state": "booked"
         },
         {
           "at": "2026-12-23T13:30:00Z",
           "local": "2026-12-23 19:00",
           "state": "free"
+        },
+        {
+          "at": "2026-12-24T06:30:00Z",
+          "local": "2026-12-24 12:00",
+          "state": "free"
+        },
+        {
+          "at": "2026-12-24T13:30:00Z",
+          "local": "2026-12-24 19:00",
+          "state": "free"
         }
       ],
       "totals": {
-        "uploads": 8,
-        "clips": 8,
-        "clips_7d": 8,
+        "uploads": 9,
+        "clips": 9,
+        "clips_7d": 9,
         "views": 154,
         "likes": 1
       },
       "quota": {
-        "day": "2026-12-21",
+        "day": "2026-12-22",
         "project": "youtube",
-        "used": 6402,
+        "used": 1600,
         "limit": 10000,
-        "remaining": 3598
+        "remaining": 8400
       },
-      "last_checked": "2026-12-21T20:44:33Z",
-      "last_checked_local": "22 Dec 2026, 2:14 AM",
-      "last_run_local": "22 Dec 2026, 10:51 AM",
+      "last_checked": "2026-12-22T14:30:02Z",
+      "last_checked_local": "22 Dec 2026, 8:00 PM",
+      "last_run_local": "22 Dec 2026, 8:00 PM",
       "recent": [
+        {
+          "id": 20,
+          "title": "RR IPL 2027 auction review: Why trades backfire?",
+          "youtube_video_id": "HN4JiDymEqk",
+          "youtube_url": "https://youtube.com/shorts/HN4JiDymEqk",
+          "status": "scheduled",
+          "status_label": "Scheduled",
+          "publish_at": "2026-12-23T06:30:00Z",
+          "publish_at_local": "23 Dec 2026, 12:00 PM",
+          "uploaded_at_local": "22 Dec 2026, 8:03 PM",
+          "format": "hook_card",
+          "style": "news_clean",
+          "style_label": "News clean (default)",
+          "source_title": "₹15 CR NAHID RANA, SHAMI & JAMES COLES! | RR IPL 2027 Post-Auction Review | Pdoggspeaks",
+          "source_video_id": "c4q-Nu0fG-A",
+          "source_url": "https://www.youtube.com/watch?v=c4q-Nu0fG-A",
+          "quote": "எல்எஸ்ஜியே பாத்தீங்கன்னா தே ஹேட் எ செட்டில்ட் பிளேயிங் 11 பிபோர் ஈவன் த ஆக்ஷன் ஸ்டார்டட். என்ன உங்களுக்கு இப்ப நீங்க சொல்றீங்க பாருங்க குட் ஷிப்ட்ல வெனிலா பிளேவரி, சாக்லேட் பிளேவரி வெறும் ஒரே ஒரு பிளேயரை காமிச்சீங்கன்னா போர் அடிச்சிரும்ல எல்லாருக்கும். நானே வெனிலா பிளேவர் என்னோட வந்து ஃபேவரட்ன்றேன். பட் தட் டசன்ட் மீன் ஐ கேன் யூ நோ ஹேவ் வெனிலா பிளேவர் எவ்ரிடே. சோ ஒரு நாளைக்கு சாக்லேட் பிளேவர் சாப்பிடுவேன், வெனிலா பிளேவர் சாப்பிடுவேன். சோ உங்களுக்கு அந்த மாதிரி இருக்கணும் அப்படிங்கும் போது தட் இஸ் வாட் எக்ஸாக்ட்லி வி பீன் லுக்கிங் அட் டு ரியலி கெட் ஆன் வித் த ட்ரேட் அமௌன்ட் ஆப் பெனிபிட். இப்ப நான் ஆல்கேஷ் ட்ரேடு அதுல கொடுக்கிற ஒரு பிளேயரை நான் விடுறேன்னு சொன்னா எனக்கு என்னயா பெனிபிட்? ஐ அம் ஸ்ட்ரென்தனிங் த அதர் டீம் விச் ஐ டோன்ட் வான்ட் டு டூன்றதுனால எனக்கு ரியலி தெரியல எந்த மாதிரியான ஒரு ட்ரேட் எல்லாம் நடக்க போகுதுன்னு. ராஜஸ்தான் ராயல்ஸ்க்கு பொறுத்த ட்ரேடு நடந்துதான் அவங்க இருக்கிற டீமை ஸ்ட்ரென்தன் பண்ணனும்ன்ற அவசியம் அவங்களுக்கு கிடையாது.",
+          "hook": "Never Lose",
+          "search_phrase": "RR IPL 2027 auction review",
+          "views": null,
+          "likes": null,
+          "error": null,
+          "has_synthetic_voice": true,
+          "main_url": "https://www.youtube.com/watch?v=c4q-Nu0fG-A",
+          "crossposts": {
+            "facebook": {
+              "status": "pending",
+              "remote_id": null,
+              "error": null,
+              "posted_at": null
+            },
+            "instagram": {
+              "status": "pending",
+              "remote_id": null,
+              "error": null,
+              "posted_at": null
+            }
+          }
+        },
         {
           "id": 17,
           "title": "Biggest risk in IND vs SL 1st T20I preview",
           "youtube_video_id": "e0Z6CcKnCYg",
           "youtube_url": "https://youtube.com/shorts/e0Z6CcKnCYg",
-          "status": "scheduled",
-          "status_label": "Scheduled",
+          "status": "uploaded",
+          "status_label": "Published",
           "publish_at": "2026-12-22T06:30:00Z",
           "publish_at_local": "22 Dec 2026, 12:00 PM",
           "uploaded_at_local": "21 Dec 2026, 5:01 PM",
@@ -124,13 +163,13 @@
             "facebook": {
               "status": "pending",
               "remote_id": null,
-              "error": null,
+              "error": "MetaError: Any of the pages_read_engagement, pages_manage_metadata,\n        pages_read_user_content, pages_manage_ads, pages_show_list or\n        pages_messaging permission(s) must be granted before impersonating a\n        user's page. | code=190 | http=400 | fbtrace=AHHad4KEMbPosNYdB0Ek8h7",
               "posted_at": null
             },
             "instagram": {
               "status": "pending",
               "remote_id": null,
-              "error": null,
+              "error": "MetaError: Any of the pages_read_engagement, pages_manage_metadata,\n        pages_read_user_content, pages_manage_ads, pages_show_list or\n        pages_messaging permission(s) must be granted before impersonating a\n        user's page. | code=190 | http=400 | fbtrace=AP2tLDLEjpzvLzakWllprt1",
               "posted_at": null
             }
           }
@@ -359,7 +398,7 @@
         ],
         "summary": {
           "posted": 0,
-          "pending": 2,
+          "pending": 4,
           "failed": 4
         }
       },
@@ -449,16 +488,6 @@
       },
       "next_slots": [
         {
-          "at": "2026-12-22T06:30:00Z",
-          "local": "2026-12-22 12:00",
-          "state": "booked"
-        },
-        {
-          "at": "2026-12-22T13:30:00Z",
-          "local": "2026-12-22 19:00",
-          "state": "booked"
-        },
-        {
           "at": "2026-12-23T06:30:00Z",
           "local": "2026-12-23 12:00",
           "state": "free"
@@ -466,6 +495,16 @@
         {
           "at": "2026-12-23T13:30:00Z",
           "local": "2026-12-23 19:00",
+          "state": "free"
+        },
+        {
+          "at": "2026-12-24T06:30:00Z",
+          "local": "2026-12-24 12:00",
+          "state": "free"
+        },
+        {
+          "at": "2026-12-24T13:30:00Z",
+          "local": "2026-12-24 19:00",
           "state": "free"
         }
       ],
@@ -477,23 +516,23 @@
         "likes": 93
       },
       "quota": {
-        "day": "2026-12-21",
+        "day": "2026-12-22",
         "project": "youtube",
-        "used": 6402,
+        "used": 1600,
         "limit": 10000,
-        "remaining": 3598
+        "remaining": 8400
       },
-      "last_checked": "2026-12-21T20:44:34Z",
-      "last_checked_local": "22 Dec 2026, 2:14 AM",
-      "last_run_local": "22 Dec 2026, 10:51 AM",
+      "last_checked": "2026-12-22T14:33:07Z",
+      "last_checked_local": "22 Dec 2026, 8:03 PM",
+      "last_run_local": "22 Dec 2026, 8:03 PM",
       "recent": [
         {
           "id": 19,
           "title": "Vijay TVK கார் வாடகை 56 லட்சமா? விவரம் இதோ",
           "youtube_video_id": "bAIMUiFedOk",
           "youtube_url": "https://youtube.com/shorts/bAIMUiFedOk",
-          "status": "scheduled",
-          "status_label": "Scheduled",
+          "status": "uploaded",
+          "status_label": "Published",
           "publish_at": "2026-12-22T13:30:00Z",
           "publish_at_local": "22 Dec 2026, 7:00 PM",
           "uploaded_at_local": "22 Dec 2026, 10:53 AM",
@@ -515,13 +554,13 @@
             "facebook": {
               "status": "pending",
               "remote_id": null,
-              "error": null,
+              "error": "MetaError: Cannot call API for app 1128681686875150 on behalf of user 122097499239594927 | code=200 | http=400 | fbtrace=AELXXwLmbF5LNp8tLDUk_7d",
               "posted_at": null
             },
             "instagram": {
               "status": "pending",
               "remote_id": null,
-              "error": null,
+              "error": "MetaError: could not listen on port 8791: [Errno 98] Address already in use",
               "posted_at": null
             }
           }
@@ -531,8 +570,8 @@
           "title": "TASMAC bar news: 3 முக்கிய கோரிக்கைகள் என்ன?",
           "youtube_video_id": "Hklwx_zQ6T8",
           "youtube_url": "https://youtube.com/shorts/Hklwx_zQ6T8",
-          "status": "scheduled",
-          "status_label": "Scheduled",
+          "status": "uploaded",
+          "status_label": "Published",
           "publish_at": "2026-12-22T06:30:00Z",
           "publish_at_local": "22 Dec 2026, 12:00 PM",
           "uploaded_at_local": "22 Dec 2026, 2:15 AM",
@@ -554,13 +593,13 @@
             "facebook": {
               "status": "pending",
               "remote_id": null,
-              "error": null,
+              "error": "MetaError: Cannot call API for app 1128681686875150 on behalf of user 122097499239594927 | code=200 | http=400 | fbtrace=AEeuV5etPCLLT4xfuhBlSYP",
               "posted_at": null
             },
             "instagram": {
               "status": "pending",
               "remote_id": null,
-              "error": null,
+              "error": "MetaError: could not listen on port 8791: [Errno 98] Address already in use",
               "posted_at": null
             }
           }
@@ -861,6 +900,62 @@
     }
   ],
   "runs": [
+    {
+      "id": 54,
+      "channel": "savukku",
+      "dry_run": false,
+      "started_at": "2026-12-22T14:33:07Z",
+      "started_local": "22 Dec 2026, 8:03 PM",
+      "duration_sec": 0.0,
+      "outcome": "daily_cap_reached",
+      "new_videos": 1,
+      "shorts_made": 0,
+      "shorts_uploaded": 0,
+      "error": null,
+      "clips": []
+    },
+    {
+      "id": 53,
+      "channel": "pdoggspeaks",
+      "dry_run": false,
+      "started_at": "2026-12-22T14:30:01Z",
+      "started_local": "22 Dec 2026, 8:00 PM",
+      "duration_sec": 186.0,
+      "outcome": "ok",
+      "new_videos": 3,
+      "shorts_made": 1,
+      "shorts_uploaded": 1,
+      "error": "n67Fb9YTIUA: skipped - no eligible 30-60s clip starting and ending on a complete sentence with an exact transcript quote (28.48-46.34s: too short: 17.98s < 30s minimum); upload skipped with warning; 0QyZP135WXA: skipped - no eligible 30-60s clip starting and ending on a complete sentence with an exact transcript quote (20.97-50.01s: quote is not an exact substring of the transcript; 10.0-50.0s: quote is not an exact substring of the transcript); upload skipped with warning",
+      "clips": [
+        {
+          "clip_id": 20,
+          "video_id": "c4q-Nu0fG-A",
+          "format": "hook_card",
+          "style": "news_clean",
+          "title": "RR IPL 2027 auction review: Why trades backfire?",
+          "publish_at": "2026-12-23T06:30:00Z",
+          "file": "/data/shorts/repo/output/pdoggspeaks/2026-12-22/c4q-Nu0fG-A_1148_hook_card.mp4",
+          "status": "scheduled",
+          "youtube_video_id": "HN4JiDymEqk",
+          "error": null,
+          "start": 1148.695,
+          "end": 1197.546,
+          "length_sec": 48.851,
+          "quote": "எல்எஸ்ஜியே பாத்தீங்கன்னா தே ஹேட் எ செட்டில்ட் பிளேயிங் 11 பிபோர் ஈவன் த ஆக்ஷன் ஸ்டார்டட். என்ன உங்களுக்கு இப்ப நீங்க சொல்றீங்க பாருங்க குட் ஷிப்ட்ல வெனிலா பிளேவரி, சாக்லேட் பிளேவரி வெறும் ஒரே ஒரு பிளேயரை காமிச்சீங்கன்னா போர் அடிச்சிரும்ல எல்லாருக்கும். நானே வெனிலா பிளேவர் என்னோட வந்து ஃபேவரட்ன்றேன். பட் தட் டசன்ட் மீன் ஐ கேன் யூ நோ ஹேவ் வெனிலா பிளேவர் எவ்ரிடே. சோ ஒரு நாளைக்கு சாக்லேட் பிளேவர் சாப்பிடுவேன், வெனிலா பிளேவர் சாப்பிடுவேன். சோ உங்களுக்கு அந்த மாதிரி இருக்கணும் அப்படிங்கும் போது தட் இஸ் வாட் எக்ஸாக்ட்லி வி பீன் லுக்கிங் அட் டு ரியலி கெட் ஆன் வித் த ட்ரேட் அமௌன்ட் ஆப் பெனிபிட். இப்ப நான் ஆல்கேஷ் ட்ரேடு அதுல கொடுக்கிற ஒரு பிளேயரை நான் விடுறேன்னு சொன்னா எனக்கு என்னயா பெனிபிட்? ஐ அம் ஸ்ட்ரென்தனிங் த அதர் டீம் விச் ஐ டோன்ட் வான்ட் டு டூன்றதுனால எனக்கு ரியலி தெரியல எந்த மாதிரியான ஒரு ட்ரேட் எல்லாம் நடக்க போகுதுன்னு. ராஜஸ்தான் ராயல்ஸ்க்கு பொறுத்த ட்ரேடு நடந்துதான் அவங்க இருக்கிற டீமை ஸ்ட்ரென்தன் பண்ணனும்ன்ற அவசியம் அவங்களுக்கு கிடையாது.",
+          "corrected_text": {
+            "spoken_hook": "How do you stop wrong trades before losing matches?",
+            "on_screen_hook": "Never Lose",
+            "commentary": "Prasanna Agoram explains the hidden dangers behind player trades in the IPL auction cycle. You will learn why smart teams avoid giving away key players to rivals.",
+            "title": "RR IPL 2027 auction review: Why trades backfire?",
+            "description": "RR IPL 2027 auction review: Prasanna Agoram and Vignesh break down team trades.\nAre Rajasthan Royals taking too many risks with their squad balance?\n\nPrasanna Agoram explains why cricket trades need 50-50 value for both teams. He discusses LSG's settled playing eleven and why Rajasthan Royals did not need forced trades after the mini-auction.\n\n▶ Watch the full video: https://www.youtube.com/watch?v=c4q-Nu0fG-A\nCredit: @Pdoggspeaks (Prasanna Agoram) - full analysis on the main channel.\nAI voice was used for the opening hook in this Short.\n\n#shorts #RR #IPL2027 #RajasthanRoyals #Cricket\n"
+          },
+          "proofread_changes": [],
+          "hook_verdict": 60,
+          "hook_ok": true,
+          "warnings": []
+        }
+      ]
+    },
     {
       "id": 52,
       "channel": "savukku",
@@ -1615,58 +1710,6 @@
           }
         }
       ]
-    },
-    {
-      "id": 29,
-      "channel": "pdoggspeaks",
-      "dry_run": false,
-      "started_at": "2026-12-19T22:44:19Z",
-      "started_local": "20 Dec 2026, 4:14 AM",
-      "duration_sec": 114.0,
-      "outcome": "failed",
-      "new_videos": 1,
-      "shorts_made": 0,
-      "shorts_uploaded": 0,
-      "error": "2Po-YmyuOiw: TypeError: open() got an unexpected keyword argument 'metadata_errors'; 4lKoEKdaNJ8: TypeError: open() got an unexpected keyword argument 'metadata_errors'; KMtzIdAyvgM: TypeError: open() got an unexpected keyword argument 'metadata_errors'; I2V5TmqD9j0: TypeError: open() got an unexpected keyword argument 'metadata_errors'; cQQkqK477BE: TypeError: open() got an unexpected keyword argument 'metadata_errors'; cxpU9kJAYIA @29s: upload blocked after regenerate - glossary/spelling/hook gate: stat_line: unexpected/mixed script(s): tamil (allowed: latin); hook gate: spoken hook scored 48 (WEAK) - needs WORKABLE >= 55; weakest STAKES: name what it costs them to keep doing it the current way; 6pvAmTl6Y_4: skipped - no eligible 30-60s clip starting and ending on a complete sentence with an exact transcript quote (0.3-55.1s: end 55.10s does not match quote word timecode 59.74s); upload skipped with warning; fSXESlHSX98: skipped - no eligible 30-60s clip starting and ending on a complete sentence with an exact transcript quote (2516.6-2541.8s: quote ends mid-sentence or mid-word); upload skipped with warning; jslc0Kzmc30: skipped - no eligible 30-60s clip starting and ending on a complete sentence with an exact transcript quote (186.2-221.2s: start 186.20s does not match quote word timecode 108.60s; 271.0-307.9s: quote is not an exact substring of the transcript; 396.1-435.0s: quote starts mid-sentence or mid-word); upload skipped with warning; 0DYcvkaiz6Y: skipped - no eligible 30-60s clip starting and ending on a complete sentence with an exact transcript quote (147.2-201.1s: quote is not an exact substring of the transcript; 1110.5-1149.0s: end 1149.00s does not match quote word timecode 1151.16s; 1517.2-1556.9s: quote is not an exact substring of the transcript); upload skipped with warning",
-      "clips": [
-        {
-          "video_id": "cxpU9kJAYIA",
-          "style": "news_clean",
-          "format": "stat_card",
-          "start": 29.2,
-          "end": 63.5,
-          "title": "RCB squad analysis: Why they signed Shahrukh Khan?",
-          "status": "blocked",
-          "status_detail": "gate",
-          "error": null,
-          "warning": "cxpU9kJAYIA @29s: upload blocked after regenerate - glossary/spelling/hook gate: stat_line: unexpected/mixed script(s): tamil (allowed: latin); hook gate: spoken hook scored 48 (WEAK) - needs WORKABLE >= 55; weakest STAKES: name what it costs them to keep doing it the current way",
-          "warnings": [
-            "cxpU9kJAYIA @29s: upload blocked after regenerate - glossary/spelling/hook gate: stat_line: unexpected/mixed script(s): tamil (allowed: latin); hook gate: spoken hook scored 48 (WEAK) - needs WORKABLE >= 55; weakest STAKES: name what it costs them to keep doing it the current way"
-          ],
-          "proofread_changes": [],
-          "corrected_text": {
-            "spoken_hook": "Why do you need Shahrukh Khan on the bench when your playing eleven already has four bowlers?",
-            "on_screen_hook": "Why RCB picked him",
-            "commentary": "Prasanna Agoram breaks down the real strategy behind RCB picking Shahrukh Khan. Learn how bench strength and experienced backups protect a team during sudden injuries.",
-            "title": "RCB squad analysis: Why they signed Shahrukh Khan?",
-            "description": "RCB squad analysis: Why bringing in Shahrukh Khan gives them vital bench depth.\nSee how experienced backups handle mid-season IPL pressure when injuries strike.\n\nVicky breaks down why having an experienced finisher like Shahrukh Khan on the bench gives RCB massive flexibility. Even with Romario Shepherd in the playing eleven, the squad depth handles any mid-season injury crisis.\n\n▶ Watch the full video: https://www.youtube.com/watch?v=cxpU9kJAYIA\nCredit: @Pdoggspeaks (Prasanna Agoram) - full analysis on the main channel.\n\n#shorts #RCB #IPL #ShahrukhKhan #Cricket\n"
-          }
-        }
-      ]
-    },
-    {
-      "id": 28,
-      "channel": "savukku",
-      "dry_run": false,
-      "started_at": "2026-12-19T17:48:34Z",
-      "started_local": "19 Dec 2026, 11:18 PM",
-      "duration_sec": 0.0,
-      "outcome": "daily_cap_reached",
-      "new_videos": 0,
-      "shorts_made": 0,
-      "shorts_uploaded": 0,
-      "error": null,
-      "clips": []
     }
   ],
   "failures": [
@@ -1745,126 +1788,75 @@
   ],
   "quota": [
     {
-      "day": "2026-12-21",
+      "day": "2026-12-22",
       "project": "youtube",
-      "used": 6402,
+      "used": 1600,
       "limit": 10000,
-      "remaining": 3598
+      "remaining": 8400
     },
     {
-      "day": "2026-12-21",
+      "day": "2026-12-22",
       "project": "youtube",
-      "used": 6402,
+      "used": 1600,
       "limit": 10000,
-      "remaining": 3598
+      "remaining": 8400
     }
   ],
   "next_slots": [
     {
-      "at": "2026-12-22T06:30:00Z",
-      "local": "2026-12-22 12:00",
-      "state": "booked"
-    },
-    {
-      "at": "2026-12-22T13:30:00Z",
-      "local": "2026-12-22 19:00",
-      "state": "free"
-    },
-    {
       "at": "2026-12-23T06:30:00Z",
       "local": "2026-12-23 12:00",
-      "state": "free"
+      "state": "booked"
     },
     {
       "at": "2026-12-23T13:30:00Z",
       "local": "2026-12-23 19:00",
       "state": "free"
+    },
+    {
+      "at": "2026-12-24T06:30:00Z",
+      "local": "2026-12-24 12:00",
+      "state": "free"
+    },
+    {
+      "at": "2026-12-24T13:30:00Z",
+      "local": "2026-12-24 19:00",
+      "state": "free"
     }
   ],
   "latest_run": {
-    "id": 52,
+    "id": 54,
     "channel": "savukku",
     "dry_run": false,
-    "started_at": "2026-12-22T05:21:05Z",
-    "started_local": "22 Dec 2026, 10:51 AM",
-    "duration_sec": 127.0,
-    "outcome": "ok",
-    "new_videos": 0,
-    "shorts_made": 1,
-    "shorts_uploaded": 1,
-    "error": "WRzrHw-oMUc @100s: upload blocked after regenerate - glossary/spelling/hook gate: hook gate: spoken hook scored 52 (WEAK) - needs WORKABLE >= 55; weakest SPECIFICITY: swap one adjective for a number, a name or a date; c09w70Z6RD4: skipped - no eligible 30-60s clip starting and ending on a complete sentence with an exact transcript quote (1262.1-1280.1s: quote is not an exact substring of the transcript; 1596.2-1640.7s: quote is not an exact substring of the transcript; 2215.8-2246.4s: quote is not an exact substring of the transcript; 2621.9-2667.6s: quote is not an exact substring of the transcript); upload skipped with warning",
-    "clips": [
-      {
-        "video_id": "WRzrHw-oMUc",
-        "style": "arasiyal_poster",
-        "format": "commentary_intro",
-        "start": 100.47,
-        "end": 132.594,
-        "title": "Pushkar Singh Dhami விளக்கு ஏற்ற காரணம் என்ன?",
-        "status": "blocked",
-        "status_detail": "gate",
-        "error": null,
-        "warning": "WRzrHw-oMUc @100s: upload blocked after regenerate - glossary/spelling/hook gate: hook gate: spoken hook scored 52 (WEAK) - needs WORKABLE >= 55; weakest SPECIFICITY: swap one adjective for a number, a name or a date",
-        "warnings": [
-          "WRzrHw-oMUc @100s: upload blocked after regenerate - glossary/spelling/hook gate: hook gate: spoken hook scored 52 (WEAK) - needs WORKABLE >= 55; weakest SPECIFICITY: swap one adjective for a number, a name or a date"
-        ],
-        "proofread_changes": [],
-        "corrected_text": {
-          "spoken_hook": "ஏன் நீங்கள் புஷ்கர் தாமி விவகாரத்தில் தவறாக இழக்கிறீர்கள்?",
-          "on_screen_hook": "தமிழ்நாட்டு பாஜக தலைவர்கள் சமூக வலைத்தளங்களில் பகிர்வது ஏன்?",
-          "commentary": "உத்தரகாண்ட் முதல்வர் புஷ்கர் தாமி தீபம் ஏற்றிய விவகாரத்தை தமிழ்நாட்டு பாஜகவினர் சமூக வலைத்தளங்களில் தீவிரமாகப் பரப்புவது பற்றி அலசுகிறார். கட்சித் தலைமை உத்தரவின் பேரில் இந்த நெட்வொர்க் எப்படி வேலை செய்கிறது என்பதைப் பார்ப்போம்.",
-          "title": "Pushkar Singh Dhami விளக்கு ஏற்ற காரணம் என்ன?",
-          "description": "Pushkar Singh Dhami உத்தரகாண்ட் முதல்வர் விளக்கு ஏற்றியதை தமிழ்நாட்டு BJP பரப்புவது ஏன்?\nஇந்த அரசியல் நெட்வொர்க் எப்படி வேலை செய்கிறது என்பதை இந்த வீடியோவில் பாருங்கள்.\n\nஉத்தரகாண்ட் முதல்வர் புஷ்கர் சிங் தாமி தீபம் ஏற்றிய விவகாரத்தை தமிழ்நாட்டு BJP தலைவர்கள் சமூக வலைத்தளங்களில் தீவிரமாக பரப்புவது குறித்து சவுக்கு சங்கர் விளக்குகிறார்.\n\n▶ Watch the full video: https://www.youtube.com/watch?v=WRzrHw-oMUc\nCredit: @savukkumedianetwork (Savukku Media Network) - watch the full video on the main channel.\nAI voice was used for the opening hook in this Short.\n\n#shorts #SavukkuShankar #TamilNaduPolitics #BJP #TamilNews\n"
-        }
-      },
-      {
-        "clip_id": 19,
-        "video_id": "cofGJOBKjEg",
-        "format": "hook_card",
-        "style": "arasiyal_poster",
-        "title": "Vijay TVK கார் வாடகை 56 லட்சமா? விவரம் இதோ",
-        "publish_at": "2026-12-22T13:30:00Z",
-        "file": "/data/shorts/repo/output/savukku/2026-12-22/cofGJOBKjEg_0_commentary_intro.mp4",
-        "status": "scheduled",
-        "youtube_video_id": "bAIMUiFedOk",
-        "error": null,
-        "start": 0.0,
-        "end": 31.45,
-        "length_sec": 31.45,
-        "quote": "மொத்தம் ஐந்து வகையான கார்கள் வாடகைக்கு எடுக்கப்பட்டுள்ளன. முதல் கார் ரேஞ்ச் ரோவர் ஆட்டோபயோகிராபி. அது விஜய்க்கு மட்டும். அதுல தான் அந்த டிரைவர். அந்த காரின் ஒரு நாள் வாடகை 9,500 யூரோ. இந்திய ரூபாயில யூரோ. இந்த காரை ஆறு நாட்களுக்கு வாடகைக்கு எடுத்திருக்கிறார்கள். 7/12/2026 முதல் 12/12/2026 வரை. அந்த ஒரு கார் ரேஞ்ச் ரோவர் ஆட்டோபயோகிராபியோட ஆறு நாள் வாடகை இந்திய ரூபாயில் 56 லட்சத்து 24 ஆயிரத்து 703 ரூபாய்.",
-        "corrected_text": {
-          "spoken_hook": "எப்படி நீங்கள் 6 நாட்களில் 56 லட்சத்தை இழக்கிறீர்கள்?",
-          "on_screen_hook": "ரேஞ்ச் ரோவர் ஆறு நாள் வாடகை 56 லட்சம்!",
-          "commentary": "ரேஞ்ச் ரோவர் ஆறு நாள் வாடகை 56 லட்சம்!. மொத்தம் ஐந்து வகையான கார்கள் வாடகைக்கு எடுக்கப்பட்டுள்ளன",
-          "title": "Vijay TVK கார் வாடகை 56 லட்சமா? விவரம் இதோ",
-          "description": "Vijay TVK கார் வாடகை விவரங்களை சவுக்கு சங்கர் இந்த வீடியோவில் விவரிக்கிறார்.\nரேஞ்ச் ரோவர் காரின் ஆறு நாள் வாடகை மட்டும் எவ்வளவு தெரியுமா?\n\nவிஜய் மற்றும் அவரது குழுவினருக்காக வாடகைக்கு எடுக்கப்பட்ட சொகுசு கார்களின் விவரங்களை சவுக்கு சங்கர் விளக்குகிறார். ரேஞ்ச் ரோவர் காரின் ஆறு நாள் வாடகை மட்டும் 56 லட்ச ரூபாயை தாவுவது குறித்து இந்த கிளிப்பில் விவரிக்கப்பட்டுள்ளது.\n\n▶ Watch the full video: https://www.youtube.com/watch?v=cofGJOBKjEg\nCredit: @savukkumedianetwork (Savukku Media Network) - watch the full video on the main channel.\nAI voice was used for the opening hook in this Short.\n\n#shorts #SavukkuShankar #TVK #Vijay #TamilNaduPolitics\n"
-        },
-        "proofread_changes": [],
-        "hook_verdict": 69,
-        "hook_ok": true,
-        "warnings": []
-      }
-    ]
+    "started_at": "2026-12-22T14:33:07Z",
+    "started_local": "22 Dec 2026, 8:03 PM",
+    "duration_sec": 0.0,
+    "outcome": "daily_cap_reached",
+    "new_videos": 1,
+    "shorts_made": 0,
+    "shorts_uploaded": 0,
+    "error": null,
+    "clips": []
   },
   "weekly": {
-    "period_start": "2026-12-15T05:21:02Z",
-    "period_end": "2026-12-22T05:21:02Z",
-    "uploads": 14,
+    "period_start": "2026-12-15T14:29:59Z",
+    "period_end": "2026-12-22T14:29:59Z",
+    "uploads": 17,
     "views": 17662,
     "likes": 94,
     "failures": 9,
-    "runs": 51,
-    "actions_minutes": 26.5,
+    "runs": 53,
+    "actions_minutes": 29.6,
     "channels": [
       {
         "name": "pdoggspeaks",
         "display_name": "Pdoggspeaks Shorts",
-        "uploads": 7,
+        "uploads": 8,
         "views": 154,
         "likes": 1,
         "failures": 8,
-        "runs": 26,
-        "actions_minutes": 14.8,
+        "runs": 27,
+        "actions_minutes": 17.9,
         "top": [
           {
             "title": "RCB IPL 2027 post auction review: Can they win 3-peat?",
@@ -1889,11 +1881,11 @@
       {
         "name": "savukku",
         "display_name": "Savukku Vagayara",
-        "uploads": 7,
+        "uploads": 9,
         "views": 17508,
         "likes": 93,
         "failures": 1,
-        "runs": 25,
+        "runs": 26,
         "actions_minutes": 11.6,
         "top": [
           {
