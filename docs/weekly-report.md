@@ -1,31 +1,31 @@
 # Weekly report - Auto Shorts
 
-Period: 2026-12-14T20:44:31Z -> 2026-12-21T20:44:31Z
+Period: 2026-12-15T05:21:02Z -> 2026-12-22T05:21:02Z
 
 | Metric | Value |
 |---|---|
 | Shorts uploaded | 14 |
-| Views | 9428 |
-| Likes | 32 |
+| Views | 17662 |
+| Likes | 94 |
 | Failures | 9 |
-| Workflow runs | 49 |
-| GitHub Actions minutes used | 24.4 |
+| Workflow runs | 51 |
+| GitHub Actions minutes used | 26.5 |
 
 ## Channels
 
 | Channel | Uploads | Views | Likes | Failures | Runs | Actions minutes |
 |---|---:|---:|---:|---:|---:|---:|
-| Pdoggspeaks Shorts (`pdoggspeaks`) | 7 | 108 | 0 | 8 | 25 | 14.8 |
-| Savukku Vagayara (`savukku`) | 7 | 9320 | 32 | 1 | 24 | 9.5 |
+| Pdoggspeaks Shorts (`pdoggspeaks`) | 7 | 154 | 1 | 8 | 26 | 14.8 |
+| Savukku Vagayara (`savukku`) | 7 | 17508 | 93 | 1 | 25 | 11.6 |
 
 ## Top Shorts this week
 
-- `pdoggspeaks` RCB IPL 2027 post auction review: Can they win 3-peat? - 61 views - https://youtube.com/shorts/lRnKyTt2E1g
+- `pdoggspeaks` RCB IPL 2027 post auction review: Can they win 3-peat? - 90 views - https://youtube.com/shorts/lRnKyTt2E1g
 - `pdoggspeaks` CSK IPL 2027 auction review: Did they miss key bids? - 27 views - https://youtube.com/shorts/QwnZGby84Ec
-- `pdoggspeaks` IND vs SL 3rd ODI preview: Why is the middle child ignored? - 9 views - https://youtube.com/shorts/Dnbl_sKANvg
-- `savukku` Veeramani case-ல் நீதிமன்றம் கேள்வி கேட்கலாமா? - 2505 views - https://youtube.com/shorts/KyIVn7GhShw
-- `savukku` Savukku Shankar: அமைச்சரே லஞ்சம் கொடுத்ததாகச் சொல்லிய - 2195 views - https://youtube.com/shorts/DDtWVa-YHnU
-- `savukku` Vijay மீதான ஊழல் புகார் என்ன? போரூர் நில விவகாரம் - 1812 views - https://youtube.com/shorts/_koawi9TkHM
+- `pdoggspeaks` IND vs SL 3rd ODI preview: Why is the middle child ignored? - 12 views - https://youtube.com/shorts/Dnbl_sKANvg
+- `savukku` Vijay மீதான ஊழல் புகார் என்ன? போரூர் நில விவகாரம் - 4697 views - https://youtube.com/shorts/_koawi9TkHM
+- `savukku` நார்வே பயணம்: ரூ.3.5 கோடி செலவு ஏன்? - 3131 views - https://youtube.com/shorts/wdHKboFJDCE
+- `savukku` Veeramani case-ல் நீதிமன்றம் கேள்வி கேட்கலாமா? - 2519 views - https://youtube.com/shorts/KyIVn7GhShw
 
 ## Failures this week
 
