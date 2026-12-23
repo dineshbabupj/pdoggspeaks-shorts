@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-23T14:13:01Z",
-  "generated_at_local": "23 Dec 2026, 7:43 PM",
+  "generated_at": "2026-12-23T15:27:53Z",
+  "generated_at_local": "23 Dec 2026, 8:57 PM",
   "timezone": "Asia/Kolkata",
   "today": "2026-12-23",
   "app": {
@@ -11,15 +11,15 @@
   "totals": {
     "channels": 2,
     "enabled_channels": 2,
-    "uploads": 20,
-    "clips": 20,
-    "clips_7d": 20,
+    "uploads": 21,
+    "clips": 21,
+    "clips_7d": 21,
     "views": 24288,
     "likes": 127,
     "short_today": 3,
     "cap_today": 4,
-    "actions_minutes_month": 34.4,
-    "runs_today": 6
+    "actions_minutes_month": 36.3,
+    "runs_today": 8
   },
   "channels": [
     {
@@ -60,7 +60,7 @@
         {
           "at": "2026-12-24T06:30:00Z",
           "local": "2026-12-24 12:00",
-          "state": "free"
+          "state": "booked"
         },
         {
           "at": "2026-12-24T13:30:00Z",
@@ -79,23 +79,62 @@
         }
       ],
       "totals": {
-        "uploads": 9,
-        "clips": 9,
-        "clips_7d": 9,
+        "uploads": 10,
+        "clips": 10,
+        "clips_7d": 10,
         "views": 217,
         "likes": 1
       },
       "quota": {
         "day": "2026-12-23",
         "project": "youtube",
-        "used": 0,
+        "used": 1600,
         "limit": 10000,
-        "remaining": 10000
+        "remaining": 8400
       },
-      "last_checked": "2026-12-23T14:13:04Z",
-      "last_checked_local": "23 Dec 2026, 7:43 PM",
-      "last_run_local": "23 Dec 2026, 7:43 PM",
+      "last_checked": "2026-12-23T15:27:55Z",
+      "last_checked_local": "23 Dec 2026, 8:57 PM",
+      "last_run_local": "23 Dec 2026, 8:57 PM",
       "recent": [
+        {
+          "id": 23,
+          "title": "DC IPL 2027 bowling attack: Will the new combination fail?",
+          "youtube_video_id": "NQt-jpqHL9g",
+          "youtube_url": "https://youtube.com/shorts/NQt-jpqHL9g",
+          "status": "scheduled",
+          "status_label": "Scheduled",
+          "publish_at": "2026-12-24T06:30:00Z",
+          "publish_at_local": "24 Dec 2026, 12:00 PM",
+          "uploaded_at_local": "23 Dec 2026, 8:59 PM",
+          "format": "question_hook",
+          "style": "news_clean",
+          "style_label": "News clean (default)",
+          "source_title": "₹24 CR SONNY BAKER, PANT RETURN & STARC VOID! | DC IPL 2027 Post-Auction Review | Pdoggspeaks",
+          "source_video_id": "B9K631_f5CE",
+          "source_url": "https://www.youtube.com/watch?v=B9K631_f5CE",
+          "quote": "குவாலிஃபை ஆவாங்கன்னு சொன்னதுக்கு காரணம் அந்த எக்ஸ்ப்ளோசிவ் பௌலிங் காம்பினேஷன் ஆஃப் அக்ஷர் பட்டேல், குல்தீப் அண்ட் மிட்செல் ஸ்டார்க். அக்ஷர் பட்டேல் இப்ப பழைய மாதிரி இல்ல. குல்தீப் யாதவ் இல்ல. தே ஹேவ் டேக்கன் ரீப்ளேஸ்மென்ட் ஃபார் ஸ்டார்க். வில் தட் ரீப்ளேஸ்மென்ட் ஸ்டாண்ட் அப் டு தி வே வாட் தி எக்ஸ்பெக்டேஷன்ஸ் ஆர்? தெரியாது அப்படிங்கும் போது அன்பார்சுனேட்டா ஈவன் தோ தே ஹேவ் பேட்டிங் பவர் விச் லுக்ஸ் குட். ரெண்டு காம்பினேஷன் ஆடலாம். எந்த காம்பினேஷன் ஆடுவாங்கன்னு உங்களோட தாட்டை குடுங்க. ஒன்னு இல்ல பிடாக் பட்ட ஓபனிங் இருக்குன்னு சமீர் ரிஸ்வி ஆட்டு ரெண்டு ஃபாஸ்ட் பவுலர் ஆடுவாங்களா? அதை சொல்றீங்களா சொல்லுங்க. இல்லன்னா பால் வால்டர் ஆடிட்டு ஒரே ஒரு ஃபாஸ்ட் பவுலர் ஆட்டு முகேஷ் குமார உள்ள போட்டுருவாங்களா? அதை சொல்லுங்க. எப்படி பார்த்தாலும் இவங்களோட பௌலிங் இட் இஸ் கோயிங் டு பி வெரி டிஃபிகல்ட்.",
+          "hook": "BIG RISK",
+          "search_phrase": "DC IPL 2027 bowling attack",
+          "views": null,
+          "likes": null,
+          "error": null,
+          "has_synthetic_voice": false,
+          "main_url": "https://www.youtube.com/watch?v=B9K631_f5CE",
+          "crossposts": {
+            "facebook": {
+              "status": "pending",
+              "remote_id": null,
+              "error": null,
+              "posted_at": null
+            },
+            "instagram": {
+              "status": "pending",
+              "remote_id": null,
+              "error": null,
+              "posted_at": null
+            }
+          }
+        },
         {
           "id": 20,
           "title": "RR IPL 2027 auction review: Why trades backfire?",
@@ -124,13 +163,13 @@
             "facebook": {
               "status": "pending",
               "remote_id": null,
-              "error": "MetaError: Any of the pages_read_engagement, pages_manage_metadata,\n        pages_read_user_content, pages_manage_ads, pages_show_list or\n        pages_messaging permission(s) must be granted before impersonating a\n        user's page. | code=190 | http=400 | fbtrace=Ap6B9O7Yw31J4HXh_QluApE",
+              "error": "MetaError: Any of the pages_read_engagement, pages_manage_metadata,\n        pages_read_user_content, pages_manage_ads, pages_show_list or\n        pages_messaging permission(s) must be granted before impersonating a\n        user's page. | code=190 | http=400 | fbtrace=APU-EupqD2b55SFVCJLILgL",
               "posted_at": null
             },
             "instagram": {
               "status": "pending",
               "remote_id": null,
-              "error": "MetaError: Any of the pages_read_engagement, pages_manage_metadata,\n        pages_read_user_content, pages_manage_ads, pages_show_list or\n        pages_messaging permission(s) must be granted before impersonating a\n        user's page. | code=190 | http=400 | fbtrace=ALKO9Ez2mnJC99MR1Fy1AHr",
+              "error": "MetaError: Any of the pages_read_engagement, pages_manage_metadata,\n        pages_read_user_content, pages_manage_ads, pages_show_list or\n        pages_messaging permission(s) must be granted before impersonating a\n        user's page. | code=190 | http=400 | fbtrace=AinpUsQnbKaVBr0VslVUCXm",
               "posted_at": null
             }
           }
@@ -398,7 +437,7 @@
         ],
         "summary": {
           "posted": 0,
-          "pending": 2,
+          "pending": 4,
           "failed": 6
         }
       },
@@ -518,13 +557,13 @@
       "quota": {
         "day": "2026-12-23",
         "project": "youtube",
-        "used": 0,
+        "used": 1600,
         "limit": 10000,
-        "remaining": 10000
+        "remaining": 8400
       },
-      "last_checked": "2026-12-23T14:14:03Z",
-      "last_checked_local": "23 Dec 2026, 7:44 PM",
-      "last_run_local": "23 Dec 2026, 7:44 PM",
+      "last_checked": "2026-12-23T15:29:50Z",
+      "last_checked_local": "23 Dec 2026, 8:59 PM",
+      "last_run_local": "23 Dec 2026, 8:59 PM",
       "recent": [
         {
           "id": 22,
@@ -554,7 +593,7 @@
             "facebook": {
               "status": "pending",
               "remote_id": null,
-              "error": "MetaError: Cannot call API for app 1128681686875150 on behalf of user 122097499239594927 | code=200 | http=400 | fbtrace=AhZOGsPNV_AzeSHhQ1DEVXw",
+              "error": "MetaError: Cannot call API for app 1128681686875150 on behalf of user 122097499239594927 | code=200 | http=400 | fbtrace=Ao6Y7X40tj3yiMJsIr1c2AI",
               "posted_at": null
             },
             "instagram": {
@@ -593,7 +632,7 @@
             "facebook": {
               "status": "pending",
               "remote_id": null,
-              "error": "MetaError: Cannot call API for app 1128681686875150 on behalf of user 122097499239594927 | code=200 | http=400 | fbtrace=A_8WBZcOKXVAh8yj4B8uG2M",
+              "error": "MetaError: Cannot call API for app 1128681686875150 on behalf of user 122097499239594927 | code=200 | http=400 | fbtrace=AZOM6xKICo9QQEuO2xsdK5D",
               "posted_at": null
             },
             "instagram": {
@@ -978,6 +1017,62 @@
     }
   ],
   "runs": [
+    {
+      "id": 64,
+      "channel": "savukku",
+      "dry_run": false,
+      "started_at": "2026-12-23T15:29:50Z",
+      "started_local": "23 Dec 2026, 8:59 PM",
+      "duration_sec": 0.0,
+      "outcome": "daily_cap_reached",
+      "new_videos": 1,
+      "shorts_made": 0,
+      "shorts_uploaded": 0,
+      "error": null,
+      "clips": []
+    },
+    {
+      "id": 63,
+      "channel": "pdoggspeaks",
+      "dry_run": false,
+      "started_at": "2026-12-23T15:27:55Z",
+      "started_local": "23 Dec 2026, 8:57 PM",
+      "duration_sec": 115.0,
+      "outcome": "ok",
+      "new_videos": 1,
+      "shorts_made": 1,
+      "shorts_uploaded": 1,
+      "error": null,
+      "clips": [
+        {
+          "clip_id": 23,
+          "video_id": "B9K631_f5CE",
+          "format": "question_hook",
+          "style": "news_clean",
+          "title": "DC IPL 2027 bowling attack: Will the new combination fail?",
+          "publish_at": "2026-12-24T06:30:00Z",
+          "file": "/data/shorts/repo/output/pdoggspeaks/2026-12-23/B9K631_f5CE_635_question_hook.mp4",
+          "status": "scheduled",
+          "youtube_video_id": "NQt-jpqHL9g",
+          "error": null,
+          "start": 635.498,
+          "end": 677.688,
+          "length_sec": 42.19,
+          "quote": "குவாலிஃபை ஆவாங்கன்னு சொன்னதுக்கு காரணம் அந்த எக்ஸ்ப்ளோசிவ் பௌலிங் காம்பினேஷன் ஆஃப் அக்ஷர் பட்டேல், குல்தீப் அண்ட் மிட்செல் ஸ்டார்க். அக்ஷர் பட்டேல் இப்ப பழைய மாதிரி இல்ல. குல்தீப் யாதவ் இல்ல. தே ஹேவ் டேக்கன் ரீப்ளேஸ்மென்ட் ஃபார் ஸ்டார்க். வில் தட் ரீப்ளேஸ்மென்ட் ஸ்டாண்ட் அப் டு தி வே வாட் தி எக்ஸ்பெக்டேஷன்ஸ் ஆர்? தெரியாது அப்படிங்கும் போது அன்பார்சுனேட்டா ஈவன் தோ தே ஹேவ் பேட்டிங் பவர் விச் லுக்ஸ் குட். ரெண்டு காம்பினேஷன் ஆடலாம். எந்த காம்பினேஷன் ஆடுவாங்கன்னு உங்களோட தாட்டை குடுங்க. ஒன்னு இல்ல பிடாக் பட்ட ஓபனிங் இருக்குன்னு சமீர் ரிஸ்வி ஆட்டு ரெண்டு ஃபாஸ்ட் பவுலர் ஆடுவாங்களா? அதை சொல்றீங்களா சொல்லுங்க. இல்லன்னா பால் வால்டர் ஆடிட்டு ஒரே ஒரு ஃபாஸ்ட் பவுலர் ஆட்டு முகேஷ் குமார உள்ள போட்டுருவாங்களா? அதை சொல்லுங்க. எப்படி பார்த்தாலும் இவங்களோட பௌலிங் இட் இஸ் கோயிங் டு பி வெரி டிஃபிகல்ட்.",
+          "corrected_text": {
+            "spoken_hook": "Why will you fail when Axar Patel drops form?",
+            "on_screen_hook": "BIG RISK",
+            "commentary": "Prasanna Agoram analyzes the major weaknesses in the Delhi Capitals bowling lineup after losing key spinners. Watch closely to understand why their bowling combination faces huge challenges ahead.",
+            "title": "DC IPL 2027 bowling attack: Will the new combination fail?",
+            "description": "Analysing the DC IPL 2027 bowling attack after losing Kuldeep Yadav and Mitchell Starc.\nWill Delhi Capitals struggle with a weak bowling lineup at Arun Jaitley Stadium?\n\nPrasanna Agoram breaks down why Delhi Capitals lost their lethal bowling combination of Axar Patel, Kuldeep Yadav, and Mitchell Starc. Despite having a strong batting depth, the raw and uncertain bowling options raise serious questions for their campaign. Drop your preferred playing XI combination in the comments.\n\n▶ Watch the full video: https://www.youtube.com/watch?v=B9K631_f5CE\nCredit: @Pdoggspeaks (Prasanna Agoram) - full analysis on the main channel.\n\n#shorts #DelhiCapitals #IPL2027 #CricketAnalysis #cricket\n"
+          },
+          "proofread_changes": [],
+          "hook_verdict": 58,
+          "hook_ok": true,
+          "warnings": []
+        }
+      ]
+    },
     {
       "id": 62,
       "channel": "savukku",
@@ -1615,81 +1710,6 @@
           "warnings": []
         }
       ]
-    },
-    {
-      "id": 39,
-      "channel": "pdoggspeaks",
-      "dry_run": false,
-      "started_at": "2026-12-20T17:54:06Z",
-      "started_local": "20 Dec 2026, 11:24 PM",
-      "duration_sec": 0.0,
-      "outcome": "idle",
-      "new_videos": 0,
-      "shorts_made": 0,
-      "shorts_uploaded": 0,
-      "error": null,
-      "clips": []
-    },
-    {
-      "id": 38,
-      "channel": "savukku",
-      "dry_run": false,
-      "started_at": "2026-12-20T16:44:45Z",
-      "started_local": "20 Dec 2026, 10:14 PM",
-      "duration_sec": 55.0,
-      "outcome": "no_clips",
-      "new_videos": 0,
-      "shorts_made": 0,
-      "shorts_uploaded": 0,
-      "error": "3nfBsIxqAMc @57s: upload blocked after regenerate - glossary/spelling/hook gate: hook gate: spoken hook scored 52 (WEAK) - needs WORKABLE >= 55; weakest SPECIFICITY: swap one adjective for a number, a name or a date; sfLZGMpM_WQ @53s: upload blocked after regenerate - glossary/spelling/hook gate: hook gate: spoken hook scored 52 (WEAK) - needs WORKABLE >= 55; weakest SPECIFICITY: swap one adjective for a number, a name or a date",
-      "clips": [
-        {
-          "video_id": "3nfBsIxqAMc",
-          "style": "behindwoods_quote",
-          "format": "commentary_intro",
-          "start": 57.311,
-          "end": 106.14,
-          "title": "TN Police ID card issue: காவல்துறை நிர்வாகத்தின் குளறுபடி?",
-          "status": "blocked",
-          "status_detail": "gate",
-          "error": null,
-          "warning": "3nfBsIxqAMc @57s: upload blocked after regenerate - glossary/spelling/hook gate: hook gate: spoken hook scored 52 (WEAK) - needs WORKABLE >= 55; weakest SPECIFICITY: swap one adjective for a number, a name or a date",
-          "warnings": [
-            "3nfBsIxqAMc @57s: upload blocked after regenerate - glossary/spelling/hook gate: hook gate: spoken hook scored 52 (WEAK) - needs WORKABLE >= 55; weakest SPECIFICITY: swap one adjective for a number, a name or a date"
-          ],
-          "proofread_changes": [],
-          "corrected_text": {
-            "spoken_hook": "ஏன் நீங்கள் அமல்ராஜ் விவகாரத்தில் பதவியை இழக்கிறீர்கள்?",
-            "on_screen_hook": "நிர்வாகத் தவறு",
-            "commentary": "காவல்துறையில் அடையாள அட்டைகள் வழங்கப்படாதது மற்றும் பதவி உயர்வுகளில் நிலவும் சிக்கல்கள் குறித்து சவுக்கு சங்கர் இந்தக் காணொளியில் கடுமையாக விமர்சிக்கிறார். நிர்வாகத் திறமையின்மை எவ்வாறு துறையின் வீழ்ச்சிக்குக் காரணமாக அமைகிறது என்பதை இதில் அறியலாம்.",
-            "title": "TN Police ID card issue: காவல்துறை நிர்வாகத்தின் குளறுபடி?",
-            "description": "Savukku Shankar exposes TN Police ID card issues and administrative failure.\nTamil Nadu police department faces serious questions over promotion and ID cards.\n\nகாவல்துறையினருக்கு அடையாள அட்டை வழங்க நிதி ஒதுக்கப்பட்டுியும் ஏன் இன்னும் கொடுக்கப்படவில்லை என்று சவுக்கு சங்கர் கேள்வி எழுப்புகிறார். உயர் அதிகாரிகள் பதவி மற்றும் போஸ்டிங் மோதல்களில் மட்டுமே கவனம் செலுத்துவதாகவும் விமர்சிக்கிறார்.\n\n▶ Watch the full video: https://www.youtube.com/watch?v=3nfBsIxqAMc\nCredit: @savukkumedianetwork (Savukku Media Network) - watch the full video on the main channel.\nAI voice was used for the opening hook in this Short.\n\n#shorts #SavukkuShankar #TNPolice #SavukkuMedia #tamilnews\n"
-          }
-        },
-        {
-          "video_id": "sfLZGMpM_WQ",
-          "style": "behindwoods_quote",
-          "format": "commentary_intro",
-          "start": 53.98,
-          "end": 107.55,
-          "title": "கோர்ட் வாதங்களை மாற்றுவது எப்படி? Savukku Shankar",
-          "status": "blocked",
-          "status_detail": "gate",
-          "error": null,
-          "warning": "sfLZGMpM_WQ @53s: upload blocked after regenerate - glossary/spelling/hook gate: hook gate: spoken hook scored 52 (WEAK) - needs WORKABLE >= 55; weakest SPECIFICITY: swap one adjective for a number, a name or a date",
-          "warnings": [
-            "sfLZGMpM_WQ @53s: upload blocked after regenerate - glossary/spelling/hook gate: hook gate: spoken hook scored 52 (WEAK) - needs WORKABLE >= 55; weakest SPECIFICITY: swap one adjective for a number, a name or a date"
-          ],
-          "proofread_changes": [],
-          "corrected_text": {
-            "spoken_hook": "எப்படி நீங்கள் சுப்ரீம் கோர்ட்டில் பெரிய தவறை இழக்கிறீர்கள்?",
-            "on_screen_hook": "கோர்ட் வாதங்கள்",
-            "commentary": "சுப்ரீம் கோர்ட்டில் தாக்கல் செய்யப்பட்ட மனுவில் உள்ள வாசகங்கள் மற்றும் ஏஐ புகைப்படம் குறித்து நீதிபதிகள் எழுப்பும் கேள்விகளை இந்த வீடியோ அலசுகிறது. நீதிமன்றத்தில் அரசு தரப்பு வாதங்களுக்கும் நீதிபதியின் கோபத்திற்கும் இடையிலான விவாதங்களை இதில் தெரிந்து கொள்ளலாம்.",
-            "title": "கோர்ட் வாதங்களை மாற்றுவது எப்படி? Savukku Shankar",
-            "description": "Savukku Shankar latest commentary on AI photo issue in Supreme Court arguments.\nSupreme Court கேள்விக்கு எப்படி பதில் சொல்வது? முழு விவரம்.\n\nசுப்ரீம் கோர்ட்டில் சமர்ப்பிக்கப்பட்ட ஏஐ புகைப்படம் மற்றும் வாதங்கள் குறித்து சவுக்கு சங்கர் விவாதிக்கிறார். நீதிபதிகளின் கேள்விகளை எதிர்கொள்ளும் விதம் குறித்து அலசப்படுகிறது.\n\n▶ Watch the full video: https://www.youtube.com/watch?v=sfLZGMpM_WQ\nCredit: @savukkumedianetwork (Savukku Media Network) - watch the full video on the main channel.\nAI voice was used for the opening hook in this Short.\n\n#shorts #SavukkuShankar #SavukkuMedia #SupremeCourt #TamilNadu\n"
-          }
-        }
-      ]
     }
   ],
   "failures": [
@@ -1770,23 +1790,23 @@
     {
       "day": "2026-12-23",
       "project": "youtube",
-      "used": 0,
+      "used": 1600,
       "limit": 10000,
-      "remaining": 10000
+      "remaining": 8400
     },
     {
       "day": "2026-12-23",
       "project": "youtube",
-      "used": 0,
+      "used": 1600,
       "limit": 10000,
-      "remaining": 10000
+      "remaining": 8400
     }
   ],
   "next_slots": [
     {
       "at": "2026-12-24T06:30:00Z",
       "local": "2026-12-24 12:00",
-      "state": "free"
+      "state": "booked"
     },
     {
       "at": "2026-12-24T13:30:00Z",
@@ -1805,28 +1825,28 @@
     }
   ],
   "latest_run": {
-    "id": 62,
+    "id": 64,
     "channel": "savukku",
     "dry_run": false,
-    "started_at": "2026-12-23T14:14:03Z",
-    "started_local": "23 Dec 2026, 7:44 PM",
+    "started_at": "2026-12-23T15:29:50Z",
+    "started_local": "23 Dec 2026, 8:59 PM",
     "duration_sec": 0.0,
     "outcome": "daily_cap_reached",
-    "new_videos": 8,
+    "new_videos": 1,
     "shorts_made": 0,
     "shorts_uploaded": 0,
     "error": null,
     "clips": []
   },
   "weekly": {
-    "period_start": "2026-12-16T14:13:01Z",
-    "period_end": "2026-12-23T14:13:01Z",
+    "period_start": "2026-12-16T15:27:53Z",
+    "period_end": "2026-12-23T15:27:53Z",
     "uploads": 20,
     "views": 24288,
     "likes": 127,
     "failures": 9,
-    "runs": 61,
-    "actions_minutes": 34.4,
+    "runs": 63,
+    "actions_minutes": 36.3,
     "channels": [
       {
         "name": "pdoggspeaks",
@@ -1835,8 +1855,8 @@
         "views": 217,
         "likes": 1,
         "failures": 8,
-        "runs": 31,
-        "actions_minutes": 19.8,
+        "runs": 32,
+        "actions_minutes": 21.7,
         "top": [
           {
             "title": "RCB IPL 2027 post auction review: Can they win 3-peat?",
@@ -1865,7 +1885,7 @@
         "views": 24071,
         "likes": 126,
         "failures": 1,
-        "runs": 30,
+        "runs": 31,
         "actions_minutes": 14.6,
         "top": [
           {
