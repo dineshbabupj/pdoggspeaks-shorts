@@ -1,31 +1,31 @@
 # Weekly report - Auto Shorts
 
-Period: 2026-12-15T21:13:46Z -> 2026-12-22T21:13:46Z
+Period: 2026-12-16T04:38:12Z -> 2026-12-23T04:38:12Z
 
 | Metric | Value |
 |---|---|
 | Shorts uploaded | 17 |
-| Views | 17662 |
-| Likes | 94 |
+| Views | 24288 |
+| Likes | 127 |
 | Failures | 9 |
-| Workflow runs | 57 |
-| GitHub Actions minutes used | 32.5 |
+| Workflow runs | 59 |
+| GitHub Actions minutes used | 33.4 |
 
 ## Channels
 
 | Channel | Uploads | Views | Likes | Failures | Runs | Actions minutes |
 |---|---:|---:|---:|---:|---:|---:|
-| Pdoggspeaks Shorts (`pdoggspeaks`) | 8 | 154 | 1 | 8 | 29 | 18.8 |
-| Savukku Vagayara (`savukku`) | 9 | 17508 | 93 | 1 | 28 | 13.7 |
+| Pdoggspeaks Shorts (`pdoggspeaks`) | 8 | 217 | 1 | 8 | 30 | 18.8 |
+| Savukku Vagayara (`savukku`) | 9 | 24071 | 126 | 1 | 29 | 14.6 |
 
 ## Top Shorts this week
 
-- `pdoggspeaks` RCB IPL 2027 post auction review: Can they win 3-peat? - 90 views - https://youtube.com/shorts/lRnKyTt2E1g
-- `pdoggspeaks` CSK IPL 2027 auction review: Did they miss key bids? - 27 views - https://youtube.com/shorts/QwnZGby84Ec
-- `pdoggspeaks` IND vs SL 3rd ODI preview: Why is the middle child ignored? - 12 views - https://youtube.com/shorts/Dnbl_sKANvg
-- `savukku` Vijay மீதான ஊழல் புகார் என்ன? போரூர் நில விவகாரம் - 4697 views - https://youtube.com/shorts/_koawi9TkHM
-- `savukku` நார்வே பயணம்: ரூ.3.5 கோடி செலவு ஏன்? - 3131 views - https://youtube.com/shorts/wdHKboFJDCE
-- `savukku` Veeramani case-ல் நீதிமன்றம் கேள்வி கேட்கலாமா? - 2519 views - https://youtube.com/shorts/KyIVn7GhShw
+- `pdoggspeaks` RCB IPL 2027 post auction review: Can they win 3-peat? - 112 views - https://youtube.com/shorts/lRnKyTt2E1g
+- `pdoggspeaks` IND vs SL 1st T20I preview: Why is Shivam Dube still here? - 44 views - https://youtube.com/shorts/IebOSRCxop4
+- `pdoggspeaks` CSK IPL 2027 auction review: Did they miss key bids? - 28 views - https://youtube.com/shorts/QwnZGby84Ec
+- `savukku` Vijay மீதான ஊழல் புகார் என்ன? போரூர் நில விவகாரம் - 5460 views - https://youtube.com/shorts/_koawi9TkHM
+- `savukku` நார்வே பயணம்: ரூ.3.5 கோடி செலவு ஏன்? - 5145 views - https://youtube.com/shorts/wdHKboFJDCE
+- `savukku` Veeramani case-ல் நீதிமன்றம் கேள்வி கேட்கலாமா? - 2520 views - https://youtube.com/shorts/KyIVn7GhShw
 
 ## Failures this week
 
