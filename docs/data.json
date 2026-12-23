@@ -1,8 +1,8 @@
 {
-  "generated_at": "2026-12-23T15:27:53Z",
-  "generated_at_local": "23 Dec 2026, 8:57 PM",
+  "generated_at": "2026-12-23T21:02:01Z",
+  "generated_at_local": "24 Dec 2026, 2:32 AM",
   "timezone": "Asia/Kolkata",
-  "today": "2026-12-23",
+  "today": "2026-12-24",
   "app": {
     "name": "shorts-auto",
     "llm_model": "deepseek-v4.1-flash-free",
@@ -11,15 +11,15 @@
   "totals": {
     "channels": 2,
     "enabled_channels": 2,
-    "uploads": 21,
-    "clips": 21,
-    "clips_7d": 21,
+    "uploads": 22,
+    "clips": 22,
+    "clips_7d": 22,
     "views": 24288,
     "likes": 127,
-    "short_today": 3,
+    "short_today": 2,
     "cap_today": 4,
-    "actions_minutes_month": 36.3,
-    "runs_today": 8
+    "actions_minutes_month": 44.6,
+    "runs_today": 2
   },
   "channels": [
     {
@@ -88,13 +88,13 @@
       "quota": {
         "day": "2026-12-23",
         "project": "youtube",
-        "used": 1600,
+        "used": 3200,
         "limit": 10000,
-        "remaining": 8400
+        "remaining": 6800
       },
-      "last_checked": "2026-12-23T15:27:55Z",
-      "last_checked_local": "23 Dec 2026, 8:57 PM",
-      "last_run_local": "23 Dec 2026, 8:57 PM",
+      "last_checked": "2026-12-23T21:02:04Z",
+      "last_checked_local": "24 Dec 2026, 2:32 AM",
+      "last_run_local": "24 Dec 2026, 2:32 AM",
       "recent": [
         {
           "id": 23,
@@ -161,15 +161,15 @@
           "main_url": "https://www.youtube.com/watch?v=c4q-Nu0fG-A",
           "crossposts": {
             "facebook": {
-              "status": "pending",
+              "status": "failed",
               "remote_id": null,
-              "error": "MetaError: Any of the pages_read_engagement, pages_manage_metadata,\n        pages_read_user_content, pages_manage_ads, pages_show_list or\n        pages_messaging permission(s) must be granted before impersonating a\n        user's page. | code=190 | http=400 | fbtrace=APU-EupqD2b55SFVCJLILgL",
+              "error": "MetaError: Any of the pages_read_engagement, pages_manage_metadata,\n        pages_read_user_content, pages_manage_ads, pages_show_list or\n        pages_messaging permission(s) must be granted before impersonating a\n        user's page. | code=190 | http=400 | fbtrace=AMYQ0ZMejVPE_KCsb535ltx",
               "posted_at": null
             },
             "instagram": {
-              "status": "pending",
+              "status": "failed",
               "remote_id": null,
-              "error": "MetaError: Any of the pages_read_engagement, pages_manage_metadata,\n        pages_read_user_content, pages_manage_ads, pages_show_list or\n        pages_messaging permission(s) must be granted before impersonating a\n        user's page. | code=190 | http=400 | fbtrace=AinpUsQnbKaVBr0VslVUCXm",
+              "error": "MetaError: Any of the pages_read_engagement, pages_manage_metadata,\n        pages_read_user_content, pages_manage_ads, pages_show_list or\n        pages_messaging permission(s) must be granted before impersonating a\n        user's page. | code=190 | http=400 | fbtrace=A0mwtlbXnOawr-5k_C8d4T4",
               "posted_at": null
             }
           }
@@ -437,8 +437,8 @@
         ],
         "summary": {
           "posted": 0,
-          "pending": 4,
-          "failed": 6
+          "pending": 2,
+          "failed": 8
         }
       },
       "failures": [
@@ -507,7 +507,7 @@
         "handle": "@SavukkuVagayara",
         "url": "https://www.youtube.com/channel/UCDPrvNpzQQduk80bJdcI0cQ"
       },
-      "shorts_today": 2,
+      "shorts_today": 1,
       "cap_today": 2,
       "planned_today": [],
       "slots": [
@@ -529,7 +529,7 @@
         {
           "at": "2026-12-24T06:30:00Z",
           "local": "2026-12-24 12:00",
-          "state": "free"
+          "state": "booked"
         },
         {
           "at": "2026-12-24T13:30:00Z",
@@ -548,23 +548,62 @@
         }
       ],
       "totals": {
-        "uploads": 11,
-        "clips": 11,
-        "clips_7d": 11,
+        "uploads": 12,
+        "clips": 12,
+        "clips_7d": 12,
         "views": 24071,
         "likes": 126
       },
       "quota": {
         "day": "2026-12-23",
         "project": "youtube",
-        "used": 1600,
+        "used": 3200,
         "limit": 10000,
-        "remaining": 8400
+        "remaining": 6800
       },
-      "last_checked": "2026-12-23T15:29:50Z",
-      "last_checked_local": "23 Dec 2026, 8:59 PM",
-      "last_run_local": "23 Dec 2026, 8:59 PM",
+      "last_checked": "2026-12-23T21:02:26Z",
+      "last_checked_local": "24 Dec 2026, 2:32 AM",
+      "last_run_local": "24 Dec 2026, 2:32 AM",
       "recent": [
+        {
+          "id": 24,
+          "title": "பாஜக வெற்றி விழா விமர்சனம்: Savukku Shankar",
+          "youtube_video_id": "EJJqbc0sSu4",
+          "youtube_url": "https://youtube.com/shorts/EJJqbc0sSu4",
+          "status": "scheduled",
+          "status_label": "Scheduled",
+          "publish_at": "2026-12-24T06:30:00Z",
+          "publish_at_local": "24 Dec 2026, 12:00 PM",
+          "uploaded_at_local": "24 Dec 2026, 2:39 AM",
+          "format": "hook_card",
+          "style": "arasiyal_poster",
+          "style_label": "Arasiyal-style poster panel",
+          "source_title": "பாஜக நடத்தும் வெற்றி விழா.. #tvkgovernment #bjp #savukkushankar",
+          "source_video_id": "MyfAQDjw5Uc",
+          "source_url": "https://www.youtube.com/watch?v=MyfAQDjw5Uc",
+          "quote": ">> சட்டமன்றத்தில் பார்ன் கிறிஸ்டின் என்று சொல்ல உரிமை இருக்கிறது. ஆனால் விளக்கேற்ற உரிமை இல்லையா? >> உரிமை இல்லையா? இந்த அரசை பின்னின்று நிழல் முதல்வராக சூப்பர் சிஎமாக இயக்குபவர் ஒரு கிறித்தவர். >> இவங்க ஏதாவது புள்ளிப்பட்டியல் எடுத்துட்டு வந்து பாருங்க இந்த அரசு வந்து ஆறு மாசத்துல ஒரு 1000 பேர்த்த வந்து இந்து மதத்துல இருந்து கிறிஸ்டினா மாத்துனாங்கன்னு சொன்னாலும் சொல்லுவாங்க சார். >> ஆறு லட்சம் பேருப்பா. ஆறு லட்சம். ஆயிரம் இல்ல. ஆறு லட்சம். >> அய்யய்யோ. >> 10 லட்சம் சொன்னா கூட நீ என்ன பண்ணுவ? 10 பேர் நம்புவாங்க. 10 லட்சம் இல்லையா? அப்ப எத்தனை லட்சம்னு சொல்லுன்னுவாங்க. நீ சொல்லு. எப்படி கேர்ஃபுல்லா பண்றாங்க பாருங்க. ஒரு சாதாரண விளக்கு ஏத்துன விஷயம் தானே. காட்டிட்டு அன்னைக்கு முடிஞ்சிருச்சா? சரி அன்னைக்கு தான் ஏத்தலன்னு சொல்லிட்டு திருப்பி விளக்கு ஏத்துனாங்களா? முடிஞ்சுச்சா அந்த மேட்டர்?",
+          "hook": "ஆறு லட்சம் புள்ளிவிவர விவாதம் என்ன?",
+          "search_phrase": "Savukku Shankar BJP",
+          "views": null,
+          "likes": null,
+          "error": null,
+          "has_synthetic_voice": true,
+          "main_url": "https://www.youtube.com/watch?v=MyfAQDjw5Uc",
+          "crossposts": {
+            "facebook": {
+              "status": "pending",
+              "remote_id": null,
+              "error": null,
+              "posted_at": null
+            },
+            "instagram": {
+              "status": "pending",
+              "remote_id": null,
+              "error": null,
+              "posted_at": null
+            }
+          }
+        },
         {
           "id": 22,
           "title": "90களில் இருந்த தண்ணீர் பஞ்சம் மீண்டும் வருகிறதா?",
@@ -591,13 +630,13 @@
           "main_url": "https://www.youtube.com/watch?v=sEXsU7v6U2Q",
           "crossposts": {
             "facebook": {
-              "status": "pending",
+              "status": "failed",
               "remote_id": null,
-              "error": "MetaError: Cannot call API for app 1128681686875150 on behalf of user 122097499239594927 | code=200 | http=400 | fbtrace=Ao6Y7X40tj3yiMJsIr1c2AI",
+              "error": "MetaError: Cannot call API for app 1128681686875150 on behalf of user 122097499239594927 | code=200 | http=400 | fbtrace=ABDkgjOdaWmRE6RpYmNYkH5",
               "posted_at": null
             },
             "instagram": {
-              "status": "pending",
+              "status": "failed",
               "remote_id": null,
               "error": "MetaError: could not listen on port 8791: [Errno 98] Address already in use",
               "posted_at": null
@@ -630,13 +669,13 @@
           "main_url": "https://www.youtube.com/watch?v=yMFSiF6WrVw",
           "crossposts": {
             "facebook": {
-              "status": "pending",
+              "status": "failed",
               "remote_id": null,
-              "error": "MetaError: Cannot call API for app 1128681686875150 on behalf of user 122097499239594927 | code=200 | http=400 | fbtrace=AZOM6xKICo9QQEuO2xsdK5D",
+              "error": "MetaError: Cannot call API for app 1128681686875150 on behalf of user 122097499239594927 | code=200 | http=400 | fbtrace=AOzy_krLq7y0HPoKFQgf2Uu",
               "posted_at": null
             },
             "instagram": {
-              "status": "pending",
+              "status": "failed",
               "remote_id": null,
               "error": "MetaError: could not listen on port 8791: [Errno 98] Address already in use",
               "posted_at": null
@@ -958,8 +997,8 @@
         ],
         "summary": {
           "posted": 0,
-          "pending": 4,
-          "failed": 10
+          "pending": 2,
+          "failed": 14
         }
       },
       "failures": [
@@ -973,12 +1012,6 @@
     }
   ],
   "chart_7d": [
-    {
-      "date": "2026-12-17",
-      "label": "Thu",
-      "uploads": 1,
-      "views": 8
-    },
     {
       "date": "2026-12-18",
       "label": "Fri",
@@ -1014,9 +1047,94 @@
       "label": "Wed",
       "uploads": 3,
       "views": 0
+    },
+    {
+      "date": "2026-12-24",
+      "label": "Thu",
+      "uploads": 2,
+      "views": 0
     }
   ],
   "runs": [
+    {
+      "id": 66,
+      "channel": "savukku",
+      "dry_run": false,
+      "started_at": "2026-12-23T21:02:25Z",
+      "started_local": "24 Dec 2026, 2:32 AM",
+      "duration_sec": 475.0,
+      "outcome": "ok",
+      "new_videos": 1,
+      "shorts_made": 1,
+      "shorts_uploaded": 1,
+      "error": "4XgD8FZ4Qgs: skipped - no eligible 30-60s clip starting and ending on a complete sentence with an exact transcript quote; upload skipped with warning; MyfAQDjw5Uc @18s: upload blocked after regenerate - glossary/spelling/hook gate: hook gate: spoken hook scored 52 (WEAK) - needs WORKABLE >= 55; weakest SPECIFICITY: swap one adjective for a number, a name or a date",
+      "clips": [
+        {
+          "clip_id": 24,
+          "video_id": "MyfAQDjw5Uc",
+          "format": "hook_card",
+          "style": "arasiyal_poster",
+          "title": "பாஜக வெற்றி விழா விமர்சனம்: Savukku Shankar",
+          "publish_at": "2026-12-24T06:30:00Z",
+          "file": "/data/shorts/repo/output/savukku/2026-12-24/MyfAQDjw5Uc_64_commentary_intro.mp4",
+          "status": "scheduled",
+          "youtube_video_id": "EJJqbc0sSu4",
+          "error": null,
+          "start": 64.439,
+          "end": 105.94,
+          "length_sec": 41.501,
+          "quote": ">> சட்டமன்றத்தில் பார்ன் கிறிஸ்டின் என்று சொல்ல உரிமை இருக்கிறது. ஆனால் விளக்கேற்ற உரிமை இல்லையா? >> உரிமை இல்லையா? இந்த அரசை பின்னின்று நிழல் முதல்வராக சூப்பர் சிஎமாக இயக்குபவர் ஒரு கிறித்தவர். >> இவங்க ஏதாவது புள்ளிப்பட்டியல் எடுத்துட்டு வந்து பாருங்க இந்த அரசு வந்து ஆறு மாசத்துல ஒரு 1000 பேர்த்த வந்து இந்து மதத்துல இருந்து கிறிஸ்டினா மாத்துனாங்கன்னு சொன்னாலும் சொல்லுவாங்க சார். >> ஆறு லட்சம் பேருப்பா. ஆறு லட்சம். ஆயிரம் இல்ல. ஆறு லட்சம். >> அய்யய்யோ. >> 10 லட்சம் சொன்னா கூட நீ என்ன பண்ணுவ? 10 பேர் நம்புவாங்க. 10 லட்சம் இல்லையா? அப்ப எத்தனை லட்சம்னு சொல்லுன்னுவாங்க. நீ சொல்லு. எப்படி கேர்ஃபுல்லா பண்றாங்க பாருங்க. ஒரு சாதாரண விளக்கு ஏத்துன விஷயம் தானே. காட்டிட்டு அன்னைக்கு முடிஞ்சிருச்சா? சரி அன்னைக்கு தான் ஏத்தலன்னு சொல்லிட்டு திருப்பி விளக்கு ஏத்துனாங்களா? முடிஞ்சுச்சா அந்த மேட்டர்?",
+          "corrected_text": {
+            "spoken_hook": "ஏன் நீங்கள் 1000 பேரை இழக்கத் தவறுவீர்கள்?",
+            "on_screen_hook": "ஆறு லட்சம் புள்ளிவிவர விவாதம் என்ன?",
+            "commentary": "சட்டமன்ற உரிமைகள் மற்றும் விளக்கேற்றும் விவகாரம் குறித்து சவுக்கு சங்கர் விவாதிக்கிறார். இந்த அரசை நிழல் முதல்வராக இயக்குபவர் யார் என்ற உண்மையை இதில் தெரிந்து கொள்ளுங்கள்.",
+            "title": "பாஜக வெற்றி விழா விமர்சனம்: Savukku Shankar",
+            "description": "Savukku Shankar BJP வெற்றி விழா அரசியல் விமர்சனம் மற்றும் புள்ளிவிவர விவாதம்.\nஆறு லட்சம் பேரின் மதம் மாற்றம் குறித்த அதிர்ச்சித் தகவல் என்ன?\n\nகோவிலில் விளக்கேற்றும் விவகாரம் மற்றும் பாஜகவின் அரசியல் வெற்றி விழா குறித்து சவுக்கு சங்கர் விவாதிக்கிறார். நிழல் முதல்வர் மற்றும் மதம் மாறுவது குறித்த புள்ளிவிவரங்களை கிண்டலாக அலசுகிறார். இந்த விவாதத்தின் முழுமையான பகுதியைக் காண இணைப்பைக் கிளிக் செய்யவும். https://www.youtube.com/watch?v=MyfAQDjw5Uc\n\n▶ Watch the full video: https://www.youtube.com/watch?v=MyfAQDjw5Uc\nCredit: @savukkumedianetwork (Savukku Media Network) - watch the full video on the main channel.\nAI voice was used for the opening hook in this Short.\n\n#shorts #SavukkuShankar #TamilNaduPolitics #BJP #TamilNews\n"
+          },
+          "proofread_changes": [],
+          "hook_verdict": 68,
+          "hook_ok": true,
+          "warnings": []
+        },
+        {
+          "video_id": "MyfAQDjw5Uc",
+          "style": "arasiyal_poster",
+          "format": "commentary_intro",
+          "start": 18.08,
+          "end": 64.809,
+          "title": "BJP விளக்கு விழா அரசியலா? Savukku Shankar பேச்சு",
+          "status": "blocked",
+          "status_detail": "gate",
+          "error": null,
+          "warning": "MyfAQDjw5Uc @18s: upload blocked after regenerate - glossary/spelling/hook gate: hook gate: spoken hook scored 52 (WEAK) - needs WORKABLE >= 55; weakest SPECIFICITY: swap one adjective for a number, a name or a date",
+          "warnings": [
+            "MyfAQDjw5Uc @18s: upload blocked after regenerate - glossary/spelling/hook gate: hook gate: spoken hook scored 52 (WEAK) - needs WORKABLE >= 55; weakest SPECIFICITY: swap one adjective for a number, a name or a date"
+          ],
+          "proofread_changes": [],
+          "corrected_text": {
+            "spoken_hook": "ஏன் நீங்கள் பாஜக விவகாரத்தில் உரிமையை இழக்கிறீர்கள்?",
+            "on_screen_hook": "தமிழக அரசியலில் ஆன்மீக மோதல் என்ன?",
+            "commentary": "தமிழக அரசியலில் ஆன்மீகமும் மத உரிமைகளும் எவ்வாறு விவாதிக்கப்படுகின்றன என்பதை இந்த வீடியோ அலசுகிறது. நீதிமன்ற உத்தரவு மீறல் மற்றும் அரசியல் விவாதங்களின் பின்னணியை இதில் தெரிந்து கொள்ளலாம்.",
+            "title": "BJP விளக்கு விழா அரசியலா? Savukku Shankar பேச்சு",
+            "description": "Savukku Shankar BJP politics விவகாரம் குறித்து கடுமையான விமர்சனத்தை முன்வைத்துள்ளார்.\nஆன்மீக அரசியலும் விளக்கேற்றும் விவாதமும் தமிழ்நாட்டில் ஏன் முக்கியமானது?\n\nகோவிலில் விளக்கேற்றும் விவகாரத்தையும், அதை அரசியலாக்கும் BJP யின் நடவடிக்கைகளையும் Savukku Shankar இந்த கிளிப்பில் விளக்குகிறார்.\n\n▶ Watch the full video: https://www.youtube.com/watch?v=MyfAQDjw5Uc\nCredit: @savukkumedianetwork (Savukku Media Network) - watch the full video on the main channel.\nAI voice was used for the opening hook in this Short.\n\n#shorts #SavukkuShankar #TamilNaduPolitics #BJP #TamilNews\n"
+          }
+        }
+      ]
+    },
+    {
+      "id": 65,
+      "channel": "pdoggspeaks",
+      "dry_run": false,
+      "started_at": "2026-12-23T21:02:03Z",
+      "started_local": "24 Dec 2026, 2:32 AM",
+      "duration_sec": 22.0,
+      "outcome": "no_clips",
+      "new_videos": 1,
+      "shorts_made": 0,
+      "shorts_uploaded": 0,
+      "error": "zjJ_cdDSqi8: skipped - no eligible 30-60s clip starting and ending on a complete sentence with an exact transcript quote (16.8-45.6s: too short: 28.86s < 30s minimum); upload skipped with warning",
+      "clips": []
+    },
     {
       "id": 64,
       "channel": "savukku",
@@ -1654,62 +1772,6 @@
       "shorts_uploaded": 0,
       "error": null,
       "clips": []
-    },
-    {
-      "id": 41,
-      "channel": "pdoggspeaks",
-      "dry_run": false,
-      "started_at": "2026-12-20T23:02:07Z",
-      "started_local": "21 Dec 2026, 4:32 AM",
-      "duration_sec": 0.0,
-      "outcome": "idle",
-      "new_videos": 0,
-      "shorts_made": 0,
-      "shorts_uploaded": 0,
-      "error": null,
-      "clips": []
-    },
-    {
-      "id": 40,
-      "channel": "savukku",
-      "dry_run": false,
-      "started_at": "2026-12-20T17:54:06Z",
-      "started_local": "20 Dec 2026, 11:24 PM",
-      "duration_sec": 66.0,
-      "outcome": "ok",
-      "new_videos": 0,
-      "shorts_made": 1,
-      "shorts_uploaded": 1,
-      "error": "s-395_y7MdM: skipped - no eligible 30-60s clip starting and ending on a complete sentence with an exact transcript quote (0.44-30.04s: too short: 29.97s < 30s minimum; 0.44-30.04s: too short: 29.97s < 30s minimum); upload skipped with warning",
-      "clips": [
-        {
-          "clip_id": 15,
-          "video_id": "pUJpLc7_hWs",
-          "format": "hook_card",
-          "style": "arasiyal_poster",
-          "title": "நார்வே பயணம்: ரூ.3.5 கோடி செலவு ஏன்?",
-          "publish_at": "2026-12-21T13:30:00Z",
-          "file": "/data/shorts/repo/output/savukku/2026-12-20/pUJpLc7_hWs_97_commentary_intro.mp4",
-          "status": "scheduled",
-          "youtube_video_id": "wdHKboFJDCE",
-          "error": null,
-          "start": 97.664,
-          "end": 150.032,
-          "length_sec": 52.368,
-          "quote": "ஃபர்ஸ்ட் கிளாஸ் கேபின் ரெண்டு அப் அண்ட் டவுன் ஒரு ஆளுக்கு 7 லட்சம் ரூபா. அது மட்டும் 14 லட்சம் ரூபா. அது விஷ்ணு அண்ணா, விஜய் அண்ணா ரெண்டு பேரும் அதுல போயிருக்காங்க. அண்ட் பிசினஸ் கிளாஸ்ல ஆறு பேர் போயிருக்காங்க. அப் அண்ட் டவுன் 3 லட்சத்து 25 ஆயிரம். அது ஒரு 19 லட்சத்து 50 ஆயிரம். எக்கானமில இந்த மத்த அல்ட்ரா சில்லறை எல்லாம் ஒரு 30 பேர் எக்கானமில போயிருக்காங்க. ஒரு 36 லட்சம். மொத்தமா சேர்த்து 69 லட்சத்து 50 ஆயிரம். கார் வாடகை, ஹோட்டல் செலவு, பிளைட் செலவு இது மட்டும் மூன்றரை கோடி. இது போக ஒரு நாளைக்கு டெய்லி அலவன்ஸ்னு உண்டு. இங்க இப்ப சென்னையில தங்கி இருக்க அரசு அதிகாரி திருநெல்வேலிக்கு ஒரு வேலைக்கு போனாலே டெய்லி அலவன்ஸ் உண்டு. ஃபாரின் எல்லாம் பெரிய அமௌன்ட் டாலர்ஸ் ஆர் யூரோஸ்ல கொடுப்பாங்க. அது என்னன்றது அது விவரம் அரசுக்கு தான் தெரியும் டெய்லி அலவன்ஸ் என்னன்றது. இது டென்டேட்டிவா மூன்றரை கோடி ரூபா வரி பணத்தை செலவு பண்ணி போய் தூங்கிட்டு வந்துருக்கீங்க.",
-          "corrected_text": {
-            "spoken_hook": "எப்படி நீங்கள் 69 லட்சத்து 50 ஆயிரம் செலவு செய்தீர்கள்?",
-            "on_screen_hook": "பயணத்தில் 30 பேர் எக்கானமியில் ரூ.36 லட்சத்திற்கு பயணம்!",
-            "commentary": "நார்வே பயணத்திற்கு அரசு சார்பில் செய்யப்பட்ட கோடிக்கணக்கான செலவு விவரங்களை இந்த வீடியோவில் சவுக்கு சங்கர் அம்பலப்படுத்துகிறார். விமானக் கட்டணம், ஹோட்டல் மற்றும் டெய்லி அலவன்ஸ் என வரிப் பணம் எப்படி வீணடிக்கப்பட்டது என்பதை இதில் பார்க்கலாம்.",
-            "title": "நார்வே பயணம்: ரூ.3.5 கோடி செலவு ஏன்?",
-            "description": "Savukku Shankar Norway hotel cost விவரங்களை அம்பலப்படுத்துகிறார்.\nவரிப் பணத்தில் மூன்றரை கோடி ரூபாய் எப்படி செலவிடப்பட்டது?\n\nநார்வே பயணத்தில் விமானக் கட்டணம், ஹோட்டல் வாடகை மற்றும் பிற செலவுகள் குறித்து சவுக்கு சங்கர் விரிவாகப் பேசுகிறார். வரிப் பணம் எப்படி வீணடிக்கப்பட்டது என்பதைத் தத்ரூபமாக விளக்கும் இந்தக் காணொளியைத் தவறாமல் பாருங்கள்.\n\n▶ Watch the full video: https://www.youtube.com/watch?v=pUJpLc7_hWs\nCredit: @savukkumedianetwork (Savukku Media Network) - watch the full video on the main channel.\nAI voice was used for the opening hook in this Short.\n\n#shorts #SavukkuShankar #SavukkuMedia #TamilNaduPolitics #TamilNews\n"
-          },
-          "proofread_changes": [],
-          "hook_verdict": 56,
-          "hook_ok": true,
-          "warnings": []
-        }
-      ]
     }
   ],
   "failures": [
@@ -1790,16 +1852,16 @@
     {
       "day": "2026-12-23",
       "project": "youtube",
-      "used": 1600,
+      "used": 3200,
       "limit": 10000,
-      "remaining": 8400
+      "remaining": 6800
     },
     {
       "day": "2026-12-23",
       "project": "youtube",
-      "used": 1600,
+      "used": 3200,
       "limit": 10000,
-      "remaining": 8400
+      "remaining": 6800
     }
   ],
   "next_slots": [
@@ -1825,28 +1887,79 @@
     }
   ],
   "latest_run": {
-    "id": 64,
+    "id": 66,
     "channel": "savukku",
     "dry_run": false,
-    "started_at": "2026-12-23T15:29:50Z",
-    "started_local": "23 Dec 2026, 8:59 PM",
-    "duration_sec": 0.0,
-    "outcome": "daily_cap_reached",
+    "started_at": "2026-12-23T21:02:25Z",
+    "started_local": "24 Dec 2026, 2:32 AM",
+    "duration_sec": 475.0,
+    "outcome": "ok",
     "new_videos": 1,
-    "shorts_made": 0,
-    "shorts_uploaded": 0,
-    "error": null,
-    "clips": []
+    "shorts_made": 1,
+    "shorts_uploaded": 1,
+    "error": "4XgD8FZ4Qgs: skipped - no eligible 30-60s clip starting and ending on a complete sentence with an exact transcript quote; upload skipped with warning; MyfAQDjw5Uc @18s: upload blocked after regenerate - glossary/spelling/hook gate: hook gate: spoken hook scored 52 (WEAK) - needs WORKABLE >= 55; weakest SPECIFICITY: swap one adjective for a number, a name or a date",
+    "clips": [
+      {
+        "clip_id": 24,
+        "video_id": "MyfAQDjw5Uc",
+        "format": "hook_card",
+        "style": "arasiyal_poster",
+        "title": "பாஜக வெற்றி விழா விமர்சனம்: Savukku Shankar",
+        "publish_at": "2026-12-24T06:30:00Z",
+        "file": "/data/shorts/repo/output/savukku/2026-12-24/MyfAQDjw5Uc_64_commentary_intro.mp4",
+        "status": "scheduled",
+        "youtube_video_id": "EJJqbc0sSu4",
+        "error": null,
+        "start": 64.439,
+        "end": 105.94,
+        "length_sec": 41.501,
+        "quote": ">> சட்டமன்றத்தில் பார்ன் கிறிஸ்டின் என்று சொல்ல உரிமை இருக்கிறது. ஆனால் விளக்கேற்ற உரிமை இல்லையா? >> உரிமை இல்லையா? இந்த அரசை பின்னின்று நிழல் முதல்வராக சூப்பர் சிஎமாக இயக்குபவர் ஒரு கிறித்தவர். >> இவங்க ஏதாவது புள்ளிப்பட்டியல் எடுத்துட்டு வந்து பாருங்க இந்த அரசு வந்து ஆறு மாசத்துல ஒரு 1000 பேர்த்த வந்து இந்து மதத்துல இருந்து கிறிஸ்டினா மாத்துனாங்கன்னு சொன்னாலும் சொல்லுவாங்க சார். >> ஆறு லட்சம் பேருப்பா. ஆறு லட்சம். ஆயிரம் இல்ல. ஆறு லட்சம். >> அய்யய்யோ. >> 10 லட்சம் சொன்னா கூட நீ என்ன பண்ணுவ? 10 பேர் நம்புவாங்க. 10 லட்சம் இல்லையா? அப்ப எத்தனை லட்சம்னு சொல்லுன்னுவாங்க. நீ சொல்லு. எப்படி கேர்ஃபுல்லா பண்றாங்க பாருங்க. ஒரு சாதாரண விளக்கு ஏத்துன விஷயம் தானே. காட்டிட்டு அன்னைக்கு முடிஞ்சிருச்சா? சரி அன்னைக்கு தான் ஏத்தலன்னு சொல்லிட்டு திருப்பி விளக்கு ஏத்துனாங்களா? முடிஞ்சுச்சா அந்த மேட்டர்?",
+        "corrected_text": {
+          "spoken_hook": "ஏன் நீங்கள் 1000 பேரை இழக்கத் தவறுவீர்கள்?",
+          "on_screen_hook": "ஆறு லட்சம் புள்ளிவிவர விவாதம் என்ன?",
+          "commentary": "சட்டமன்ற உரிமைகள் மற்றும் விளக்கேற்றும் விவகாரம் குறித்து சவுக்கு சங்கர் விவாதிக்கிறார். இந்த அரசை நிழல் முதல்வராக இயக்குபவர் யார் என்ற உண்மையை இதில் தெரிந்து கொள்ளுங்கள்.",
+          "title": "பாஜக வெற்றி விழா விமர்சனம்: Savukku Shankar",
+          "description": "Savukku Shankar BJP வெற்றி விழா அரசியல் விமர்சனம் மற்றும் புள்ளிவிவர விவாதம்.\nஆறு லட்சம் பேரின் மதம் மாற்றம் குறித்த அதிர்ச்சித் தகவல் என்ன?\n\nகோவிலில் விளக்கேற்றும் விவகாரம் மற்றும் பாஜகவின் அரசியல் வெற்றி விழா குறித்து சவுக்கு சங்கர் விவாதிக்கிறார். நிழல் முதல்வர் மற்றும் மதம் மாறுவது குறித்த புள்ளிவிவரங்களை கிண்டலாக அலசுகிறார். இந்த விவாதத்தின் முழுமையான பகுதியைக் காண இணைப்பைக் கிளிக் செய்யவும். https://www.youtube.com/watch?v=MyfAQDjw5Uc\n\n▶ Watch the full video: https://www.youtube.com/watch?v=MyfAQDjw5Uc\nCredit: @savukkumedianetwork (Savukku Media Network) - watch the full video on the main channel.\nAI voice was used for the opening hook in this Short.\n\n#shorts #SavukkuShankar #TamilNaduPolitics #BJP #TamilNews\n"
+        },
+        "proofread_changes": [],
+        "hook_verdict": 68,
+        "hook_ok": true,
+        "warnings": []
+      },
+      {
+        "video_id": "MyfAQDjw5Uc",
+        "style": "arasiyal_poster",
+        "format": "commentary_intro",
+        "start": 18.08,
+        "end": 64.809,
+        "title": "BJP விளக்கு விழா அரசியலா? Savukku Shankar பேச்சு",
+        "status": "blocked",
+        "status_detail": "gate",
+        "error": null,
+        "warning": "MyfAQDjw5Uc @18s: upload blocked after regenerate - glossary/spelling/hook gate: hook gate: spoken hook scored 52 (WEAK) - needs WORKABLE >= 55; weakest SPECIFICITY: swap one adjective for a number, a name or a date",
+        "warnings": [
+          "MyfAQDjw5Uc @18s: upload blocked after regenerate - glossary/spelling/hook gate: hook gate: spoken hook scored 52 (WEAK) - needs WORKABLE >= 55; weakest SPECIFICITY: swap one adjective for a number, a name or a date"
+        ],
+        "proofread_changes": [],
+        "corrected_text": {
+          "spoken_hook": "ஏன் நீங்கள் பாஜக விவகாரத்தில் உரிமையை இழக்கிறீர்கள்?",
+          "on_screen_hook": "தமிழக அரசியலில் ஆன்மீக மோதல் என்ன?",
+          "commentary": "தமிழக அரசியலில் ஆன்மீகமும் மத உரிமைகளும் எவ்வாறு விவாதிக்கப்படுகின்றன என்பதை இந்த வீடியோ அலசுகிறது. நீதிமன்ற உத்தரவு மீறல் மற்றும் அரசியல் விவாதங்களின் பின்னணியை இதில் தெரிந்து கொள்ளலாம்.",
+          "title": "BJP விளக்கு விழா அரசியலா? Savukku Shankar பேச்சு",
+          "description": "Savukku Shankar BJP politics விவகாரம் குறித்து கடுமையான விமர்சனத்தை முன்வைத்துள்ளார்.\nஆன்மீக அரசியலும் விளக்கேற்றும் விவாதமும் தமிழ்நாட்டில் ஏன் முக்கியமானது?\n\nகோவிலில் விளக்கேற்றும் விவகாரத்தையும், அதை அரசியலாக்கும் BJP யின் நடவடிக்கைகளையும் Savukku Shankar இந்த கிளிப்பில் விளக்குகிறார்.\n\n▶ Watch the full video: https://www.youtube.com/watch?v=MyfAQDjw5Uc\nCredit: @savukkumedianetwork (Savukku Media Network) - watch the full video on the main channel.\nAI voice was used for the opening hook in this Short.\n\n#shorts #SavukkuShankar #TamilNaduPolitics #BJP #TamilNews\n"
+        }
+      }
+    ]
   },
   "weekly": {
-    "period_start": "2026-12-16T15:27:53Z",
-    "period_end": "2026-12-23T15:27:53Z",
+    "period_start": "2026-12-16T21:02:01Z",
+    "period_end": "2026-12-23T21:02:01Z",
     "uploads": 20,
     "views": 24288,
     "likes": 127,
     "failures": 9,
-    "runs": 63,
-    "actions_minutes": 36.3,
+    "runs": 65,
+    "actions_minutes": 44.6,
     "channels": [
       {
         "name": "pdoggspeaks",
@@ -1855,8 +1968,8 @@
         "views": 217,
         "likes": 1,
         "failures": 8,
-        "runs": 32,
-        "actions_minutes": 21.7,
+        "runs": 33,
+        "actions_minutes": 22.1,
         "top": [
           {
             "title": "RCB IPL 2027 post auction review: Can they win 3-peat?",
@@ -1885,8 +1998,8 @@
         "views": 24071,
         "likes": 126,
         "failures": 1,
-        "runs": 31,
-        "actions_minutes": 14.6,
+        "runs": 32,
+        "actions_minutes": 22.6,
         "top": [
           {
             "title": "Vijay மீதான ஊழல் புகார் என்ன? போரூர் நில விவகாரம்",
