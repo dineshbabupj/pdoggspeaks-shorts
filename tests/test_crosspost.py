@@ -1,10 +1,12 @@
 """Tests for Facebook Page Reels + Instagram Reels cross-posting."""
 from __future__ import annotations
 
+import errno
 import http.client
 import json
 import os
 import tempfile
+import threading
 import unittest
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -249,7 +251,104 @@ class GraphRequestTests(unittest.TestCase):
         self.assertEqual(len(session.calls), 1)
 
 
+class TokenResolutionTests(unittest.TestCase):
+    def test_page_token_is_returned_without_extra_call(self):
+        session = FakeSession([FakeResponse(200, {"id": "page1", "name": "Savukku Vagayara"})])
+        token = crosspost.resolve_page_token(session, "page-tok", page_id="page1")
+        self.assertEqual(token, "page-tok")
+        self.assertEqual(len(session.calls), 1)
+        self.assertTrue(session.calls[0]["url"].endswith("/me"))
+        self.assertEqual(session.calls[0]["params"]["fields"], "id,name")
+
+    def test_user_token_is_exchanged_for_matching_page_token(self):
+        session = FakeSession([
+            FakeResponse(200, {"id": "user1", "name": "Dinesh"}),
+            FakeResponse(200, {"data": [
+                {"id": "other", "name": "Other", "access_token": "other-tok"},
+                {"id": "page1", "name": "Savukku Vagayara", "access_token": "page-tok"},
+            ]}),
+        ])
+        token = crosspost.resolve_page_token(session, "user-tok", page_id="page1")
+        self.assertEqual(token, "page-tok")
+        self.assertEqual(len(session.calls), 2)
+        self.assertTrue(session.calls[1]["url"].endswith("/me/accounts"))
+        self.assertIn("access_token", session.calls[1]["params"]["fields"])
+        self.assertEqual(session.calls[1]["params"]["access_token"], "user-tok")
+
+    def test_retry_with_page_token_recovers_from_user_token_error(self):
+        session = FakeSession([
+            FakeResponse(200, {"id": "user1", "name": "Dinesh"}),
+            FakeResponse(200, {"data": [{"id": "page1", "access_token": "page-tok"}]}),
+        ])
+        seen: list[str] = []
+
+        def action(tok: str) -> str:
+            seen.append(tok)
+            if tok == "user-tok":
+                raise crosspost.MetaError("must be granted before impersonating a page", code=190)
+            return "fb123"
+
+        remote = crosspost._retry_with_page_token(
+            action, session, "user-tok", page_id="page1", sleep=lambda _: None,
+        )
+        self.assertEqual(remote, "fb123")
+        self.assertEqual(seen, ["user-tok", "page-tok"])
+
+    def test_retry_keeps_original_error_when_token_cannot_be_resolved(self):
+        def action(tok: str) -> str:
+            raise crosspost.MetaError("Cannot call API for app 1 on behalf of user 2", code=200)
+
+        with mock.patch.object(crosspost, "resolve_page_token",
+                               side_effect=crosspost.MetaError("still blocked", code=200)):
+            with self.assertRaises(crosspost.MetaError) as ctx:
+                crosspost._retry_with_page_token(
+                    action, object(), "user-tok", page_id="page1", sleep=lambda _: None,
+                )
+        self.assertIn("Cannot call API for app 1", str(ctx.exception))
+        self.assertEqual(ctx.exception.code, 200)
+
+
 class MediaServerTests(unittest.TestCase):
+    def test_busy_port_falls_back_to_free_port_and_publishes_it(self):
+        class FakeHTTPD:
+            def __init__(self):
+                self.server_address = ("0.0.0.0", 54321)
+                self._stop = threading.Event()
+                self.closed = False
+
+            def serve_forever(self):
+                self._stop.wait(5)
+
+            def shutdown(self):
+                self._stop.set()
+
+            def server_close(self):
+                self.closed = True
+
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp) / "day"
+            root.mkdir()
+            fake = FakeHTTPD()
+            published: list[int] = []
+            unpublished: list[int] = []
+            with mock.patch.object(
+                crosspost, "ThreadingHTTPServer",
+                side_effect=[OSError(errno.EADDRINUSE, "Address already in use"), fake],
+            ):
+                server = crosspost.MediaServer(
+                    root, port=crosspost.DEFAULT_PORT,
+                    publish_fn=lambda port: (published.append(port) or "https://pub.example"),
+                    unpublish_fn=lambda port: unpublished.append(port),
+                )
+                server.start()
+                try:
+                    self.assertEqual(server.port, 54321)
+                    self.assertEqual(published, [54321])
+                finally:
+                    server.stop()
+            self.assertTrue(fake.closed)
+            self.assertEqual(unpublished, [54321])
+
     def test_serves_full_and_range_requests_and_unpublishes(self):
         with tempfile.TemporaryDirectory() as tmp:
             base = Path(tmp)
@@ -393,6 +492,37 @@ class VerifyCredentialsTests(unittest.TestCase):
             with self.assertRaises(crosspost.MetaError):
                 crosspost.verify_credentials(_channel(), session=session, sleep=lambda _: None)
 
+    def test_user_token_is_resolved_before_checking_page_and_ig(self):
+        session = FakeSession([
+            FakeResponse(400, {"error": {
+                "message": "(#100) Tried accessing nonexisting field (instagram_business_account) on node type (User)",
+                "code": 100,
+            }}),
+            FakeResponse(200, {"id": "user1", "name": "Dinesh"}),
+            FakeResponse(200, {"data": [{
+                "id": "page1", "name": "Savukku Vagayara", "access_token": "resolved-page-tok",
+                "instagram_business_account": {"id": "ig1", "username": "savukkuvagayara"},
+            }]}),
+            FakeResponse(200, {
+                "id": "page1", "name": "Savukku Vagayara",
+                "instagram_business_account": {"id": "ig1", "username": "savukkuvagayara"},
+            }),
+            FakeResponse(200, {"id": "ig1", "username": "savukkuvagayara", "account_type": "BUSINESS"}),
+        ])
+        with mock.patch.dict(os.environ, {
+            "META_PAGE_ID": "page1", "META_PAGE_ACCESS_TOKEN": "user-tok", "META_IG_USER_ID": "ig1",
+        }):
+            info = crosspost.verify_credentials(_channel(), session=session, sleep=lambda _: None)
+        self.assertTrue(info["page_id_matches"])
+        self.assertTrue(info["linked"])
+        self.assertTrue(info["professional"])
+        self.assertEqual(info["ig_username"], "savukkuvagayara")
+        self.assertEqual(len(session.calls), 5)
+        self.assertEqual(session.calls[1]["params"]["access_token"], "user-tok")
+        self.assertTrue(session.calls[2]["url"].endswith("/me/accounts"))
+        self.assertEqual(session.calls[3]["params"]["access_token"], "resolved-page-tok")
+        self.assertEqual(session.calls[4]["params"]["access_token"], "resolved-page-tok")
+
 
 class QueueAndProcessTests(unittest.TestCase):
     def setUp(self):
@@ -522,6 +652,56 @@ class QueueAndProcessTests(unittest.TestCase):
         res = crosspost.process_due(self.db, self.ch, now=due, session=object())
         self.assertEqual(res["failed"], 1)
         self.assertIn("missing on the machine", res["errors"][0])
+
+    def test_failed_instagram_stops_the_media_server(self):
+        due = datetime(2026, 12, 18, 6, 30, tzinfo=UTC)
+        self._queue(due)
+        self.db.conn.execute("DELETE FROM crossposts WHERE platform='facebook'")
+        self.db.conn.commit()
+        servers: list[FakeMediaServer] = []
+
+        def factory(root):
+            srv = FakeMediaServer(root)
+            servers.append(srv)
+            return srv
+
+        with mock.patch.object(crosspost, "publish_instagram_reel",
+                               side_effect=crosspost.MetaError("permission denied")):
+            res = crosspost.process_due(
+                self.db, self.ch, now=due + timedelta(minutes=2),
+                session=object(), media_server_factory=factory,
+            )
+        self.assertEqual(res["failed"], 1)
+        self.assertEqual(len(servers), 1)
+        self.assertTrue(servers[0].started)
+        self.assertTrue(servers[0].stopped)
+        # The port/server must not stay leaked for the next channel in the same run.
+        row = self.db.crossposts_recent("testchan")[0]
+        self.assertEqual(row["status"], "pending")
+        self.assertEqual(row["attempts"], 1)
+
+    def test_publish_retries_with_page_token_resolved_from_user_token(self):
+        due = datetime(2026, 12, 18, 6, 30, tzinfo=UTC)
+        self._queue(due)
+        self.db.conn.execute("DELETE FROM crossposts WHERE platform='instagram'")
+        self.db.conn.commit()
+        session = FakeSession([
+            FakeResponse(200, {"id": "user1", "name": "Dinesh"}),
+            FakeResponse(200, {"data": [{"id": "page1", "access_token": "resolved-page-tok"}]}),
+        ])
+        with mock.patch.object(
+            crosspost, "publish_facebook_reel",
+            side_effect=[crosspost.MetaError("must be granted before impersonating a page", code=190), "fb123"],
+        ) as fb:
+            res = crosspost.process_due(
+                self.db, self.ch, now=due + timedelta(minutes=2), session=session,
+            )
+        self.assertEqual((res["posted"], res["failed"]), (1, 0))
+        self.assertEqual(fb.call_count, 2)
+        self.assertEqual(fb.call_args_list[0].kwargs["token"], "ptok")
+        self.assertEqual(fb.call_args_list[1].kwargs["token"], "resolved-page-tok")
+        row = self.db.crossposts_recent("testchan")[0]
+        self.assertEqual((row["status"], row["remote_id"]), ("posted", "fb123"))
 
 
 class PerChannelSecretTests(unittest.TestCase):

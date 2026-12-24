@@ -183,6 +183,127 @@ def graph_request(
     raise last or MetaError("Graph API request failed")
 
 
+# --------------------------------------------------------- token resolution
+def _accounts_for_token(
+    session: requests.Session,
+    token: str,
+    *,
+    version: str = DEFAULT_GRAPH_VERSION,
+    sleep: Callable[[float], None] = time.sleep,
+) -> list[dict[str, Any]]:
+    """List the Pages visible to a User token via ``/me/accounts``."""
+    payload = graph_request(
+        session, "GET", f"{GRAPH_URL}/{version}/me/accounts",
+        params={
+            "fields": "id,name,access_token,instagram_business_account{id,username}",
+            "limit": 100,
+            "access_token": token,
+        },
+        sleep=sleep,
+    )
+    data = payload.get("data")
+    return [row for row in data if isinstance(row, dict)] if isinstance(data, list) else []
+
+
+def resolve_page_token(
+    session: requests.Session,
+    token: str,
+    *,
+    version: str = DEFAULT_GRAPH_VERSION,
+    page_id: str = "",
+    ig_user_id: str = "",
+    sleep: Callable[[float], None] = time.sleep,
+) -> str:
+    """Return a Page access token for publishing.
+
+    The secrets are documented as Page access tokens. If a long-lived User token
+    was stored instead (a common Graph API Explorer mix-up), exchange it for the
+    matching Page token via ``/me/accounts``. A Page token is returned unchanged.
+    """
+    token = str(token or "").strip()
+    page_id = str(page_id or "").strip()
+    ig_user_id = str(ig_user_id or "").strip()
+    if not page_id and not ig_user_id:
+        return token
+    me = graph_request(
+        session, "GET", f"{GRAPH_URL}/{version}/me",
+        params={"fields": "id,name", "access_token": token},
+        sleep=sleep,
+    )
+    me_id = str(me.get("id") or "")
+    if page_id and me_id == page_id:
+        return token
+    if not page_id and ig_user_id:
+        try:
+            node = graph_request(
+                session, "GET", f"{GRAPH_URL}/{version}/{me_id}",
+                params={"fields": "id,instagram_business_account{id}", "access_token": token},
+                sleep=sleep,
+            )
+        except MetaError:
+            node = {}
+        linked = node.get("instagram_business_account") or {}
+        if isinstance(linked, dict) and str(linked.get("id") or "") == ig_user_id:
+            return token
+    target = f"Page {page_id}" if page_id else f"Instagram account {ig_user_id}"
+    try:
+        pages = _accounts_for_token(session, token, version=version, sleep=sleep)
+    except MetaError as exc:
+        raise MetaError(
+            f"stored Meta token is not the {target} Page token and /me/accounts failed: {exc}",
+            code=exc.code, subcode=exc.subcode, http_status=exc.http_status, fbtrace_id=exc.fbtrace_id,
+        ) from exc
+    for page in pages:
+        if page_id and str(page.get("id") or "") == page_id and page.get("access_token"):
+            log.info("stored Meta value is a User token; using the Page token for %s", page_id)
+            return str(page["access_token"])
+        if not page_id and ig_user_id:
+            linked = page.get("instagram_business_account") or {}
+            linked_id = str(linked.get("id") or "") if isinstance(linked, dict) else ""
+            if linked_id == ig_user_id and page.get("access_token"):
+                log.info("stored Meta value is a User token; using the Page token linked to IG %s", ig_user_id)
+                return str(page["access_token"])
+    raise MetaError(
+        f"stored Meta token is not a {target} Page token and no matching Page was found in /me/accounts"
+    )
+
+
+def _retry_with_page_token(
+    action: Callable[[str], str],
+    session: requests.Session,
+    token: str,
+    *,
+    version: str = DEFAULT_GRAPH_VERSION,
+    page_id: str = "",
+    ig_user_id: str = "",
+    sleep: Callable[[float], None] = time.sleep,
+) -> str:
+    """Run a publish call; on an auth/token error retry once with a Page token.
+
+    No extra Graph call is made when the stored token works directly. This only
+    rescues a stored User token that Meta rejected while impersonating the Page;
+    expired/revoked tokens and missing app permissions still raise the original
+    error.
+    """
+    try:
+        return action(token)
+    except MetaError as exc:
+        if exc.code not in (190, 200):
+            raise
+        try:
+            resolved = resolve_page_token(
+                session, token, version=version, page_id=page_id,
+                ig_user_id=ig_user_id, sleep=sleep,
+            )
+        except MetaError as resolve_exc:
+            log.warning("could not resolve a Page token from the stored Meta token: %s", resolve_exc)
+            raise exc from resolve_exc
+        if not resolved or resolved == token:
+            raise
+        log.info("retrying Meta publish with the resolved Page access token")
+        return action(resolved)
+
+
 # --------------------------------------------------------------- publishing
 def publish_facebook_reel(
     session: requests.Session,
@@ -323,14 +444,48 @@ def verify_credentials(
         raise MetaError(f"{ig_token_name} is not set")
     version = str(cfg.get("graph_version") or DEFAULT_GRAPH_VERSION)
     session = session or requests.Session()
-    page = graph_request(
-        session, "GET", f"{GRAPH_URL}/{version}/me",
-        params={
-            "fields": "id,name,instagram_business_account{id,username}",
-            "access_token": token,
-        },
-        sleep=sleep,
-    )
+    page_fields = "id,name,instagram_business_account{id,username}"
+    original_token = token
+    token_resolved = False
+    try:
+        page = graph_request(
+            session, "GET", f"{GRAPH_URL}/{version}/me",
+            params={"fields": page_fields, "access_token": token},
+            sleep=sleep,
+        )
+    except MetaError as exc:
+        # A User token rejects Page-only fields with code 100. Try exchanging
+        # the stored token for the target Page token before giving up.
+        if exc.code != 100:
+            raise
+        try:
+            resolved = resolve_page_token(session, token, version=version, page_id=page_id, sleep=sleep)
+        except MetaError:
+            raise exc
+        if not resolved or resolved == token:
+            raise
+        token = resolved
+        token_resolved = True
+        page = graph_request(
+            session, "GET", f"{GRAPH_URL}/{version}/me",
+            params={"fields": page_fields, "access_token": token},
+            sleep=sleep,
+        )
+    if page_id and str(page.get("id") or "") != page_id and not token_resolved:
+        try:
+            resolved = resolve_page_token(session, token, version=version, page_id=page_id, sleep=sleep)
+        except MetaError:
+            resolved = token
+        if resolved and resolved != token:
+            token = resolved
+            token_resolved = True
+            page = graph_request(
+                session, "GET", f"{GRAPH_URL}/{version}/me",
+                params={"fields": page_fields, "access_token": token},
+                sleep=sleep,
+            )
+    if ig_token == original_token:
+        ig_token = token
     linked = page.get("instagram_business_account") or {}
     out: dict[str, Any] = {
         "page_id": str(page.get("id") or ""),
@@ -498,15 +653,29 @@ class MediaServer:
     _httpd: ThreadingHTTPServer | None = field(default=None, repr=False)
     _thread: threading.Thread | None = field(default=None, repr=False)
 
+    def _bind(self, handler: type[BaseHTTPRequestHandler]) -> ThreadingHTTPServer:
+        try:
+            return ThreadingHTTPServer(("0.0.0.0", self.port), handler)
+        except OSError as exc:
+            if not self.port:
+                raise MetaError(f"could not listen on port {self.port}: {exc}") from exc
+            try:
+                fallback = ThreadingHTTPServer(("0.0.0.0", 0), handler)
+            except OSError:
+                raise MetaError(f"could not listen on port {self.port}: {exc}") from exc
+            log.warning(
+                "cross-post media port %s is busy (%s); using free port %s",
+                self.port, exc, fallback.server_address[1],
+            )
+            return fallback
+
     def start(self) -> str:
         self.root = Path(self.root).resolve()
         if not self.root.is_dir():
             raise MetaError(f"media root does not exist: {self.root}")
         handler = type("ScopedRangeHandler", (_RangeRequestHandler,), {"root": self.root})
-        try:
-            self._httpd = ThreadingHTTPServer(("0.0.0.0", self.port), handler)
-        except OSError as exc:
-            raise MetaError(f"could not listen on port {self.port}: {exc}") from exc
+        self._httpd = self._bind(handler)
+        self.port = int(self._httpd.server_address[1])
         self._thread = threading.Thread(target=self._httpd.serve_forever, name="crosspost-media", daemon=True)
         self._thread.start()
         try:
@@ -625,35 +794,57 @@ def _process_one(
     platform = str(row["platform"])
 
     if platform == "facebook":
-        page_id = os.environ[_secret_name(channel, platform, "page_id_secret", "META_PAGE_ID")]
-        token = os.environ[_secret_name(channel, platform, "token_secret", "META_PAGE_ACCESS_TOKEN")]
-        remote_id = publish_facebook_reel(
-            session,
-            page_id=page_id,
-            token=token,
-            video_path=path,
-            description=caption,
-            version=_graph_version(channel, platform),
+        page_id = os.environ[_secret_name(channel, platform, "page_id_secret", "META_PAGE_ID")].strip()
+        token = os.environ[_secret_name(channel, platform, "token_secret", "META_PAGE_ACCESS_TOKEN")].strip()
+        version = _graph_version(channel, platform)
+        remote_id = _retry_with_page_token(
+            lambda tok: publish_facebook_reel(
+                session,
+                page_id=page_id,
+                token=tok,
+                video_path=path,
+                description=caption,
+                version=version,
+            ),
+            session, token, version=version, page_id=page_id,
         )
         return media_server, remote_id, None
 
     if platform == "instagram":
-        ig_user_id = os.environ[_secret_name(channel, platform, "user_id_secret", "META_IG_USER_ID")]
-        token = os.environ[_secret_name(channel, platform, "token_secret", "META_PAGE_ACCESS_TOKEN")]
+        ig_user_id = os.environ[_secret_name(channel, platform, "user_id_secret", "META_IG_USER_ID")].strip()
+        token = os.environ[_secret_name(channel, platform, "token_secret", "META_PAGE_ACCESS_TOKEN")].strip()
+        version = _graph_version(channel, platform)
+        page_id = os.environ.get(
+            _secret_name(channel, "facebook", "page_id_secret", "META_PAGE_ID"), ""
+        ).strip()
+        created_server = False
         if media_server is None:
             media_server = media_server_factory(path.parent)
-            media_server.start()
-        video_url = media_server.url_for(path)
-        spec = channel_crosspost_config(channel).get(platform) or {}
-        remote_id = publish_instagram_reel(
-            session,
-            ig_user_id=ig_user_id,
-            token=token,
-            video_url=video_url,
-            caption=caption,
-            share_to_feed=bool(spec.get("share_to_feed", True)),
-            version=_graph_version(channel, platform),
-        )
+            try:
+                media_server.start()
+            except Exception:
+                media_server = None
+                raise
+            created_server = True
+        try:
+            video_url = media_server.url_for(path)
+            spec = channel_crosspost_config(channel).get(platform) or {}
+            remote_id = _retry_with_page_token(
+                lambda tok: publish_instagram_reel(
+                    session,
+                    ig_user_id=ig_user_id,
+                    token=tok,
+                    video_url=video_url,
+                    caption=caption,
+                    share_to_feed=bool(spec.get("share_to_feed", True)),
+                    version=version,
+                ),
+                session, token, version=version, page_id=page_id, ig_user_id=ig_user_id,
+            )
+        except Exception:
+            if created_server:
+                media_server.stop()
+            raise
         return media_server, remote_id, None
 
     raise MetaError(f"unknown cross-post platform: {platform}")

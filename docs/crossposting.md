@@ -364,8 +364,17 @@ YouTube uploads only; existing uploads are not queued retroactively.
      `POST /{ig_user_id}/media_publish`. Instagram only accepts a publicly reachable
      URL, so for the few minutes Instagram needs to download the file the machine
      serves the rendered file over a tiny HTTP server (with Range support) and
-     publishes that port using the built-in `instabox-port publish 8791` tool; the port
-     is unpublished immediately after processing.
+     publishes that port using the built-in `instabox-port publish <port>` tool
+     (default `8791`; if it is busy a free port is chosen automatically); the port
+     is unpublished immediately after processing, including when the API call fails
+     so the next channel's cross-post can reuse the port.
+   - **Stored token rescue:** if the machine has a long-lived **User** token in a
+     `META_PAGE_ACCESS_TOKEN_*` variable instead of a Page token, the first publish
+     call is rejected by Meta; the code then reads `/me/accounts`, finds the Page
+     matching `META_PAGE_ID_*` (or the linked `META_IG_USER_ID_*`) and retries once
+     with that Page token. `crosspost --check` performs the same resolution. This
+     only works when the User token has `pages_show_list` and all Page permissions;
+     otherwise regenerate the Page token with Section 2.
    - Caption = the Short's YouTube description (hook, full-video link, credit,
      AI-voice disclosure, hashtags), truncated to Instagram's 2,200-character limit.
      `crosspost.caption_suffix` can append extra text or mentions.
@@ -464,7 +473,9 @@ crosspost:
 | `crosspost --check` line says `missing secrets: META_PAGE_ID_<SUFFIX>, ...` | That channel's three values are absent from the shell/`/data/shorts/secrets.env`; names not values are shown. Add them and re-run (the runner sources the file at the start of every run). The other channel is unaffected. |
 | `check-config` says `crosspost=waiting for META_PAGE_ID_<SUFFIX>,...` | Same as above, for that channel. Never put Meta values in GitHub Actions secrets; they belong only in `/data/shorts/secrets.env`. |
 | `Invalid OAuth access token` / code `190` | Page token revoked, password changed, app secret reset or a user token was used instead of a Page token. Repeat Section 2 for that channel and update its `META_PAGE_ACCESS_TOKEN_<SUFFIX>`. |
-| Code `10` / `200` (`(#10) Application does not have permission`) | App is missing a product (add *Facebook Login for Business* and *Instagram → API setup with Facebook login*) or the login did not grant all six permissions; regenerate the token in Graph API Explorer with all permissions. |
+| Code `10` / `200` (`Cannot call API for app ... on behalf of user ...` / `Application does not have permission`) | App is missing a product (add *Facebook Login for Business* and *Instagram → API setup with Facebook login*), the Facebook user has no role on the app, or the login did not grant all six permissions. Confirm the user is an App Admin/Developer/Tester, regenerate the **Page** token in Graph API Explorer with all six permissions and update that channel's `META_PAGE_ACCESS_TOKEN_<SUFFIX>`. A stored User token is exchanged automatically only when it has `pages_show_list` + Page permissions. |
+| `Any of the pages_read_engagement, pages_manage_metadata, ... must be granted before impersonating a user's page` (`code=190`) | The stored token is a User token without Page permissions, or a revoked/expired Page token. Regenerate the Page token per Section 2 (do not paste a User token) and update `META_PAGE_ACCESS_TOKEN_<SUFFIX>`. |
+| `could not listen on port 8791` | A previous failed Instagram attempt could leak the temporary media server. Current code always stops it and falls back to a free port; if it still appears, run `instabox-port unpublish 8791` on the machine and retry. |
 | Code `100` invalid Page/IG ID | That channel's `META_PAGE_ID_<SUFFIX>` / `META_IG_USER_ID_<SUFFIX>` mismatch. Run `crosspost --check`; `page_id_matches=False` means the token's `/me` Page does not match the configured Page ID. |
 | IG container status `ERROR` / `EXPIRED` | Instagram could not download/process the video. Check that the machine has `instabox-port` (`instabox port setup <machine>` installs it), the file plays, and the public URL was reachable; then `--retry-failed`. |
 | IG status `PERSONAL` (or `professional=False` without a quota) in `crosspost --check` | The Instagram account is not Professional; switch it and link the Page (Section 1), then regenerate the token. |
@@ -480,5 +491,6 @@ crosspost:
   Explorer (Section 2) and replacing the line in `secrets.env`.
 - The public port used for Instagram exists only during the Instagram download; `stop()`
   unpublishes it even on failure. If a run crashes mid-download, the next Instagram
-  cross-post unpublishes and republishes the port automatically; you can also run
-  `instabox-port unpublish 8791` on the machine.
+  cross-post unpublishes and republishes the port automatically, or falls back to a free
+  port if the default is still busy; you can also run `instabox-port unpublish 8791` on
+  the machine.
