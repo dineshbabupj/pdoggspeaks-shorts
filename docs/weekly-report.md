@@ -1,31 +1,31 @@
 # Weekly report - Auto Shorts
 
-Period: 2026-12-16T21:02:01Z -> 2026-12-23T21:02:01Z
+Period: 2026-12-17T04:42:56Z -> 2026-12-24T04:42:56Z
 
 | Metric | Value |
 |---|---|
 | Shorts uploaded | 20 |
-| Views | 24288 |
-| Likes | 127 |
+| Views | 30820 |
+| Likes | 168 |
 | Failures | 9 |
-| Workflow runs | 65 |
-| GitHub Actions minutes used | 44.6 |
+| Workflow runs | 67 |
+| GitHub Actions minutes used | 45.4 |
 
 ## Channels
 
 | Channel | Uploads | Views | Likes | Failures | Runs | Actions minutes |
 |---|---:|---:|---:|---:|---:|---:|
-| Pdoggspeaks Shorts (`pdoggspeaks`) | 9 | 217 | 1 | 8 | 33 | 22.1 |
-| Savukku Vagayara (`savukku`) | 11 | 24071 | 126 | 1 | 32 | 22.6 |
+| Pdoggspeaks Shorts (`pdoggspeaks`) | 9 | 253 | 1 | 8 | 34 | 22.1 |
+| Savukku Vagayara (`savukku`) | 11 | 30567 | 167 | 1 | 33 | 23.3 |
 
 ## Top Shorts this week
 
-- `pdoggspeaks` RCB IPL 2027 post auction review: Can they win 3-peat? - 112 views - https://youtube.com/shorts/lRnKyTt2E1g
-- `pdoggspeaks` IND vs SL 1st T20I preview: Why is Shivam Dube still here? - 44 views - https://youtube.com/shorts/IebOSRCxop4
+- `pdoggspeaks` RCB IPL 2027 post auction review: Can they win 3-peat? - 116 views - https://youtube.com/shorts/lRnKyTt2E1g
+- `pdoggspeaks` IND vs SL 1st T20I preview: Why is Shivam Dube still here? - 48 views - https://youtube.com/shorts/IebOSRCxop4
 - `pdoggspeaks` CSK IPL 2027 auction review: Did they miss key bids? - 28 views - https://youtube.com/shorts/QwnZGby84Ec
-- `savukku` Vijay மீதான ஊழல் புகார் என்ன? போரூர் நில விவகாரம் - 5460 views - https://youtube.com/shorts/_koawi9TkHM
-- `savukku` நார்வே பயணம்: ரூ.3.5 கோடி செலவு ஏன்? - 5145 views - https://youtube.com/shorts/wdHKboFJDCE
-- `savukku` Veeramani case-ல் நீதிமன்றம் கேள்வி கேட்கலாமா? - 2520 views - https://youtube.com/shorts/KyIVn7GhShw
+- `savukku` நார்வே பயணம்: ரூ.3.5 கோடி செலவு ஏன்? - 7214 views - https://youtube.com/shorts/wdHKboFJDCE
+- `savukku` Vijay மீதான ஊழல் புகார் என்ன? போரூர் நில விவகாரம் - 5740 views - https://youtube.com/shorts/_koawi9TkHM
+- `savukku` Vijay TVK கார் வாடகை 56 லட்சமா? விவரம் இதோ - 2706 views - https://youtube.com/shorts/bAIMUiFedOk
 
 ## Failures this week
 
