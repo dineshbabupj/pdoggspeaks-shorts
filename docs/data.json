@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-24T14:15:25Z",
-  "generated_at_local": "24 Dec 2026, 7:45 PM",
+  "generated_at": "2026-12-24T15:22:46Z",
+  "generated_at_local": "24 Dec 2026, 8:52 PM",
   "timezone": "Asia/Kolkata",
   "today": "2026-12-24",
   "app": {
@@ -19,7 +19,7 @@
     "short_today": 3,
     "cap_today": 4,
     "actions_minutes_month": 47.2,
-    "runs_today": 6
+    "runs_today": 8
   },
   "channels": [
     {
@@ -92,9 +92,9 @@
         "limit": 10000,
         "remaining": 10000
       },
-      "last_checked": "2026-12-24T14:15:38Z",
-      "last_checked_local": "24 Dec 2026, 7:45 PM",
-      "last_run_local": "24 Dec 2026, 7:45 PM",
+      "last_checked": "2026-12-24T15:22:55Z",
+      "last_checked_local": "24 Dec 2026, 8:52 PM",
+      "last_run_local": "24 Dec 2026, 8:52 PM",
       "recent": [
         {
           "id": 23,
@@ -124,13 +124,13 @@
             "facebook": {
               "status": "pending",
               "remote_id": null,
-              "error": "MetaError: Any of the pages_read_engagement, pages_manage_metadata,\n        pages_read_user_content, pages_manage_ads, pages_show_list or\n        pages_messaging permission(s) must be granted before impersonating a\n        user's page. | code=190 | http=400 | fbtrace=AV-osQXRUypBxN2CTiH_5Ho",
+              "error": "MetaError: Any of the pages_read_engagement, pages_manage_metadata,\n        pages_read_user_content, pages_manage_ads, pages_show_list or\n        pages_messaging permission(s) must be granted before impersonating a\n        user's page. | code=190 | http=400 | fbtrace=AjHkOjt2mW57k7648e9pAVM",
               "posted_at": null
             },
             "instagram": {
               "status": "pending",
               "remote_id": null,
-              "error": "MetaError: Any of the pages_read_engagement, pages_manage_metadata,\n        pages_read_user_content, pages_manage_ads, pages_show_list or\n        pages_messaging permission(s) must be granted before impersonating a\n        user's page. | code=190 | http=400 | fbtrace=AbR4oBMC7D7DGXj9UKAvN7I",
+              "error": "MetaError: Any of the pages_read_engagement, pages_manage_metadata,\n        pages_read_user_content, pages_manage_ads, pages_show_list or\n        pages_messaging permission(s) must be granted before impersonating a\n        user's page. | code=190 | http=400 | fbtrace=AN4INRyAhd_E0CFVNCAqOMU",
               "posted_at": null
             }
           }
@@ -561,9 +561,9 @@
         "limit": 10000,
         "remaining": 10000
       },
-      "last_checked": "2026-12-24T14:17:30Z",
-      "last_checked_local": "24 Dec 2026, 7:47 PM",
-      "last_run_local": "24 Dec 2026, 7:47 PM",
+      "last_checked": "2026-12-24T15:22:56Z",
+      "last_checked_local": "24 Dec 2026, 8:52 PM",
+      "last_run_local": "24 Dec 2026, 8:52 PM",
       "recent": [
         {
           "id": 25,
@@ -593,13 +593,13 @@
             "facebook": {
               "status": "pending",
               "remote_id": null,
-              "error": "MetaError: Cannot call API for app 1128681686875150 on behalf of user 122097499239594927 | code=200 | http=400 | fbtrace=AfelBXBBUXzBXK1GCAH9vs-",
+              "error": "MetaError: Cannot call API for app 1128681686875150 on behalf of user 122097499239594927 | code=200 | http=400 | fbtrace=AZ2pT6gNhR0j0YvEAzEXZwn",
               "posted_at": null
             },
             "instagram": {
               "status": "pending",
               "remote_id": null,
-              "error": "MetaError: API access blocked. | code=200 | subcode=5258005 | http=400 | fbtrace=Ap1u4tV9_vmwNdqUG2AefjM",
+              "error": "MetaError: API access blocked. | code=200 | subcode=5258005 | http=400 | fbtrace=AFcPXfjT5ZcF2gkL3EUziG8",
               "posted_at": null
             }
           }
@@ -632,13 +632,13 @@
             "facebook": {
               "status": "pending",
               "remote_id": null,
-              "error": "MetaError: Cannot call API for app 1128681686875150 on behalf of user 122097499239594927 | code=200 | http=400 | fbtrace=A8WBTV5v_u13mfwmLlRI7qT",
+              "error": "MetaError: Cannot call API for app 1128681686875150 on behalf of user 122097499239594927 | code=200 | http=400 | fbtrace=An8u7D3FAk3HNfCye7O2cD-",
               "posted_at": null
             },
             "instagram": {
               "status": "pending",
               "remote_id": null,
-              "error": "MetaError: API access blocked. | code=200 | subcode=5258005 | http=400 | fbtrace=AZPBL1Blq6bcxvKHyGwivN8",
+              "error": "MetaError: API access blocked. | code=200 | subcode=5258005 | http=400 | fbtrace=AelWePA0LnbJEi8ZGTPfeNS",
               "posted_at": null
             }
           }
@@ -1069,6 +1069,34 @@
     }
   ],
   "runs": [
+    {
+      "id": 72,
+      "channel": "savukku",
+      "dry_run": false,
+      "started_at": "2026-12-24T15:22:56Z",
+      "started_local": "24 Dec 2026, 8:52 PM",
+      "duration_sec": 0.0,
+      "outcome": "daily_cap_reached",
+      "new_videos": 0,
+      "shorts_made": 0,
+      "shorts_uploaded": 0,
+      "error": null,
+      "clips": []
+    },
+    {
+      "id": 71,
+      "channel": "pdoggspeaks",
+      "dry_run": false,
+      "started_at": "2026-12-24T15:22:55Z",
+      "started_local": "24 Dec 2026, 8:52 PM",
+      "duration_sec": 0.0,
+      "outcome": "idle",
+      "new_videos": 0,
+      "shorts_made": 0,
+      "shorts_uploaded": 0,
+      "error": null,
+      "clips": []
+    },
     {
       "id": 70,
       "channel": "savukku",
@@ -1754,34 +1782,6 @@
       "shorts_uploaded": 0,
       "error": null,
       "clips": []
-    },
-    {
-      "id": 47,
-      "channel": "pdoggspeaks",
-      "dry_run": false,
-      "started_at": "2026-12-21T15:58:17Z",
-      "started_local": "21 Dec 2026, 9:28 PM",
-      "duration_sec": 27.0,
-      "outcome": "failed",
-      "new_videos": 1,
-      "shorts_made": 0,
-      "shorts_uploaded": 0,
-      "error": "04ecNOj3KHs: LLMError: All LLM attempts failed: HTTP 503 from https://generativelanguage.googleapis.com/v1beta/openai/chat/completions: [{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n]",
-      "clips": []
-    },
-    {
-      "id": 46,
-      "channel": "savukku",
-      "dry_run": false,
-      "started_at": "2026-12-21T11:31:15Z",
-      "started_local": "21 Dec 2026, 5:01 PM",
-      "duration_sec": 0.0,
-      "outcome": "daily_cap_reached",
-      "new_videos": 9,
-      "shorts_made": 0,
-      "shorts_uploaded": 0,
-      "error": null,
-      "clips": []
     }
   ],
   "failures": [
@@ -1897,27 +1897,27 @@
     }
   ],
   "latest_run": {
-    "id": 70,
+    "id": 72,
     "channel": "savukku",
     "dry_run": false,
-    "started_at": "2026-12-24T14:17:29Z",
-    "started_local": "24 Dec 2026, 7:47 PM",
-    "duration_sec": 1.0,
+    "started_at": "2026-12-24T15:22:56Z",
+    "started_local": "24 Dec 2026, 8:52 PM",
+    "duration_sec": 0.0,
     "outcome": "daily_cap_reached",
-    "new_videos": 3,
+    "new_videos": 0,
     "shorts_made": 0,
     "shorts_uploaded": 0,
     "error": null,
     "clips": []
   },
   "weekly": {
-    "period_start": "2026-12-17T14:15:25Z",
-    "period_end": "2026-12-24T14:15:25Z",
+    "period_start": "2026-12-17T15:22:46Z",
+    "period_end": "2026-12-24T15:22:46Z",
     "uploads": 22,
     "views": 30811,
     "likes": 168,
     "failures": 9,
-    "runs": 67,
+    "runs": 69,
     "actions_minutes": 42.6,
     "channels": [
       {
@@ -1927,7 +1927,7 @@
         "views": 244,
         "likes": 1,
         "failures": 8,
-        "runs": 33,
+        "runs": 34,
         "actions_minutes": 19.3,
         "top": [
           {
@@ -1957,7 +1957,7 @@
         "views": 30567,
         "likes": 167,
         "failures": 1,
-        "runs": 34,
+        "runs": 35,
         "actions_minutes": 23.3,
         "top": [
           {
