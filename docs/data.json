@@ -1,8 +1,8 @@
 {
-  "generated_at": "2026-12-24T15:22:46Z",
-  "generated_at_local": "24 Dec 2026, 8:52 PM",
+  "generated_at": "2026-12-24T20:59:41Z",
+  "generated_at_local": "25 Dec 2026, 2:29 AM",
   "timezone": "Asia/Kolkata",
-  "today": "2026-12-24",
+  "today": "2026-12-25",
   "app": {
     "name": "shorts-auto",
     "llm_model": "deepseek-v4.1-flash-free",
@@ -11,15 +11,15 @@
   "totals": {
     "channels": 2,
     "enabled_channels": 2,
-    "uploads": 23,
-    "clips": 23,
-    "clips_7d": 21,
+    "uploads": 24,
+    "clips": 24,
+    "clips_7d": 19,
     "views": 30820,
     "likes": 168,
-    "short_today": 3,
+    "short_today": 1,
     "cap_today": 4,
-    "actions_minutes_month": 47.2,
-    "runs_today": 8
+    "actions_minutes_month": 48.6,
+    "runs_today": 2
   },
   "channels": [
     {
@@ -37,7 +37,7 @@
         "handle": "@pdoggspeaksshorts",
         "url": "https://www.youtube.com/channel/UCyW8Dh8yICriRekbwvBGjqg"
       },
-      "shorts_today": 1,
+      "shorts_today": 0,
       "cap_today": 2,
       "planned_today": [],
       "slots": [
@@ -81,20 +81,20 @@
       "totals": {
         "uploads": 10,
         "clips": 10,
-        "clips_7d": 8,
+        "clips_7d": 7,
         "views": 253,
         "likes": 1
       },
       "quota": {
         "day": "2026-12-24",
         "project": "youtube",
-        "used": 0,
+        "used": 1600,
         "limit": 10000,
-        "remaining": 10000
+        "remaining": 8400
       },
-      "last_checked": "2026-12-24T15:22:55Z",
-      "last_checked_local": "24 Dec 2026, 8:52 PM",
-      "last_run_local": "24 Dec 2026, 8:52 PM",
+      "last_checked": "2026-12-24T20:59:50Z",
+      "last_checked_local": "25 Dec 2026, 2:29 AM",
+      "last_run_local": "25 Dec 2026, 2:29 AM",
       "recent": [
         {
           "id": 23,
@@ -122,15 +122,15 @@
           "main_url": "https://www.youtube.com/watch?v=B9K631_f5CE",
           "crossposts": {
             "facebook": {
-              "status": "pending",
+              "status": "failed",
               "remote_id": null,
-              "error": "MetaError: Any of the pages_read_engagement, pages_manage_metadata,\n        pages_read_user_content, pages_manage_ads, pages_show_list or\n        pages_messaging permission(s) must be granted before impersonating a\n        user's page. | code=190 | http=400 | fbtrace=AjHkOjt2mW57k7648e9pAVM",
+              "error": "MetaError: Any of the pages_read_engagement, pages_manage_metadata,\n        pages_read_user_content, pages_manage_ads, pages_show_list or\n        pages_messaging permission(s) must be granted before impersonating a\n        user's page. | code=190 | http=400 | fbtrace=AMfVstOmZ6b1xN2O3INBcP4",
               "posted_at": null
             },
             "instagram": {
-              "status": "pending",
+              "status": "failed",
               "remote_id": null,
-              "error": "MetaError: Any of the pages_read_engagement, pages_manage_metadata,\n        pages_read_user_content, pages_manage_ads, pages_show_list or\n        pages_messaging permission(s) must be granted before impersonating a\n        user's page. | code=190 | http=400 | fbtrace=AN4INRyAhd_E0CFVNCAqOMU",
+              "error": "MetaError: Any of the pages_read_engagement, pages_manage_metadata,\n        pages_read_user_content, pages_manage_ads, pages_show_list or\n        pages_messaging permission(s) must be granted before impersonating a\n        user's page. | code=190 | http=400 | fbtrace=AEgnZAtjim_KWrWAp3Z96_G",
               "posted_at": null
             }
           }
@@ -437,8 +437,8 @@
         ],
         "summary": {
           "posted": 0,
-          "pending": 2,
-          "failed": 8
+          "pending": 0,
+          "failed": 10
         }
       },
       "failures": [
@@ -507,7 +507,7 @@
         "handle": "@SavukkuVagayara",
         "url": "https://www.youtube.com/channel/UCDPrvNpzQQduk80bJdcI0cQ"
       },
-      "shorts_today": 2,
+      "shorts_today": 1,
       "cap_today": 2,
       "planned_today": [],
       "slots": [
@@ -529,7 +529,7 @@
         {
           "at": "2026-12-25T06:30:00Z",
           "local": "2026-12-25 12:00",
-          "state": "free"
+          "state": "booked"
         },
         {
           "at": "2026-12-25T13:30:00Z",
@@ -548,23 +548,62 @@
         }
       ],
       "totals": {
-        "uploads": 13,
-        "clips": 13,
-        "clips_7d": 13,
+        "uploads": 14,
+        "clips": 14,
+        "clips_7d": 12,
         "views": 30567,
         "likes": 167
       },
       "quota": {
         "day": "2026-12-24",
         "project": "youtube",
-        "used": 0,
+        "used": 1600,
         "limit": 10000,
-        "remaining": 10000
+        "remaining": 8400
       },
-      "last_checked": "2026-12-24T15:22:56Z",
-      "last_checked_local": "24 Dec 2026, 8:52 PM",
-      "last_run_local": "24 Dec 2026, 8:52 PM",
+      "last_checked": "2026-12-24T20:59:59Z",
+      "last_checked_local": "25 Dec 2026, 2:29 AM",
+      "last_run_local": "25 Dec 2026, 2:29 AM",
       "recent": [
+        {
+          "id": 26,
+          "title": "அமல்ராஜ் விவகாரம்: பேரா 26 சொல்வது என்ன?",
+          "youtube_video_id": "1UDF5VonZZA",
+          "youtube_url": "https://youtube.com/shorts/1UDF5VonZZA",
+          "status": "scheduled",
+          "status_label": "Scheduled",
+          "publish_at": "2026-12-25T06:30:00Z",
+          "publish_at_local": "25 Dec 2026, 12:00 PM",
+          "uploaded_at_local": "25 Dec 2026, 2:31 AM",
+          "format": "question_hook",
+          "style": "arasiyal_poster",
+          "style_label": "Arasiyal-style poster panel",
+          "source_title": "நிர்மல் குமாரின் திட்டம் – அமல்ராஜ் மாற்றப்படுவாரா? #savukkushankar #savukkumedia",
+          "source_video_id": "KI5Y3HiLjcI",
+          "source_url": "https://www.youtube.com/watch?v=KI5Y3HiLjcI",
+          "quote": ">> இவரு இப்ப ட்ரான்ஸ்பர் பண்ணாலும் இவரே அத கண்டினியூ பண்ணலாமா சார்? >> ட்ரான்ஸ்பர் நீ பண்ண முடியாது. எதுக்கு ட்ரான்ஸ்பர் பண்ற? அவர டிஜிபி ஹோம் கார்ட்ஸா போடுவீங்க. ஹோம் கார்ட்ஸ்ல இருந்துகிட்டு இத சூப்பர்வைஸ் பண்ணுவாரா? சரி அப்படியே இருந்தாலும் ஹோம் கார்ட்ஸ்ல இருந்துகிட்டு இத சூப்பர்வைஸ் பண்ணாலே போதுமே. அண்ட் அடுத்து பேரா 26 இஸ் வெரி இம்பார்ட்டன்ட். தி ப்ரோவிஷன்ஸ் ஆப் தி பிரிவென்ஷன் ஆப் கரப்ஷன் ஆக்ட் ஹேவ் நாட் பீன் இன்வோக். தி ரிப்போர்ட் கிவ்ஸ் தி ரீசன் தட் சின்ஸ் தி பெட்டிஷனர் இஸ் அப்ச்காண்டிங் எவிடன்ஸ் அட்ராக்டிங் தோஸ் அபென்ஸ் இஸ் எட் டு எமர்ஜ் அண்ட் தட் தி இன்வெஸ்டிகேஷன் அகைன்ஸ்ட் தி ஆபீசர்ஸ் இஸ் பெண்டிங் பார் வான்ட் ஆப் ஹிம். அதாவது என்னன்னா லஞ்ச ஒழிப்பு சட்டம் இந்த வழக்கில் ஏன் இதுவரை பயன்படுத்தவில்லை? அதாவது இந்த அதிகாரி அக்யூஸ்ட் நம்பர் ஒன் அருண் இருக்காருல அவர் மேல ஏன் லஞ்ச ஒழிப்பு சட்டத்துல வழக்கு போடல அப்படின்னு கேட்டா பிரகாஷ் வரல அதனால போடல அப்படின்னு இவங்க சொல்றாங்க. இந்த வாதம் ஏற்புடையது அல்ல.",
+          "hook": "பேரா 26 கூறுவது என்ன?",
+          "search_phrase": "Amalraj transfer Savukku Shankar",
+          "views": null,
+          "likes": null,
+          "error": null,
+          "has_synthetic_voice": false,
+          "main_url": "https://www.youtube.com/watch?v=KI5Y3HiLjcI",
+          "crossposts": {
+            "facebook": {
+              "status": "pending",
+              "remote_id": null,
+              "error": null,
+              "posted_at": null
+            },
+            "instagram": {
+              "status": "pending",
+              "remote_id": null,
+              "error": null,
+              "posted_at": null
+            }
+          }
+        },
         {
           "id": 25,
           "title": "Arun IPS வழக்கு விவரங்கள் | Savukku Shankar",
@@ -591,15 +630,15 @@
           "main_url": "https://www.youtube.com/watch?v=vjrH7eyXgtY",
           "crossposts": {
             "facebook": {
-              "status": "pending",
+              "status": "failed",
               "remote_id": null,
-              "error": "MetaError: Cannot call API for app 1128681686875150 on behalf of user 122097499239594927 | code=200 | http=400 | fbtrace=AZ2pT6gNhR0j0YvEAzEXZwn",
+              "error": "MetaError: Cannot call API for app 1128681686875150 on behalf of user 122097499239594927 | code=200 | http=400 | fbtrace=AivwMYB_j2cAYgAWoh2-PEg",
               "posted_at": null
             },
             "instagram": {
-              "status": "pending",
+              "status": "failed",
               "remote_id": null,
-              "error": "MetaError: API access blocked. | code=200 | subcode=5258005 | http=400 | fbtrace=AFcPXfjT5ZcF2gkL3EUziG8",
+              "error": "MetaError: API access blocked. | code=200 | subcode=5258005 | http=400 | fbtrace=AjxsF5Uuovxr0kOocfr6L7D",
               "posted_at": null
             }
           }
@@ -630,15 +669,15 @@
           "main_url": "https://www.youtube.com/watch?v=MyfAQDjw5Uc",
           "crossposts": {
             "facebook": {
-              "status": "pending",
+              "status": "failed",
               "remote_id": null,
-              "error": "MetaError: Cannot call API for app 1128681686875150 on behalf of user 122097499239594927 | code=200 | http=400 | fbtrace=An8u7D3FAk3HNfCye7O2cD-",
+              "error": "MetaError: Cannot call API for app 1128681686875150 on behalf of user 122097499239594927 | code=200 | http=400 | fbtrace=AaykR9JSpZLgY312wNg0rRL",
               "posted_at": null
             },
             "instagram": {
-              "status": "pending",
+              "status": "failed",
               "remote_id": null,
-              "error": "MetaError: API access blocked. | code=200 | subcode=5258005 | http=400 | fbtrace=AelWePA0LnbJEi8ZGTPfeNS",
+              "error": "MetaError: API access blocked. | code=200 | subcode=5258005 | http=400 | fbtrace=A1evK8Ys2tbQsc-fy1Pn9VP",
               "posted_at": null
             }
           }
@@ -967,32 +1006,6 @@
           "has_synthetic_voice": true,
           "main_url": "https://www.youtube.com/watch?v=XP773RRgaSI",
           "crossposts": {}
-        },
-        {
-          "id": 6,
-          "title": "Savukku Shankar கேள்வி: அரசுக்கு பெயரைக் கூற ஏன் கசக்கிறது?",
-          "youtube_video_id": "RHQGuPcevB0",
-          "youtube_url": "https://youtube.com/shorts/RHQGuPcevB0",
-          "status": "uploaded",
-          "status_label": "Published",
-          "publish_at": "2026-12-18T13:30:00Z",
-          "publish_at_local": "18 Dec 2026, 7:00 PM",
-          "uploaded_at_local": "17 Dec 2026, 10:27 PM",
-          "format": "question_hook",
-          "style": "news_clean",
-          "style_label": "News clean (default)",
-          "source_title": "அதிகாரிகளின் பெயரைக் கூட சொல்லத் தயங்கும் அரசு... #savukkushankar #veeramanicase",
-          "source_video_id": "ApswYwkZKD8",
-          "source_url": "https://www.youtube.com/watch?v=ApswYwkZKD8",
-          "quote": ">> ஆமா. ஏழு காவல்துறை அதிகாரிகள் எந்த அளவுக்கு டிபார்ட்மென்ட் மேல பாசத்தோட இருக்கறாங்க. எப்படி இந்த விசாரணை ஒழுங்கா நடக்கும்? அந்த அதிகாரிகளோட பேரை கூட சொல்லக்கூடாதுன்னு அமல்ராஜுக்கு அப்படி அழுத்தம் தருவது யார்? பேரு சொல்றதுக்கே இப்படி கசக்குது உங்களுக்கு. அரசு எப்படியா பண்ணுவீங்க நீங்க? இந்த பேரை வழக்கில் சேர்ப்பதற்கு இரண்டு",
-          "hook": "அதிகாரிகள் மீது இவ்வளவு பாசமா?",
-          "search_phrase": "Savukku Shankar latest",
-          "views": 1337,
-          "likes": 5,
-          "error": null,
-          "has_synthetic_voice": false,
-          "main_url": "https://www.youtube.com/watch?v=ApswYwkZKD8",
-          "crossposts": {}
         }
       ],
       "crosspost": {
@@ -1010,8 +1023,8 @@
         ],
         "summary": {
           "posted": 0,
-          "pending": 4,
-          "failed": 14
+          "pending": 2,
+          "failed": 18
         }
       },
       "failures": [
@@ -1025,12 +1038,6 @@
     }
   ],
   "chart_7d": [
-    {
-      "date": "2026-12-18",
-      "label": "Fri",
-      "uploads": 4,
-      "views": 4002
-    },
     {
       "date": "2026-12-19",
       "label": "Sat",
@@ -1066,9 +1073,94 @@
       "label": "Thu",
       "uploads": 3,
       "views": 0
+    },
+    {
+      "date": "2026-12-25",
+      "label": "Fri",
+      "uploads": 1,
+      "views": 0
     }
   ],
   "runs": [
+    {
+      "id": 74,
+      "channel": "savukku",
+      "dry_run": false,
+      "started_at": "2026-12-24T20:59:59Z",
+      "started_local": "25 Dec 2026, 2:29 AM",
+      "duration_sec": 73.0,
+      "outcome": "ok",
+      "new_videos": 0,
+      "shorts_made": 1,
+      "shorts_uploaded": 1,
+      "error": "KI5Y3HiLjcI @0s: upload blocked after regenerate - glossary/spelling/hook gate: commentary: possible misspelling 'அமல்ராஜை' (use 'அமல்ராஜ்')",
+      "clips": [
+        {
+          "video_id": "KI5Y3HiLjcI",
+          "style": "arasiyal_poster",
+          "format": "question_hook",
+          "start": 0.22,
+          "end": 36.11,
+          "title": "Amalraj transfer: சவுக்கு சங்கர் வெளிப்படுத்தும் உண்மை",
+          "status": "blocked",
+          "status_detail": "gate",
+          "error": null,
+          "warning": "KI5Y3HiLjcI @0s: upload blocked after regenerate - glossary/spelling/hook gate: commentary: possible misspelling 'அமல்ராஜை' (use 'அமல்ராஜ்')",
+          "warnings": [
+            "KI5Y3HiLjcI @0s: upload blocked after regenerate - glossary/spelling/hook gate: commentary: possible misspelling 'அமல்ராஜை' (use 'அமல்ராஜ்')"
+          ],
+          "proofread_changes": [],
+          "corrected_text": {
+            "spoken_hook": "என்ன தவறு செய்து நீங்கள் 12 வழக்குகளை இழப்பீர்கள்?",
+            "on_screen_hook": "அமல்ராஜ் டிரான்ஸ்பர் பின்னணி என்ன?",
+            "commentary": "அருணை காப்பாற்ற அமல்ராஜை மாற்ற திட்டமிட்டனர். இந்த விசாரணையை முடிவுக்கு கொண்டு வர நடக்கும் ரகசியங்களை இந்த வீடியோவில் பார்க்கிறோம்.",
+            "title": "Amalraj transfer: சவுக்கு சங்கர் வெளிப்படுத்தும் உண்மை",
+            "description": "Amalraj transfer குறித்த சவுக்கு சங்கரின் அதிர்ச்சித் தகவல்களை உடனே பாருங்கள்.\nநிர்மல் குமாரின் திட்டம் மற்றும் வழக்கு விசாரணையின் பின்னணி என்ன?\n\nஅருணை காப்பாற்ற நிர்மல் சிங் மற்றும் அமல்ராஜ் மீது மேற்கொள்ளப்படும் நடவடிக்கைகள் குறித்து சவுக்கு சங்கர் விரிவாக விளக்குகிறார். முழுமையான விசாரணை விவரங்களை அறிய காணொளியைக் காணுங்கள்.\n\n▶ Watch the full video: https://www.youtube.com/watch?v=KI5Y3HiLjcI\nCredit: @savukkumedianetwork (Savukku Media Network) - watch the full video on the main channel.\n\n#shorts #SavukkuShankar #SavukkuMedia #TamilNaduPolitics #TamilNews\n"
+          }
+        },
+        {
+          "clip_id": 26,
+          "video_id": "KI5Y3HiLjcI",
+          "format": "question_hook",
+          "style": "arasiyal_poster",
+          "title": "அமல்ராஜ் விவகாரம்: பேரா 26 சொல்வது என்ன?",
+          "publish_at": "2026-12-25T06:30:00Z",
+          "file": "/data/shorts/repo/output/savukku/2026-12-25/KI5Y3HiLjcI_35_question_hook.mp4",
+          "status": "scheduled",
+          "youtube_video_id": "1UDF5VonZZA",
+          "error": null,
+          "start": 35.74,
+          "end": 80.4,
+          "length_sec": 44.66,
+          "quote": ">> இவரு இப்ப ட்ரான்ஸ்பர் பண்ணாலும் இவரே அத கண்டினியூ பண்ணலாமா சார்? >> ட்ரான்ஸ்பர் நீ பண்ண முடியாது. எதுக்கு ட்ரான்ஸ்பர் பண்ற? அவர டிஜிபி ஹோம் கார்ட்ஸா போடுவீங்க. ஹோம் கார்ட்ஸ்ல இருந்துகிட்டு இத சூப்பர்வைஸ் பண்ணுவாரா? சரி அப்படியே இருந்தாலும் ஹோம் கார்ட்ஸ்ல இருந்துகிட்டு இத சூப்பர்வைஸ் பண்ணாலே போதுமே. அண்ட் அடுத்து பேரா 26 இஸ் வெரி இம்பார்ட்டன்ட். தி ப்ரோவிஷன்ஸ் ஆப் தி பிரிவென்ஷன் ஆப் கரப்ஷன் ஆக்ட் ஹேவ் நாட் பீன் இன்வோக். தி ரிப்போர்ட் கிவ்ஸ் தி ரீசன் தட் சின்ஸ் தி பெட்டிஷனர் இஸ் அப்ச்காண்டிங் எவிடன்ஸ் அட்ராக்டிங் தோஸ் அபென்ஸ் இஸ் எட் டு எமர்ஜ் அண்ட் தட் தி இன்வெஸ்டிகேஷன் அகைன்ஸ்ட் தி ஆபீசர்ஸ் இஸ் பெண்டிங் பார் வான்ட் ஆப் ஹிம். அதாவது என்னன்னா லஞ்ச ஒழிப்பு சட்டம் இந்த வழக்கில் ஏன் இதுவரை பயன்படுத்தவில்லை? அதாவது இந்த அதிகாரி அக்யூஸ்ட் நம்பர் ஒன் அருண் இருக்காருல அவர் மேல ஏன் லஞ்ச ஒழிப்பு சட்டத்துல வழக்கு போடல அப்படின்னு கேட்டா பிரகாஷ் வரல அதனால போடல அப்படின்னு இவங்க சொல்றாங்க. இந்த வாதம் ஏற்புடையது அல்ல.",
+          "corrected_text": {
+            "spoken_hook": "பேரா 26 வாதங்களை நீங்கள் எப்படி இழக்கப் போகிறீர்கள்?",
+            "on_screen_hook": "பேரா 26 கூறுவது என்ன?",
+            "commentary": "அமர்வு விசாரணையில் அமல்ராஜ் மாற்றமும் லஞ்ச ஒழிப்புச் சட்டம் பாயாததும் ஏன் சர்ச்சையானது என்பதை இந்த வீடியோ விளக்குகிறது. அருண் மீதான வழக்கில் உள்ள சட்டப் பிரச்சனைகளை தெளிவாக தெரிந்து கொள்ளுங்கள்.",
+            "title": "அமல்ராஜ் விவகாரம்: பேரா 26 சொல்வது என்ன?",
+            "description": "அமல்ராஜ் டிரான்ஸ்பர் மற்றும் பேரா 26 குறித்த சவுக்கு சங்கரின் முக்கிய அலசல்.\nலஞ்ச ஒழிப்பு சட்டம் ஏன் இன்னும் பயன்படுத்தப்படவில்லை?\n\nஅமல்ராஜ் இடமாற்றம் மற்றும் அருண் மீதான வழக்கில் லஞ்ச ஒழிப்பு சட்டம் ஏன் பாயவில்லை என்பது குறித்து சவுக்கு சங்கர் விளக்குகிறார். பேரா 26 வாதங்களை இந்த வீடியோவில் காணலாம்.\n\n▶ Watch the full video: https://www.youtube.com/watch?v=KI5Y3HiLjcI\nCredit: @savukkumedianetwork (Savukku Media Network) - watch the full video on the main channel.\n\n#shorts #SavukkuShankar #Amalraj #TamilNaduPolitics #TamilNews\n"
+          },
+          "proofread_changes": [],
+          "hook_verdict": 65,
+          "hook_ok": true,
+          "warnings": []
+        }
+      ]
+    },
+    {
+      "id": 73,
+      "channel": "pdoggspeaks",
+      "dry_run": false,
+      "started_at": "2026-12-24T20:59:50Z",
+      "started_local": "25 Dec 2026, 2:29 AM",
+      "duration_sec": 9.0,
+      "outcome": "no_clips",
+      "new_videos": 1,
+      "shorts_made": 0,
+      "shorts_uploaded": 0,
+      "error": "nJWLOUlbWj0: skipped - no eligible 30-60s clip starting and ending on a complete sentence with an exact transcript quote (0.08-33.56s: end 33.56s does not match quote word timecode 31.99s); upload skipped with warning",
+      "clips": []
+    },
     {
       "id": 72,
       "channel": "savukku",
@@ -1754,34 +1846,6 @@
           }
         }
       ]
-    },
-    {
-      "id": 49,
-      "channel": "pdoggspeaks",
-      "dry_run": false,
-      "started_at": "2026-12-21T20:44:33Z",
-      "started_local": "22 Dec 2026, 2:14 AM",
-      "duration_sec": 0.0,
-      "outcome": "idle",
-      "new_videos": 0,
-      "shorts_made": 0,
-      "shorts_uploaded": 0,
-      "error": null,
-      "clips": []
-    },
-    {
-      "id": 48,
-      "channel": "savukku",
-      "dry_run": false,
-      "started_at": "2026-12-21T15:58:44Z",
-      "started_local": "21 Dec 2026, 9:28 PM",
-      "duration_sec": 0.0,
-      "outcome": "daily_cap_reached",
-      "new_videos": 1,
-      "shorts_made": 0,
-      "shorts_uploaded": 0,
-      "error": null,
-      "clips": []
     }
   ],
   "failures": [
@@ -1862,16 +1926,16 @@
     {
       "day": "2026-12-24",
       "project": "youtube",
-      "used": 0,
+      "used": 1600,
       "limit": 10000,
-      "remaining": 10000
+      "remaining": 8400
     },
     {
       "day": "2026-12-24",
       "project": "youtube",
-      "used": 0,
+      "used": 1600,
       "limit": 10000,
-      "remaining": 10000
+      "remaining": 8400
     }
   ],
   "next_slots": [
@@ -1897,28 +1961,79 @@
     }
   ],
   "latest_run": {
-    "id": 72,
+    "id": 74,
     "channel": "savukku",
     "dry_run": false,
-    "started_at": "2026-12-24T15:22:56Z",
-    "started_local": "24 Dec 2026, 8:52 PM",
-    "duration_sec": 0.0,
-    "outcome": "daily_cap_reached",
+    "started_at": "2026-12-24T20:59:59Z",
+    "started_local": "25 Dec 2026, 2:29 AM",
+    "duration_sec": 73.0,
+    "outcome": "ok",
     "new_videos": 0,
-    "shorts_made": 0,
-    "shorts_uploaded": 0,
-    "error": null,
-    "clips": []
+    "shorts_made": 1,
+    "shorts_uploaded": 1,
+    "error": "KI5Y3HiLjcI @0s: upload blocked after regenerate - glossary/spelling/hook gate: commentary: possible misspelling 'அமல்ராஜை' (use 'அமல்ராஜ்')",
+    "clips": [
+      {
+        "video_id": "KI5Y3HiLjcI",
+        "style": "arasiyal_poster",
+        "format": "question_hook",
+        "start": 0.22,
+        "end": 36.11,
+        "title": "Amalraj transfer: சவுக்கு சங்கர் வெளிப்படுத்தும் உண்மை",
+        "status": "blocked",
+        "status_detail": "gate",
+        "error": null,
+        "warning": "KI5Y3HiLjcI @0s: upload blocked after regenerate - glossary/spelling/hook gate: commentary: possible misspelling 'அமல்ராஜை' (use 'அமல்ராஜ்')",
+        "warnings": [
+          "KI5Y3HiLjcI @0s: upload blocked after regenerate - glossary/spelling/hook gate: commentary: possible misspelling 'அமல்ராஜை' (use 'அமல்ராஜ்')"
+        ],
+        "proofread_changes": [],
+        "corrected_text": {
+          "spoken_hook": "என்ன தவறு செய்து நீங்கள் 12 வழக்குகளை இழப்பீர்கள்?",
+          "on_screen_hook": "அமல்ராஜ் டிரான்ஸ்பர் பின்னணி என்ன?",
+          "commentary": "அருணை காப்பாற்ற அமல்ராஜை மாற்ற திட்டமிட்டனர். இந்த விசாரணையை முடிவுக்கு கொண்டு வர நடக்கும் ரகசியங்களை இந்த வீடியோவில் பார்க்கிறோம்.",
+          "title": "Amalraj transfer: சவுக்கு சங்கர் வெளிப்படுத்தும் உண்மை",
+          "description": "Amalraj transfer குறித்த சவுக்கு சங்கரின் அதிர்ச்சித் தகவல்களை உடனே பாருங்கள்.\nநிர்மல் குமாரின் திட்டம் மற்றும் வழக்கு விசாரணையின் பின்னணி என்ன?\n\nஅருணை காப்பாற்ற நிர்மல் சிங் மற்றும் அமல்ராஜ் மீது மேற்கொள்ளப்படும் நடவடிக்கைகள் குறித்து சவுக்கு சங்கர் விரிவாக விளக்குகிறார். முழுமையான விசாரணை விவரங்களை அறிய காணொளியைக் காணுங்கள்.\n\n▶ Watch the full video: https://www.youtube.com/watch?v=KI5Y3HiLjcI\nCredit: @savukkumedianetwork (Savukku Media Network) - watch the full video on the main channel.\n\n#shorts #SavukkuShankar #SavukkuMedia #TamilNaduPolitics #TamilNews\n"
+        }
+      },
+      {
+        "clip_id": 26,
+        "video_id": "KI5Y3HiLjcI",
+        "format": "question_hook",
+        "style": "arasiyal_poster",
+        "title": "அமல்ராஜ் விவகாரம்: பேரா 26 சொல்வது என்ன?",
+        "publish_at": "2026-12-25T06:30:00Z",
+        "file": "/data/shorts/repo/output/savukku/2026-12-25/KI5Y3HiLjcI_35_question_hook.mp4",
+        "status": "scheduled",
+        "youtube_video_id": "1UDF5VonZZA",
+        "error": null,
+        "start": 35.74,
+        "end": 80.4,
+        "length_sec": 44.66,
+        "quote": ">> இவரு இப்ப ட்ரான்ஸ்பர் பண்ணாலும் இவரே அத கண்டினியூ பண்ணலாமா சார்? >> ட்ரான்ஸ்பர் நீ பண்ண முடியாது. எதுக்கு ட்ரான்ஸ்பர் பண்ற? அவர டிஜிபி ஹோம் கார்ட்ஸா போடுவீங்க. ஹோம் கார்ட்ஸ்ல இருந்துகிட்டு இத சூப்பர்வைஸ் பண்ணுவாரா? சரி அப்படியே இருந்தாலும் ஹோம் கார்ட்ஸ்ல இருந்துகிட்டு இத சூப்பர்வைஸ் பண்ணாலே போதுமே. அண்ட் அடுத்து பேரா 26 இஸ் வெரி இம்பார்ட்டன்ட். தி ப்ரோவிஷன்ஸ் ஆப் தி பிரிவென்ஷன் ஆப் கரப்ஷன் ஆக்ட் ஹேவ் நாட் பீன் இன்வோக். தி ரிப்போர்ட் கிவ்ஸ் தி ரீசன் தட் சின்ஸ் தி பெட்டிஷனர் இஸ் அப்ச்காண்டிங் எவிடன்ஸ் அட்ராக்டிங் தோஸ் அபென்ஸ் இஸ் எட் டு எமர்ஜ் அண்ட் தட் தி இன்வெஸ்டிகேஷன் அகைன்ஸ்ட் தி ஆபீசர்ஸ் இஸ் பெண்டிங் பார் வான்ட் ஆப் ஹிம். அதாவது என்னன்னா லஞ்ச ஒழிப்பு சட்டம் இந்த வழக்கில் ஏன் இதுவரை பயன்படுத்தவில்லை? அதாவது இந்த அதிகாரி அக்யூஸ்ட் நம்பர் ஒன் அருண் இருக்காருல அவர் மேல ஏன் லஞ்ச ஒழிப்பு சட்டத்துல வழக்கு போடல அப்படின்னு கேட்டா பிரகாஷ் வரல அதனால போடல அப்படின்னு இவங்க சொல்றாங்க. இந்த வாதம் ஏற்புடையது அல்ல.",
+        "corrected_text": {
+          "spoken_hook": "பேரா 26 வாதங்களை நீங்கள் எப்படி இழக்கப் போகிறீர்கள்?",
+          "on_screen_hook": "பேரா 26 கூறுவது என்ன?",
+          "commentary": "அமர்வு விசாரணையில் அமல்ராஜ் மாற்றமும் லஞ்ச ஒழிப்புச் சட்டம் பாயாததும் ஏன் சர்ச்சையானது என்பதை இந்த வீடியோ விளக்குகிறது. அருண் மீதான வழக்கில் உள்ள சட்டப் பிரச்சனைகளை தெளிவாக தெரிந்து கொள்ளுங்கள்.",
+          "title": "அமல்ராஜ் விவகாரம்: பேரா 26 சொல்வது என்ன?",
+          "description": "அமல்ராஜ் டிரான்ஸ்பர் மற்றும் பேரா 26 குறித்த சவுக்கு சங்கரின் முக்கிய அலசல்.\nலஞ்ச ஒழிப்பு சட்டம் ஏன் இன்னும் பயன்படுத்தப்படவில்லை?\n\nஅமல்ராஜ் இடமாற்றம் மற்றும் அருண் மீதான வழக்கில் லஞ்ச ஒழிப்பு சட்டம் ஏன் பாயவில்லை என்பது குறித்து சவுக்கு சங்கர் விளக்குகிறார். பேரா 26 வாதங்களை இந்த வீடியோவில் காணலாம்.\n\n▶ Watch the full video: https://www.youtube.com/watch?v=KI5Y3HiLjcI\nCredit: @savukkumedianetwork (Savukku Media Network) - watch the full video on the main channel.\n\n#shorts #SavukkuShankar #Amalraj #TamilNaduPolitics #TamilNews\n"
+        },
+        "proofread_changes": [],
+        "hook_verdict": 65,
+        "hook_ok": true,
+        "warnings": []
+      }
+    ]
   },
   "weekly": {
-    "period_start": "2026-12-17T15:22:46Z",
-    "period_end": "2026-12-24T15:22:46Z",
+    "period_start": "2026-12-17T20:59:41Z",
+    "period_end": "2026-12-24T20:59:41Z",
     "uploads": 22,
     "views": 30811,
     "likes": 168,
-    "failures": 9,
-    "runs": 69,
-    "actions_minutes": 42.6,
+    "failures": 7,
+    "runs": 68,
+    "actions_minutes": 41.0,
     "channels": [
       {
         "name": "pdoggspeaks",
@@ -1926,9 +2041,9 @@
         "uploads": 9,
         "views": 244,
         "likes": 1,
-        "failures": 8,
+        "failures": 7,
         "runs": 34,
-        "actions_minutes": 19.3,
+        "actions_minutes": 18.0,
         "top": [
           {
             "title": "RCB IPL 2027 post auction review: Can they win 3-peat?",
@@ -1956,9 +2071,9 @@
         "uploads": 13,
         "views": 30567,
         "likes": 167,
-        "failures": 1,
-        "runs": 35,
-        "actions_minutes": 23.3,
+        "failures": 0,
+        "runs": 34,
+        "actions_minutes": 23.0,
         "top": [
           {
             "title": "நார்வே பயணம்: ரூ.3.5 கோடி செலவு ஏன்?",
@@ -2030,20 +2145,6 @@
         "subject": "Why PDogg picked 17-year-old Badal Rawat as RCB's star buy #shorts #cricket #ipl",
         "error": "TypeError: open() got an unexpected keyword argument 'metadata_errors'",
         "at": "2026-12-18T03:46:13Z"
-      },
-      {
-        "kind": "video",
-        "channel": "pdoggspeaks",
-        "subject": "PDogg: this CSK team just doesn't look intimidating #shorts #cricket #ipl",
-        "error": "TypeError: open() got an unexpected keyword argument 'metadata_errors'",
-        "at": "2026-12-17T20:15:49Z"
-      },
-      {
-        "kind": "video",
-        "channel": "savukku",
-        "subject": "நோபல் அழைப்பிதழைத் தயாரித்து வெளியிட்ட தவெகவினர்...",
-        "error": "TypeError: open() got an unexpected keyword argument 'metadata_errors'",
-        "at": "2026-12-17T16:55:54Z"
       }
     ]
   },

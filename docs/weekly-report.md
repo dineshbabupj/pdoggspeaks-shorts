@@ -1,22 +1,22 @@
 # Weekly report - Auto Shorts
 
-Period: 2026-12-17T15:22:46Z -> 2026-12-24T15:22:46Z
+Period: 2026-12-17T20:59:41Z -> 2026-12-24T20:59:41Z
 
 | Metric | Value |
 |---|---|
 | Shorts uploaded | 22 |
 | Views | 30811 |
 | Likes | 168 |
-| Failures | 9 |
-| Workflow runs | 69 |
-| GitHub Actions minutes used | 42.6 |
+| Failures | 7 |
+| Workflow runs | 68 |
+| GitHub Actions minutes used | 41.0 |
 
 ## Channels
 
 | Channel | Uploads | Views | Likes | Failures | Runs | Actions minutes |
 |---|---:|---:|---:|---:|---:|---:|
-| Pdoggspeaks Shorts (`pdoggspeaks`) | 9 | 244 | 1 | 8 | 34 | 19.3 |
-| Savukku Vagayara (`savukku`) | 13 | 30567 | 167 | 1 | 35 | 23.3 |
+| Pdoggspeaks Shorts (`pdoggspeaks`) | 9 | 244 | 1 | 7 | 34 | 18.0 |
+| Savukku Vagayara (`savukku`) | 13 | 30567 | 167 | 0 | 34 | 23.0 |
 
 ## Top Shorts this week
 
@@ -39,7 +39,5 @@ Period: 2026-12-17T15:22:46Z -> 2026-12-24T15:22:46Z
 - [2026-12-19T03:41:42Z] `pdoggspeaks` video: When a young Shreyas Iyer told PDogg: 'Cheer up, chill!' #shorts #cricket #shreyasiyer - TypeError: open() got an unexpected keyword argument 'metadata_errors'
 - [2026-12-18T17:19:53Z] `pdoggspeaks` video: PDogg shuts down flat-pitch critics of Kohli, Rohit & Gill! #shorts #cricket #viratkohli - TypeError: open() got an unexpected keyword argument 'metadata_errors'
 - [2026-12-18T03:46:13Z] `pdoggspeaks` video: Why PDogg picked 17-year-old Badal Rawat as RCB's star buy #shorts #cricket #ipl - TypeError: open() got an unexpected keyword argument 'metadata_errors'
-- [2026-12-17T20:15:49Z] `pdoggspeaks` video: PDogg: this CSK team just doesn't look intimidating #shorts #cricket #ipl - TypeError: open() got an unexpected keyword argument 'metadata_errors'
-- [2026-12-17T16:55:54Z] `savukku` video: நோபல் அழைப்பிதழைத் தயாரித்து வெளியிட்ட தவெகவினர்... - TypeError: open() got an unexpected keyword argument 'metadata_errors'
 
 _Daily cap per channel: 2 Shorts; quota budget: 10000 units per Google Cloud project per day._
