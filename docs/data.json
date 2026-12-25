@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-25T04:26:17Z",
-  "generated_at_local": "25 Dec 2026, 9:56 AM",
+  "generated_at": "2026-12-25T14:12:04Z",
+  "generated_at_local": "25 Dec 2026, 7:42 PM",
   "timezone": "Asia/Kolkata",
   "today": "2026-12-25",
   "app": {
@@ -11,15 +11,15 @@
   "totals": {
     "channels": 2,
     "enabled_channels": 2,
-    "uploads": 25,
-    "clips": 25,
-    "clips_7d": 20,
+    "uploads": 26,
+    "clips": 26,
+    "clips_7d": 21,
     "views": 68403,
     "likes": 654,
     "short_today": 2,
     "cap_today": 4,
-    "actions_minutes_month": 50.6,
-    "runs_today": 4
+    "actions_minutes_month": 53.0,
+    "runs_today": 6
   },
   "channels": [
     {
@@ -58,44 +58,83 @@
       },
       "next_slots": [
         {
-          "at": "2026-12-25T06:30:00Z",
-          "local": "2026-12-25 12:00",
-          "state": "free"
-        },
-        {
-          "at": "2026-12-25T13:30:00Z",
-          "local": "2026-12-25 19:00",
-          "state": "free"
-        },
-        {
           "at": "2026-12-26T06:30:00Z",
           "local": "2026-12-26 12:00",
-          "state": "free"
+          "state": "booked"
         },
         {
           "at": "2026-12-26T13:30:00Z",
           "local": "2026-12-26 19:00",
           "state": "free"
+        },
+        {
+          "at": "2026-12-27T06:30:00Z",
+          "local": "2026-12-27 12:00",
+          "state": "free"
+        },
+        {
+          "at": "2026-12-27T13:30:00Z",
+          "local": "2026-12-27 19:00",
+          "state": "free"
         }
       ],
       "totals": {
-        "uploads": 10,
-        "clips": 10,
-        "clips_7d": 7,
+        "uploads": 11,
+        "clips": 11,
+        "clips_7d": 8,
         "views": 269,
         "likes": 1
       },
       "quota": {
-        "day": "2026-12-24",
+        "day": "2026-12-25",
         "project": "youtube",
-        "used": 3202,
+        "used": 1600,
         "limit": 10000,
-        "remaining": 6798
+        "remaining": 8400
       },
-      "last_checked": "2026-12-24T20:59:50Z",
-      "last_checked_local": "25 Dec 2026, 2:29 AM",
-      "last_run_local": "25 Dec 2026, 9:56 AM",
+      "last_checked": "2026-12-25T14:12:10Z",
+      "last_checked_local": "25 Dec 2026, 7:42 PM",
+      "last_run_local": "25 Dec 2026, 7:42 PM",
       "recent": [
+        {
+          "id": 28,
+          "title": "Ben Stokes IPL auction KKR: Why he gives his life",
+          "youtube_video_id": "iHoJtxXI3r8",
+          "youtube_url": "https://youtube.com/shorts/iHoJtxXI3r8",
+          "status": "scheduled",
+          "status_label": "Scheduled",
+          "publish_at": "2026-12-26T06:30:00Z",
+          "publish_at_local": "26 Dec 2026, 12:00 PM",
+          "uploaded_at_local": "25 Dec 2026, 7:43 PM",
+          "format": "commentary_intro",
+          "style": "news_clean",
+          "style_label": "News clean (default)",
+          "source_title": "PDogg’s Ben Stokes story says everything about him #shorts #cricket #ipl",
+          "source_video_id": "NDtyVcGnkco",
+          "source_url": "https://www.youtube.com/watch?v=NDtyVcGnkco",
+          "quote": "Good shift punch player is Benjamin Andrew Stokes, who takes all the blood and blood in the same table at the same time. Isn't he a Stokes? The Stokes you are going to see in this IPL, the one you are going to see in the bed, the one you are going to see in the Stokes, I am going to tell you one thing. With the privilege of working with a player like him, how can I take a few players? Even if I don't perform, I will write names first, because he will give his life for the team. Like diving in the swimming pool, like diving in the water, you can't drink milk, go there. He will dive like this.",
+          "hook": "How Stokes plays hard",
+          "search_phrase": "Ben Stokes IPL auction KKR",
+          "views": null,
+          "likes": null,
+          "error": null,
+          "has_synthetic_voice": true,
+          "main_url": "https://www.youtube.com/watch?v=NDtyVcGnkco",
+          "crossposts": {
+            "facebook": {
+              "status": "pending",
+              "remote_id": null,
+              "error": null,
+              "posted_at": null
+            },
+            "instagram": {
+              "status": "pending",
+              "remote_id": null,
+              "error": null,
+              "posted_at": null
+            }
+          }
+        },
         {
           "id": 23,
           "title": "DC IPL 2027 bowling attack: Will the new combination fail?",
@@ -437,11 +476,17 @@
         ],
         "summary": {
           "posted": 0,
-          "pending": 0,
+          "pending": 2,
           "failed": 10
         }
       },
       "failures": [
+        {
+          "kind": "video",
+          "subject": "SRI LANKA CHOSE TO LOSE?! | IND vs SL 2nd T20I Review & 3rd T20I Pune Preview | Pdoggspeaks",
+          "error": "LLMError: LLM reply is not valid JSON: '{\\n  \"moments\": [\\n    {\\n      \"start\": 04:30.9,\\n      \"end\": 05:22.99,\\n      \"first_line\": \"அவருக்கு போய் ரெண்டு நிமிஷம் கெஸ்ட் ரோல் குடுத்தா எப்படிடா ஒரு ஓவர் குடுத்துட்டு இந்த பிட்ச்ல வந்து ஒரு ரிஸ்ட'",
+          "at_local": "25 Dec 2026, 7:42 PM"
+        },
         {
           "kind": "video",
           "subject": "₹19.75 CR ON SIDDHARTH JOON & ₹16.8 CR UNSPENT! | LSG IPL 2027 Post-Auction Review | Pdoggspeaks",
@@ -527,16 +572,6 @@
       },
       "next_slots": [
         {
-          "at": "2026-12-25T06:30:00Z",
-          "local": "2026-12-25 12:00",
-          "state": "booked"
-        },
-        {
-          "at": "2026-12-25T13:30:00Z",
-          "local": "2026-12-25 19:00",
-          "state": "booked"
-        },
-        {
           "at": "2026-12-26T06:30:00Z",
           "local": "2026-12-26 12:00",
           "state": "free"
@@ -544,6 +579,16 @@
         {
           "at": "2026-12-26T13:30:00Z",
           "local": "2026-12-26 19:00",
+          "state": "free"
+        },
+        {
+          "at": "2026-12-27T06:30:00Z",
+          "local": "2026-12-27 12:00",
+          "state": "free"
+        },
+        {
+          "at": "2026-12-27T13:30:00Z",
+          "local": "2026-12-27 19:00",
           "state": "free"
         }
       ],
@@ -555,23 +600,23 @@
         "likes": 653
       },
       "quota": {
-        "day": "2026-12-24",
+        "day": "2026-12-25",
         "project": "youtube",
-        "used": 3202,
+        "used": 1600,
         "limit": 10000,
-        "remaining": 6798
+        "remaining": 8400
       },
-      "last_checked": "2026-12-24T20:59:59Z",
-      "last_checked_local": "25 Dec 2026, 2:29 AM",
-      "last_run_local": "25 Dec 2026, 9:56 AM",
+      "last_checked": "2026-12-25T14:14:33Z",
+      "last_checked_local": "25 Dec 2026, 7:44 PM",
+      "last_run_local": "25 Dec 2026, 7:44 PM",
       "recent": [
         {
           "id": 27,
           "title": "234 வீடுகள் இடிப்பு: அமல்ராஜ் தந்த விளக்கம் என்ன?",
           "youtube_video_id": "R6tsrgiUsHA",
           "youtube_url": "https://youtube.com/shorts/R6tsrgiUsHA",
-          "status": "scheduled",
-          "status_label": "Scheduled",
+          "status": "uploaded",
+          "status_label": "Published",
           "publish_at": "2026-12-25T13:30:00Z",
           "publish_at_local": "25 Dec 2026, 7:00 PM",
           "uploaded_at_local": "25 Dec 2026, 9:58 AM",
@@ -593,13 +638,13 @@
             "facebook": {
               "status": "pending",
               "remote_id": null,
-              "error": null,
+              "error": "MetaError: Cannot call API for app 1128681686875150 on behalf of user 122097499239594927 | code=200 | http=400 | fbtrace=A08hZ-XX4nW1WYo3jL_Hy69",
               "posted_at": null
             },
             "instagram": {
               "status": "pending",
               "remote_id": null,
-              "error": null,
+              "error": "MetaError: API access blocked. | code=200 | subcode=5258005 | http=400 | fbtrace=AiOMgF0FTMXOO2_2TZ4Mnj0",
               "posted_at": null
             }
           }
@@ -609,8 +654,8 @@
           "title": "அமல்ராஜ் விவகாரம்: பேரா 26 சொல்வது என்ன?",
           "youtube_video_id": "1UDF5VonZZA",
           "youtube_url": "https://youtube.com/shorts/1UDF5VonZZA",
-          "status": "scheduled",
-          "status_label": "Scheduled",
+          "status": "uploaded",
+          "status_label": "Published",
           "publish_at": "2026-12-25T06:30:00Z",
           "publish_at_local": "25 Dec 2026, 12:00 PM",
           "uploaded_at_local": "25 Dec 2026, 2:31 AM",
@@ -632,13 +677,13 @@
             "facebook": {
               "status": "pending",
               "remote_id": null,
-              "error": null,
+              "error": "MetaError: Cannot call API for app 1128681686875150 on behalf of user 122097499239594927 | code=200 | http=400 | fbtrace=AqpXHgEMNpkXEmBtFGyKJHE",
               "posted_at": null
             },
             "instagram": {
               "status": "pending",
               "remote_id": null,
-              "error": null,
+              "error": "MetaError: API access blocked. | code=200 | subcode=5258005 | http=400 | fbtrace=AvLFIE2a82TYMY2kZRilUOt",
               "posted_at": null
             }
           }
@@ -1095,6 +1140,62 @@
     }
   ],
   "runs": [
+    {
+      "id": 78,
+      "channel": "savukku",
+      "dry_run": false,
+      "started_at": "2026-12-25T14:14:33Z",
+      "started_local": "25 Dec 2026, 7:44 PM",
+      "duration_sec": 0.0,
+      "outcome": "daily_cap_reached",
+      "new_videos": 2,
+      "shorts_made": 0,
+      "shorts_uploaded": 0,
+      "error": null,
+      "clips": []
+    },
+    {
+      "id": 77,
+      "channel": "pdoggspeaks",
+      "dry_run": false,
+      "started_at": "2026-12-25T14:12:10Z",
+      "started_local": "25 Dec 2026, 7:42 PM",
+      "duration_sec": 143.0,
+      "outcome": "ok",
+      "new_videos": 3,
+      "shorts_made": 1,
+      "shorts_uploaded": 1,
+      "error": "poGCmB-0et8: LLMError: LLM reply is not valid JSON: '{\\n  \"moments\": [\\n    {\\n      \"start\": 04:30.9,\\n      \"end\": 05:22.99,\\n      \"first_line\": \"அவருக்கு போய் ரெண்டு நிமிஷம் கெஸ்ட் ரோல் குடுத்தா எப்படிடா ஒரு ஓவர் குடுத்துட்டு இந்த பிட்ச்ல வந்து ஒரு ரிஸ்ட'; OeTEk3svXd4: skipped - no usable transcript for a 30-60s Short (24.1s of speech in 39 words); upload skipped with warning",
+      "clips": [
+        {
+          "clip_id": 28,
+          "video_id": "NDtyVcGnkco",
+          "format": "commentary_intro",
+          "style": "news_clean",
+          "title": "Ben Stokes IPL auction KKR: Why he gives his life",
+          "publish_at": "2026-12-26T06:30:00Z",
+          "file": "/data/shorts/repo/output/pdoggspeaks/2026-12-25/NDtyVcGnkco_0_commentary_intro.mp4",
+          "status": "scheduled",
+          "youtube_video_id": "iHoJtxXI3r8",
+          "error": null,
+          "start": 0.0,
+          "end": 40.61,
+          "length_sec": 53.09,
+          "quote": "Good shift punch player is Benjamin Andrew Stokes, who takes all the blood and blood in the same table at the same time. Isn't he a Stokes? The Stokes you are going to see in this IPL, the one you are going to see in the bed, the one you are going to see in the Stokes, I am going to tell you one thing. With the privilege of working with a player like him, how can I take a few players? Even if I don't perform, I will write names first, because he will give his life for the team. Like diving in the swimming pool, like diving in the water, you can't drink milk, go there. He will dive like this.",
+          "corrected_text": {
+            "spoken_hook": "Why will you risk your team when Benjamin Stokes plays?",
+            "on_screen_hook": "How Stokes plays hard",
+            "commentary": "Hear why Ben Stokes is rated as the ultimate team player who leaves everything on the field. You will learn the exact mindset that makes him an unforgettable competitor.",
+            "title": "Ben Stokes IPL auction KKR: Why he gives his life",
+            "description": "Ben Stokes IPL auction KKR analysis reveals his fierce team mentality under pressure.\nWhy Prasanna Agoram would write his name down first even without form.\n\nPrasanna Agoram explains why Benjamin Andrew Stokes is a crucial player for KKR. He shares how Stokes gives his absolute all for the team and dives into every contest without hesitation. Watch till the end to hear why this mindset makes him irreplaceable.\n\n▶ Watch the full video: https://www.youtube.com/watch?v=NDtyVcGnkco\nCredit: @Pdoggspeaks (Prasanna Agoram) - full analysis on the main channel.\nAI voice was used for the opening hook in this Short.\n\n#shorts #BenStokes #KKR #IPL #Cricket\n"
+          },
+          "proofread_changes": [],
+          "hook_verdict": 60,
+          "hook_ok": true,
+          "warnings": []
+        }
+      ]
+    },
     {
       "id": 76,
       "channel": "savukku",
@@ -1729,116 +1830,17 @@
       "shorts_uploaded": 0,
       "error": null,
       "clips": []
-    },
-    {
-      "id": 53,
-      "channel": "pdoggspeaks",
-      "dry_run": false,
-      "started_at": "2026-12-22T14:30:01Z",
-      "started_local": "22 Dec 2026, 8:00 PM",
-      "duration_sec": 186.0,
-      "outcome": "ok",
-      "new_videos": 3,
-      "shorts_made": 1,
-      "shorts_uploaded": 1,
-      "error": "n67Fb9YTIUA: skipped - no eligible 30-60s clip starting and ending on a complete sentence with an exact transcript quote (28.48-46.34s: too short: 17.98s < 30s minimum); upload skipped with warning; 0QyZP135WXA: skipped - no eligible 30-60s clip starting and ending on a complete sentence with an exact transcript quote (20.97-50.01s: quote is not an exact substring of the transcript; 10.0-50.0s: quote is not an exact substring of the transcript); upload skipped with warning",
-      "clips": [
-        {
-          "clip_id": 20,
-          "video_id": "c4q-Nu0fG-A",
-          "format": "hook_card",
-          "style": "news_clean",
-          "title": "RR IPL 2027 auction review: Why trades backfire?",
-          "publish_at": "2026-12-23T06:30:00Z",
-          "file": "/data/shorts/repo/output/pdoggspeaks/2026-12-22/c4q-Nu0fG-A_1148_hook_card.mp4",
-          "status": "scheduled",
-          "youtube_video_id": "HN4JiDymEqk",
-          "error": null,
-          "start": 1148.695,
-          "end": 1197.546,
-          "length_sec": 48.851,
-          "quote": "எல்எஸ்ஜியே பாத்தீங்கன்னா தே ஹேட் எ செட்டில்ட் பிளேயிங் 11 பிபோர் ஈவன் த ஆக்ஷன் ஸ்டார்டட். என்ன உங்களுக்கு இப்ப நீங்க சொல்றீங்க பாருங்க குட் ஷிப்ட்ல வெனிலா பிளேவரி, சாக்லேட் பிளேவரி வெறும் ஒரே ஒரு பிளேயரை காமிச்சீங்கன்னா போர் அடிச்சிரும்ல எல்லாருக்கும். நானே வெனிலா பிளேவர் என்னோட வந்து ஃபேவரட்ன்றேன். பட் தட் டசன்ட் மீன் ஐ கேன் யூ நோ ஹேவ் வெனிலா பிளேவர் எவ்ரிடே. சோ ஒரு நாளைக்கு சாக்லேட் பிளேவர் சாப்பிடுவேன், வெனிலா பிளேவர் சாப்பிடுவேன். சோ உங்களுக்கு அந்த மாதிரி இருக்கணும் அப்படிங்கும் போது தட் இஸ் வாட் எக்ஸாக்ட்லி வி பீன் லுக்கிங் அட் டு ரியலி கெட் ஆன் வித் த ட்ரேட் அமௌன்ட் ஆப் பெனிபிட். இப்ப நான் ஆல்கேஷ் ட்ரேடு அதுல கொடுக்கிற ஒரு பிளேயரை நான் விடுறேன்னு சொன்னா எனக்கு என்னயா பெனிபிட்? ஐ அம் ஸ்ட்ரென்தனிங் த அதர் டீம் விச் ஐ டோன்ட் வான்ட் டு டூன்றதுனால எனக்கு ரியலி தெரியல எந்த மாதிரியான ஒரு ட்ரேட் எல்லாம் நடக்க போகுதுன்னு. ராஜஸ்தான் ராயல்ஸ்க்கு பொறுத்த ட்ரேடு நடந்துதான் அவங்க இருக்கிற டீமை ஸ்ட்ரென்தன் பண்ணனும்ன்ற அவசியம் அவங்களுக்கு கிடையாது.",
-          "corrected_text": {
-            "spoken_hook": "How do you stop wrong trades before losing matches?",
-            "on_screen_hook": "Never Lose",
-            "commentary": "Prasanna Agoram explains the hidden dangers behind player trades in the IPL auction cycle. You will learn why smart teams avoid giving away key players to rivals.",
-            "title": "RR IPL 2027 auction review: Why trades backfire?",
-            "description": "RR IPL 2027 auction review: Prasanna Agoram and Vignesh break down team trades.\nAre Rajasthan Royals taking too many risks with their squad balance?\n\nPrasanna Agoram explains why cricket trades need 50-50 value for both teams. He discusses LSG's settled playing eleven and why Rajasthan Royals did not need forced trades after the mini-auction.\n\n▶ Watch the full video: https://www.youtube.com/watch?v=c4q-Nu0fG-A\nCredit: @Pdoggspeaks (Prasanna Agoram) - full analysis on the main channel.\nAI voice was used for the opening hook in this Short.\n\n#shorts #RR #IPL2027 #RajasthanRoyals #Cricket\n"
-          },
-          "proofread_changes": [],
-          "hook_verdict": 60,
-          "hook_ok": true,
-          "warnings": []
-        }
-      ]
-    },
-    {
-      "id": 52,
-      "channel": "savukku",
-      "dry_run": false,
-      "started_at": "2026-12-22T05:21:05Z",
-      "started_local": "22 Dec 2026, 10:51 AM",
-      "duration_sec": 127.0,
-      "outcome": "ok",
-      "new_videos": 0,
-      "shorts_made": 1,
-      "shorts_uploaded": 1,
-      "error": "WRzrHw-oMUc @100s: upload blocked after regenerate - glossary/spelling/hook gate: hook gate: spoken hook scored 52 (WEAK) - needs WORKABLE >= 55; weakest SPECIFICITY: swap one adjective for a number, a name or a date; c09w70Z6RD4: skipped - no eligible 30-60s clip starting and ending on a complete sentence with an exact transcript quote (1262.1-1280.1s: quote is not an exact substring of the transcript; 1596.2-1640.7s: quote is not an exact substring of the transcript; 2215.8-2246.4s: quote is not an exact substring of the transcript; 2621.9-2667.6s: quote is not an exact substring of the transcript); upload skipped with warning",
-      "clips": [
-        {
-          "video_id": "WRzrHw-oMUc",
-          "style": "arasiyal_poster",
-          "format": "commentary_intro",
-          "start": 100.47,
-          "end": 132.594,
-          "title": "Pushkar Singh Dhami விளக்கு ஏற்ற காரணம் என்ன?",
-          "status": "blocked",
-          "status_detail": "gate",
-          "error": null,
-          "warning": "WRzrHw-oMUc @100s: upload blocked after regenerate - glossary/spelling/hook gate: hook gate: spoken hook scored 52 (WEAK) - needs WORKABLE >= 55; weakest SPECIFICITY: swap one adjective for a number, a name or a date",
-          "warnings": [
-            "WRzrHw-oMUc @100s: upload blocked after regenerate - glossary/spelling/hook gate: hook gate: spoken hook scored 52 (WEAK) - needs WORKABLE >= 55; weakest SPECIFICITY: swap one adjective for a number, a name or a date"
-          ],
-          "proofread_changes": [],
-          "corrected_text": {
-            "spoken_hook": "ஏன் நீங்கள் புஷ்கர் தாமி விவகாரத்தில் தவறாக இழக்கிறீர்கள்?",
-            "on_screen_hook": "தமிழ்நாட்டு பாஜக தலைவர்கள் சமூக வலைத்தளங்களில் பகிர்வது ஏன்?",
-            "commentary": "உத்தரகாண்ட் முதல்வர் புஷ்கர் தாமி தீபம் ஏற்றிய விவகாரத்தை தமிழ்நாட்டு பாஜகவினர் சமூக வலைத்தளங்களில் தீவிரமாகப் பரப்புவது பற்றி அலசுகிறார். கட்சித் தலைமை உத்தரவின் பேரில் இந்த நெட்வொர்க் எப்படி வேலை செய்கிறது என்பதைப் பார்ப்போம்.",
-            "title": "Pushkar Singh Dhami விளக்கு ஏற்ற காரணம் என்ன?",
-            "description": "Pushkar Singh Dhami உத்தரகாண்ட் முதல்வர் விளக்கு ஏற்றியதை தமிழ்நாட்டு BJP பரப்புவது ஏன்?\nஇந்த அரசியல் நெட்வொர்க் எப்படி வேலை செய்கிறது என்பதை இந்த வீடியோவில் பாருங்கள்.\n\nஉத்தரகாண்ட் முதல்வர் புஷ்கர் சிங் தாமி தீபம் ஏற்றிய விவகாரத்தை தமிழ்நாட்டு BJP தலைவர்கள் சமூக வலைத்தளங்களில் தீவிரமாக பரப்புவது குறித்து சவுக்கு சங்கர் விளக்குகிறார்.\n\n▶ Watch the full video: https://www.youtube.com/watch?v=WRzrHw-oMUc\nCredit: @savukkumedianetwork (Savukku Media Network) - watch the full video on the main channel.\nAI voice was used for the opening hook in this Short.\n\n#shorts #SavukkuShankar #TamilNaduPolitics #BJP #TamilNews\n"
-          }
-        },
-        {
-          "clip_id": 19,
-          "video_id": "cofGJOBKjEg",
-          "format": "hook_card",
-          "style": "arasiyal_poster",
-          "title": "Vijay TVK கார் வாடகை 56 லட்சமா? விவரம் இதோ",
-          "publish_at": "2026-12-22T13:30:00Z",
-          "file": "/data/shorts/repo/output/savukku/2026-12-22/cofGJOBKjEg_0_commentary_intro.mp4",
-          "status": "scheduled",
-          "youtube_video_id": "bAIMUiFedOk",
-          "error": null,
-          "start": 0.0,
-          "end": 31.45,
-          "length_sec": 31.45,
-          "quote": "மொத்தம் ஐந்து வகையான கார்கள் வாடகைக்கு எடுக்கப்பட்டுள்ளன. முதல் கார் ரேஞ்ச் ரோவர் ஆட்டோபயோகிராபி. அது விஜய்க்கு மட்டும். அதுல தான் அந்த டிரைவர். அந்த காரின் ஒரு நாள் வாடகை 9,500 யூரோ. இந்திய ரூபாயில யூரோ. இந்த காரை ஆறு நாட்களுக்கு வாடகைக்கு எடுத்திருக்கிறார்கள். 7/12/2026 முதல் 12/12/2026 வரை. அந்த ஒரு கார் ரேஞ்ச் ரோவர் ஆட்டோபயோகிராபியோட ஆறு நாள் வாடகை இந்திய ரூபாயில் 56 லட்சத்து 24 ஆயிரத்து 703 ரூபாய்.",
-          "corrected_text": {
-            "spoken_hook": "எப்படி நீங்கள் 6 நாட்களில் 56 லட்சத்தை இழக்கிறீர்கள்?",
-            "on_screen_hook": "ரேஞ்ச் ரோவர் ஆறு நாள் வாடகை 56 லட்சம்!",
-            "commentary": "ரேஞ்ச் ரோவர் ஆறு நாள் வாடகை 56 லட்சம்!. மொத்தம் ஐந்து வகையான கார்கள் வாடகைக்கு எடுக்கப்பட்டுள்ளன",
-            "title": "Vijay TVK கார் வாடகை 56 லட்சமா? விவரம் இதோ",
-            "description": "Vijay TVK கார் வாடகை விவரங்களை சவுக்கு சங்கர் இந்த வீடியோவில் விவரிக்கிறார்.\nரேஞ்ச் ரோவர் காரின் ஆறு நாள் வாடகை மட்டும் எவ்வளவு தெரியுமா?\n\nவிஜய் மற்றும் அவரது குழுவினருக்காக வாடகைக்கு எடுக்கப்பட்ட சொகுசு கார்களின் விவரங்களை சவுக்கு சங்கர் விளக்குகிறார். ரேஞ்ச் ரோவர் காரின் ஆறு நாள் வாடகை மட்டும் 56 லட்ச ரூபாயை தாவுவது குறித்து இந்த கிளிப்பில் விவரிக்கப்பட்டுள்ளது.\n\n▶ Watch the full video: https://www.youtube.com/watch?v=cofGJOBKjEg\nCredit: @savukkumedianetwork (Savukku Media Network) - watch the full video on the main channel.\nAI voice was used for the opening hook in this Short.\n\n#shorts #SavukkuShankar #TVK #Vijay #TamilNaduPolitics\n"
-          },
-          "proofread_changes": [],
-          "hook_verdict": 69,
-          "hook_ok": true,
-          "warnings": []
-        }
-      ]
     }
   ],
   "failures": [
+    {
+      "kind": "video",
+      "channel": "pdoggspeaks",
+      "subject": "SRI LANKA CHOSE TO LOSE?! | IND vs SL 2nd T20I Review & 3rd T20I Pune Preview | Pdoggspeaks",
+      "error": "LLMError: LLM reply is not valid JSON: '{\\n  \"moments\": [\\n    {\\n      \"start\": 04:30.9,\\n      \"end\": 05:22.99,\\n      \"first_line\": \"அவருக்கு போய் ரெண்டு நிமிஷம் கெஸ்ட் ரோல் குடுத்தா எப்படிடா ஒரு ஓவர் குடுத்துட்டு இந்த பிட்ச்ல வந்து ஒரு ரிஸ்ட'",
+      "at": "2026-12-25T14:12:10Z",
+      "at_local": "25 Dec 2026, 7:42 PM"
+    },
     {
       "kind": "video",
       "channel": "pdoggspeaks",
@@ -1914,110 +1916,76 @@
   ],
   "quota": [
     {
-      "day": "2026-12-24",
+      "day": "2026-12-25",
       "project": "youtube",
-      "used": 3202,
+      "used": 1600,
       "limit": 10000,
-      "remaining": 6798
+      "remaining": 8400
     },
     {
-      "day": "2026-12-24",
+      "day": "2026-12-25",
       "project": "youtube",
-      "used": 3202,
+      "used": 1600,
       "limit": 10000,
-      "remaining": 6798
+      "remaining": 8400
     }
   ],
   "next_slots": [
     {
-      "at": "2026-12-25T06:30:00Z",
-      "local": "2026-12-25 12:00",
-      "state": "free"
-    },
-    {
-      "at": "2026-12-25T13:30:00Z",
-      "local": "2026-12-25 19:00",
-      "state": "free"
-    },
-    {
       "at": "2026-12-26T06:30:00Z",
       "local": "2026-12-26 12:00",
-      "state": "free"
+      "state": "booked"
     },
     {
       "at": "2026-12-26T13:30:00Z",
       "local": "2026-12-26 19:00",
       "state": "free"
+    },
+    {
+      "at": "2026-12-27T06:30:00Z",
+      "local": "2026-12-27 12:00",
+      "state": "free"
+    },
+    {
+      "at": "2026-12-27T13:30:00Z",
+      "local": "2026-12-27 19:00",
+      "state": "free"
     }
   ],
   "latest_run": {
-    "id": 76,
+    "id": 78,
     "channel": "savukku",
     "dry_run": false,
-    "started_at": "2026-12-25T04:26:17Z",
-    "started_local": "25 Dec 2026, 9:56 AM",
-    "duration_sec": 120.0,
-    "outcome": "ok",
-    "new_videos": 0,
-    "shorts_made": 1,
-    "shorts_uploaded": 1,
-    "error": "7XGXMYC1Tkk: skipped - no eligible 30-60s clip starting and ending on a complete sentence with an exact transcript quote (13.5-49.14s: quote is not an exact substring of the transcript; 62.74-92.38s: quote starts mid-sentence or mid-word; 13.5-49.14s: quote is not an exact substring of the transcript; 62.74-92.38s: quote starts mid-sentence or mid-word); upload skipped with warning",
-    "clips": [
-      {
-        "clip_id": 27,
-        "video_id": "B9fokBlTiRs",
-        "format": "hook_card",
-        "style": "arasiyal_poster",
-        "title": "234 வீடுகள் இடிப்பு: அமல்ராஜ் தந்த விளக்கம் என்ன?",
-        "publish_at": "2026-12-25T13:30:00Z",
-        "file": "/data/shorts/repo/output/savukku/2026-12-25/B9fokBlTiRs_1235_commentary_intro.mp4",
-        "status": "scheduled",
-        "youtube_video_id": "R6tsrgiUsHA",
-        "error": null,
-        "start": 1235.745,
-        "end": 1288.215,
-        "length_sec": 52.47,
-        "quote": "விஜய் நாராயணன் அவர்களே அரசின் சார்பாக ஆஜரானார். மாநகர ஆணையர் திரு. அமல்ராஜ் அவர்களே பதில் மனு தாக்கல் செய்திருந்தார். அந்த மனுவில் அமல்ராஜ் என்னென்ன டிபிகல்ட்டி அப்படின்றதெல்லாம் சொல்லி நாங்க சீக்கிரம் காலி பண்ணி கொடுத்துறோம் என்று சொல்லியிருக்கிறார். மொத்தம் 234 வீடுகள் அங்கே. அதுல ஆறு வீடுகள் தான் இப்போது இடிக்கப்பட்டிருக்கிறது. மீதம் இருக்கிற வீடுகளை எப்ப இடிப்பீங்க என்று நீதிபதி கேள்வி எழுப்பிய போது என்ன சிக்கல் என்பதை அவர் தெரிவித்திருக்கிறார். அதாவது என்னன்னா இப்போ வீட ஜப்தி பண்ணனும். அந்த இடத்தை காலி பண்ணனும் ரைட்டா? இடத்தை நிலமாக நிலத்தின் உரிமையாளரிடம் ஒப்படைக்க வேண்டும் என்பதுதான் உச்ச நீதிமன்றத்தின் உத்தரவு. இப்போ அந்த பில்டிங்க இடிக்கணும்னா காலி பில்டிங்கா இருந்தா இடிச்சு விட்ரலாம். உள்ள பூரா பொருள் இருக்கு. 35 வருஷமா குடியிருக்காங்க. பொருள் இருக்கு. இப்ப அந்த வீட்டின் உரிமையாளர்ட்ட அந்த பொருளை எடுத்துக்க அப்படின்னு கேட்டா நான் பொருள் எடுக்க மாட்டேன் அப்படின்னு வம்பு பண்றது.",
-        "corrected_text": {
-          "spoken_hook": "ஏன் நீங்கள் 234 வீடுகளை இழக்கப் போகிறீர்கள்?",
-          "on_screen_hook": "234 வீடுகள் இடிப்பு!\nஅமலாக்க சிக்கல் என்ன?",
-          "commentary": "சென்னை மாநகரப் பகுதியில் உள்ள வீடுகளை இடிப்பது குறித்து நீதிமன்றத்தில் நடந்துள்ள வாதங்களை சவுக்கு சங்கர் விவரிக்கிறார். இதில் உள்ள சிக்கல்கள் மற்றும் நீதிமன்ற உத்தரவுகள் என்ன என்பதைப் பற்றி இதில் பார்க்கலாம்.",
-          "title": "234 வீடுகள் இடிப்பு: அமல்ராஜ் தந்த விளக்கம் என்ன?",
-          "description": "Amalraj நீதிமன்றத்தில் அளித்த விளக்கம் மற்றும் 234 வீடுகள் இடிப்பு குறித்த விவரங்கள்.\nஉச்ச நீதிமன்ற உத்தரவுப்படி வீடுகளை காலி செய்வதில் உள்ள சிக்கல்கள் என்ன?\n\nசென்னை கொளத்தூர் பகுதியில் உள்ள 234 வீடுகளை இடிப்பது தொடர்பான வழக்கில், மாநகர ஆணையர் Amalraj நீதிமன்றத்தில் பதில் மனு தாக்கல் செய்தார். வீடுகளை காலி செய்வதில் உள்ள நடைமுறை சிக்கல்கள் மற்றும் நீதிமன்றத்தின் உத்தரவு குறித்து இதில் விளக்கப்பட்டுள்ளது.\n\n▶ Watch the full video: https://www.youtube.com/watch?v=B9fokBlTiRs\nCredit: @savukkumedianetwork (Savukku Media Network) - watch the full video on the main channel.\nAI voice was used for the opening hook in this Short.\n\n#shorts #SavukkuShankar #Amalraj #TamilNaduPolitics #TamilNews\n"
-        },
-        "proofread_changes": [],
-        "hook_verdict": 65,
-        "hook_ok": true,
-        "warnings": []
-      }
-    ]
+    "started_at": "2026-12-25T14:14:33Z",
+    "started_local": "25 Dec 2026, 7:44 PM",
+    "duration_sec": 0.0,
+    "outcome": "daily_cap_reached",
+    "new_videos": 2,
+    "shorts_made": 0,
+    "shorts_uploaded": 0,
+    "error": null,
+    "clips": []
   },
   "weekly": {
-    "period_start": "2026-12-18T04:26:17Z",
-    "period_end": "2026-12-25T04:26:17Z",
-    "uploads": 22,
-    "views": 68394,
-    "likes": 654,
-    "failures": 6,
-    "runs": 68,
-    "actions_minutes": 43.0,
+    "period_start": "2026-12-18T14:12:04Z",
+    "period_end": "2026-12-25T14:12:04Z",
+    "uploads": 20,
+    "views": 64385,
+    "likes": 644,
+    "failures": 7,
+    "runs": 66,
+    "actions_minutes": 45.3,
     "channels": [
       {
         "name": "pdoggspeaks",
         "display_name": "Pdoggspeaks Shorts",
-        "uploads": 9,
-        "views": 260,
+        "uploads": 7,
+        "views": 113,
         "likes": 1,
-        "failures": 6,
-        "runs": 34,
-        "actions_minutes": 18.0,
+        "failures": 7,
+        "runs": 33,
+        "actions_minutes": 20.3,
         "top": [
-          {
-            "title": "RCB IPL 2027 post auction review: Can they win 3-peat?",
-            "views": 119,
-            "youtube_url": "https://youtube.com/shorts/lRnKyTt2E1g",
-            "publish_at": "2026-12-18T13:30:00Z"
-          },
           {
             "title": "IND vs SL 1st T20I preview: Why is Shivam Dube still here?",
             "views": 49,
@@ -2029,6 +1997,12 @@
             "views": 31,
             "youtube_url": "https://youtube.com/shorts/HN4JiDymEqk",
             "publish_at": "2026-12-23T06:30:00Z"
+          },
+          {
+            "title": "IND vs SL 3rd ODI preview: Why is the middle child ignored?",
+            "views": 13,
+            "youtube_url": "https://youtube.com/shorts/Dnbl_sKANvg",
+            "publish_at": "2026-12-19T06:30:00Z"
           }
         ]
       },
@@ -2036,10 +2010,10 @@
         "name": "savukku",
         "display_name": "Savukku Vagayara",
         "uploads": 13,
-        "views": 68134,
-        "likes": 653,
+        "views": 64272,
+        "likes": 643,
         "failures": 0,
-        "runs": 34,
+        "runs": 33,
         "actions_minutes": 25.0,
         "top": [
           {
@@ -2064,6 +2038,13 @@
       }
     ],
     "failure_items": [
+      {
+        "kind": "video",
+        "channel": "pdoggspeaks",
+        "subject": "SRI LANKA CHOSE TO LOSE?! | IND vs SL 2nd T20I Review & 3rd T20I Pune Preview | Pdoggspeaks",
+        "error": "LLMError: LLM reply is not valid JSON: '{\\n  \"moments\": [\\n    {\\n      \"start\": 04:30.9,\\n      \"end\": 05:22.99,\\n      \"first_line\": \"அவருக்கு போய் ரெண்டு நிமிஷம் கெஸ்ட் ரோல் குடுத்தா எப்படிடா ஒரு ஓவர் குடுத்துட்டு இந்த பிட்ச்ல வந்து ஒரு ரிஸ்ட'",
+        "at": "2026-12-25T14:12:10Z"
+      },
       {
         "kind": "video",
         "channel": "pdoggspeaks",
