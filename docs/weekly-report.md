@@ -1,22 +1,22 @@
 # Weekly report - Auto Shorts
 
-Period: 2026-12-18T15:26:15Z -> 2026-12-25T15:26:15Z
+Period: 2026-12-18T21:05:37Z -> 2026-12-25T21:05:37Z
 
 | Metric | Value |
 |---|---|
 | Shorts uploaded | 20 |
 | Views | 64385 |
 | Likes | 644 |
-| Failures | 7 |
-| Workflow runs | 68 |
-| GitHub Actions minutes used | 45.8 |
+| Failures | 6 |
+| Workflow runs | 66 |
+| GitHub Actions minutes used | 47.3 |
 
 ## Channels
 
 | Channel | Uploads | Views | Likes | Failures | Runs | Actions minutes |
 |---|---:|---:|---:|---:|---:|---:|
-| Pdoggspeaks Shorts (`pdoggspeaks`) | 7 | 113 | 1 | 7 | 34 | 20.8 |
-| Savukku Vagayara (`savukku`) | 13 | 64272 | 643 | 0 | 34 | 25.0 |
+| Pdoggspeaks Shorts (`pdoggspeaks`) | 7 | 113 | 1 | 6 | 33 | 20.8 |
+| Savukku Vagayara (`savukku`) | 13 | 64272 | 643 | 0 | 33 | 26.4 |
 
 ## Top Shorts this week
 
@@ -38,6 +38,5 @@ Period: 2026-12-18T15:26:15Z -> 2026-12-25T15:26:15Z
 - [2026-12-19T12:39:32Z] `pdoggspeaks` video: PDogg's heartfelt tribute to Sri Lanka & its cricket legends #shorts #cricket #srilanka - TypeError: open() got an unexpected keyword argument 'metadata_errors'
 - [2026-12-19T09:50:34Z] `pdoggspeaks` video: PDogg: CSK used Pathirana wrongly — MI just unlocked a cheat code! #shorts #cricket #ipl - TypeError: open() got an unexpected keyword argument 'metadata_errors'
 - [2026-12-19T03:41:42Z] `pdoggspeaks` video: When a young Shreyas Iyer told PDogg: 'Cheer up, chill!' #shorts #cricket #shreyasiyer - TypeError: open() got an unexpected keyword argument 'metadata_errors'
-- [2026-12-18T17:19:53Z] `pdoggspeaks` video: PDogg shuts down flat-pitch critics of Kohli, Rohit & Gill! #shorts #cricket #viratkohli - TypeError: open() got an unexpected keyword argument 'metadata_errors'
 
 _Daily cap per channel: 2 Shorts; quota budget: 10000 units per Google Cloud project per day._

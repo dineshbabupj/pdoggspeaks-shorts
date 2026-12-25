@@ -1,8 +1,8 @@
 {
-  "generated_at": "2026-12-25T15:26:15Z",
-  "generated_at_local": "25 Dec 2026, 8:56 PM",
+  "generated_at": "2026-12-25T21:05:37Z",
+  "generated_at_local": "26 Dec 2026, 2:35 AM",
   "timezone": "Asia/Kolkata",
-  "today": "2026-12-25",
+  "today": "2026-12-26",
   "app": {
     "name": "shorts-auto",
     "llm_model": "deepseek-v4.1-flash-free",
@@ -16,10 +16,10 @@
     "clips_7d": 21,
     "views": 68403,
     "likes": 654,
-    "short_today": 2,
+    "short_today": 1,
     "cap_today": 4,
-    "actions_minutes_month": 53.5,
-    "runs_today": 8
+    "actions_minutes_month": 54.9,
+    "runs_today": 2
   },
   "channels": [
     {
@@ -37,7 +37,7 @@
         "handle": "@pdoggspeaksshorts",
         "url": "https://www.youtube.com/channel/UCyW8Dh8yICriRekbwvBGjqg"
       },
-      "shorts_today": 0,
+      "shorts_today": 1,
       "cap_today": 2,
       "planned_today": [],
       "slots": [
@@ -92,9 +92,9 @@
         "limit": 10000,
         "remaining": 8400
       },
-      "last_checked": "2026-12-25T15:26:21Z",
-      "last_checked_local": "25 Dec 2026, 8:56 PM",
-      "last_run_local": "25 Dec 2026, 8:56 PM",
+      "last_checked": "2026-12-25T21:05:44Z",
+      "last_checked_local": "26 Dec 2026, 2:35 AM",
+      "last_run_local": "26 Dec 2026, 2:35 AM",
       "recent": [
         {
           "id": 28,
@@ -552,7 +552,7 @@
         "handle": "@SavukkuVagayara",
         "url": "https://www.youtube.com/channel/UCDPrvNpzQQduk80bJdcI0cQ"
       },
-      "shorts_today": 2,
+      "shorts_today": 0,
       "cap_today": 2,
       "planned_today": [],
       "slots": [
@@ -606,9 +606,9 @@
         "limit": 10000,
         "remaining": 8400
       },
-      "last_checked": "2026-12-25T15:26:50Z",
-      "last_checked_local": "25 Dec 2026, 8:56 PM",
-      "last_run_local": "25 Dec 2026, 8:56 PM",
+      "last_checked": "2026-12-25T21:05:44Z",
+      "last_checked_local": "26 Dec 2026, 2:35 AM",
+      "last_run_local": "26 Dec 2026, 2:35 AM",
       "recent": [
         {
           "id": 27,
@@ -636,15 +636,15 @@
           "main_url": "https://www.youtube.com/watch?v=B9fokBlTiRs",
           "crossposts": {
             "facebook": {
-              "status": "pending",
+              "status": "failed",
               "remote_id": null,
-              "error": "MetaError: API access blocked. | code=200 | subcode=5258005 | http=400 | fbtrace=AcDuIYJqxGYcv5M7HSp5oGM",
+              "error": "MetaError: API access blocked. | code=200 | subcode=5258005 | http=400 | fbtrace=AD85eu0ZF5WrUqgLhDeWU1m",
               "posted_at": null
             },
             "instagram": {
-              "status": "pending",
+              "status": "failed",
               "remote_id": null,
-              "error": "MetaError: API access blocked. | code=200 | subcode=5258005 | http=400 | fbtrace=AGwiTUrwWuP6sx5_yj679Ro",
+              "error": "MetaError: API access blocked. | code=200 | subcode=5258005 | http=400 | fbtrace=Acq3BFqfCmXDSLX4cu_EJiA",
               "posted_at": null
             }
           }
@@ -675,15 +675,15 @@
           "main_url": "https://www.youtube.com/watch?v=KI5Y3HiLjcI",
           "crossposts": {
             "facebook": {
-              "status": "pending",
+              "status": "failed",
               "remote_id": null,
-              "error": "MetaError: API access blocked. | code=200 | subcode=5258005 | http=400 | fbtrace=Az7ZyULl54EpcMIaOl23VGn",
+              "error": "MetaError: API access blocked. | code=200 | subcode=5258005 | http=400 | fbtrace=A9kitE5eoaxGtzmPXALeuxd",
               "posted_at": null
             },
             "instagram": {
-              "status": "pending",
+              "status": "failed",
               "remote_id": null,
-              "error": "MetaError: API access blocked. | code=200 | subcode=5258005 | http=400 | fbtrace=A_v5AZXYrozJpMxjA69e6mc",
+              "error": "MetaError: API access blocked. | code=200 | subcode=5258005 | http=400 | fbtrace=AShYH_-6pPIxpS2_YR0Da0A",
               "posted_at": null
             }
           }
@@ -1081,8 +1081,8 @@
         ],
         "summary": {
           "posted": 0,
-          "pending": 4,
-          "failed": 18
+          "pending": 0,
+          "failed": 22
         }
       },
       "failures": [
@@ -1096,12 +1096,6 @@
     }
   ],
   "chart_7d": [
-    {
-      "date": "2026-12-19",
-      "label": "Sat",
-      "uploads": 4,
-      "views": 4087
-    },
     {
       "date": "2026-12-20",
       "label": "Sun",
@@ -1137,9 +1131,90 @@
       "label": "Fri",
       "uploads": 2,
       "views": 0
+    },
+    {
+      "date": "2026-12-26",
+      "label": "Sat",
+      "uploads": 1,
+      "views": 0
     }
   ],
   "runs": [
+    {
+      "id": 82,
+      "channel": "savukku",
+      "dry_run": false,
+      "started_at": "2026-12-25T21:05:44Z",
+      "started_local": "26 Dec 2026, 2:35 AM",
+      "duration_sec": 87.0,
+      "outcome": "no_clips",
+      "new_videos": 0,
+      "shorts_made": 0,
+      "shorts_uploaded": 0,
+      "error": "D_ICXAbUP-M: skipped - no eligible 30-60s clip starting and ending on a complete sentence with an exact transcript quote (41.1-84.78s: quote is not an exact substring of the transcript; 41.1-92.18s: quote is not an exact substring of the transcript); upload skipped with warning; g3MTJSm-Bvw @127s: upload blocked after regenerate - glossary/spelling/hook gate: hook gate: spoken hook scored 51 (WEAK) - needs WORKABLE >= 55; weakest SPECIFICITY: swap one adjective for a number, a name or a date; 7INUKeIss9c @61s: upload blocked after regenerate - glossary/spelling/hook gate: hook gate: spoken hook scored 52 (WEAK) - needs WORKABLE >= 55; weakest SPECIFICITY: swap one adjective for a number, a name or a date",
+      "clips": [
+        {
+          "video_id": "g3MTJSm-Bvw",
+          "style": "arasiyal_poster",
+          "format": "commentary_intro",
+          "start": 127.392,
+          "end": 160.212,
+          "title": "உச்சநீதிமன்ற தீர்ப்பு எதிர்ப்பது ஏன்? | Savukku Shankar",
+          "status": "blocked",
+          "status_detail": "gate",
+          "error": null,
+          "warning": "g3MTJSm-Bvw @127s: upload blocked after regenerate - glossary/spelling/hook gate: hook gate: spoken hook scored 51 (WEAK) - needs WORKABLE >= 55; weakest SPECIFICITY: swap one adjective for a number, a name or a date",
+          "warnings": [
+            "g3MTJSm-Bvw @127s: upload blocked after regenerate - glossary/spelling/hook gate: hook gate: spoken hook scored 51 (WEAK) - needs WORKABLE >= 55; weakest SPECIFICITY: swap one adjective for a number, a name or a date"
+          ],
+          "proofread_changes": [],
+          "corrected_text": {
+            "spoken_hook": "என்ன இழக்க நீங்கள் சுப்ரீம் கோர்ட் தீர்ப்பை எதிர்க்கிறீர்கள்?",
+            "on_screen_hook": "உச்சநீதிமன்ற தீர்ப்பை எதிர்ப்பது ஏன்?",
+            "commentary": "உச்சநீதிமன்றத்தின் இறுதித் தீர்ப்பை எவ்வாறு சிவில் நீதிமன்றம் தடை செய்ய முடியும் என்ற சட்ட முரண்பாட்டை இந்த காணொளி விளக்குகிறது. நீதிமன்ற உத்தரவுகளை அமல்படுத்துவதில் உள்ள நடைமுறை சிக்கல்களை இதில் தெளிவாகக் காணலாம்.",
+            "title": "உச்சநீதிமன்ற தீர்ப்பு எதிர்ப்பது ஏன்? | Savukku Shankar",
+            "description": "Savukku Shankar latest analysis on the Supreme Court verdict and court controversies.\nஉச்சநீதிமன்ற தீர்ப்பை சிவில் நீதிபதி தடை செய்ய முடியுமா என்ற அதிரடி கேள்வி.\n\nசவுக்கு சங்கர் மற்றும் குழுவினர் உச்சநீதிமன்ற தீர்ப்பு மற்றும் நீதிமன்ற உத்தரவுகளை அமல்படுத்துவது குறித்து விவாதிக்கின்றனர். சிவில் நீதிபதி எவ்வாறு உச்சநீதிமன்ற தீர்ப்புக்கு தடை வழங்க முடியும் என்ற கேள்வியை எழுப்புகிறார்கள்.\n\n▶ Watch the full video: https://www.youtube.com/watch?v=g3MTJSm-Bvw\nCredit: @savukkumedianetwork (Savukku Media Network) - watch the full video on the main channel.\nAI voice was used for the opening hook in this Short.\n\n#shorts #SavukkuShankar #SavukkuMedia #TamilNaduPolitics #TamilNews\n"
+          }
+        },
+        {
+          "video_id": "7INUKeIss9c",
+          "style": "arasiyal_poster",
+          "format": "commentary_intro",
+          "start": 61.293,
+          "end": 100.103,
+          "title": "செந்தில் பாலாஜி வழக்கு தீர்ப்பு என்ன?",
+          "status": "blocked",
+          "status_detail": "gate",
+          "error": null,
+          "warning": "7INUKeIss9c @61s: upload blocked after regenerate - glossary/spelling/hook gate: hook gate: spoken hook scored 52 (WEAK) - needs WORKABLE >= 55; weakest SPECIFICITY: swap one adjective for a number, a name or a date",
+          "warnings": [
+            "7INUKeIss9c @61s: upload blocked after regenerate - glossary/spelling/hook gate: hook gate: spoken hook scored 52 (WEAK) - needs WORKABLE >= 55; weakest SPECIFICITY: swap one adjective for a number, a name or a date"
+          ],
+          "proofread_changes": [],
+          "corrected_text": {
+            "spoken_hook": "ஏன் நீங்கள் செந்தில் பாலாஜி வழக்கில் தவறு செய்யக்கூடாது?",
+            "on_screen_hook": "பிரிவென்ஷன் ஆஃப் கரப்ஷன் ஆக்ட் ஏன் இன்னும் இன்வோக் செய்யப்படவில்லை?",
+            "commentary": "செந்தில் பாலாஜி வழக்கில் உச்ச நீதிமன்றம் எழுப்பிய முக்கியமான கேள்விகளைப் பற்றி சவுக்கு சங்கர் விவரிக்கிறார். இதில் ஊழல் வழக்குகளின் சட்ட விதிகள் எவ்வாறு மீறப்படுகின்றன என்பதைப் பார்வையாளர்கள் தெரிந்து கொள்ளலாம்.",
+            "title": "செந்தில் பாலாஜி வழக்கு தீர்ப்பு என்ன?",
+            "description": "பிரிவென்ஷன் ஆஃப் கரப்ஷன் ஆக்ட் ஏன் இன்னும் இன்வோக் செய்யப்படவில்லை?\nஉச்ச நீதிமன்ற தீர்ப்பை சுட்டிக்காட்டி எழுப்பப்படும் முக்கிய கேள்வி!\n\nசெந்தில் பாலாஜி வழக்கு மற்றும் உச்ச நீதிமன்ற தீர்ப்பை மேற்கோள் காட்டி, அருண் ஐபிஎஸ் வழக்கில் ஊழல் தடுப்பு சட்டம் ஏன் இன்னும் பாயவில்லை என்று கேள்வி எழுப்புகிறார் சவுக்கு சங்கர்.\n\n▶ Watch the full video: https://www.youtube.com/watch?v=7INUKeIss9c\nCredit: @savukkumedianetwork (Savukku Media Network) - watch the full video on the main channel.\nAI voice was used for the opening hook in this Short.\n\n#shorts #SavukkuShankar #TamilNaduPolitics #TamilNews #SupremeCourt\n"
+          }
+        }
+      ]
+    },
+    {
+      "id": 81,
+      "channel": "pdoggspeaks",
+      "dry_run": false,
+      "started_at": "2026-12-25T21:05:43Z",
+      "started_local": "26 Dec 2026, 2:35 AM",
+      "duration_sec": 1.0,
+      "outcome": "idle",
+      "new_videos": 0,
+      "shorts_made": 0,
+      "shorts_uploaded": 0,
+      "error": null,
+      "clips": []
+    },
     {
       "id": 80,
       "channel": "savukku",
@@ -1778,34 +1853,6 @@
           "warnings": []
         }
       ]
-    },
-    {
-      "id": 57,
-      "channel": "pdoggspeaks",
-      "dry_run": false,
-      "started_at": "2026-12-22T21:13:49Z",
-      "started_local": "23 Dec 2026, 2:43 AM",
-      "duration_sec": 0.0,
-      "outcome": "idle",
-      "new_videos": 0,
-      "shorts_made": 0,
-      "shorts_uploaded": 0,
-      "error": null,
-      "clips": []
-    },
-    {
-      "id": 56,
-      "channel": "savukku",
-      "dry_run": false,
-      "started_at": "2026-12-22T15:32:29Z",
-      "started_local": "22 Dec 2026, 9:02 PM",
-      "duration_sec": 0.0,
-      "outcome": "daily_cap_reached",
-      "new_videos": 0,
-      "shorts_made": 0,
-      "shorts_uploaded": 0,
-      "error": null,
-      "clips": []
     }
   ],
   "failures": [
@@ -1929,28 +1976,75 @@
     }
   ],
   "latest_run": {
-    "id": 80,
+    "id": 82,
     "channel": "savukku",
     "dry_run": false,
-    "started_at": "2026-12-25T15:26:49Z",
-    "started_local": "25 Dec 2026, 8:56 PM",
-    "duration_sec": 1.0,
-    "outcome": "daily_cap_reached",
+    "started_at": "2026-12-25T21:05:44Z",
+    "started_local": "26 Dec 2026, 2:35 AM",
+    "duration_sec": 87.0,
+    "outcome": "no_clips",
     "new_videos": 0,
     "shorts_made": 0,
     "shorts_uploaded": 0,
-    "error": null,
-    "clips": []
+    "error": "D_ICXAbUP-M: skipped - no eligible 30-60s clip starting and ending on a complete sentence with an exact transcript quote (41.1-84.78s: quote is not an exact substring of the transcript; 41.1-92.18s: quote is not an exact substring of the transcript); upload skipped with warning; g3MTJSm-Bvw @127s: upload blocked after regenerate - glossary/spelling/hook gate: hook gate: spoken hook scored 51 (WEAK) - needs WORKABLE >= 55; weakest SPECIFICITY: swap one adjective for a number, a name or a date; 7INUKeIss9c @61s: upload blocked after regenerate - glossary/spelling/hook gate: hook gate: spoken hook scored 52 (WEAK) - needs WORKABLE >= 55; weakest SPECIFICITY: swap one adjective for a number, a name or a date",
+    "clips": [
+      {
+        "video_id": "g3MTJSm-Bvw",
+        "style": "arasiyal_poster",
+        "format": "commentary_intro",
+        "start": 127.392,
+        "end": 160.212,
+        "title": "உச்சநீதிமன்ற தீர்ப்பு எதிர்ப்பது ஏன்? | Savukku Shankar",
+        "status": "blocked",
+        "status_detail": "gate",
+        "error": null,
+        "warning": "g3MTJSm-Bvw @127s: upload blocked after regenerate - glossary/spelling/hook gate: hook gate: spoken hook scored 51 (WEAK) - needs WORKABLE >= 55; weakest SPECIFICITY: swap one adjective for a number, a name or a date",
+        "warnings": [
+          "g3MTJSm-Bvw @127s: upload blocked after regenerate - glossary/spelling/hook gate: hook gate: spoken hook scored 51 (WEAK) - needs WORKABLE >= 55; weakest SPECIFICITY: swap one adjective for a number, a name or a date"
+        ],
+        "proofread_changes": [],
+        "corrected_text": {
+          "spoken_hook": "என்ன இழக்க நீங்கள் சுப்ரீம் கோர்ட் தீர்ப்பை எதிர்க்கிறீர்கள்?",
+          "on_screen_hook": "உச்சநீதிமன்ற தீர்ப்பை எதிர்ப்பது ஏன்?",
+          "commentary": "உச்சநீதிமன்றத்தின் இறுதித் தீர்ப்பை எவ்வாறு சிவில் நீதிமன்றம் தடை செய்ய முடியும் என்ற சட்ட முரண்பாட்டை இந்த காணொளி விளக்குகிறது. நீதிமன்ற உத்தரவுகளை அமல்படுத்துவதில் உள்ள நடைமுறை சிக்கல்களை இதில் தெளிவாகக் காணலாம்.",
+          "title": "உச்சநீதிமன்ற தீர்ப்பு எதிர்ப்பது ஏன்? | Savukku Shankar",
+          "description": "Savukku Shankar latest analysis on the Supreme Court verdict and court controversies.\nஉச்சநீதிமன்ற தீர்ப்பை சிவில் நீதிபதி தடை செய்ய முடியுமா என்ற அதிரடி கேள்வி.\n\nசவுக்கு சங்கர் மற்றும் குழுவினர் உச்சநீதிமன்ற தீர்ப்பு மற்றும் நீதிமன்ற உத்தரவுகளை அமல்படுத்துவது குறித்து விவாதிக்கின்றனர். சிவில் நீதிபதி எவ்வாறு உச்சநீதிமன்ற தீர்ப்புக்கு தடை வழங்க முடியும் என்ற கேள்வியை எழுப்புகிறார்கள்.\n\n▶ Watch the full video: https://www.youtube.com/watch?v=g3MTJSm-Bvw\nCredit: @savukkumedianetwork (Savukku Media Network) - watch the full video on the main channel.\nAI voice was used for the opening hook in this Short.\n\n#shorts #SavukkuShankar #SavukkuMedia #TamilNaduPolitics #TamilNews\n"
+        }
+      },
+      {
+        "video_id": "7INUKeIss9c",
+        "style": "arasiyal_poster",
+        "format": "commentary_intro",
+        "start": 61.293,
+        "end": 100.103,
+        "title": "செந்தில் பாலாஜி வழக்கு தீர்ப்பு என்ன?",
+        "status": "blocked",
+        "status_detail": "gate",
+        "error": null,
+        "warning": "7INUKeIss9c @61s: upload blocked after regenerate - glossary/spelling/hook gate: hook gate: spoken hook scored 52 (WEAK) - needs WORKABLE >= 55; weakest SPECIFICITY: swap one adjective for a number, a name or a date",
+        "warnings": [
+          "7INUKeIss9c @61s: upload blocked after regenerate - glossary/spelling/hook gate: hook gate: spoken hook scored 52 (WEAK) - needs WORKABLE >= 55; weakest SPECIFICITY: swap one adjective for a number, a name or a date"
+        ],
+        "proofread_changes": [],
+        "corrected_text": {
+          "spoken_hook": "ஏன் நீங்கள் செந்தில் பாலாஜி வழக்கில் தவறு செய்யக்கூடாது?",
+          "on_screen_hook": "பிரிவென்ஷன் ஆஃப் கரப்ஷன் ஆக்ட் ஏன் இன்னும் இன்வோக் செய்யப்படவில்லை?",
+          "commentary": "செந்தில் பாலாஜி வழக்கில் உச்ச நீதிமன்றம் எழுப்பிய முக்கியமான கேள்விகளைப் பற்றி சவுக்கு சங்கர் விவரிக்கிறார். இதில் ஊழல் வழக்குகளின் சட்ட விதிகள் எவ்வாறு மீறப்படுகின்றன என்பதைப் பார்வையாளர்கள் தெரிந்து கொள்ளலாம்.",
+          "title": "செந்தில் பாலாஜி வழக்கு தீர்ப்பு என்ன?",
+          "description": "பிரிவென்ஷன் ஆஃப் கரப்ஷன் ஆக்ட் ஏன் இன்னும் இன்வோக் செய்யப்படவில்லை?\nஉச்ச நீதிமன்ற தீர்ப்பை சுட்டிக்காட்டி எழுப்பப்படும் முக்கிய கேள்வி!\n\nசெந்தில் பாலாஜி வழக்கு மற்றும் உச்ச நீதிமன்ற தீர்ப்பை மேற்கோள் காட்டி, அருண் ஐபிஎஸ் வழக்கில் ஊழல் தடுப்பு சட்டம் ஏன் இன்னும் பாயவில்லை என்று கேள்வி எழுப்புகிறார் சவுக்கு சங்கர்.\n\n▶ Watch the full video: https://www.youtube.com/watch?v=7INUKeIss9c\nCredit: @savukkumedianetwork (Savukku Media Network) - watch the full video on the main channel.\nAI voice was used for the opening hook in this Short.\n\n#shorts #SavukkuShankar #TamilNaduPolitics #TamilNews #SupremeCourt\n"
+        }
+      }
+    ]
   },
   "weekly": {
-    "period_start": "2026-12-18T15:26:15Z",
-    "period_end": "2026-12-25T15:26:15Z",
+    "period_start": "2026-12-18T21:05:37Z",
+    "period_end": "2026-12-25T21:05:37Z",
     "uploads": 20,
     "views": 64385,
     "likes": 644,
-    "failures": 7,
-    "runs": 68,
-    "actions_minutes": 45.8,
+    "failures": 6,
+    "runs": 66,
+    "actions_minutes": 47.3,
     "channels": [
       {
         "name": "pdoggspeaks",
@@ -1958,8 +2052,8 @@
         "uploads": 7,
         "views": 113,
         "likes": 1,
-        "failures": 7,
-        "runs": 34,
+        "failures": 6,
+        "runs": 33,
         "actions_minutes": 20.8,
         "top": [
           {
@@ -1989,8 +2083,8 @@
         "views": 64272,
         "likes": 643,
         "failures": 0,
-        "runs": 34,
-        "actions_minutes": 25.0,
+        "runs": 33,
+        "actions_minutes": 26.4,
         "top": [
           {
             "title": "90களில் இருந்த தண்ணீர் பஞ்சம் மீண்டும் வருகிறதா?",
@@ -2055,13 +2149,6 @@
         "subject": "When a young Shreyas Iyer told PDogg: 'Cheer up, chill!' #shorts #cricket #shreyasiyer",
         "error": "TypeError: open() got an unexpected keyword argument 'metadata_errors'",
         "at": "2026-12-19T03:41:42Z"
-      },
-      {
-        "kind": "video",
-        "channel": "pdoggspeaks",
-        "subject": "PDogg shuts down flat-pitch critics of Kohli, Rohit & Gill! #shorts #cricket #viratkohli",
-        "error": "TypeError: open() got an unexpected keyword argument 'metadata_errors'",
-        "at": "2026-12-18T17:19:53Z"
       }
     ]
   },
