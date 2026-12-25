@@ -1,31 +1,31 @@
 # Weekly report - Auto Shorts
 
-Period: 2026-12-17T20:59:41Z -> 2026-12-24T20:59:41Z
+Period: 2026-12-18T04:26:17Z -> 2026-12-25T04:26:17Z
 
 | Metric | Value |
 |---|---|
 | Shorts uploaded | 22 |
-| Views | 30811 |
-| Likes | 168 |
-| Failures | 7 |
+| Views | 68394 |
+| Likes | 654 |
+| Failures | 6 |
 | Workflow runs | 68 |
-| GitHub Actions minutes used | 41.0 |
+| GitHub Actions minutes used | 43.0 |
 
 ## Channels
 
 | Channel | Uploads | Views | Likes | Failures | Runs | Actions minutes |
 |---|---:|---:|---:|---:|---:|---:|
-| Pdoggspeaks Shorts (`pdoggspeaks`) | 9 | 244 | 1 | 7 | 34 | 18.0 |
-| Savukku Vagayara (`savukku`) | 13 | 30567 | 167 | 0 | 34 | 23.0 |
+| Pdoggspeaks Shorts (`pdoggspeaks`) | 9 | 260 | 1 | 6 | 34 | 18.0 |
+| Savukku Vagayara (`savukku`) | 13 | 68134 | 653 | 0 | 34 | 25.0 |
 
 ## Top Shorts this week
 
-- `pdoggspeaks` RCB IPL 2027 post auction review: Can they win 3-peat? - 116 views - https://youtube.com/shorts/lRnKyTt2E1g
-- `pdoggspeaks` IND vs SL 1st T20I preview: Why is Shivam Dube still here? - 48 views - https://youtube.com/shorts/IebOSRCxop4
-- `pdoggspeaks` CSK IPL 2027 auction review: Did they miss key bids? - 28 views - https://youtube.com/shorts/QwnZGby84Ec
-- `savukku` நார்வே பயணம்: ரூ.3.5 கோடி செலவு ஏன்? - 7214 views - https://youtube.com/shorts/wdHKboFJDCE
-- `savukku` Vijay மீதான ஊழல் புகார் என்ன? போரூர் நில விவகாரம் - 5740 views - https://youtube.com/shorts/_koawi9TkHM
-- `savukku` Vijay TVK கார் வாடகை 56 லட்சமா? விவரம் இதோ - 2706 views - https://youtube.com/shorts/bAIMUiFedOk
+- `pdoggspeaks` RCB IPL 2027 post auction review: Can they win 3-peat? - 119 views - https://youtube.com/shorts/lRnKyTt2E1g
+- `pdoggspeaks` IND vs SL 1st T20I preview: Why is Shivam Dube still here? - 49 views - https://youtube.com/shorts/IebOSRCxop4
+- `pdoggspeaks` RR IPL 2027 auction review: Why trades backfire? - 31 views - https://youtube.com/shorts/HN4JiDymEqk
+- `savukku` 90களில் இருந்த தண்ணீர் பஞ்சம் மீண்டும் வருகிறதா? - 27971 views - https://youtube.com/shorts/7AKr0QfZZiU
+- `savukku` பாஜக வெற்றி விழா விமர்சனம்: Savukku Shankar - 8041 views - https://youtube.com/shorts/EJJqbc0sSu4
+- `savukku` நார்வே பயணம்: ரூ.3.5 கோடி செலவு ஏன்? - 7714 views - https://youtube.com/shorts/wdHKboFJDCE
 
 ## Failures this week
 
@@ -38,6 +38,5 @@ Period: 2026-12-17T20:59:41Z -> 2026-12-24T20:59:41Z
 - [2026-12-19T09:50:34Z] `pdoggspeaks` video: PDogg: CSK used Pathirana wrongly — MI just unlocked a cheat code! #shorts #cricket #ipl - TypeError: open() got an unexpected keyword argument 'metadata_errors'
 - [2026-12-19T03:41:42Z] `pdoggspeaks` video: When a young Shreyas Iyer told PDogg: 'Cheer up, chill!' #shorts #cricket #shreyasiyer - TypeError: open() got an unexpected keyword argument 'metadata_errors'
 - [2026-12-18T17:19:53Z] `pdoggspeaks` video: PDogg shuts down flat-pitch critics of Kohli, Rohit & Gill! #shorts #cricket #viratkohli - TypeError: open() got an unexpected keyword argument 'metadata_errors'
-- [2026-12-18T03:46:13Z] `pdoggspeaks` video: Why PDogg picked 17-year-old Badal Rawat as RCB's star buy #shorts #cricket #ipl - TypeError: open() got an unexpected keyword argument 'metadata_errors'
 
 _Daily cap per channel: 2 Shorts; quota budget: 10000 units per Google Cloud project per day._
