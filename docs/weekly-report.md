@@ -1,22 +1,22 @@
 # Weekly report - Auto Shorts
 
-Period: 2026-12-19T14:38:39Z -> 2026-12-26T14:38:39Z
+Period: 2026-12-19T19:54:31Z -> 2026-12-26T19:54:31Z
 
 | Metric | Value |
 |---|---|
 | Shorts uploaded | 17 |
 | Views | 82052 |
 | Likes | 808 |
-| Failures | 3 |
-| Workflow runs | 64 |
+| Failures | 2 |
+| Workflow runs | 62 |
 | GitHub Actions minutes used | 49.4 |
 
 ## Channels
 
 | Channel | Uploads | Views | Likes | Failures | Runs | Actions minutes |
 |---|---:|---:|---:|---:|---:|---:|
-| Pdoggspeaks Shorts (`pdoggspeaks`) | 6 | 238 | 2 | 3 | 32 | 19.9 |
-| Savukku Vagayara (`savukku`) | 11 | 81814 | 806 | 0 | 32 | 29.5 |
+| Pdoggspeaks Shorts (`pdoggspeaks`) | 6 | 238 | 2 | 2 | 31 | 19.9 |
+| Savukku Vagayara (`savukku`) | 11 | 81814 | 806 | 0 | 31 | 29.5 |
 
 ## Top Shorts this week
 
@@ -34,6 +34,5 @@ Period: 2026-12-19T14:38:39Z -> 2026-12-26T14:38:39Z
   "error": {
     "code": 503,
     "message": "This model is currently expe
-- [2026-12-19T16:27:42Z] `pdoggspeaks` video: Rohit Sharma back as captain + Pollard in the nets = MI playoffs! #shorts #cricket #ipl - TypeError: open() got an unexpected keyword argument 'metadata_errors'
 
 _Daily cap per channel: 2 Shorts; quota budget: 10000 units per Google Cloud project per day._

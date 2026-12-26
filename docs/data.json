@@ -1,8 +1,8 @@
 {
-  "generated_at": "2026-12-26T14:38:39Z",
-  "generated_at_local": "26 Dec 2026, 8:08 PM",
+  "generated_at": "2026-12-26T19:54:31Z",
+  "generated_at_local": "27 Dec 2026, 1:24 AM",
   "timezone": "Asia/Kolkata",
-  "today": "2026-12-26",
+  "today": "2026-12-27",
   "app": {
     "name": "shorts-auto",
     "llm_model": "deepseek-v4.1-flash-free",
@@ -16,10 +16,10 @@
     "clips_7d": 21,
     "views": 90179,
     "likes": 834,
-    "short_today": 1,
+    "short_today": 4,
     "cap_today": 4,
     "actions_minutes_month": 60.5,
-    "runs_today": 8
+    "runs_today": 2
   },
   "channels": [
     {
@@ -37,7 +37,7 @@
         "handle": "@pdoggspeaksshorts",
         "url": "https://www.youtube.com/channel/UCyW8Dh8yICriRekbwvBGjqg"
       },
-      "shorts_today": 1,
+      "shorts_today": 2,
       "cap_today": 2,
       "planned_today": [],
       "slots": [
@@ -92,9 +92,9 @@
         "limit": 10000,
         "remaining": 3600
       },
-      "last_checked": "2026-12-26T14:38:43Z",
-      "last_checked_local": "26 Dec 2026, 8:08 PM",
-      "last_run_local": "26 Dec 2026, 8:08 PM",
+      "last_checked": "2026-12-26T19:54:34Z",
+      "last_checked_local": "27 Dec 2026, 1:24 AM",
+      "last_run_local": "27 Dec 2026, 1:24 AM",
       "recent": [
         {
           "id": 31,
@@ -200,15 +200,15 @@
           "main_url": "https://www.youtube.com/watch?v=NDtyVcGnkco",
           "crossposts": {
             "facebook": {
-              "status": "pending",
+              "status": "failed",
               "remote_id": null,
-              "error": "MetaError: Any of the pages_read_engagement, pages_manage_metadata,\n        pages_read_user_content, pages_manage_ads, pages_show_list or\n        pages_messaging permission(s) must be granted before impersonating a\n        user's page. | code=190 | http=400 | fbtrace=AQ_Vf3o1NQlu5SgQPUNiaKY",
+              "error": "MetaError: Any of the pages_read_engagement, pages_manage_metadata,\n        pages_read_user_content, pages_manage_ads, pages_show_list or\n        pages_messaging permission(s) must be granted before impersonating a\n        user's page. | code=190 | http=400 | fbtrace=A_6yUcMGtiTz1weI1xQgriN",
               "posted_at": null
             },
             "instagram": {
-              "status": "pending",
+              "status": "failed",
               "remote_id": null,
-              "error": "MetaError: Any of the pages_read_engagement, pages_manage_metadata,\n        pages_read_user_content, pages_manage_ads, pages_show_list or\n        pages_messaging permission(s) must be granted before impersonating a\n        user's page. | code=190 | http=400 | fbtrace=At7pi9UJUQRM9wcH_QUBhnD",
+              "error": "MetaError: Any of the pages_read_engagement, pages_manage_metadata,\n        pages_read_user_content, pages_manage_ads, pages_show_list or\n        pages_messaging permission(s) must be granted before impersonating a\n        user's page. | code=190 | http=400 | fbtrace=AozIx-FRmML4twSlD2gpJNN",
               "posted_at": null
             }
           }
@@ -528,8 +528,8 @@
         ],
         "summary": {
           "posted": 0,
-          "pending": 6,
-          "failed": 10
+          "pending": 4,
+          "failed": 12
         }
       },
       "failures": [
@@ -604,7 +604,7 @@
         "handle": "@SavukkuVagayara",
         "url": "https://www.youtube.com/channel/UCDPrvNpzQQduk80bJdcI0cQ"
       },
-      "shorts_today": 0,
+      "shorts_today": 2,
       "cap_today": 2,
       "planned_today": [],
       "slots": [
@@ -658,9 +658,9 @@
         "limit": 10000,
         "remaining": 3600
       },
-      "last_checked": "2026-12-26T14:39:28Z",
-      "last_checked_local": "26 Dec 2026, 8:09 PM",
-      "last_run_local": "26 Dec 2026, 8:09 PM",
+      "last_checked": "2026-12-26T19:54:34Z",
+      "last_checked_local": "27 Dec 2026, 1:24 AM",
+      "last_run_local": "27 Dec 2026, 1:24 AM",
       "recent": [
         {
           "id": 32,
@@ -1162,12 +1162,6 @@
   ],
   "chart_7d": [
     {
-      "date": "2026-12-20",
-      "label": "Sun",
-      "uploads": 2,
-      "views": 5790
-    },
-    {
       "date": "2026-12-21",
       "label": "Mon",
       "uploads": 3,
@@ -1202,9 +1196,43 @@
       "label": "Sat",
       "uploads": 1,
       "views": 0
+    },
+    {
+      "date": "2026-12-27",
+      "label": "Sun",
+      "uploads": 4,
+      "views": 0
     }
   ],
   "runs": [
+    {
+      "id": 90,
+      "channel": "savukku",
+      "dry_run": false,
+      "started_at": "2026-12-26T19:54:34Z",
+      "started_local": "27 Dec 2026, 1:24 AM",
+      "duration_sec": 0.0,
+      "outcome": "daily_cap_reached",
+      "new_videos": 0,
+      "shorts_made": 0,
+      "shorts_uploaded": 0,
+      "error": null,
+      "clips": []
+    },
+    {
+      "id": 89,
+      "channel": "pdoggspeaks",
+      "dry_run": false,
+      "started_at": "2026-12-26T19:54:34Z",
+      "started_local": "27 Dec 2026, 1:24 AM",
+      "duration_sec": 0.0,
+      "outcome": "daily_cap_reached",
+      "new_videos": 0,
+      "shorts_made": 0,
+      "shorts_uploaded": 0,
+      "error": null,
+      "clips": []
+    },
     {
       "id": 88,
       "channel": "savukku",
@@ -1988,34 +2016,6 @@
           }
         }
       ]
-    },
-    {
-      "id": 65,
-      "channel": "pdoggspeaks",
-      "dry_run": false,
-      "started_at": "2026-12-23T21:02:03Z",
-      "started_local": "24 Dec 2026, 2:32 AM",
-      "duration_sec": 22.0,
-      "outcome": "no_clips",
-      "new_videos": 1,
-      "shorts_made": 0,
-      "shorts_uploaded": 0,
-      "error": "zjJ_cdDSqi8: skipped - no eligible 30-60s clip starting and ending on a complete sentence with an exact transcript quote (16.8-45.6s: too short: 28.86s < 30s minimum); upload skipped with warning",
-      "clips": []
-    },
-    {
-      "id": 64,
-      "channel": "savukku",
-      "dry_run": false,
-      "started_at": "2026-12-23T15:29:50Z",
-      "started_local": "23 Dec 2026, 8:59 PM",
-      "duration_sec": 0.0,
-      "outcome": "daily_cap_reached",
-      "new_videos": 1,
-      "shorts_made": 0,
-      "shorts_uploaded": 0,
-      "error": null,
-      "clips": []
     }
   ],
   "failures": [
@@ -2139,78 +2139,27 @@
     }
   ],
   "latest_run": {
-    "id": 88,
+    "id": 90,
     "channel": "savukku",
     "dry_run": false,
-    "started_at": "2026-12-26T14:39:28Z",
-    "started_local": "26 Dec 2026, 8:09 PM",
-    "duration_sec": 82.0,
-    "outcome": "ok",
+    "started_at": "2026-12-26T19:54:34Z",
+    "started_local": "27 Dec 2026, 1:24 AM",
+    "duration_sec": 0.0,
+    "outcome": "daily_cap_reached",
     "new_videos": 0,
-    "shorts_made": 1,
-    "shorts_uploaded": 1,
-    "error": "xnaRbr9sye0 @41s: upload blocked after regenerate - glossary/spelling/hook gate: hook gate: spoken hook scored 52 (WEAK) - needs WORKABLE >= 55; weakest SPECIFICITY: swap one adjective for a number, a name or a date",
-    "clips": [
-      {
-        "video_id": "xnaRbr9sye0",
-        "style": "arasiyal_poster",
-        "format": "commentary_intro",
-        "start": 41.04,
-        "end": 80.983,
-        "title": "அருண் எஃப்ஐஆர் நகல் கோரியது ஏன்? - சவுக்கு சங்கர்",
-        "status": "blocked",
-        "status_detail": "gate",
-        "error": null,
-        "warning": "xnaRbr9sye0 @41s: upload blocked after regenerate - glossary/spelling/hook gate: hook gate: spoken hook scored 52 (WEAK) - needs WORKABLE >= 55; weakest SPECIFICITY: swap one adjective for a number, a name or a date",
-        "warnings": [
-          "xnaRbr9sye0 @41s: upload blocked after regenerate - glossary/spelling/hook gate: hook gate: spoken hook scored 52 (WEAK) - needs WORKABLE >= 55; weakest SPECIFICITY: swap one adjective for a number, a name or a date"
-        ],
-        "proofread_changes": [],
-        "corrected_text": {
-          "spoken_hook": "ஏன் நீங்கள் அருண் விவகாரத்தில் தவறு செய்யக்கூடாது?",
-          "on_screen_hook": "அருண் எஃப்ஐஆர் நகல் கோரியது ஏன்?",
-          "commentary": "அருண் ஐபிஎஸ் எஃப்ஐஆர் நகல் கோரியதன் பின்னணி குறித்து இந்த வீடியோவில் விவரிக்கப்படுகிறது. அமல்ராஜ் சந்திப்பு மற்றும் கூலிப்படை புகார் குறித்த முக்கிய விவரங்களை இதில் தெரிந்து கொள்ளலாம்.",
-          "title": "அருண் எஃப்ஐஆர் நகல் கோரியது ஏன்? - சவுக்கு சங்கர்",
-          "description": "அருண் எஃப்ஐஆர் நகல் கோரியது ஏன் என்ற அதிர்ச்சித் தகவலை சவுக்கு சங்கர் விளக்குகிறார்.\nபோலீஸ் முதல் கமிஷனர் வரை போனை எடுக்காத பின்னணி என்ன? தெரிந்து கொள்ளுங்கள்.\n\nஅருண் ஐபிஎஸ் நீதிமன்றத்தில் எஃப்ஐஆர் நகல் கோரியதன் பின்னணி குறித்தும், அமல்ராஜ் அவர்களிடம் தான் அளித்த புகார் குறித்தும் சவுக்கு சங்கர் விவரிக்கிறார். முழுமையான அரசியல் மற்றும் சட்ட விவாதத்தை காண தவறாதீர்கள்.\n\n▶ Watch the full video: https://www.youtube.com/watch?v=xnaRbr9sye0\nCredit: @savukkumedianetwork (Savukku Media Network) - watch the full video on the main channel.\nAI voice was used for the opening hook in this Short.\n\n#shorts #SavukkuShankar #TamilNaduPolitics #TVK #DMK\n"
-        }
-      },
-      {
-        "clip_id": 32,
-        "video_id": "9y6RQQx_62E",
-        "format": "hook_card",
-        "style": "arasiyal_poster",
-        "title": "Arun IPS உச்ச நீதிமன்ற மனு: என்ன நடக்கிறது?",
-        "publish_at": "2026-12-27T13:30:00Z",
-        "file": "/data/shorts/repo/output/savukku/2026-12-26/9y6RQQx_62E_22_commentary_intro.mp4",
-        "status": "scheduled",
-        "youtube_video_id": "OmPUTMityp8",
-        "error": null,
-        "start": 22.44,
-        "end": 62.962,
-        "length_sec": 40.522,
-        "quote": "உச்ச நீதிமன்றத்தை அணுகி இருக்கிறார். வெள்ளிக்கிழமை இரவு அருண் சார்பில் மனு தாக்கல் செய்யப்பட்டது. வெள்ளிக்கிழமைதான் உச்ச நீதிமன்றம் கடைசி வேலை நாள். இதோடு 4 ஜனவரி 2026 அன்றுதான் நீதிமன்றம் திறக்கிறது. அன்றைக்கு அல்லது அதற்கு அடுத்த நாள் அருணுடைய வழக்கு விசாரணைக்கு வருவதற்கான வாய்ப்புகள் இருக்கிறது. உச்ச நீதிமன்றம் குழந்தைகளை சீரழித்த கயவனிடம் தங்க கட்டி வாங்கி இருந்தாலும் பரவாயில்லை. அவர் மீது ஒழுங்கு நடவடிக்கை எடுக்கக்கூடாது. துறை ரீதியான நடவடிக்கை எடுக்கக்கூடாது என்று சொல்லுவார்கள் என்று நம்புகிறார். எல்லோருமாரா அருணை போல மனசாட்சியற்ற கயவர்கள்? நீதிபதிகள் இந்த குற்றம். போக்சோ குற்றம்.",
-        "corrected_text": {
-          "spoken_hook": "ஏன் நீங்கள் 2026 ஜனவரி 4 வரை காத்திருக்கிறீர்கள்?",
-          "on_screen_hook": "உச்ச நீதிமன்றத்தில் அருண் மனு!\n4 ஜனவரி 2026 நீதிமன்றம் திறப்பு",
-          "commentary": "அருண் உச்ச நீதிமன்றத்தை நாடியது குறித்து சவுக்கு சங்கர் இந்த வீடியோவில் விவரிக்கிறார். நீதிமன்ற விடுமுறை மற்றும் வழக்கு விசாரணை குறித்த முக்கிய தகவல்களை இதில் தெரிந்து கொள்ளலாம்.",
-          "title": "Arun IPS உச்ச நீதிமன்ற மனு: என்ன நடக்கிறது?",
-          "description": "Arun IPS உச்ச நீதிமன்றத்தில் தாக்கல் செய்த மனு குறித்த அதிரடி விமர்சனம்.\nவிடுமுறை நாட்களில் தொடரப்பட்ட இந்த வழக்கு பின்னணியில் உள்ள அதிர்ச்சி தகவல்கள்.\n\nArun IPS உச்ச நீதிமன்றத்தில் மனு தாக்கல் செய்தது குறித்தும், வழக்கு விசாரணை மற்றும் போக்சோ வழக்குகள் தொடர்பான விவாதங்களை சவுக்கு சங்கர் இந்த வீடியோவில் விவரிக்கிறார்.\n\n▶ Watch the full video: https://www.youtube.com/watch?v=9y6RQQx_62E\nCredit: @savukkumedianetwork (Savukku Media Network) - watch the full video on the main channel.\nAI voice was used for the opening hook in this Short.\n\n#shorts #SavukkuShankar #ArunIPS #TamilNaduPolitics #TamilNews\n"
-        },
-        "proofread_changes": [],
-        "hook_verdict": 56,
-        "hook_ok": true,
-        "warnings": []
-      }
-    ]
+    "shorts_made": 0,
+    "shorts_uploaded": 0,
+    "error": null,
+    "clips": []
   },
   "weekly": {
-    "period_start": "2026-12-19T14:38:39Z",
-    "period_end": "2026-12-26T14:38:39Z",
+    "period_start": "2026-12-19T19:54:31Z",
+    "period_end": "2026-12-26T19:54:31Z",
     "uploads": 17,
     "views": 82052,
     "likes": 808,
-    "failures": 3,
-    "runs": 64,
+    "failures": 2,
+    "runs": 62,
     "actions_minutes": 49.4,
     "channels": [
       {
@@ -2219,8 +2168,8 @@
         "uploads": 6,
         "views": 238,
         "likes": 2,
-        "failures": 3,
-        "runs": 32,
+        "failures": 2,
+        "runs": 31,
         "actions_minutes": 19.9,
         "top": [
           {
@@ -2250,7 +2199,7 @@
         "views": 81814,
         "likes": 806,
         "failures": 0,
-        "runs": 32,
+        "runs": 31,
         "actions_minutes": 29.5,
         "top": [
           {
@@ -2288,13 +2237,6 @@
         "subject": "₹19.75 CR ON SIDDHARTH JOON & ₹16.8 CR UNSPENT! | LSG IPL 2027 Post-Auction Review | Pdoggspeaks",
         "error": "LLMError: All LLM attempts failed: HTTP 503 from https://generativelanguage.googleapis.com/v1beta/openai/chat/completions: [{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n]",
         "at": "2026-12-21T15:58:18Z"
-      },
-      {
-        "kind": "video",
-        "channel": "pdoggspeaks",
-        "subject": "Rohit Sharma back as captain + Pollard in the nets = MI playoffs! #shorts #cricket #ipl",
-        "error": "TypeError: open() got an unexpected keyword argument 'metadata_errors'",
-        "at": "2026-12-19T16:27:42Z"
       }
     ]
   },
