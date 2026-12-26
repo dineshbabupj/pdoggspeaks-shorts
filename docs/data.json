@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-26T19:54:31Z",
-  "generated_at_local": "27 Dec 2026, 1:24 AM",
+  "generated_at": "2026-12-26T23:22:04Z",
+  "generated_at_local": "27 Dec 2026, 4:52 AM",
   "timezone": "Asia/Kolkata",
   "today": "2026-12-27",
   "app": {
@@ -19,7 +19,7 @@
     "short_today": 4,
     "cap_today": 4,
     "actions_minutes_month": 60.5,
-    "runs_today": 2
+    "runs_today": 4
   },
   "channels": [
     {
@@ -92,9 +92,9 @@
         "limit": 10000,
         "remaining": 3600
       },
-      "last_checked": "2026-12-26T19:54:34Z",
-      "last_checked_local": "27 Dec 2026, 1:24 AM",
-      "last_run_local": "27 Dec 2026, 1:24 AM",
+      "last_checked": "2026-12-26T23:22:05Z",
+      "last_checked_local": "27 Dec 2026, 4:52 AM",
+      "last_run_local": "27 Dec 2026, 4:52 AM",
       "recent": [
         {
           "id": 31,
@@ -658,9 +658,9 @@
         "limit": 10000,
         "remaining": 3600
       },
-      "last_checked": "2026-12-26T19:54:34Z",
-      "last_checked_local": "27 Dec 2026, 1:24 AM",
-      "last_run_local": "27 Dec 2026, 1:24 AM",
+      "last_checked": "2026-12-26T23:22:05Z",
+      "last_checked_local": "27 Dec 2026, 4:52 AM",
+      "last_run_local": "27 Dec 2026, 4:52 AM",
       "recent": [
         {
           "id": 32,
@@ -1205,6 +1205,34 @@
     }
   ],
   "runs": [
+    {
+      "id": 92,
+      "channel": "savukku",
+      "dry_run": false,
+      "started_at": "2026-12-26T23:22:05Z",
+      "started_local": "27 Dec 2026, 4:52 AM",
+      "duration_sec": 0.0,
+      "outcome": "daily_cap_reached",
+      "new_videos": 0,
+      "shorts_made": 0,
+      "shorts_uploaded": 0,
+      "error": null,
+      "clips": []
+    },
+    {
+      "id": 91,
+      "channel": "pdoggspeaks",
+      "dry_run": false,
+      "started_at": "2026-12-26T23:22:04Z",
+      "started_local": "27 Dec 2026, 4:52 AM",
+      "duration_sec": 1.0,
+      "outcome": "daily_cap_reached",
+      "new_videos": 0,
+      "shorts_made": 0,
+      "shorts_uploaded": 0,
+      "error": null,
+      "clips": []
+    },
     {
       "id": 90,
       "channel": "savukku",
@@ -1937,85 +1965,6 @@
           "warnings": []
         }
       ]
-    },
-    {
-      "id": 67,
-      "channel": "pdoggspeaks",
-      "dry_run": false,
-      "started_at": "2026-12-24T04:42:56Z",
-      "started_local": "24 Dec 2026, 10:12 AM",
-      "duration_sec": 0.0,
-      "outcome": "idle",
-      "new_videos": 0,
-      "shorts_made": 0,
-      "shorts_uploaded": 0,
-      "error": null,
-      "clips": []
-    },
-    {
-      "id": 66,
-      "channel": "savukku",
-      "dry_run": false,
-      "started_at": "2026-12-23T21:02:25Z",
-      "started_local": "24 Dec 2026, 2:32 AM",
-      "duration_sec": 475.0,
-      "outcome": "ok",
-      "new_videos": 1,
-      "shorts_made": 1,
-      "shorts_uploaded": 1,
-      "error": "4XgD8FZ4Qgs: skipped - no eligible 30-60s clip starting and ending on a complete sentence with an exact transcript quote; upload skipped with warning; MyfAQDjw5Uc @18s: upload blocked after regenerate - glossary/spelling/hook gate: hook gate: spoken hook scored 52 (WEAK) - needs WORKABLE >= 55; weakest SPECIFICITY: swap one adjective for a number, a name or a date",
-      "clips": [
-        {
-          "clip_id": 24,
-          "video_id": "MyfAQDjw5Uc",
-          "format": "hook_card",
-          "style": "arasiyal_poster",
-          "title": "பாஜக வெற்றி விழா விமர்சனம்: Savukku Shankar",
-          "publish_at": "2026-12-24T06:30:00Z",
-          "file": "/data/shorts/repo/output/savukku/2026-12-24/MyfAQDjw5Uc_64_commentary_intro.mp4",
-          "status": "scheduled",
-          "youtube_video_id": "EJJqbc0sSu4",
-          "error": null,
-          "start": 64.439,
-          "end": 105.94,
-          "length_sec": 41.501,
-          "quote": ">> சட்டமன்றத்தில் பார்ன் கிறிஸ்டின் என்று சொல்ல உரிமை இருக்கிறது. ஆனால் விளக்கேற்ற உரிமை இல்லையா? >> உரிமை இல்லையா? இந்த அரசை பின்னின்று நிழல் முதல்வராக சூப்பர் சிஎமாக இயக்குபவர் ஒரு கிறித்தவர். >> இவங்க ஏதாவது புள்ளிப்பட்டியல் எடுத்துட்டு வந்து பாருங்க இந்த அரசு வந்து ஆறு மாசத்துல ஒரு 1000 பேர்த்த வந்து இந்து மதத்துல இருந்து கிறிஸ்டினா மாத்துனாங்கன்னு சொன்னாலும் சொல்லுவாங்க சார். >> ஆறு லட்சம் பேருப்பா. ஆறு லட்சம். ஆயிரம் இல்ல. ஆறு லட்சம். >> அய்யய்யோ. >> 10 லட்சம் சொன்னா கூட நீ என்ன பண்ணுவ? 10 பேர் நம்புவாங்க. 10 லட்சம் இல்லையா? அப்ப எத்தனை லட்சம்னு சொல்லுன்னுவாங்க. நீ சொல்லு. எப்படி கேர்ஃபுல்லா பண்றாங்க பாருங்க. ஒரு சாதாரண விளக்கு ஏத்துன விஷயம் தானே. காட்டிட்டு அன்னைக்கு முடிஞ்சிருச்சா? சரி அன்னைக்கு தான் ஏத்தலன்னு சொல்லிட்டு திருப்பி விளக்கு ஏத்துனாங்களா? முடிஞ்சுச்சா அந்த மேட்டர்?",
-          "corrected_text": {
-            "spoken_hook": "ஏன் நீங்கள் 1000 பேரை இழக்கத் தவறுவீர்கள்?",
-            "on_screen_hook": "ஆறு லட்சம் புள்ளிவிவர விவாதம் என்ன?",
-            "commentary": "சட்டமன்ற உரிமைகள் மற்றும் விளக்கேற்றும் விவகாரம் குறித்து சவுக்கு சங்கர் விவாதிக்கிறார். இந்த அரசை நிழல் முதல்வராக இயக்குபவர் யார் என்ற உண்மையை இதில் தெரிந்து கொள்ளுங்கள்.",
-            "title": "பாஜக வெற்றி விழா விமர்சனம்: Savukku Shankar",
-            "description": "Savukku Shankar BJP வெற்றி விழா அரசியல் விமர்சனம் மற்றும் புள்ளிவிவர விவாதம்.\nஆறு லட்சம் பேரின் மதம் மாற்றம் குறித்த அதிர்ச்சித் தகவல் என்ன?\n\nகோவிலில் விளக்கேற்றும் விவகாரம் மற்றும் பாஜகவின் அரசியல் வெற்றி விழா குறித்து சவுக்கு சங்கர் விவாதிக்கிறார். நிழல் முதல்வர் மற்றும் மதம் மாறுவது குறித்த புள்ளிவிவரங்களை கிண்டலாக அலசுகிறார். இந்த விவாதத்தின் முழுமையான பகுதியைக் காண இணைப்பைக் கிளிக் செய்யவும். https://www.youtube.com/watch?v=MyfAQDjw5Uc\n\n▶ Watch the full video: https://www.youtube.com/watch?v=MyfAQDjw5Uc\nCredit: @savukkumedianetwork (Savukku Media Network) - watch the full video on the main channel.\nAI voice was used for the opening hook in this Short.\n\n#shorts #SavukkuShankar #TamilNaduPolitics #BJP #TamilNews\n"
-          },
-          "proofread_changes": [],
-          "hook_verdict": 68,
-          "hook_ok": true,
-          "warnings": []
-        },
-        {
-          "video_id": "MyfAQDjw5Uc",
-          "style": "arasiyal_poster",
-          "format": "commentary_intro",
-          "start": 18.08,
-          "end": 64.809,
-          "title": "BJP விளக்கு விழா அரசியலா? Savukku Shankar பேச்சு",
-          "status": "blocked",
-          "status_detail": "gate",
-          "error": null,
-          "warning": "MyfAQDjw5Uc @18s: upload blocked after regenerate - glossary/spelling/hook gate: hook gate: spoken hook scored 52 (WEAK) - needs WORKABLE >= 55; weakest SPECIFICITY: swap one adjective for a number, a name or a date",
-          "warnings": [
-            "MyfAQDjw5Uc @18s: upload blocked after regenerate - glossary/spelling/hook gate: hook gate: spoken hook scored 52 (WEAK) - needs WORKABLE >= 55; weakest SPECIFICITY: swap one adjective for a number, a name or a date"
-          ],
-          "proofread_changes": [],
-          "corrected_text": {
-            "spoken_hook": "ஏன் நீங்கள் பாஜக விவகாரத்தில் உரிமையை இழக்கிறீர்கள்?",
-            "on_screen_hook": "தமிழக அரசியலில் ஆன்மீக மோதல் என்ன?",
-            "commentary": "தமிழக அரசியலில் ஆன்மீகமும் மத உரிமைகளும் எவ்வாறு விவாதிக்கப்படுகின்றன என்பதை இந்த வீடியோ அலசுகிறது. நீதிமன்ற உத்தரவு மீறல் மற்றும் அரசியல் விவாதங்களின் பின்னணியை இதில் தெரிந்து கொள்ளலாம்.",
-            "title": "BJP விளக்கு விழா அரசியலா? Savukku Shankar பேச்சு",
-            "description": "Savukku Shankar BJP politics விவகாரம் குறித்து கடுமையான விமர்சனத்தை முன்வைத்துள்ளார்.\nஆன்மீக அரசியலும் விளக்கேற்றும் விவாதமும் தமிழ்நாட்டில் ஏன் முக்கியமானது?\n\nகோவிலில் விளக்கேற்றும் விவகாரத்தையும், அதை அரசியலாக்கும் BJP யின் நடவடிக்கைகளையும் Savukku Shankar இந்த கிளிப்பில் விளக்குகிறார்.\n\n▶ Watch the full video: https://www.youtube.com/watch?v=MyfAQDjw5Uc\nCredit: @savukkumedianetwork (Savukku Media Network) - watch the full video on the main channel.\nAI voice was used for the opening hook in this Short.\n\n#shorts #SavukkuShankar #TamilNaduPolitics #BJP #TamilNews\n"
-          }
-        }
-      ]
     }
   ],
   "failures": [
@@ -2139,11 +2088,11 @@
     }
   ],
   "latest_run": {
-    "id": 90,
+    "id": 92,
     "channel": "savukku",
     "dry_run": false,
-    "started_at": "2026-12-26T19:54:34Z",
-    "started_local": "27 Dec 2026, 1:24 AM",
+    "started_at": "2026-12-26T23:22:05Z",
+    "started_local": "27 Dec 2026, 4:52 AM",
     "duration_sec": 0.0,
     "outcome": "daily_cap_reached",
     "new_videos": 0,
@@ -2153,14 +2102,14 @@
     "clips": []
   },
   "weekly": {
-    "period_start": "2026-12-19T19:54:31Z",
-    "period_end": "2026-12-26T19:54:31Z",
+    "period_start": "2026-12-19T23:22:04Z",
+    "period_end": "2026-12-26T23:22:04Z",
     "uploads": 17,
     "views": 82052,
     "likes": 808,
     "failures": 2,
     "runs": 62,
-    "actions_minutes": 49.4,
+    "actions_minutes": 46.5,
     "channels": [
       {
         "name": "pdoggspeaks",
@@ -2170,7 +2119,7 @@
         "likes": 2,
         "failures": 2,
         "runs": 31,
-        "actions_minutes": 19.9,
+        "actions_minutes": 18.0,
         "top": [
           {
             "title": "DC IPL 2027 bowling attack: Will the new combination fail?",
@@ -2200,7 +2149,7 @@
         "likes": 806,
         "failures": 0,
         "runs": 31,
-        "actions_minutes": 29.5,
+        "actions_minutes": 28.4,
         "top": [
           {
             "title": "90களில் இருந்த தண்ணீர் பஞ்சம் மீண்டும் வருகிறதா?",
