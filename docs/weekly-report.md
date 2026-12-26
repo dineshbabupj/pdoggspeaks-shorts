@@ -1,22 +1,22 @@
 # Weekly report - Auto Shorts
 
-Period: 2026-12-19T04:24:20Z -> 2026-12-26T04:24:20Z
+Period: 2026-12-19T13:37:05Z -> 2026-12-26T13:37:05Z
 
 | Metric | Value |
 |---|---|
-| Shorts uploaded | 20 |
-| Views | 86153 |
-| Likes | 824 |
-| Failures | 5 |
-| Workflow runs | 64 |
-| GitHub Actions minutes used | 44.5 |
+| Shorts uploaded | 17 |
+| Views | 82052 |
+| Likes | 808 |
+| Failures | 3 |
+| Workflow runs | 62 |
+| GitHub Actions minutes used | 47.2 |
 
 ## Channels
 
 | Channel | Uploads | Views | Likes | Failures | Runs | Actions minutes |
 |---|---:|---:|---:|---:|---:|---:|
-| Pdoggspeaks Shorts (`pdoggspeaks`) | 7 | 257 | 2 | 5 | 32 | 18.4 |
-| Savukku Vagayara (`savukku`) | 13 | 85896 | 822 | 0 | 32 | 26.1 |
+| Pdoggspeaks Shorts (`pdoggspeaks`) | 6 | 238 | 2 | 3 | 31 | 19.1 |
+| Savukku Vagayara (`savukku`) | 11 | 81814 | 806 | 0 | 31 | 28.1 |
 
 ## Top Shorts this week
 
@@ -35,7 +35,5 @@ Period: 2026-12-19T04:24:20Z -> 2026-12-26T04:24:20Z
     "code": 503,
     "message": "This model is currently expe
 - [2026-12-19T16:27:42Z] `pdoggspeaks` video: Rohit Sharma back as captain + Pollard in the nets = MI playoffs! #shorts #cricket #ipl - TypeError: open() got an unexpected keyword argument 'metadata_errors'
-- [2026-12-19T12:39:32Z] `pdoggspeaks` video: PDogg's heartfelt tribute to Sri Lanka & its cricket legends #shorts #cricket #srilanka - TypeError: open() got an unexpected keyword argument 'metadata_errors'
-- [2026-12-19T09:50:34Z] `pdoggspeaks` video: PDogg: CSK used Pathirana wrongly — MI just unlocked a cheat code! #shorts #cricket #ipl - TypeError: open() got an unexpected keyword argument 'metadata_errors'
 
 _Daily cap per channel: 2 Shorts; quota budget: 10000 units per Google Cloud project per day._

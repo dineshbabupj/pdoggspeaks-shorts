@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-26T04:24:20Z",
-  "generated_at_local": "26 Dec 2026, 9:54 AM",
+  "generated_at": "2026-12-26T13:37:05Z",
+  "generated_at_local": "26 Dec 2026, 7:07 PM",
   "timezone": "Asia/Kolkata",
   "today": "2026-12-26",
   "app": {
@@ -11,15 +11,15 @@
   "totals": {
     "channels": 2,
     "enabled_channels": 2,
-    "uploads": 26,
-    "clips": 26,
-    "clips_7d": 17,
+    "uploads": 28,
+    "clips": 28,
+    "clips_7d": 19,
     "views": 90179,
     "likes": 834,
     "short_today": 1,
     "cap_today": 4,
-    "actions_minutes_month": 55.6,
-    "runs_today": 4
+    "actions_minutes_month": 58.4,
+    "runs_today": 6
   },
   "channels": [
     {
@@ -58,51 +58,90 @@
       },
       "next_slots": [
         {
-          "at": "2026-12-26T06:30:00Z",
-          "local": "2026-12-26 12:00",
-          "state": "booked"
-        },
-        {
-          "at": "2026-12-26T13:30:00Z",
-          "local": "2026-12-26 19:00",
-          "state": "free"
-        },
-        {
           "at": "2026-12-27T06:30:00Z",
           "local": "2026-12-27 12:00",
-          "state": "free"
+          "state": "booked"
         },
         {
           "at": "2026-12-27T13:30:00Z",
           "local": "2026-12-27 19:00",
           "state": "free"
+        },
+        {
+          "at": "2026-12-28T06:30:00Z",
+          "local": "2026-12-28 12:00",
+          "state": "free"
+        },
+        {
+          "at": "2026-12-28T13:30:00Z",
+          "local": "2026-12-28 19:00",
+          "state": "free"
         }
       ],
       "totals": {
-        "uploads": 11,
-        "clips": 11,
-        "clips_7d": 6,
+        "uploads": 12,
+        "clips": 12,
+        "clips_7d": 7,
         "views": 415,
         "likes": 2
       },
       "quota": {
-        "day": "2026-12-25",
+        "day": "2026-12-26",
         "project": "youtube",
-        "used": 1602,
+        "used": 3200,
         "limit": 10000,
-        "remaining": 8398
+        "remaining": 6800
       },
-      "last_checked": "2026-12-25T21:05:44Z",
-      "last_checked_local": "26 Dec 2026, 2:35 AM",
-      "last_run_local": "26 Dec 2026, 9:54 AM",
+      "last_checked": "2026-12-26T13:37:08Z",
+      "last_checked_local": "26 Dec 2026, 7:07 PM",
+      "last_run_local": "26 Dec 2026, 7:07 PM",
       "recent": [
+        {
+          "id": 29,
+          "title": "IND vs SL: Why is Sri Lanka losing every match?",
+          "youtube_video_id": "6Vm3Tn8tl34",
+          "youtube_url": "https://youtube.com/shorts/6Vm3Tn8tl34",
+          "status": "scheduled",
+          "status_label": "Scheduled",
+          "publish_at": "2026-12-27T06:30:00Z",
+          "publish_at_local": "27 Dec 2026, 12:00 PM",
+          "uploaded_at_local": "26 Dec 2026, 7:07 PM",
+          "format": "hook_card",
+          "style": "news_clean",
+          "style_label": "News clean (default)",
+          "source_title": "Why play a leg-spinner and give him just one over? #shorts #cricket #indvsl",
+          "source_video_id": "6FLDTXzCabI",
+          "source_url": "https://www.youtube.com/watch?v=6FLDTXzCabI",
+          "quote": "ஓகே இந்த 14 மந்த்ஸா ஜெயிக்கிறதுனா அவங்களுக்கு என்னன்னே தெரியல. வந்தவன் போடுறவன் எல்லாம் உங்களுக்கு வந்துட்டு ஹோம் அண்ட் அவே வந்து சிம்பு சார் சொல்ற மாதிரி என்னடா வீட்லயே அடிக்கிறீங்க. வீட்ல எல்லாம் அடிக்க கிடையாது. வீட்ல வெளியில வீட்ல எலி வெளியில புலி இல்ல. ரெண்டு இடத்துலயும் இவங்களுக்கு அதே தான் இவங்க அப்படிங்கும்போது இட் இஸ் ஜஸ்ட் டிஸ்ப்பாயிண்டிங் டு சீ தட் வென் யூ இந்த மாதிரி இவ்வளவு டேட்டா அவைலபிள் இருக்கு. இப்ப நிறைய பேர் என்ன கேக்குறான் நீ வந்து மெல்பர்ன்ல உட்காந்துன்னு நோட்ற பிட்ச் இன் 175 வின்னிங் ஸ்கோர். ஏன்டா [gasps] மெல்பர்ன்ல உட்காந்து நான் சொல்றேன் 175 வின்னிங் ஸ்கோர்னு. அங்க போய் பிட்ச்ச பாக்குறீங்க நீங்க டீம் இதோட இருக்கீங்க. டோன்ட் யூ திங்க் தட் தேர் சுட் பி சம் கைண்ட் ஆஃப் ஸ்ட்ராட்டஜிஸ் தட் சுட் பி புட் இன் பிளேஸ்? எதுவுமே கிடையாது.",
+          "hook": "14 MONTHS LOST",
+          "search_phrase": "IND vs SL Sri Lanka cricket strategy",
+          "views": null,
+          "likes": null,
+          "error": null,
+          "has_synthetic_voice": true,
+          "main_url": "https://www.youtube.com/watch?v=6FLDTXzCabI",
+          "crossposts": {
+            "facebook": {
+              "status": "pending",
+              "remote_id": null,
+              "error": null,
+              "posted_at": null
+            },
+            "instagram": {
+              "status": "pending",
+              "remote_id": null,
+              "error": null,
+              "posted_at": null
+            }
+          }
+        },
         {
           "id": 28,
           "title": "Ben Stokes IPL auction KKR: Why he gives his life",
           "youtube_video_id": "iHoJtxXI3r8",
           "youtube_url": "https://youtube.com/shorts/iHoJtxXI3r8",
-          "status": "scheduled",
-          "status_label": "Scheduled",
+          "status": "uploaded",
+          "status_label": "Published",
           "publish_at": "2026-12-26T06:30:00Z",
           "publish_at_local": "26 Dec 2026, 12:00 PM",
           "uploaded_at_local": "25 Dec 2026, 7:43 PM",
@@ -124,13 +163,13 @@
             "facebook": {
               "status": "pending",
               "remote_id": null,
-              "error": null,
+              "error": "MetaError: Any of the pages_read_engagement, pages_manage_metadata,\n        pages_read_user_content, pages_manage_ads, pages_show_list or\n        pages_messaging permission(s) must be granted before impersonating a\n        user's page. | code=190 | http=400 | fbtrace=AAqip8CuzjLJ0Ckwz8hQM4K",
               "posted_at": null
             },
             "instagram": {
               "status": "pending",
               "remote_id": null,
-              "error": null,
+              "error": "MetaError: Any of the pages_read_engagement, pages_manage_metadata,\n        pages_read_user_content, pages_manage_ads, pages_show_list or\n        pages_messaging permission(s) must be granted before impersonating a\n        user's page. | code=190 | http=400 | fbtrace=A-gwU7_-QnNDrbdUYtzDMeN",
               "posted_at": null
             }
           }
@@ -476,7 +515,7 @@
         ],
         "summary": {
           "posted": 0,
-          "pending": 2,
+          "pending": 4,
           "failed": 10
         }
       },
@@ -572,44 +611,83 @@
       },
       "next_slots": [
         {
-          "at": "2026-12-26T06:30:00Z",
-          "local": "2026-12-26 12:00",
-          "state": "free"
-        },
-        {
-          "at": "2026-12-26T13:30:00Z",
-          "local": "2026-12-26 19:00",
-          "state": "free"
-        },
-        {
           "at": "2026-12-27T06:30:00Z",
           "local": "2026-12-27 12:00",
-          "state": "free"
+          "state": "booked"
         },
         {
           "at": "2026-12-27T13:30:00Z",
           "local": "2026-12-27 19:00",
           "state": "free"
+        },
+        {
+          "at": "2026-12-28T06:30:00Z",
+          "local": "2026-12-28 12:00",
+          "state": "free"
+        },
+        {
+          "at": "2026-12-28T13:30:00Z",
+          "local": "2026-12-28 19:00",
+          "state": "free"
         }
       ],
       "totals": {
-        "uploads": 15,
-        "clips": 15,
-        "clips_7d": 11,
+        "uploads": 16,
+        "clips": 16,
+        "clips_7d": 12,
         "views": 89764,
         "likes": 832
       },
       "quota": {
-        "day": "2026-12-25",
+        "day": "2026-12-26",
         "project": "youtube",
-        "used": 1602,
+        "used": 3200,
         "limit": 10000,
-        "remaining": 8398
+        "remaining": 6800
       },
-      "last_checked": "2026-12-25T21:05:44Z",
-      "last_checked_local": "26 Dec 2026, 2:35 AM",
-      "last_run_local": "26 Dec 2026, 9:54 AM",
+      "last_checked": "2026-12-26T13:37:55Z",
+      "last_checked_local": "26 Dec 2026, 7:07 PM",
+      "last_run_local": "26 Dec 2026, 7:07 PM",
       "recent": [
+        {
+          "id": 30,
+          "title": "Arun மீது 7 போக்சோ வழக்கு? அதிர்ச்சி தகவல்",
+          "youtube_video_id": "YJg75aGoNTo",
+          "youtube_url": "https://youtube.com/shorts/YJg75aGoNTo",
+          "status": "scheduled",
+          "status_label": "Scheduled",
+          "publish_at": "2026-12-27T06:30:00Z",
+          "publish_at_local": "27 Dec 2026, 12:00 PM",
+          "uploaded_at_local": "26 Dec 2026, 7:09 PM",
+          "format": "hook_card",
+          "style": "arasiyal_poster",
+          "style_label": "Arasiyal-style poster panel",
+          "source_title": "ஜெயலலிதாவின் அவதாரமா விருதை மகள் கீர்த்தனா ? | Savukku Shankar",
+          "source_video_id": "JQR66Vsu9IY",
+          "source_url": "https://www.youtube.com/watch?v=JQR66Vsu9IY",
+          "quote": "இந்த சூழலில் குழந்தைகளை பாலியல் வன்முறைக்கு உள்ளாக்கிய ஒரு கயவனை வழக்கிலிருந்து காப்பாற்றியதாக சென்னை மாநகரின் காவல்துறை ஆணையராக இருந்த அருண் முன்னாள் கூடுதல் காவல் ஆணையர் ராதிகா, துணை ஆணையர்கள் வனிதா, கீதாஞ்சலி, உதவி ஆணையர்கள் யாஸ்மின், ராஜலட்சுமி, ஆய்வாளர் மகேஷ் குமார் ஆகிய ஏழு அதிகாரிகள் மீது போக்சோ உள்ளிட்ட வழக்குகள் பதிவு செய்யப்பட்டிருப்பது அதிர்ச்சி அளிக்கிறது. சென்னை ஆணையரகத்தின் கீழ் 197 காவல் நிலையங்களும் 24 சிறப்பு பிரிவுகளும் செயல்படுகின்றன. 23,666 பேர் பணியாற்றுகிறார்கள். சுமார் ஒரு ஆண்டு ஒன்பது மாதங்கள் இந்த ஆணையரகத்தை தலைமை பொறுப்பில் இருந்து வழிநடத்தி இருக்கிறார் அருண். அவர் மீதும் பிற காவல்துறை அதிகாரிகள் மீதும் வைக்கப்பட்டிருக்கும் குற்றச்சாட்டுகள் சாதாரணமானவை அல்ல. பொறுப்பான இடத்தில் இருக்கும் அதிகாரிகளே இப்படி இருந்தால் அவருக்கு கீழே பணியாற்றுபவர்களின் நிலை என்னவாக இருக்கும்? அந்த காலகட்டத்தில் சென்னை மாநகரில் எடுக்கப்பட்டிருக்கும் அத்தனை காவல் முன்னெடுப்புகள் மீதும் சந்தேகத்தின் நிழல் படுகிறது.",
+          "hook": "அருண் உட்பட 7 அதிகாரிகள் மீது போக்சோ வழக்கு!\nசென்னை ஆணையரகத்தில் அதிர்ச்சி தகவல்!",
+          "search_phrase": "Arun Pocso case Savukku Shankar",
+          "views": null,
+          "likes": null,
+          "error": null,
+          "has_synthetic_voice": true,
+          "main_url": "https://www.youtube.com/watch?v=JQR66Vsu9IY",
+          "crossposts": {
+            "facebook": {
+              "status": "pending",
+              "remote_id": null,
+              "error": null,
+              "posted_at": null
+            },
+            "instagram": {
+              "status": "pending",
+              "remote_id": null,
+              "error": null,
+              "posted_at": null
+            }
+          }
+        },
         {
           "id": 27,
           "title": "234 வீடுகள் இடிப்பு: அமல்ராஜ் தந்த விளக்கம் என்ன?",
@@ -1038,32 +1116,6 @@
               "posted_at": null
             }
           }
-        },
-        {
-          "id": 11,
-          "title": "Savukku Shankar: அமைச்சரே லஞ்சம் கொடுத்ததாகச் சொல்லிய",
-          "youtube_video_id": "DDtWVa-YHnU",
-          "youtube_url": "https://youtube.com/shorts/DDtWVa-YHnU",
-          "status": "uploaded",
-          "status_label": "Published",
-          "publish_at": "2026-12-19T13:30:00Z",
-          "publish_at_local": "19 Dec 2026, 7:00 PM",
-          "uploaded_at_local": "19 Dec 2026, 4:52 AM",
-          "format": "hook_card",
-          "style": "news_clean",
-          "style_label": "News clean (default)",
-          "source_title": "தவெக அமைச்சர் கொடுத்த லஞ்சம்? #tvkgovernment #savukkushankar",
-          "source_video_id": "r1YZtuRmDFY",
-          "source_url": "https://www.youtube.com/watch?v=r1YZtuRmDFY",
-          "quote": "சார். >> அப்போ, உங்க கவர்மெண்ட்ல ஒரு மந்திரி நானே பாதிக்கப்பட்டு இருக்கேன், நானே லஞ்சம் கொடுத்திருக்கேன்னு சொல்லிருக்காரு. அவர நீ ஏன் கம்ப்ளைன்ட் குடுக்கல? யார்ட்ட குடுத்த லஞ்சம்? அரசுக்குமாண்ட குடுத்தியா? முத்துக்குமாண்ட குடுத்தியா? இல்ல துணிக்கடையில குடுத்தியா? என்று அழைத்து இந்நேரம் விசாரித்திருக்க வேண்டுமா, வேண்டாமா? அப்ப என்ன விசாரணை நடத்துறீங்க நீங்க? ஆ? நான் பலமுறை சொல்லி இருக்கிறேன். நீதிபதிகளும் இந்த உலகத்தில் தான் வாழ்கிறார்கள். மனிதர்கள் தான் இங்கே தான் வாழ்கிறார்கள். சுற்றி என்ன நடக்கிறது என்பது தெரியுமா, தெரியாதா? எப்படி சரியான கேள்வி எழுப்பி இருக்கிறார்கள். நாம எழுப்பிய இந்த கேள்வி நீதிபதிகளுக்கும் தெரியுமா, தெரியாதா?",
-          "hook": "மந்திரி லஞ்சம் கொடுத்ததா சொன்னது ஏன் விசாரிக்கல?",
-          "search_phrase": "Savukku Shankar latest",
-          "views": 2396,
-          "likes": 11,
-          "error": null,
-          "has_synthetic_voice": true,
-          "main_url": "https://www.youtube.com/watch?v=r1YZtuRmDFY",
-          "crossposts": {}
         }
       ],
       "crosspost": {
@@ -1081,7 +1133,7 @@
         ],
         "summary": {
           "posted": 0,
-          "pending": 0,
+          "pending": 2,
           "failed": 22
         }
       },
@@ -1140,6 +1192,113 @@
     }
   ],
   "runs": [
+    {
+      "id": 86,
+      "channel": "savukku",
+      "dry_run": false,
+      "started_at": "2026-12-26T13:37:55Z",
+      "started_local": "26 Dec 2026, 7:07 PM",
+      "duration_sec": 120.0,
+      "outcome": "ok",
+      "new_videos": 9,
+      "shorts_made": 1,
+      "shorts_uploaded": 1,
+      "error": "ISQLrlByPn8 @17s: upload blocked after regenerate - glossary/spelling/hook gate: hook gate: spoken hook scored 52 (WEAK) - needs WORKABLE >= 55; weakest SPECIFICITY: swap one adjective for a number, a name or a date",
+      "clips": [
+        {
+          "video_id": "ISQLrlByPn8",
+          "style": "arasiyal_poster",
+          "format": "commentary_intro",
+          "start": 17.142,
+          "end": 51.165,
+          "title": "பாஜகவின் அரசியல் கேம் பிளான் என்ன?",
+          "status": "blocked",
+          "status_detail": "gate",
+          "error": null,
+          "warning": "ISQLrlByPn8 @17s: upload blocked after regenerate - glossary/spelling/hook gate: hook gate: spoken hook scored 52 (WEAK) - needs WORKABLE >= 55; weakest SPECIFICITY: swap one adjective for a number, a name or a date",
+          "warnings": [
+            "ISQLrlByPn8 @17s: upload blocked after regenerate - glossary/spelling/hook gate: hook gate: spoken hook scored 52 (WEAK) - needs WORKABLE >= 55; weakest SPECIFICITY: swap one adjective for a number, a name or a date"
+          ],
+          "proofread_changes": [],
+          "corrected_text": {
+            "spoken_hook": "ஏன் நீங்கள் நட்டாவிடம் மோகத்தை இழக்கப் போகிறீர்கள்?",
+            "on_screen_hook": "நட்டாவின் அரசியல் வியூகம் என்ன?",
+            "commentary": "மத்திய அமைச்சர்கள் தமிழகத்திற்கு தொடர்ச்சியாக வருவது ஏன் என்பதை இந்த வீடியோ விளக்குகிறது. பாஜகவின் அரசியல் வியூகங்களை சவுக்கு சங்கர் இந்நிகழ்ச்சியில் அலசுகிறார்.",
+            "title": "பாஜகவின் அரசியல் கேம் பிளான் என்ன?",
+            "description": "Savukku Shankar latest analysis on BJP strategy and central ministers visiting Tamil Nadu temples.\nமத்திய அமைச்சர்களின் வருகையும் பாஜகவின் தேர்தல் வியூகமும் என்ன?\n\nநட்டா மற்றும் மத்திய அமைச்சர்கள் தமிழக கோயில்களுக்கு செல்வது குறித்தும், பாஜகவின் அரசியல் கேம் பிளான் பற்றியும் சவுக்கு சங்கர் விவரிக்கிறார். அடுத்து என்ன நடக்கும் என்பதை வீடியோவில் பார்க்கவும்.\n\n▶ Watch the full video: https://www.youtube.com/watch?v=ISQLrlByPn8\nCredit: @savukkumedianetwork (Savukku Media Network) - watch the full video on the main channel.\nAI voice was used for the opening hook in this Short.\n\n#shorts #SavukkuShankar #BJP #TamilNaduPolitics #TamilNews\n"
+          }
+        },
+        {
+          "clip_id": 30,
+          "video_id": "JQR66Vsu9IY",
+          "format": "hook_card",
+          "style": "arasiyal_poster",
+          "title": "Arun மீது 7 போக்சோ வழக்கு? அதிர்ச்சி தகவல்",
+          "publish_at": "2026-12-27T06:30:00Z",
+          "file": "/data/shorts/repo/output/savukku/2026-12-26/JQR66Vsu9IY_653_commentary_intro.mp4",
+          "status": "scheduled",
+          "youtube_video_id": "YJg75aGoNTo",
+          "error": null,
+          "start": 653.84,
+          "end": 705.378,
+          "length_sec": 51.538,
+          "quote": "இந்த சூழலில் குழந்தைகளை பாலியல் வன்முறைக்கு உள்ளாக்கிய ஒரு கயவனை வழக்கிலிருந்து காப்பாற்றியதாக சென்னை மாநகரின் காவல்துறை ஆணையராக இருந்த அருண் முன்னாள் கூடுதல் காவல் ஆணையர் ராதிகா, துணை ஆணையர்கள் வனிதா, கீதாஞ்சலி, உதவி ஆணையர்கள் யாஸ்மின், ராஜலட்சுமி, ஆய்வாளர் மகேஷ் குமார் ஆகிய ஏழு அதிகாரிகள் மீது போக்சோ உள்ளிட்ட வழக்குகள் பதிவு செய்யப்பட்டிருப்பது அதிர்ச்சி அளிக்கிறது. சென்னை ஆணையரகத்தின் கீழ் 197 காவல் நிலையங்களும் 24 சிறப்பு பிரிவுகளும் செயல்படுகின்றன. 23,666 பேர் பணியாற்றுகிறார்கள். சுமார் ஒரு ஆண்டு ஒன்பது மாதங்கள் இந்த ஆணையரகத்தை தலைமை பொறுப்பில் இருந்து வழிநடத்தி இருக்கிறார் அருண். அவர் மீதும் பிற காவல்துறை அதிகாரிகள் மீதும் வைக்கப்பட்டிருக்கும் குற்றச்சாட்டுகள் சாதாரணமானவை அல்ல. பொறுப்பான இடத்தில் இருக்கும் அதிகாரிகளே இப்படி இருந்தால் அவருக்கு கீழே பணியாற்றுபவர்களின் நிலை என்னவாக இருக்கும்? அந்த காலகட்டத்தில் சென்னை மாநகரில் எடுக்கப்பட்டிருக்கும் அத்தனை காவல் முன்னெடுப்புகள் மீதும் சந்தேகத்தின் நிழல் படுகிறது.",
+          "corrected_text": {
+            "spoken_hook": "ஏன் நீங்கள் அருண் மீது 7 போக்சோ வழக்கை இழக்கிறீர்கள்?",
+            "on_screen_hook": "அருண் உட்பட 7 அதிகாரிகள் மீது போக்சோ வழக்கு!\nசென்னை ஆணையரகத்தில் அதிர்ச்சி தகவல்!",
+            "commentary": "சென்னை முன்னாள் ஆணையர் அருண் உள்ளிட்ட ஏழு அதிகாரிகள் மீது போக்சோ வழக்கு பதிவு செய்யப்பட்டுள்ள விவகாரத்தை சவுக்கு சங்கர் விவரிக்கிறார். காவல் துறையின் பொறுப்பு மற்றும் ஆணையரகத்தின் செயல்பாடுகள் குறித்த இந்தத் தகவல்களைத் தெரிந்து கொள்ளுங்கள்.",
+            "title": "Arun மீது 7 போக்சோ வழக்கு? அதிர்ச்சி தகவல்",
+            "description": "Arun மீதான போக்சோ வழக்கு பற்றிய ஆனந்த விகடன் தலையங்கத்தை சவுக்கு சங்கர் விளக்குகிறார்.\nமுன்னாள் காவல்துறை ஆணையர் Arun மற்றும் அதிகாரிகளுக்கு எதிரான திடுக்கிடும் தகவல்கள்.\n\nசென்னை மாநகரின் முன்னாள் காவல்துறை ஆணையர் அருண் மற்றும் உயர் அதிகாரிகள் மீது போக்சோ வழக்கு பதிவு செய்யப்பட்டுள்ளதை ஆனந்த விகடன் தலையங்கம் மூலம் சவுக்கு சங்கர் விவரிக்கிறார். பொறுப்பான அதிகாரிகளே குற்றச்சாட்டில் சிக்கியுள்ள அதிர்ச்சியை இப்பதிவு வெளிப்படுத்துகிறது. உண்மையை அறிய முழு காணொளியை காணுங்கள்.\n\n▶ Watch the full video: https://www.youtube.com/watch?v=JQR66Vsu9IY\nCredit: @savukkumedianetwork (Savukku Media Network) - watch the full video on the main channel.\nAI voice was used for the opening hook in this Short.\n\n#shorts #SavukkuShankar #TamilNaduPolitics #TamilNews #SavukkuMedia\n"
+          },
+          "proofread_changes": [],
+          "hook_verdict": 65,
+          "hook_ok": true,
+          "warnings": []
+        }
+      ]
+    },
+    {
+      "id": 85,
+      "channel": "pdoggspeaks",
+      "dry_run": false,
+      "started_at": "2026-12-26T13:37:08Z",
+      "started_local": "26 Dec 2026, 7:07 PM",
+      "duration_sec": 47.0,
+      "outcome": "ok",
+      "new_videos": 3,
+      "shorts_made": 1,
+      "shorts_uploaded": 1,
+      "error": null,
+      "clips": [
+        {
+          "clip_id": 29,
+          "video_id": "6FLDTXzCabI",
+          "format": "hook_card",
+          "style": "news_clean",
+          "title": "IND vs SL: Why is Sri Lanka losing every match?",
+          "publish_at": "2026-12-27T06:30:00Z",
+          "file": "/data/shorts/repo/output/pdoggspeaks/2026-12-26/6FLDTXzCabI_19_hook_card.mp4",
+          "status": "scheduled",
+          "youtube_video_id": "6Vm3Tn8tl34",
+          "error": null,
+          "start": 19.422,
+          "end": 60.932,
+          "length_sec": 41.51,
+          "quote": "ஓகே இந்த 14 மந்த்ஸா ஜெயிக்கிறதுனா அவங்களுக்கு என்னன்னே தெரியல. வந்தவன் போடுறவன் எல்லாம் உங்களுக்கு வந்துட்டு ஹோம் அண்ட் அவே வந்து சிம்பு சார் சொல்ற மாதிரி என்னடா வீட்லயே அடிக்கிறீங்க. வீட்ல எல்லாம் அடிக்க கிடையாது. வீட்ல வெளியில வீட்ல எலி வெளியில புலி இல்ல. ரெண்டு இடத்துலயும் இவங்களுக்கு அதே தான் இவங்க அப்படிங்கும்போது இட் இஸ் ஜஸ்ட் டிஸ்ப்பாயிண்டிங் டு சீ தட் வென் யூ இந்த மாதிரி இவ்வளவு டேட்டா அவைலபிள் இருக்கு. இப்ப நிறைய பேர் என்ன கேக்குறான் நீ வந்து மெல்பர்ன்ல உட்காந்துன்னு நோட்ற பிட்ச் இன் 175 வின்னிங் ஸ்கோர். ஏன்டா [gasps] மெல்பர்ன்ல உட்காந்து நான் சொல்றேன் 175 வின்னிங் ஸ்கோர்னு. அங்க போய் பிட்ச்ச பாக்குறீங்க நீங்க டீம் இதோட இருக்கீங்க. டோன்ட் யூ திங்க் தட் தேர் சுட் பி சம் கைண்ட் ஆஃப் ஸ்ட்ராட்டஜிஸ் தட் சுட் பி புட் இன் பிளேஸ்? எதுவுமே கிடையாது.",
+          "corrected_text": {
+            "spoken_hook": "Why will you lose 14 months without winning games?",
+            "on_screen_hook": "14 MONTHS LOST",
+            "commentary": "Prasanna Agoram breaks down the massive lack of planning hurting Sri Lanka cricket. You will see why having data means nothing without actual game strategy.",
+            "title": "IND vs SL: Why is Sri Lanka losing every match?",
+            "description": "IND vs SL Sri Lanka cricket strategy questioned as the team forgets how to win.\nWhy data availability and zero match plans are hurting Sri Lanka cricket.\n\nPrasanna Agoram questions the 14-month losing streak and lack of basic match tactics for Sri Lanka. With zero strategy in place despite available data, the team continues to struggle both at home and away. Watch till the end for the real breakdown.\n\n▶ Watch the full video: https://www.youtube.com/watch?v=6FLDTXzCabI\nCredit: @Pdoggspeaks (Prasanna Agoram) - full analysis on the main channel.\nAI voice was used for the opening hook in this Short.\n\n#shorts #INDvSL #SriLankaCricket #CricketAnalysis #PDoggSpeaks\n"
+          },
+          "proofread_changes": [],
+          "hook_verdict": 65,
+          "hook_ok": true,
+          "warnings": []
+        }
+      ]
+    },
     {
       "id": 84,
       "channel": "savukku",
@@ -1793,62 +1952,6 @@
       "shorts_uploaded": 0,
       "error": null,
       "clips": []
-    },
-    {
-      "id": 61,
-      "channel": "pdoggspeaks",
-      "dry_run": false,
-      "started_at": "2026-12-23T14:13:04Z",
-      "started_local": "23 Dec 2026, 7:43 PM",
-      "duration_sec": 59.0,
-      "outcome": "no_clips",
-      "new_videos": 2,
-      "shorts_made": 0,
-      "shorts_uploaded": 0,
-      "error": "1BMgH_hyAPw: skipped - no eligible 30-60s clip starting and ending on a complete sentence with an exact transcript quote (0.0-35.94s: quote is not an exact substring of the transcript); upload skipped with warning; XCpOg11VJ4U: skipped - no eligible 30-60s clip starting and ending on a complete sentence with an exact transcript quote (272.04-298.09s: quote is not an exact substring of the transcript; 1014.87-1061.26s: quote is not an exact substring of the transcript; 1692.08-1735.15s: quote is not an exact substring of the transcript; 1014.8-1061.2s: start 1014.80s does not match quote word timecode 1011.71s); upload skipped with warning",
-      "clips": []
-    },
-    {
-      "id": 60,
-      "channel": "savukku",
-      "dry_run": false,
-      "started_at": "2026-12-23T04:38:12Z",
-      "started_local": "23 Dec 2026, 10:08 AM",
-      "duration_sec": 55.0,
-      "outcome": "ok",
-      "new_videos": 0,
-      "shorts_made": 1,
-      "shorts_uploaded": 1,
-      "error": null,
-      "clips": [
-        {
-          "clip_id": 22,
-          "video_id": "sEXsU7v6U2Q",
-          "format": "hook_card",
-          "style": "arasiyal_poster",
-          "title": "90களில் இருந்த தண்ணீர் பஞ்சம் மீண்டும் வருகிறதா?",
-          "publish_at": "2026-12-23T13:30:00Z",
-          "file": "/data/shorts/repo/output/savukku/2026-12-23/sEXsU7v6U2Q_0_commentary_intro.mp4",
-          "status": "scheduled",
-          "youtube_video_id": "7AKr0QfZZiU",
-          "error": null,
-          "start": 0.06,
-          "end": 45.183,
-          "length_sec": 45.123,
-          "quote": "இந்த சம்மர் கொடூரமாக தமிழகத்தை தாக்கப் போகிறது. சென்னை நகரை மிகக் கொடூரமான தாக்கப் போகிறது. 90களில் இருந்த தண்ணீர் பஞ்சத்தை சென்னை மாநகரம் சந்திக்க இருக்கிறது. எப்போதுமே தண்ணீர் எப்படி எடுக்கப்படும் என்றால், காசு இல்லாதவங்க குடத்தை வச்சுக்கிட்டு தெருவுல போய் சண்டை போட்டுட்டு இருப்பாங்க. இந்த ஹோட்டல்ஸ், காசு இருக்கிறவங்க, பெரிய பணக்காரர்கள் குடியிருக்கக்கூடிய அப்பார்ட்மென்ட் இதெல்லாம் டேங்கர்ல தண்ணி வாங்கிப்பாங்க. கரெக்டா? சரி டேங்கருக்கு தண்ணி எங்க இருந்து வருது? >> நீங்க ஏதாவது ஆத்துல தண்ணி இருந்துச்சுன்னா போய் எடுத்துட்டு வரலாம். >> சம்மர்ல ஏது ஆத்துல தண்ணி? செங்கல்பட்டு, திருவள்ளூர் போன்ற மாவட்டங்களில் போர் போட்டு உறிஞ்சிட்டு வருவாங்க. யாருக்காவது ஒரு ரெண்டு கிரவுண்ட் தோட்டம் இருக்கும். அங்க போய் ஒரு பெரிய போர போட்டு லாரில ஏத்தி ஏத்தி அனுப்பி பண்றது. இதெல்லாம் ஏற்கனவே பண்ணி அங்கேயே நிலத்தடி நீர் காலி. திருவள்ளூர், செங்கல்பட்டு, காஞ்சிபுரம் போன்ற இடங்கள்ல நிலத்தடி நீரே இல்லை. இருந்தா தானே நீ போட்டு உறிஞ்சுறது? எத்தனை அடி போடுவ?",
-          "corrected_text": {
-            "spoken_hook": "ஏன் நீங்கள் 90களில் இருந்த தண்ணீர் பஞ்சத்தை இழக்கப் போகிறீர்கள்?",
-            "on_screen_hook": "90களில் இருந்த தண்ணீர் பஞ்சம் மீண்டும் வருகிறது",
-            "commentary": "சென்னை மற்றும் சுற்றியுள்ள மாவட்டங்களில் வரவிருக்கும் கோடைகால தண்ணீர் பஞ்சம் குறித்தும், நிலத்தடி நீர் உறிஞ்சப்படுவது குறித்தும் இந்த வீடியோ பேசுகிறது. இதன் மூலம் மக்கள் எதிர்கொள்ளும் சிரமங்களை நீங்கள் தெரிந்து கொள்ளலாம்.",
-            "title": "90களில் இருந்த தண்ணீர் பஞ்சம் மீண்டும் வருகிறதா?",
-            "description": "Savukku Shankar warns of severe 90s-style water scarcity hitting Chennai this summer.\nGroundwater is exhausted in nearby districts as tanker lobbies drain every drop.\n\nSavukku Shankar highlights how severe summer heat and tanker exploitation are draining groundwater in Chengalpattu, Tiruvallur, and Kanchipuram, leading back to 90s-style water crises in Chennai. Watch to the end to see the reality of water scarcity.\n\n▶ Watch the full video: https://www.youtube.com/watch?v=sEXsU7v6U2Q\nCredit: @savukkumedianetwork (Savukku Media Network) - watch the full video on the main channel.\nAI voice was used for the opening hook in this Short.\n\n#shorts #SavukkuShankar #TamilNaduPolitics #DMK #Chennai\n"
-          },
-          "proofread_changes": [],
-          "hook_verdict": 65,
-          "hook_ok": true,
-          "warnings": []
-        }
-      ]
     }
   ],
   "failures": [
@@ -1935,122 +2038,126 @@
   ],
   "quota": [
     {
-      "day": "2026-12-25",
+      "day": "2026-12-26",
       "project": "youtube",
-      "used": 1602,
+      "used": 3200,
       "limit": 10000,
-      "remaining": 8398
+      "remaining": 6800
     },
     {
-      "day": "2026-12-25",
+      "day": "2026-12-26",
       "project": "youtube",
-      "used": 1602,
+      "used": 3200,
       "limit": 10000,
-      "remaining": 8398
+      "remaining": 6800
     }
   ],
   "next_slots": [
     {
-      "at": "2026-12-26T06:30:00Z",
-      "local": "2026-12-26 12:00",
-      "state": "booked"
-    },
-    {
-      "at": "2026-12-26T13:30:00Z",
-      "local": "2026-12-26 19:00",
-      "state": "free"
-    },
-    {
       "at": "2026-12-27T06:30:00Z",
       "local": "2026-12-27 12:00",
-      "state": "free"
+      "state": "booked"
     },
     {
       "at": "2026-12-27T13:30:00Z",
       "local": "2026-12-27 19:00",
       "state": "free"
+    },
+    {
+      "at": "2026-12-28T06:30:00Z",
+      "local": "2026-12-28 12:00",
+      "state": "free"
+    },
+    {
+      "at": "2026-12-28T13:30:00Z",
+      "local": "2026-12-28 19:00",
+      "state": "free"
     }
   ],
   "latest_run": {
-    "id": 84,
+    "id": 86,
     "channel": "savukku",
     "dry_run": false,
-    "started_at": "2026-12-26T04:24:21Z",
-    "started_local": "26 Dec 2026, 9:54 AM",
-    "duration_sec": 42.0,
-    "outcome": "no_clips",
-    "new_videos": 0,
-    "shorts_made": 0,
-    "shorts_uploaded": 0,
-    "error": "eB6mnO4-nCk @1s: upload blocked after regenerate - glossary/spelling/hook gate: hook gate: spoken hook scored 52 (WEAK) - needs WORKABLE >= 55; weakest SPECIFICITY: swap one adjective for a number, a name or a date; eB6mnO4-nCk @54s: upload blocked after regenerate - glossary/spelling/hook gate: hook gate: spoken hook scored 52 (WEAK) - needs WORKABLE >= 55; weakest SPECIFICITY: swap one adjective for a number, a name or a date",
+    "started_at": "2026-12-26T13:37:55Z",
+    "started_local": "26 Dec 2026, 7:07 PM",
+    "duration_sec": 120.0,
+    "outcome": "ok",
+    "new_videos": 9,
+    "shorts_made": 1,
+    "shorts_uploaded": 1,
+    "error": "ISQLrlByPn8 @17s: upload blocked after regenerate - glossary/spelling/hook gate: hook gate: spoken hook scored 52 (WEAK) - needs WORKABLE >= 55; weakest SPECIFICITY: swap one adjective for a number, a name or a date",
     "clips": [
       {
-        "video_id": "eB6mnO4-nCk",
+        "video_id": "ISQLrlByPn8",
         "style": "arasiyal_poster",
         "format": "commentary_intro",
-        "start": 1.609,
-        "end": 54.45,
-        "title": "ஆக்கிரமிப்பு அகற்றல் மற்றும் IAS அதிகாரி விவகாரம்",
+        "start": 17.142,
+        "end": 51.165,
+        "title": "பாஜகவின் அரசியல் கேம் பிளான் என்ன?",
         "status": "blocked",
         "status_detail": "gate",
         "error": null,
-        "warning": "eB6mnO4-nCk @1s: upload blocked after regenerate - glossary/spelling/hook gate: hook gate: spoken hook scored 52 (WEAK) - needs WORKABLE >= 55; weakest SPECIFICITY: swap one adjective for a number, a name or a date",
+        "warning": "ISQLrlByPn8 @17s: upload blocked after regenerate - glossary/spelling/hook gate: hook gate: spoken hook scored 52 (WEAK) - needs WORKABLE >= 55; weakest SPECIFICITY: swap one adjective for a number, a name or a date",
         "warnings": [
-          "eB6mnO4-nCk @1s: upload blocked after regenerate - glossary/spelling/hook gate: hook gate: spoken hook scored 52 (WEAK) - needs WORKABLE >= 55; weakest SPECIFICITY: swap one adjective for a number, a name or a date"
+          "ISQLrlByPn8 @17s: upload blocked after regenerate - glossary/spelling/hook gate: hook gate: spoken hook scored 52 (WEAK) - needs WORKABLE >= 55; weakest SPECIFICITY: swap one adjective for a number, a name or a date"
         ],
         "proofread_changes": [],
         "corrected_text": {
-          "spoken_hook": "ஏன் நீங்கள் அஸ்ரா உத்தரவால் ஆபத்தை இழக்கப் போகிறீர்கள்?",
-          "on_screen_hook": "கலெக்டர் ஜெயிலுக்கு போவது ஏன் தெரியுமா?",
-          "commentary": "அஸ்ரா கார்க் உத்தரவு மற்றும் காவல்துறை பாதுகாப்பு விவகாரத்தில் உள்ள அரசியல் பின்னணியை இந்தப் பகுதி விளக்குகிறது. கலெக்டர்கள் எதிர்கொள்ளும் சிக்கல்கள் மற்றும் ஆட்சியாளர்களின் நிலை என்ன என்பதைப் பார்ப்போம்.",
-          "title": "ஆக்கிரமிப்பு அகற்றல் மற்றும் IAS அதிகாரி விவகாரம்",
-          "description": "Savukku Shankar latest political analysis on IAS officers and anti-encroachment action.\nஏன் நீங்கள் கலெக்டர் ஜெயிலுக்கு போவதைப் பற்றி கவலைப்பட வேண்டும்?\n\nதலைமைச் செயலாளர் மற்றும் கலெக்டர் அலுவலக உத்தரவுகள் குறித்தும், விஜய் அரசியல் பின்னணி குறித்தும் சவுக்கு சங்கர் இந்த கிளிப்பில் விளக்குகிறார்.\n\n▶ Watch the full video: https://www.youtube.com/watch?v=eB6mnO4-nCk\nCredit: @savukkumedianetwork (Savukku Media Network) - watch the full video on the main channel.\nAI voice was used for the opening hook in this Short.\n\n#shorts #SavukkuShankar #TamilNaduPolitics #TVK #TamilNews\n"
+          "spoken_hook": "ஏன் நீங்கள் நட்டாவிடம் மோகத்தை இழக்கப் போகிறீர்கள்?",
+          "on_screen_hook": "நட்டாவின் அரசியல் வியூகம் என்ன?",
+          "commentary": "மத்திய அமைச்சர்கள் தமிழகத்திற்கு தொடர்ச்சியாக வருவது ஏன் என்பதை இந்த வீடியோ விளக்குகிறது. பாஜகவின் அரசியல் வியூகங்களை சவுக்கு சங்கர் இந்நிகழ்ச்சியில் அலசுகிறார்.",
+          "title": "பாஜகவின் அரசியல் கேம் பிளான் என்ன?",
+          "description": "Savukku Shankar latest analysis on BJP strategy and central ministers visiting Tamil Nadu temples.\nமத்திய அமைச்சர்களின் வருகையும் பாஜகவின் தேர்தல் வியூகமும் என்ன?\n\nநட்டா மற்றும் மத்திய அமைச்சர்கள் தமிழக கோயில்களுக்கு செல்வது குறித்தும், பாஜகவின் அரசியல் கேம் பிளான் பற்றியும் சவுக்கு சங்கர் விவரிக்கிறார். அடுத்து என்ன நடக்கும் என்பதை வீடியோவில் பார்க்கவும்.\n\n▶ Watch the full video: https://www.youtube.com/watch?v=ISQLrlByPn8\nCredit: @savukkumedianetwork (Savukku Media Network) - watch the full video on the main channel.\nAI voice was used for the opening hook in this Short.\n\n#shorts #SavukkuShankar #BJP #TamilNaduPolitics #TamilNews\n"
         }
       },
       {
-        "video_id": "eB6mnO4-nCk",
+        "clip_id": 30,
+        "video_id": "JQR66Vsu9IY",
+        "format": "hook_card",
         "style": "arasiyal_poster",
-        "format": "commentary_intro",
-        "start": 54.08,
-        "end": 97.39,
-        "title": "உதயநிதி ஸ்டாலின் உத்தரவு என்ன? | Savukku Shankar",
-        "status": "blocked",
-        "status_detail": "gate",
+        "title": "Arun மீது 7 போக்சோ வழக்கு? அதிர்ச்சி தகவல்",
+        "publish_at": "2026-12-27T06:30:00Z",
+        "file": "/data/shorts/repo/output/savukku/2026-12-26/JQR66Vsu9IY_653_commentary_intro.mp4",
+        "status": "scheduled",
+        "youtube_video_id": "YJg75aGoNTo",
         "error": null,
-        "warning": "eB6mnO4-nCk @54s: upload blocked after regenerate - glossary/spelling/hook gate: hook gate: spoken hook scored 52 (WEAK) - needs WORKABLE >= 55; weakest SPECIFICITY: swap one adjective for a number, a name or a date",
-        "warnings": [
-          "eB6mnO4-nCk @54s: upload blocked after regenerate - glossary/spelling/hook gate: hook gate: spoken hook scored 52 (WEAK) - needs WORKABLE >= 55; weakest SPECIFICITY: swap one adjective for a number, a name or a date"
-        ],
-        "proofread_changes": [],
+        "start": 653.84,
+        "end": 705.378,
+        "length_sec": 51.538,
+        "quote": "இந்த சூழலில் குழந்தைகளை பாலியல் வன்முறைக்கு உள்ளாக்கிய ஒரு கயவனை வழக்கிலிருந்து காப்பாற்றியதாக சென்னை மாநகரின் காவல்துறை ஆணையராக இருந்த அருண் முன்னாள் கூடுதல் காவல் ஆணையர் ராதிகா, துணை ஆணையர்கள் வனிதா, கீதாஞ்சலி, உதவி ஆணையர்கள் யாஸ்மின், ராஜலட்சுமி, ஆய்வாளர் மகேஷ் குமார் ஆகிய ஏழு அதிகாரிகள் மீது போக்சோ உள்ளிட்ட வழக்குகள் பதிவு செய்யப்பட்டிருப்பது அதிர்ச்சி அளிக்கிறது. சென்னை ஆணையரகத்தின் கீழ் 197 காவல் நிலையங்களும் 24 சிறப்பு பிரிவுகளும் செயல்படுகின்றன. 23,666 பேர் பணியாற்றுகிறார்கள். சுமார் ஒரு ஆண்டு ஒன்பது மாதங்கள் இந்த ஆணையரகத்தை தலைமை பொறுப்பில் இருந்து வழிநடத்தி இருக்கிறார் அருண். அவர் மீதும் பிற காவல்துறை அதிகாரிகள் மீதும் வைக்கப்பட்டிருக்கும் குற்றச்சாட்டுகள் சாதாரணமானவை அல்ல. பொறுப்பான இடத்தில் இருக்கும் அதிகாரிகளே இப்படி இருந்தால் அவருக்கு கீழே பணியாற்றுபவர்களின் நிலை என்னவாக இருக்கும்? அந்த காலகட்டத்தில் சென்னை மாநகரில் எடுக்கப்பட்டிருக்கும் அத்தனை காவல் முன்னெடுப்புகள் மீதும் சந்தேகத்தின் நிழல் படுகிறது.",
         "corrected_text": {
-          "spoken_hook": "ஏன் நீங்கள் அஸ்ரா கார்க் உத்தரவால் இந்த வேலையை இழக்கிறீர்கள்?",
-          "on_screen_hook": "கட்டுமானப் பணிகள் நிறுத்தம்!\nதண்ணீர் தட்டுப்பாடு காரணம் என்ன?",
-          "commentary": "அதிகாரிகளின் ஒத்துழையாமை இயக்கமும் ஐஏஎஸ் அதிகாரிகளைச் சிக்கலில் மாட்டிவிடும் உத்தரவுகளும் தமிழக அரசியலில் பெரும் விவாதத்தை ஏற்படுத்தியுள்ளன. தண்ணீர் தட்டுப்பாட்டைக் காரணம் காட்டி கட்டுமானப் பணிகளை நிறுத்துவதன் பின்னணியில் உள்ள உண்மைகளை இவள் பார்க்கிறோம்.",
-          "title": "உதயநிதி ஸ்டாலின் உத்தரவு என்ன? | Savukku Shankar",
-          "description": "Savukku Shankar latest analysis on IAS officers and construction work halts.\nஅதிகாரிகள் மீது பாயும் உத்தரவும் தண்ணீர் தட்டுப்பாடு காரணமும் என்ன?\n\nசவுக்கு சங்கர் ஐஏஎஸ் அதிகாரிகள் முகம்கொடுக்கும் பிரச்சினைகள் மற்றும் கட்டுமானப் பணிகள் நிறுத்தம் குறித்து விவாதிக்கிறார்.\n\n▶ Watch the full video: https://www.youtube.com/watch?v=eB6mnO4-nCk\nCredit: @savukkumedianetwork (Savukku Media Network) - watch the full video on the main channel.\nAI voice was used for the opening hook in this Short.\n\n#shorts #SavukkuShankar #TamilNaduPolitics #DMK #TamilNews\n"
-        }
+          "spoken_hook": "ஏன் நீங்கள் அருண் மீது 7 போக்சோ வழக்கை இழக்கிறீர்கள்?",
+          "on_screen_hook": "அருண் உட்பட 7 அதிகாரிகள் மீது போக்சோ வழக்கு!\nசென்னை ஆணையரகத்தில் அதிர்ச்சி தகவல்!",
+          "commentary": "சென்னை முன்னாள் ஆணையர் அருண் உள்ளிட்ட ஏழு அதிகாரிகள் மீது போக்சோ வழக்கு பதிவு செய்யப்பட்டுள்ள விவகாரத்தை சவுக்கு சங்கர் விவரிக்கிறார். காவல் துறையின் பொறுப்பு மற்றும் ஆணையரகத்தின் செயல்பாடுகள் குறித்த இந்தத் தகவல்களைத் தெரிந்து கொள்ளுங்கள்.",
+          "title": "Arun மீது 7 போக்சோ வழக்கு? அதிர்ச்சி தகவல்",
+          "description": "Arun மீதான போக்சோ வழக்கு பற்றிய ஆனந்த விகடன் தலையங்கத்தை சவுக்கு சங்கர் விளக்குகிறார்.\nமுன்னாள் காவல்துறை ஆணையர் Arun மற்றும் அதிகாரிகளுக்கு எதிரான திடுக்கிடும் தகவல்கள்.\n\nசென்னை மாநகரின் முன்னாள் காவல்துறை ஆணையர் அருண் மற்றும் உயர் அதிகாரிகள் மீது போக்சோ வழக்கு பதிவு செய்யப்பட்டுள்ளதை ஆனந்த விகடன் தலையங்கம் மூலம் சவுக்கு சங்கர் விவரிக்கிறார். பொறுப்பான அதிகாரிகளே குற்றச்சாட்டில் சிக்கியுள்ள அதிர்ச்சியை இப்பதிவு வெளிப்படுத்துகிறது. உண்மையை அறிய முழு காணொளியை காணுங்கள்.\n\n▶ Watch the full video: https://www.youtube.com/watch?v=JQR66Vsu9IY\nCredit: @savukkumedianetwork (Savukku Media Network) - watch the full video on the main channel.\nAI voice was used for the opening hook in this Short.\n\n#shorts #SavukkuShankar #TamilNaduPolitics #TamilNews #SavukkuMedia\n"
+        },
+        "proofread_changes": [],
+        "hook_verdict": 65,
+        "hook_ok": true,
+        "warnings": []
       }
     ]
   },
   "weekly": {
-    "period_start": "2026-12-19T04:24:20Z",
-    "period_end": "2026-12-26T04:24:20Z",
-    "uploads": 20,
-    "views": 86153,
-    "likes": 824,
-    "failures": 5,
-    "runs": 64,
-    "actions_minutes": 44.5,
+    "period_start": "2026-12-19T13:37:05Z",
+    "period_end": "2026-12-26T13:37:05Z",
+    "uploads": 17,
+    "views": 82052,
+    "likes": 808,
+    "failures": 3,
+    "runs": 62,
+    "actions_minutes": 47.2,
     "channels": [
       {
         "name": "pdoggspeaks",
         "display_name": "Pdoggspeaks Shorts",
-        "uploads": 7,
-        "views": 257,
+        "uploads": 6,
+        "views": 238,
         "likes": 2,
-        "failures": 5,
-        "runs": 32,
-        "actions_minutes": 18.4,
+        "failures": 3,
+        "runs": 31,
+        "actions_minutes": 19.1,
         "top": [
           {
             "title": "DC IPL 2027 bowling attack: Will the new combination fail?",
@@ -2075,12 +2182,12 @@
       {
         "name": "savukku",
         "display_name": "Savukku Vagayara",
-        "uploads": 13,
-        "views": 85896,
-        "likes": 822,
+        "uploads": 11,
+        "views": 81814,
+        "likes": 806,
         "failures": 0,
-        "runs": 32,
-        "actions_minutes": 26.1,
+        "runs": 31,
+        "actions_minutes": 28.1,
         "top": [
           {
             "title": "90களில் இருந்த தண்ணீர் பஞ்சம் மீண்டும் வருகிறதா?",
@@ -2124,20 +2231,6 @@
         "subject": "Rohit Sharma back as captain + Pollard in the nets = MI playoffs! #shorts #cricket #ipl",
         "error": "TypeError: open() got an unexpected keyword argument 'metadata_errors'",
         "at": "2026-12-19T16:27:42Z"
-      },
-      {
-        "kind": "video",
-        "channel": "pdoggspeaks",
-        "subject": "PDogg's heartfelt tribute to Sri Lanka & its cricket legends #shorts #cricket #srilanka",
-        "error": "TypeError: open() got an unexpected keyword argument 'metadata_errors'",
-        "at": "2026-12-19T12:39:32Z"
-      },
-      {
-        "kind": "video",
-        "channel": "pdoggspeaks",
-        "subject": "PDogg: CSK used Pathirana wrongly — MI just unlocked a cheat code! #shorts #cricket #ipl",
-        "error": "TypeError: open() got an unexpected keyword argument 'metadata_errors'",
-        "at": "2026-12-19T09:50:34Z"
       }
     ]
   },
