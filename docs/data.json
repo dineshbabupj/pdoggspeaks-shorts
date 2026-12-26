@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-25T21:05:37Z",
-  "generated_at_local": "26 Dec 2026, 2:35 AM",
+  "generated_at": "2026-12-26T04:24:20Z",
+  "generated_at_local": "26 Dec 2026, 9:54 AM",
   "timezone": "Asia/Kolkata",
   "today": "2026-12-26",
   "app": {
@@ -13,13 +13,13 @@
     "enabled_channels": 2,
     "uploads": 26,
     "clips": 26,
-    "clips_7d": 21,
-    "views": 68403,
-    "likes": 654,
+    "clips_7d": 17,
+    "views": 90179,
+    "likes": 834,
     "short_today": 1,
     "cap_today": 4,
-    "actions_minutes_month": 54.9,
-    "runs_today": 2
+    "actions_minutes_month": 55.6,
+    "runs_today": 4
   },
   "channels": [
     {
@@ -81,20 +81,20 @@
       "totals": {
         "uploads": 11,
         "clips": 11,
-        "clips_7d": 8,
-        "views": 269,
-        "likes": 1
+        "clips_7d": 6,
+        "views": 415,
+        "likes": 2
       },
       "quota": {
         "day": "2026-12-25",
         "project": "youtube",
-        "used": 1600,
+        "used": 1602,
         "limit": 10000,
-        "remaining": 8400
+        "remaining": 8398
       },
       "last_checked": "2026-12-25T21:05:44Z",
       "last_checked_local": "26 Dec 2026, 2:35 AM",
-      "last_run_local": "26 Dec 2026, 2:35 AM",
+      "last_run_local": "26 Dec 2026, 9:54 AM",
       "recent": [
         {
           "id": 28,
@@ -115,8 +115,8 @@
           "quote": "Good shift punch player is Benjamin Andrew Stokes, who takes all the blood and blood in the same table at the same time. Isn't he a Stokes? The Stokes you are going to see in this IPL, the one you are going to see in the bed, the one you are going to see in the Stokes, I am going to tell you one thing. With the privilege of working with a player like him, how can I take a few players? Even if I don't perform, I will write names first, because he will give his life for the team. Like diving in the swimming pool, like diving in the water, you can't drink milk, go there. He will dive like this.",
           "hook": "How Stokes plays hard",
           "search_phrase": "Ben Stokes IPL auction KKR",
-          "views": null,
-          "likes": null,
+          "views": 0,
+          "likes": 0,
           "error": null,
           "has_synthetic_voice": true,
           "main_url": "https://www.youtube.com/watch?v=NDtyVcGnkco",
@@ -154,8 +154,8 @@
           "quote": "குவாலிஃபை ஆவாங்கன்னு சொன்னதுக்கு காரணம் அந்த எக்ஸ்ப்ளோசிவ் பௌலிங் காம்பினேஷன் ஆஃப் அக்ஷர் பட்டேல், குல்தீப் அண்ட் மிட்செல் ஸ்டார்க். அக்ஷர் பட்டேல் இப்ப பழைய மாதிரி இல்ல. குல்தீப் யாதவ் இல்ல. தே ஹேவ் டேக்கன் ரீப்ளேஸ்மென்ட் ஃபார் ஸ்டார்க். வில் தட் ரீப்ளேஸ்மென்ட் ஸ்டாண்ட் அப் டு தி வே வாட் தி எக்ஸ்பெக்டேஷன்ஸ் ஆர்? தெரியாது அப்படிங்கும் போது அன்பார்சுனேட்டா ஈவன் தோ தே ஹேவ் பேட்டிங் பவர் விச் லுக்ஸ் குட். ரெண்டு காம்பினேஷன் ஆடலாம். எந்த காம்பினேஷன் ஆடுவாங்கன்னு உங்களோட தாட்டை குடுங்க. ஒன்னு இல்ல பிடாக் பட்ட ஓபனிங் இருக்குன்னு சமீர் ரிஸ்வி ஆட்டு ரெண்டு ஃபாஸ்ட் பவுலர் ஆடுவாங்களா? அதை சொல்றீங்களா சொல்லுங்க. இல்லன்னா பால் வால்டர் ஆடிட்டு ஒரே ஒரு ஃபாஸ்ட் பவுலர் ஆட்டு முகேஷ் குமார உள்ள போட்டுருவாங்களா? அதை சொல்லுங்க. எப்படி பார்த்தாலும் இவங்களோட பௌலிங் இட் இஸ் கோயிங் டு பி வெரி டிஃபிகல்ட்.",
           "hook": "BIG RISK",
           "search_phrase": "DC IPL 2027 bowling attack",
-          "views": 5,
-          "likes": 0,
+          "views": 144,
+          "likes": 1,
           "error": null,
           "has_synthetic_voice": false,
           "main_url": "https://www.youtube.com/watch?v=B9K631_f5CE",
@@ -193,7 +193,7 @@
           "quote": "எல்எஸ்ஜியே பாத்தீங்கன்னா தே ஹேட் எ செட்டில்ட் பிளேயிங் 11 பிபோர் ஈவன் த ஆக்ஷன் ஸ்டார்டட். என்ன உங்களுக்கு இப்ப நீங்க சொல்றீங்க பாருங்க குட் ஷிப்ட்ல வெனிலா பிளேவரி, சாக்லேட் பிளேவரி வெறும் ஒரே ஒரு பிளேயரை காமிச்சீங்கன்னா போர் அடிச்சிரும்ல எல்லாருக்கும். நானே வெனிலா பிளேவர் என்னோட வந்து ஃபேவரட்ன்றேன். பட் தட் டசன்ட் மீன் ஐ கேன் யூ நோ ஹேவ் வெனிலா பிளேவர் எவ்ரிடே. சோ ஒரு நாளைக்கு சாக்லேட் பிளேவர் சாப்பிடுவேன், வெனிலா பிளேவர் சாப்பிடுவேன். சோ உங்களுக்கு அந்த மாதிரி இருக்கணும் அப்படிங்கும் போது தட் இஸ் வாட் எக்ஸாக்ட்லி வி பீன் லுக்கிங் அட் டு ரியலி கெட் ஆன் வித் த ட்ரேட் அமௌன்ட் ஆப் பெனிபிட். இப்ப நான் ஆல்கேஷ் ட்ரேடு அதுல கொடுக்கிற ஒரு பிளேயரை நான் விடுறேன்னு சொன்னா எனக்கு என்னயா பெனிபிட்? ஐ அம் ஸ்ட்ரென்தனிங் த அதர் டீம் விச் ஐ டோன்ட் வான்ட் டு டூன்றதுனால எனக்கு ரியலி தெரியல எந்த மாதிரியான ஒரு ட்ரேட் எல்லாம் நடக்க போகுதுன்னு. ராஜஸ்தான் ராயல்ஸ்க்கு பொறுத்த ட்ரேடு நடந்துதான் அவங்க இருக்கிற டீமை ஸ்ட்ரென்தன் பண்ணனும்ன்ற அவசியம் அவங்களுக்கு கிடையாது.",
           "hook": "Never Lose",
           "search_phrase": "RR IPL 2027 auction review",
-          "views": 31,
+          "views": 33,
           "likes": 0,
           "error": null,
           "has_synthetic_voice": true,
@@ -310,7 +310,7 @@
           "quote": "தே வான்ட் டு ஹேவ் எ பேக்கப் அஸ் குட் அஸ் ககிசோ ரபாடா. பட் என்ன ஆச்சு? மத்த இவங்க எல்லாம் வந்து இஷ்டத்துக்கு 24, 28 ஏகப்பட்ட ஆட்டக்காரன் கேப்பான் பாருங்க. மேல 30 ரூபா வை இல்லன்னா நான் வரமாட்டேன் அப்படின்னு சொல்லுவாங்க பாருங்க. அந்த மாதிரி ஆயிடுச்சு. குயட்டா இருந்துட்டு கரெக்டா ககிசோ ரபாடா ஓட ஆப்டேன் பேச மேட்ச் பண்ற மாதிரி ஒருத்தர் எடுக்கணும். நமக்கு இவ்வளவுதான் பணம் இருக்கும்போது பியூட்டிஃபுல்லா பிளான் பண்ணி எடுத்த ஆண்ட்ரிக் தொங்கு மீச நார்க்கியே அவருதான் குட் ஷிப்ட் என்ன பவர் பிளேயர் இந்த ஆக்ஷன்ல அப்படின்னு நான் நினைக்கிறேன் விக்கி.",
           "hook": "Nortje joins GT!",
           "search_phrase": "GT IPL 2027 post auction review",
-          "views": 6,
+          "views": 7,
           "likes": 0,
           "error": null,
           "has_synthetic_voice": false,
@@ -349,7 +349,7 @@
           "quote": "வச்சுன்னா வி அப்பாலஜைஸ் பட் தட் இஸ் நாட் அவர் இன்டென்ஷன். ஃபார் மீ ஃபேன்ஸ் ஆர் இம்பார்ட்டன்ட். அதுக்குதான் நான் தலை வணங்குவேன் ஒழிய வேற எதுக்கும் இல்ல. சோ திஸ் இஸ் வாட் எக்ஸாக்ட்லி இட் இஸ். இப்ப நான் ஐம் ஸ்டிக்கிங் ஆன் டு தி சேம் எட்ஜ் ஃபார் இந்தியா ரைட் ஃரம் ஃபர்ஸ்ட் ஓடிஐ. விக்கி வந்துட்டு கொஞ்சம் அப்படி இப்படி இருக்காரு. விக்கி எப்படின்னா அந்த காலத்துல நல்லா பௌலிங் போடும்போதே சீமும் போடுவாரு, ஆஃப் கட்டரும் போடுவாரு, இதுவும் போடுவாரு. அவரு வந்து ரொம்ப ஒரு துரு துருன்னு இருக்கிறவரு. இதுல விக்கெட் விழலையா உடனே என்ன பண்ணுவாரு கிராஸ் சீம் புடிச்சு போடுவாரு இதெல்லாம் போடுவாரு. சோ அவர் ஃபாஸ்ட் பவுலர்ன்றத காமிச்சிட்டாரு. நான் வந்து ஃபாஸ்ட் பவுலர் கிடையாது. லெஃப்ட் ஆர்ம் ஸ்பின்னர் ஒரே மாதிரி போட்டுருப்பேன் அந்த காலத்துல அழுக்கா. அதனால எனக்கு வந்து வேற வழி இல்லை நான் வந்து கன்சிஸ்ட்டா இருக்கேன். பாப்போம் என்ன நடக்குது. It's not going to be easy for India by any",
           "hook": "Why I had to stay consistent.",
           "search_phrase": "IND vs SL 3rd ODI preview",
-          "views": 4,
+          "views": 6,
           "likes": 0,
           "error": null,
           "has_synthetic_voice": true,
@@ -401,7 +401,7 @@
           "quote": "அப்படின்னா ஜோஷ் ஹேசில்வுட் இருக்கும்போதே போல்ட்டுக்கு அவங்க போயிருக்கணும் அப்படின்னு சொன்னேன் நானு. போல்ட் 5.2 கிரோர்ஸ்க்கு போனாரு பிபிகேஎஸ்க்கு. இப்ப ஏன் வந்துட்டு அவங்க வந்து ஹார்டா பிட் பண்ணல அப்படின்னு தெரியல. இதுல ஒன்னே ஒன்னு இருக்கு. சீ யூ ஷுட் ஒன்லி பி பாதர்ட் வென் யூ பினிஷ் இன் தி பாட்டம் த்ரீ. நீ ரெண்டு தடவை ஜெயிச்சிருக்க கன்வின்சிங்கா ஜெயிச்சிருக்க இந்த காம்பினேஷன் வொர்க் அவுட் ஆயிருக்கு மெகா ஆக்ஷன்ல நீ சீல் பண்ணிட்ட அப்படிங்கும் போது இதுல பிரச்சனைன்னு யோசிக்கிறதுக்கு எதுவுமே",
           "hook": "Did RCB make a mega auction mistake?",
           "search_phrase": "RCB IPL 2027 post auction review",
-          "views": 119,
+          "views": 121,
           "likes": 0,
           "error": null,
           "has_synthetic_voice": false,
@@ -595,20 +595,20 @@
       "totals": {
         "uploads": 15,
         "clips": 15,
-        "clips_7d": 13,
-        "views": 68134,
-        "likes": 653
+        "clips_7d": 11,
+        "views": 89764,
+        "likes": 832
       },
       "quota": {
         "day": "2026-12-25",
         "project": "youtube",
-        "used": 1600,
+        "used": 1602,
         "limit": 10000,
-        "remaining": 8400
+        "remaining": 8398
       },
       "last_checked": "2026-12-25T21:05:44Z",
       "last_checked_local": "26 Dec 2026, 2:35 AM",
-      "last_run_local": "26 Dec 2026, 2:35 AM",
+      "last_run_local": "26 Dec 2026, 9:54 AM",
       "recent": [
         {
           "id": 27,
@@ -629,8 +629,8 @@
           "quote": "விஜய் நாராயணன் அவர்களே அரசின் சார்பாக ஆஜரானார். மாநகர ஆணையர் திரு. அமல்ராஜ் அவர்களே பதில் மனு தாக்கல் செய்திருந்தார். அந்த மனுவில் அமல்ராஜ் என்னென்ன டிபிகல்ட்டி அப்படின்றதெல்லாம் சொல்லி நாங்க சீக்கிரம் காலி பண்ணி கொடுத்துறோம் என்று சொல்லியிருக்கிறார். மொத்தம் 234 வீடுகள் அங்கே. அதுல ஆறு வீடுகள் தான் இப்போது இடிக்கப்பட்டிருக்கிறது. மீதம் இருக்கிற வீடுகளை எப்ப இடிப்பீங்க என்று நீதிபதி கேள்வி எழுப்பிய போது என்ன சிக்கல் என்பதை அவர் தெரிவித்திருக்கிறார். அதாவது என்னன்னா இப்போ வீட ஜப்தி பண்ணனும். அந்த இடத்தை காலி பண்ணனும் ரைட்டா? இடத்தை நிலமாக நிலத்தின் உரிமையாளரிடம் ஒப்படைக்க வேண்டும் என்பதுதான் உச்ச நீதிமன்றத்தின் உத்தரவு. இப்போ அந்த பில்டிங்க இடிக்கணும்னா காலி பில்டிங்கா இருந்தா இடிச்சு விட்ரலாம். உள்ள பூரா பொருள் இருக்கு. 35 வருஷமா குடியிருக்காங்க. பொருள் இருக்கு. இப்ப அந்த வீட்டின் உரிமையாளர்ட்ட அந்த பொருளை எடுத்துக்க அப்படின்னு கேட்டா நான் பொருள் எடுக்க மாட்டேன் அப்படின்னு வம்பு பண்றது.",
           "hook": "234 வீடுகள் இடிப்பு!\nஅமலாக்க சிக்கல் என்ன?",
           "search_phrase": "Amalraj",
-          "views": 0,
-          "likes": 0,
+          "views": 1378,
+          "likes": 13,
           "error": null,
           "has_synthetic_voice": true,
           "main_url": "https://www.youtube.com/watch?v=B9fokBlTiRs",
@@ -668,8 +668,8 @@
           "quote": ">> இவரு இப்ப ட்ரான்ஸ்பர் பண்ணாலும் இவரே அத கண்டினியூ பண்ணலாமா சார்? >> ட்ரான்ஸ்பர் நீ பண்ண முடியாது. எதுக்கு ட்ரான்ஸ்பர் பண்ற? அவர டிஜிபி ஹோம் கார்ட்ஸா போடுவீங்க. ஹோம் கார்ட்ஸ்ல இருந்துகிட்டு இத சூப்பர்வைஸ் பண்ணுவாரா? சரி அப்படியே இருந்தாலும் ஹோம் கார்ட்ஸ்ல இருந்துகிட்டு இத சூப்பர்வைஸ் பண்ணாலே போதுமே. அண்ட் அடுத்து பேரா 26 இஸ் வெரி இம்பார்ட்டன்ட். தி ப்ரோவிஷன்ஸ் ஆப் தி பிரிவென்ஷன் ஆப் கரப்ஷன் ஆக்ட் ஹேவ் நாட் பீன் இன்வோக். தி ரிப்போர்ட் கிவ்ஸ் தி ரீசன் தட் சின்ஸ் தி பெட்டிஷனர் இஸ் அப்ச்காண்டிங் எவிடன்ஸ் அட்ராக்டிங் தோஸ் அபென்ஸ் இஸ் எட் டு எமர்ஜ் அண்ட் தட் தி இன்வெஸ்டிகேஷன் அகைன்ஸ்ட் தி ஆபீசர்ஸ் இஸ் பெண்டிங் பார் வான்ட் ஆப் ஹிம். அதாவது என்னன்னா லஞ்ச ஒழிப்பு சட்டம் இந்த வழக்கில் ஏன் இதுவரை பயன்படுத்தவில்லை? அதாவது இந்த அதிகாரி அக்யூஸ்ட் நம்பர் ஒன் அருண் இருக்காருல அவர் மேல ஏன் லஞ்ச ஒழிப்பு சட்டத்துல வழக்கு போடல அப்படின்னு கேட்டா பிரகாஷ் வரல அதனால போடல அப்படின்னு இவங்க சொல்றாங்க. இந்த வாதம் ஏற்புடையது அல்ல.",
           "hook": "பேரா 26 கூறுவது என்ன?",
           "search_phrase": "Amalraj transfer Savukku Shankar",
-          "views": 0,
-          "likes": 0,
+          "views": 2508,
+          "likes": 23,
           "error": null,
           "has_synthetic_voice": false,
           "main_url": "https://www.youtube.com/watch?v=KI5Y3HiLjcI",
@@ -707,8 +707,8 @@
           "quote": "Accused number one, A. Arun, IPS, Commissioner of Police, Greater Chennai. A. Radhika, IPS, Additional COP. Vanitha, Geethanjali, Yasmin, Rajalakshmi, AC and Mahesh Kumar, Inspector. Rajalakshmi Inspector விட்டாங்கப்பா. அதற்கு பிறகு நீதிமன்றம் ஒரு மிக முக்கியமான விஷயத்தை இதில் பதிவு செய்கிறது. The report further says that the investigation is supervised by the Commissioner of Police, Greater Chennai, an officer of the rank of Additional DGP who is senior to all the seven officers. இந்த வழக்கை Commissioner of Police,that is Amalraj மேற்பார்வை செய்கிறார். அவரு இதுல இன்வால்வ் ஆகிருக்க எல்லா ஆபீசரை விட சீனியர். தட் இஸ் ஹி இஸ் சீனியர் டு அருண்.",
           "hook": "Arun IPS மற்றும் காவல் துறை அதிகாரிகள் மீது பாய்ந்த வழக்கு விவரங்கள் என்ன?",
           "search_phrase": "Arun IPS Savukku Shankar",
-          "views": 2330,
-          "likes": 43,
+          "views": 5468,
+          "likes": 86,
           "error": null,
           "has_synthetic_voice": true,
           "main_url": "https://www.youtube.com/watch?v=vjrH7eyXgtY",
@@ -746,8 +746,8 @@
           "quote": ">> சட்டமன்றத்தில் பார்ன் கிறிஸ்டின் என்று சொல்ல உரிமை இருக்கிறது. ஆனால் விளக்கேற்ற உரிமை இல்லையா? >> உரிமை இல்லையா? இந்த அரசை பின்னின்று நிழல் முதல்வராக சூப்பர் சிஎமாக இயக்குபவர் ஒரு கிறித்தவர். >> இவங்க ஏதாவது புள்ளிப்பட்டியல் எடுத்துட்டு வந்து பாருங்க இந்த அரசு வந்து ஆறு மாசத்துல ஒரு 1000 பேர்த்த வந்து இந்து மதத்துல இருந்து கிறிஸ்டினா மாத்துனாங்கன்னு சொன்னாலும் சொல்லுவாங்க சார். >> ஆறு லட்சம் பேருப்பா. ஆறு லட்சம். ஆயிரம் இல்ல. ஆறு லட்சம். >> அய்யய்யோ. >> 10 லட்சம் சொன்னா கூட நீ என்ன பண்ணுவ? 10 பேர் நம்புவாங்க. 10 லட்சம் இல்லையா? அப்ப எத்தனை லட்சம்னு சொல்லுன்னுவாங்க. நீ சொல்லு. எப்படி கேர்ஃபுல்லா பண்றாங்க பாருங்க. ஒரு சாதாரண விளக்கு ஏத்துன விஷயம் தானே. காட்டிட்டு அன்னைக்கு முடிஞ்சிருச்சா? சரி அன்னைக்கு தான் ஏத்தலன்னு சொல்லிட்டு திருப்பி விளக்கு ஏத்துனாங்களா? முடிஞ்சுச்சா அந்த மேட்டர்?",
           "hook": "ஆறு லட்சம் புள்ளிவிவர விவாதம் என்ன?",
           "search_phrase": "Savukku Shankar BJP",
-          "views": 8041,
-          "likes": 303,
+          "views": 13370,
+          "likes": 360,
           "error": null,
           "has_synthetic_voice": true,
           "main_url": "https://www.youtube.com/watch?v=MyfAQDjw5Uc",
@@ -785,8 +785,8 @@
           "quote": "இந்த சம்மர் கொடூரமாக தமிழகத்தை தாக்கப் போகிறது. சென்னை நகரை மிகக் கொடூரமான தாக்கப் போகிறது. 90களில் இருந்த தண்ணீர் பஞ்சத்தை சென்னை மாநகரம் சந்திக்க இருக்கிறது. எப்போதுமே தண்ணீர் எப்படி எடுக்கப்படும் என்றால், காசு இல்லாதவங்க குடத்தை வச்சுக்கிட்டு தெருவுல போய் சண்டை போட்டுட்டு இருப்பாங்க. இந்த ஹோட்டல்ஸ், காசு இருக்கிறவங்க, பெரிய பணக்காரர்கள் குடியிருக்கக்கூடிய அப்பார்ட்மென்ட் இதெல்லாம் டேங்கர்ல தண்ணி வாங்கிப்பாங்க. கரெக்டா? சரி டேங்கருக்கு தண்ணி எங்க இருந்து வருது? >> நீங்க ஏதாவது ஆத்துல தண்ணி இருந்துச்சுன்னா போய் எடுத்துட்டு வரலாம். >> சம்மர்ல ஏது ஆத்துல தண்ணி? செங்கல்பட்டு, திருவள்ளூர் போன்ற மாவட்டங்களில் போர் போட்டு உறிஞ்சிட்டு வருவாங்க. யாருக்காவது ஒரு ரெண்டு கிரவுண்ட் தோட்டம் இருக்கும். அங்க போய் ஒரு பெரிய போர போட்டு லாரில ஏத்தி ஏத்தி அனுப்பி பண்றது. இதெல்லாம் ஏற்கனவே பண்ணி அங்கேயே நிலத்தடி நீர் காலி. திருவள்ளூர், செங்கல்பட்டு, காஞ்சிபுரம் போன்ற இடங்கள்ல நிலத்தடி நீரே இல்லை. இருந்தா தானே நீ போட்டு உறிஞ்சுறது? எத்தனை அடி போடுவ?",
           "hook": "90களில் இருந்த தண்ணீர் பஞ்சம் மீண்டும் வருகிறது",
           "search_phrase": "Savukku Shankar water scarcity",
-          "views": 27971,
-          "likes": 134,
+          "views": 36828,
+          "likes": 173,
           "error": null,
           "has_synthetic_voice": true,
           "main_url": "https://www.youtube.com/watch?v=sEXsU7v6U2Q",
@@ -824,7 +824,7 @@
           "quote": "காங்கிரஸ் மற்றும் தாவேக்காவின் நிலைப்பாடு இந்த தொகுதி மறுசீரமைப்பு தவறு. பிஜேபி பின்புற வாசல் வழியாக இந்த சட்டத்தை நிறைவேற்றி இருக்கிறது. அப்படின்றதுதான் அவங்க நிலைப்பாடு இல்லையா? காங்கிரஸ் கட்சி ஒரு கருத்தரங்கு நடக்குது அதுல போய் கலந்துக்கிட்டாங்களாப்பா? வீதி வீதிக்கு நீங்க பிரச்சாரம் பண்ணனும். பிஜேபி உங்களது எதிரியாக நீங்கள் கருதினால் மறுவரை மசோதா தமிழகத்துக்கு எதிரானது என்று நீங்கள் கருதினால் ஏன் எதிரானது? என்பதை நீங்கள் தான் விளக்க வேண்டிய நிலையில் இருக்கிறீர்கள். வெற்றி பெற்றவர்கள் எந்த விளக்கமும் சொல்ல வேண்டியது இல்லை.",
           "hook": "காங்கிரஸ் மற்றும் தவெக நிலைப்பாடு என்ன?",
           "search_phrase": "Savukku Shankar Tamil Nadu politics",
-          "views": 1922,
+          "views": 2004,
           "likes": 11,
           "error": null,
           "has_synthetic_voice": true,
@@ -863,8 +863,8 @@
           "quote": "மொத்தம் ஐந்து வகையான கார்கள் வாடகைக்கு எடுக்கப்பட்டுள்ளன. முதல் கார் ரேஞ்ச் ரோவர் ஆட்டோபயோகிராபி. அது விஜய்க்கு மட்டும். அதுல தான் அந்த டிரைவர். அந்த காரின் ஒரு நாள் வாடகை 9,500 யூரோ. இந்திய ரூபாயில யூரோ. இந்த காரை ஆறு நாட்களுக்கு வாடகைக்கு எடுத்திருக்கிறார்கள். 7/12/2026 முதல் 12/12/2026 வரை. அந்த ஒரு கார் ரேஞ்ச் ரோவர் ஆட்டோபயோகிராபியோட ஆறு நாள் வாடகை இந்திய ரூபாயில் 56 லட்சத்து 24 ஆயிரத்து 703 ரூபாய்.",
           "hook": "ரேஞ்ச் ரோவர் ஆறு நாள் வாடகை 56 லட்சம்!",
           "search_phrase": "Vijay TVK car rent",
-          "views": 2769,
-          "likes": 11,
+          "views": 2863,
+          "likes": 12,
           "error": null,
           "has_synthetic_voice": true,
           "main_url": "https://www.youtube.com/watch?v=cofGJOBKjEg",
@@ -902,7 +902,7 @@
           "quote": "பார் மற்றும் கட்டட உரிமையாளர்கள் நலச்சங்கத்தின் சார்பில் சென்னையில் ஒரு கூட்டம் நடைபெற்றுள்ளது. அந்த கூட்டத்தில் மூன்று தீர்மானங்கள் ஏற்றப்பட்டு டாஸ்மாக் நிர்வாகத்திற்கு இது அனுப்பப்பட்டிருக்கிறது. கடையிலிருந்து 100 மீட்டருக்குள் பார் வைக்கலாம் என்ற சட்டத்தை ரத்து செய்ய வேண்டும். டாஸ்மாக் கடையுடன் இயங்கும் மதுக்கூடத்திற்கு டெண்டர் முறையை ரத்து செய்ய வேண்டும். இவங்க அடிப்படைய்க்கே போயிட்டாங்க. டெண்டரே விடாத நீ. >> ஆமா, டாஸ்மாக் இது சட்டம் என்ன சொல்லுது? >> ம். ஜிஎஸ்டி கட்டாயம் என்ற உத்தரவை ரத்து செய்ய வேண்டும். பார் இயங்கும் இடத்திற்கு உண்டான அட்வான்ஸ் மற்றும் வாடகை, மின்சார கட்டணம், அரசு சம்பந்தப்பட்ட வரிகள் நாங்கள் கட்டும் பொழுது டாஸ்மாக் நிர்வாகம் அதற்கு கடுமையான கட்டுப்பாடுகளை விதிக்கிறது. குறைந்தபட்சம் எங்களுக்கு மாதாந்திர தொகையை குறைத்துக் கொடுக்க நடவடிக்கை எடுக்க வேண்டும்.",
           "hook": "100 மீட்டருக்குள் பார் விதிகளை ரத்து செய்ய கோரிக்கை!",
           "search_phrase": "TASMAK bar news",
-          "views": 1324,
+          "views": 1356,
           "likes": 6,
           "error": null,
           "has_synthetic_voice": false,
@@ -941,8 +941,8 @@
           "quote": "ஃபர்ஸ்ட் கிளாஸ் கேபின் ரெண்டு அப் அண்ட் டவுன் ஒரு ஆளுக்கு 7 லட்சம் ரூபா. அது மட்டும் 14 லட்சம் ரூபா. அது விஷ்ணு அண்ணா, விஜய் அண்ணா ரெண்டு பேரும் அதுல போயிருக்காங்க. அண்ட் பிசினஸ் கிளாஸ்ல ஆறு பேர் போயிருக்காங்க. அப் அண்ட் டவுன் 3 லட்சத்து 25 ஆயிரம். அது ஒரு 19 லட்சத்து 50 ஆயிரம். எக்கானமில இந்த மத்த அல்ட்ரா சில்லறை எல்லாம் ஒரு 30 பேர் எக்கானமில போயிருக்காங்க. ஒரு 36 லட்சம். மொத்தமா சேர்த்து 69 லட்சத்து 50 ஆயிரம். கார் வாடகை, ஹோட்டல் செலவு, பிளைட் செலவு இது மட்டும் மூன்றரை கோடி. இது போக ஒரு நாளைக்கு டெய்லி அலவன்ஸ்னு உண்டு. இங்க இப்ப சென்னையில தங்கி இருக்க அரசு அதிகாரி திருநெல்வேலிக்கு ஒரு வேலைக்கு போனாலே டெய்லி அலவன்ஸ் உண்டு. ஃபாரின் எல்லாம் பெரிய அமௌன்ட் டாலர்ஸ் ஆர் யூரோஸ்ல கொடுப்பாங்க. அது என்னன்றது அது விவரம் அரசுக்கு தான் தெரியும் டெய்லி அலவன்ஸ் என்னன்றது. இது டென்டேட்டிவா மூன்றரை கோடி ரூபா வரி பணத்தை செலவு பண்ணி போய் தூங்கிட்டு வந்துருக்கீங்க.",
           "hook": "பயணத்தில் 30 பேர் எக்கானமியில் ரூ.36 லட்சத்திற்கு பயணம்!",
           "search_phrase": "Savukku Shankar Norway hotel cost",
-          "views": 7714,
-          "likes": 89,
+          "views": 7887,
+          "likes": 92,
           "error": null,
           "has_synthetic_voice": true,
           "main_url": "https://www.youtube.com/watch?v=pUJpLc7_hWs",
@@ -980,7 +980,7 @@
           "quote": ">> யார் இப்ப நீக்குனது? >> மாவட்ட செயலாளர். >> ஒரு கட்சியில இருந்து ஒருத்தர் மீது நடவடிக்கை எடுப்பதற்கு அதிகாரம் படைத்த பதவி யாருக்கு? திமுகல ஒருத்தர நீக்குறாங்க. யார் நீக்குவா? >> பொதுச் செயலாளர் துரைமுருகன் அவர்கள். >> ஆதிமுகல >> எடப்பாடி பழனிச்சாமி அவர்கள். >> இங்க யார் நீக்குனது? >> மாவட்ட செயலாளர். >> என்ன கணக்கு இது? >> புசி தான் நீக்கி இருக்கணும். >> வர்றேன். கடந்த ஏப்ரல் 2025 இல் தாவிக்கேவின் தலைவர் உங்க விஜய் ஒரு அறிவிப்பை வெளியிடுகிறார். கழக விதிகளின்படி விதிகள் எல்லாம் வச்சிருக்காங்க போல இருக்கு. விதிகளின்படி தாவிக்கே தலைவரே தலைமை ஒழுங்கு நடவடிக்கை குழுவின் தலைவர் ஆவார். ஒழுங்கு நடவடிக்கை குழு. இதன் படி பின்வரும் தோழர்களை கழக தலைமை ஒழுங்கு நடவடிக்கை குழுவின் உறுப்பினர்களாக நியமனம் செய்கிறது.",
           "hook": "அதிகாரம் யாருக்கு?",
           "search_phrase": "TVK news",
-          "views": 2360,
+          "views": 2369,
           "likes": 12,
           "error": null,
           "has_synthetic_voice": false,
@@ -1019,7 +1019,7 @@
           "quote": "நம்ம அறிவாலய ஏட்டையா லஞ்ச ஒழிப்பு துறைக்கு புகார் அனுப்பி இருக்கிறார். முதல்வர் விஜய் மற்றும் உணவுத்துறை அமைச்சர் வெங்கடா ரமணன் மீது லஞ்ச ஒழிப்பு சட்டத்தின் கீழ் வழக்கு பதிவு செய்து விசாரணை நடத்த வேண்டும் என்று அந்த புகார் தெரிவிக்கிறது. என்ன இஸ்யூனா 78 சென்ட் லேண்ட் போரூர்ல இருக்கு. விஜய் வந்து அவரோட அஃபிடவிட்ல டிக்ளேர் பண்ணிருக்காரு. இந்த நிலம் ஒரிஜினலாக வீட்டு வசதி வாரியத்திற்கு சொந்தமானது. வீட்டு வசதி வாரியத்திடம் இருந்து 2004 ஆம் ஆண்டு ரமேஷ் பாபு என்பவர் இந்த நிலத்தை வாங்குகிறார். 2010 இல் விஜய் அவர்கள் ரமேஷ் பாபுவிடம் இருந்து ஏழரை கோடி ரூபாய்க்கு இந்த நிலத்தை வாங்குகிறார். வாங்கிவிட்டு அந்த இடத்தில் கட்டிடம் கட்டுவதற்காக ஏப்ரல் 2018 இல் தமிழக வீட்டு வசதி வாரியத்திடம் விஜய் அவர்கள் விண்ணப்பிக்கிறார்.",
           "hook": "விஜய் மீது புகார்",
           "search_phrase": "Vijay land corruption complaint",
-          "views": 5771,
+          "views": 5783,
           "likes": 18,
           "error": null,
           "has_synthetic_voice": false,
@@ -1058,7 +1058,7 @@
           "quote": "சார். >> அப்போ, உங்க கவர்மெண்ட்ல ஒரு மந்திரி நானே பாதிக்கப்பட்டு இருக்கேன், நானே லஞ்சம் கொடுத்திருக்கேன்னு சொல்லிருக்காரு. அவர நீ ஏன் கம்ப்ளைன்ட் குடுக்கல? யார்ட்ட குடுத்த லஞ்சம்? அரசுக்குமாண்ட குடுத்தியா? முத்துக்குமாண்ட குடுத்தியா? இல்ல துணிக்கடையில குடுத்தியா? என்று அழைத்து இந்நேரம் விசாரித்திருக்க வேண்டுமா, வேண்டாமா? அப்ப என்ன விசாரணை நடத்துறீங்க நீங்க? ஆ? நான் பலமுறை சொல்லி இருக்கிறேன். நீதிபதிகளும் இந்த உலகத்தில் தான் வாழ்கிறார்கள். மனிதர்கள் தான் இங்கே தான் வாழ்கிறார்கள். சுற்றி என்ன நடக்கிறது என்பது தெரியுமா, தெரியாதா? எப்படி சரியான கேள்வி எழுப்பி இருக்கிறார்கள். நாம எழுப்பிய இந்த கேள்வி நீதிபதிகளுக்கும் தெரியுமா, தெரியாதா?",
           "hook": "மந்திரி லஞ்சம் கொடுத்ததா சொன்னது ஏன் விசாரிக்கல?",
           "search_phrase": "Savukku Shankar latest",
-          "views": 2388,
+          "views": 2396,
           "likes": 11,
           "error": null,
           "has_synthetic_voice": true,
@@ -1100,37 +1100,37 @@
       "date": "2026-12-20",
       "label": "Sun",
       "uploads": 2,
-      "views": 5777
+      "views": 5790
     },
     {
       "date": "2026-12-21",
       "label": "Mon",
       "uploads": 3,
-      "views": 10123
+      "views": 10305
     },
     {
       "date": "2026-12-22",
       "label": "Tue",
       "uploads": 3,
-      "views": 4098
+      "views": 4224
     },
     {
       "date": "2026-12-23",
       "label": "Wed",
       "uploads": 3,
-      "views": 29924
+      "views": 38865
     },
     {
       "date": "2026-12-24",
       "label": "Thu",
       "uploads": 3,
-      "views": 10376
+      "views": 18982
     },
     {
       "date": "2026-12-25",
       "label": "Fri",
       "uploads": 2,
-      "views": 0
+      "views": 3886
     },
     {
       "date": "2026-12-26",
@@ -1140,6 +1140,81 @@
     }
   ],
   "runs": [
+    {
+      "id": 84,
+      "channel": "savukku",
+      "dry_run": false,
+      "started_at": "2026-12-26T04:24:21Z",
+      "started_local": "26 Dec 2026, 9:54 AM",
+      "duration_sec": 42.0,
+      "outcome": "no_clips",
+      "new_videos": 0,
+      "shorts_made": 0,
+      "shorts_uploaded": 0,
+      "error": "eB6mnO4-nCk @1s: upload blocked after regenerate - glossary/spelling/hook gate: hook gate: spoken hook scored 52 (WEAK) - needs WORKABLE >= 55; weakest SPECIFICITY: swap one adjective for a number, a name or a date; eB6mnO4-nCk @54s: upload blocked after regenerate - glossary/spelling/hook gate: hook gate: spoken hook scored 52 (WEAK) - needs WORKABLE >= 55; weakest SPECIFICITY: swap one adjective for a number, a name or a date",
+      "clips": [
+        {
+          "video_id": "eB6mnO4-nCk",
+          "style": "arasiyal_poster",
+          "format": "commentary_intro",
+          "start": 1.609,
+          "end": 54.45,
+          "title": "ஆக்கிரமிப்பு அகற்றல் மற்றும் IAS அதிகாரி விவகாரம்",
+          "status": "blocked",
+          "status_detail": "gate",
+          "error": null,
+          "warning": "eB6mnO4-nCk @1s: upload blocked after regenerate - glossary/spelling/hook gate: hook gate: spoken hook scored 52 (WEAK) - needs WORKABLE >= 55; weakest SPECIFICITY: swap one adjective for a number, a name or a date",
+          "warnings": [
+            "eB6mnO4-nCk @1s: upload blocked after regenerate - glossary/spelling/hook gate: hook gate: spoken hook scored 52 (WEAK) - needs WORKABLE >= 55; weakest SPECIFICITY: swap one adjective for a number, a name or a date"
+          ],
+          "proofread_changes": [],
+          "corrected_text": {
+            "spoken_hook": "ஏன் நீங்கள் அஸ்ரா உத்தரவால் ஆபத்தை இழக்கப் போகிறீர்கள்?",
+            "on_screen_hook": "கலெக்டர் ஜெயிலுக்கு போவது ஏன் தெரியுமா?",
+            "commentary": "அஸ்ரா கார்க் உத்தரவு மற்றும் காவல்துறை பாதுகாப்பு விவகாரத்தில் உள்ள அரசியல் பின்னணியை இந்தப் பகுதி விளக்குகிறது. கலெக்டர்கள் எதிர்கொள்ளும் சிக்கல்கள் மற்றும் ஆட்சியாளர்களின் நிலை என்ன என்பதைப் பார்ப்போம்.",
+            "title": "ஆக்கிரமிப்பு அகற்றல் மற்றும் IAS அதிகாரி விவகாரம்",
+            "description": "Savukku Shankar latest political analysis on IAS officers and anti-encroachment action.\nஏன் நீங்கள் கலெக்டர் ஜெயிலுக்கு போவதைப் பற்றி கவலைப்பட வேண்டும்?\n\nதலைமைச் செயலாளர் மற்றும் கலெக்டர் அலுவலக உத்தரவுகள் குறித்தும், விஜய் அரசியல் பின்னணி குறித்தும் சவுக்கு சங்கர் இந்த கிளிப்பில் விளக்குகிறார்.\n\n▶ Watch the full video: https://www.youtube.com/watch?v=eB6mnO4-nCk\nCredit: @savukkumedianetwork (Savukku Media Network) - watch the full video on the main channel.\nAI voice was used for the opening hook in this Short.\n\n#shorts #SavukkuShankar #TamilNaduPolitics #TVK #TamilNews\n"
+          }
+        },
+        {
+          "video_id": "eB6mnO4-nCk",
+          "style": "arasiyal_poster",
+          "format": "commentary_intro",
+          "start": 54.08,
+          "end": 97.39,
+          "title": "உதயநிதி ஸ்டாலின் உத்தரவு என்ன? | Savukku Shankar",
+          "status": "blocked",
+          "status_detail": "gate",
+          "error": null,
+          "warning": "eB6mnO4-nCk @54s: upload blocked after regenerate - glossary/spelling/hook gate: hook gate: spoken hook scored 52 (WEAK) - needs WORKABLE >= 55; weakest SPECIFICITY: swap one adjective for a number, a name or a date",
+          "warnings": [
+            "eB6mnO4-nCk @54s: upload blocked after regenerate - glossary/spelling/hook gate: hook gate: spoken hook scored 52 (WEAK) - needs WORKABLE >= 55; weakest SPECIFICITY: swap one adjective for a number, a name or a date"
+          ],
+          "proofread_changes": [],
+          "corrected_text": {
+            "spoken_hook": "ஏன் நீங்கள் அஸ்ரா கார்க் உத்தரவால் இந்த வேலையை இழக்கிறீர்கள்?",
+            "on_screen_hook": "கட்டுமானப் பணிகள் நிறுத்தம்!\nதண்ணீர் தட்டுப்பாடு காரணம் என்ன?",
+            "commentary": "அதிகாரிகளின் ஒத்துழையாமை இயக்கமும் ஐஏஎஸ் அதிகாரிகளைச் சிக்கலில் மாட்டிவிடும் உத்தரவுகளும் தமிழக அரசியலில் பெரும் விவாதத்தை ஏற்படுத்தியுள்ளன. தண்ணீர் தட்டுப்பாட்டைக் காரணம் காட்டி கட்டுமானப் பணிகளை நிறுத்துவதன் பின்னணியில் உள்ள உண்மைகளை இவள் பார்க்கிறோம்.",
+            "title": "உதயநிதி ஸ்டாலின் உத்தரவு என்ன? | Savukku Shankar",
+            "description": "Savukku Shankar latest analysis on IAS officers and construction work halts.\nஅதிகாரிகள் மீது பாயும் உத்தரவும் தண்ணீர் தட்டுப்பாடு காரணமும் என்ன?\n\nசவுக்கு சங்கர் ஐஏஎஸ் அதிகாரிகள் முகம்கொடுக்கும் பிரச்சினைகள் மற்றும் கட்டுமானப் பணிகள் நிறுத்தம் குறித்து விவாதிக்கிறார்.\n\n▶ Watch the full video: https://www.youtube.com/watch?v=eB6mnO4-nCk\nCredit: @savukkumedianetwork (Savukku Media Network) - watch the full video on the main channel.\nAI voice was used for the opening hook in this Short.\n\n#shorts #SavukkuShankar #TamilNaduPolitics #DMK #TamilNews\n"
+          }
+        }
+      ]
+    },
+    {
+      "id": 83,
+      "channel": "pdoggspeaks",
+      "dry_run": false,
+      "started_at": "2026-12-26T04:24:20Z",
+      "started_local": "26 Dec 2026, 9:54 AM",
+      "duration_sec": 1.0,
+      "outcome": "idle",
+      "new_videos": 0,
+      "shorts_made": 0,
+      "shorts_uploaded": 0,
+      "error": null,
+      "clips": []
+    },
     {
       "id": 82,
       "channel": "savukku",
@@ -1774,85 +1849,6 @@
           "warnings": []
         }
       ]
-    },
-    {
-      "id": 59,
-      "channel": "pdoggspeaks",
-      "dry_run": false,
-      "started_at": "2026-12-23T04:38:12Z",
-      "started_local": "23 Dec 2026, 10:08 AM",
-      "duration_sec": 0.0,
-      "outcome": "idle",
-      "new_videos": 0,
-      "shorts_made": 0,
-      "shorts_uploaded": 0,
-      "error": null,
-      "clips": []
-    },
-    {
-      "id": 58,
-      "channel": "savukku",
-      "dry_run": false,
-      "started_at": "2026-12-22T21:13:49Z",
-      "started_local": "23 Dec 2026, 2:43 AM",
-      "duration_sec": 126.0,
-      "outcome": "ok",
-      "new_videos": 0,
-      "shorts_made": 1,
-      "shorts_uploaded": 1,
-      "error": "5P9CY5I3n9U @31s: upload blocked after regenerate - glossary/spelling/hook gate: hook gate: spoken hook scored 38 (WEAK) - needs WORKABLE >= 55; weakest STAKES: name what it costs them to keep doing it the current way",
-      "clips": [
-        {
-          "video_id": "5P9CY5I3n9U",
-          "style": "arasiyal_poster",
-          "format": "commentary_intro",
-          "start": 31.753,
-          "end": 69.79,
-          "title": "புலி எப்படி தப்பியது? பரபரப்பு கேள்வி",
-          "status": "blocked",
-          "status_detail": "gate",
-          "error": null,
-          "warning": "5P9CY5I3n9U @31s: upload blocked after regenerate - glossary/spelling/hook gate: hook gate: spoken hook scored 38 (WEAK) - needs WORKABLE >= 55; weakest STAKES: name what it costs them to keep doing it the current way",
-          "warnings": [
-            "5P9CY5I3n9U @31s: upload blocked after regenerate - glossary/spelling/hook gate: hook gate: spoken hook scored 38 (WEAK) - needs WORKABLE >= 55; weakest STAKES: name what it costs them to keep doing it the current way"
-          ],
-          "proofread_changes": [],
-          "corrected_text": {
-            "spoken_hook": "இவ்வளவு வருஷமா போகாத புலி திடீர்னு எப்படி தப்பிச்சுது?",
-            "on_screen_hook": "இரும்பு கேட் எப்படி திறந்தது? சதி சந்தேகம் என்ன?",
-            "commentary": "புலி தப்பிய விவகாரத்தில் எதிர்க்கட்சி மீது சதி சந்தேகம் எழுந்துள்ளது. இதுகுறித்து சிபிசிஐடி விசாரணை நடத்த வேண்டும் என்று கோரப்படும் நியாயமான கோரிக்கையை இந்த வீடியோவில் பார்க்கலாம்.",
-            "title": "புலி எப்படி தப்பியது? பரபரப்பு கேள்வி",
-            "description": "Savukku Shankar latest analysis on how the tiger escaped from the zoo safely.\nTamil Nadu politics heat up over the suspicious zoo escape and CBI-CID probe demand.\n\nபுலி தப்பிய விவகாரத்தில் இரும்பு கேட் எப்படி திறந்தது என்றும், மடைமாற்றம் செய்ய கூண்டை திறந்து விட்டார்களா என்றும் எழுப்பப்படும் கேள்விகள் மற்றும் சர்ச்சைகள் பற்றிய விவாதம்.\n\n▶ Watch the full video: https://www.youtube.com/watch?v=5P9CY5I3n9U\nCredit: @savukkumedianetwork (Savukku Media Network) - watch the full video on the main channel.\nAI voice was used for the opening hook in this Short.\n\n#shorts #SavukkuShankar #TamilNaduPolitics #TamilNews #SavukkuMedia\n"
-          }
-        },
-        {
-          "clip_id": 21,
-          "video_id": "yMFSiF6WrVw",
-          "format": "hook_card",
-          "style": "arasiyal_poster",
-          "title": "காங்கிரஸ் மற்றும் TVK நிலைப்பாடு என்ன?",
-          "publish_at": "2026-12-23T06:30:00Z",
-          "file": "/data/shorts/repo/output/savukku/2026-12-23/yMFSiF6WrVw_63_commentary_intro.mp4",
-          "status": "scheduled",
-          "youtube_video_id": "Bly7WiFeRrM",
-          "error": null,
-          "start": 63.37,
-          "end": 94.35,
-          "length_sec": 30.98,
-          "quote": "காங்கிரஸ் மற்றும் தாவேக்காவின் நிலைப்பாடு இந்த தொகுதி மறுசீரமைப்பு தவறு. பிஜேபி பின்புற வாசல் வழியாக இந்த சட்டத்தை நிறைவேற்றி இருக்கிறது. அப்படின்றதுதான் அவங்க நிலைப்பாடு இல்லையா? காங்கிரஸ் கட்சி ஒரு கருத்தரங்கு நடக்குது அதுல போய் கலந்துக்கிட்டாங்களாப்பா? வீதி வீதிக்கு நீங்க பிரச்சாரம் பண்ணனும். பிஜேபி உங்களது எதிரியாக நீங்கள் கருதினால் மறுவரை மசோதா தமிழகத்துக்கு எதிரானது என்று நீங்கள் கருதினால் ஏன் எதிரானது? என்பதை நீங்கள் தான் விளக்க வேண்டிய நிலையில் இருக்கிறீர்கள். வெற்றி பெற்றவர்கள் எந்த விளக்கமும் சொல்ல வேண்டியது இல்லை.",
-          "corrected_text": {
-            "spoken_hook": "ஏன் நீங்கள் பிஜேபி தவறு என இழக்கிறீர்கள்?",
-            "on_screen_hook": "காங்கிரஸ் மற்றும் தவெக நிலைப்பாடு என்ன?",
-            "commentary": "தொகுதி மறுசீரமைப்பு விவகாரத்தில் காங்கிரஸ் மற்றும் தவெகவின் மௌனம் குறித்து அலசப்படுகிறது. எதிர்ப்பை வீதி வீதியாக கொண்டு செல்ல வேண்டிய அவசியத்தை இமகிழ்ச்சி விளக்குகிறது.",
-            "title": "காங்கிரஸ் மற்றும் TVK நிலைப்பாடு என்ன?",
-            "description": "Savukku Shankar Tamil Nadu politics விவாதத்தில் தொகுதி மறுசீரமைப்பு குறித்த முக்கிய கருத்து.\nகாங்கிரஸ் மற்றும் TVK கட்சிகளின் மௌனம் என்ன விலையை கொடுக்கப் போகிறது?\n\nதொகுதி மறுசீரமைப்பு விவகாரத்தில் காங்கிரஸ் மற்றும் TVK கட்சிகளின் நிலைப்பாடு என்ன என்பதை சவுக்கு சங்கர் இந்த கிளிப்பில் கேள்வி கேட்கிறார். எதிர்க்கட்சிகள் வீதி வீதியாக பிரச்சாரம் செய்ய வேண்டிய அவசியத்தை அலசுகிறது.\n\n▶ Watch the full video: https://www.youtube.com/watch?v=yMFSiF6WrVw\nCredit: @savukkumedianetwork (Savukku Media Network) - watch the full video on the main channel.\nAI voice was used for the opening hook in this Short.\n\n#shorts #SavukkuShankar #TamilNaduPolitics #TVK #DMK\n"
-          },
-          "proofread_changes": [],
-          "hook_verdict": 55,
-          "hook_ok": true,
-          "warnings": []
-        }
-      ]
     }
   ],
   "failures": [
@@ -1941,16 +1937,16 @@
     {
       "day": "2026-12-25",
       "project": "youtube",
-      "used": 1600,
+      "used": 1602,
       "limit": 10000,
-      "remaining": 8400
+      "remaining": 8398
     },
     {
       "day": "2026-12-25",
       "project": "youtube",
-      "used": 1600,
+      "used": 1602,
       "limit": 10000,
-      "remaining": 8400
+      "remaining": 8398
     }
   ],
   "next_slots": [
@@ -1976,86 +1972,92 @@
     }
   ],
   "latest_run": {
-    "id": 82,
+    "id": 84,
     "channel": "savukku",
     "dry_run": false,
-    "started_at": "2026-12-25T21:05:44Z",
-    "started_local": "26 Dec 2026, 2:35 AM",
-    "duration_sec": 87.0,
+    "started_at": "2026-12-26T04:24:21Z",
+    "started_local": "26 Dec 2026, 9:54 AM",
+    "duration_sec": 42.0,
     "outcome": "no_clips",
     "new_videos": 0,
     "shorts_made": 0,
     "shorts_uploaded": 0,
-    "error": "D_ICXAbUP-M: skipped - no eligible 30-60s clip starting and ending on a complete sentence with an exact transcript quote (41.1-84.78s: quote is not an exact substring of the transcript; 41.1-92.18s: quote is not an exact substring of the transcript); upload skipped with warning; g3MTJSm-Bvw @127s: upload blocked after regenerate - glossary/spelling/hook gate: hook gate: spoken hook scored 51 (WEAK) - needs WORKABLE >= 55; weakest SPECIFICITY: swap one adjective for a number, a name or a date; 7INUKeIss9c @61s: upload blocked after regenerate - glossary/spelling/hook gate: hook gate: spoken hook scored 52 (WEAK) - needs WORKABLE >= 55; weakest SPECIFICITY: swap one adjective for a number, a name or a date",
+    "error": "eB6mnO4-nCk @1s: upload blocked after regenerate - glossary/spelling/hook gate: hook gate: spoken hook scored 52 (WEAK) - needs WORKABLE >= 55; weakest SPECIFICITY: swap one adjective for a number, a name or a date; eB6mnO4-nCk @54s: upload blocked after regenerate - glossary/spelling/hook gate: hook gate: spoken hook scored 52 (WEAK) - needs WORKABLE >= 55; weakest SPECIFICITY: swap one adjective for a number, a name or a date",
     "clips": [
       {
-        "video_id": "g3MTJSm-Bvw",
+        "video_id": "eB6mnO4-nCk",
         "style": "arasiyal_poster",
         "format": "commentary_intro",
-        "start": 127.392,
-        "end": 160.212,
-        "title": "உச்சநீதிமன்ற தீர்ப்பு எதிர்ப்பது ஏன்? | Savukku Shankar",
+        "start": 1.609,
+        "end": 54.45,
+        "title": "ஆக்கிரமிப்பு அகற்றல் மற்றும் IAS அதிகாரி விவகாரம்",
         "status": "blocked",
         "status_detail": "gate",
         "error": null,
-        "warning": "g3MTJSm-Bvw @127s: upload blocked after regenerate - glossary/spelling/hook gate: hook gate: spoken hook scored 51 (WEAK) - needs WORKABLE >= 55; weakest SPECIFICITY: swap one adjective for a number, a name or a date",
+        "warning": "eB6mnO4-nCk @1s: upload blocked after regenerate - glossary/spelling/hook gate: hook gate: spoken hook scored 52 (WEAK) - needs WORKABLE >= 55; weakest SPECIFICITY: swap one adjective for a number, a name or a date",
         "warnings": [
-          "g3MTJSm-Bvw @127s: upload blocked after regenerate - glossary/spelling/hook gate: hook gate: spoken hook scored 51 (WEAK) - needs WORKABLE >= 55; weakest SPECIFICITY: swap one adjective for a number, a name or a date"
+          "eB6mnO4-nCk @1s: upload blocked after regenerate - glossary/spelling/hook gate: hook gate: spoken hook scored 52 (WEAK) - needs WORKABLE >= 55; weakest SPECIFICITY: swap one adjective for a number, a name or a date"
         ],
         "proofread_changes": [],
         "corrected_text": {
-          "spoken_hook": "என்ன இழக்க நீங்கள் சுப்ரீம் கோர்ட் தீர்ப்பை எதிர்க்கிறீர்கள்?",
-          "on_screen_hook": "உச்சநீதிமன்ற தீர்ப்பை எதிர்ப்பது ஏன்?",
-          "commentary": "உச்சநீதிமன்றத்தின் இறுதித் தீர்ப்பை எவ்வாறு சிவில் நீதிமன்றம் தடை செய்ய முடியும் என்ற சட்ட முரண்பாட்டை இந்த காணொளி விளக்குகிறது. நீதிமன்ற உத்தரவுகளை அமல்படுத்துவதில் உள்ள நடைமுறை சிக்கல்களை இதில் தெளிவாகக் காணலாம்.",
-          "title": "உச்சநீதிமன்ற தீர்ப்பு எதிர்ப்பது ஏன்? | Savukku Shankar",
-          "description": "Savukku Shankar latest analysis on the Supreme Court verdict and court controversies.\nஉச்சநீதிமன்ற தீர்ப்பை சிவில் நீதிபதி தடை செய்ய முடியுமா என்ற அதிரடி கேள்வி.\n\nசவுக்கு சங்கர் மற்றும் குழுவினர் உச்சநீதிமன்ற தீர்ப்பு மற்றும் நீதிமன்ற உத்தரவுகளை அமல்படுத்துவது குறித்து விவாதிக்கின்றனர். சிவில் நீதிபதி எவ்வாறு உச்சநீதிமன்ற தீர்ப்புக்கு தடை வழங்க முடியும் என்ற கேள்வியை எழுப்புகிறார்கள்.\n\n▶ Watch the full video: https://www.youtube.com/watch?v=g3MTJSm-Bvw\nCredit: @savukkumedianetwork (Savukku Media Network) - watch the full video on the main channel.\nAI voice was used for the opening hook in this Short.\n\n#shorts #SavukkuShankar #SavukkuMedia #TamilNaduPolitics #TamilNews\n"
+          "spoken_hook": "ஏன் நீங்கள் அஸ்ரா உத்தரவால் ஆபத்தை இழக்கப் போகிறீர்கள்?",
+          "on_screen_hook": "கலெக்டர் ஜெயிலுக்கு போவது ஏன் தெரியுமா?",
+          "commentary": "அஸ்ரா கார்க் உத்தரவு மற்றும் காவல்துறை பாதுகாப்பு விவகாரத்தில் உள்ள அரசியல் பின்னணியை இந்தப் பகுதி விளக்குகிறது. கலெக்டர்கள் எதிர்கொள்ளும் சிக்கல்கள் மற்றும் ஆட்சியாளர்களின் நிலை என்ன என்பதைப் பார்ப்போம்.",
+          "title": "ஆக்கிரமிப்பு அகற்றல் மற்றும் IAS அதிகாரி விவகாரம்",
+          "description": "Savukku Shankar latest political analysis on IAS officers and anti-encroachment action.\nஏன் நீங்கள் கலெக்டர் ஜெயிலுக்கு போவதைப் பற்றி கவலைப்பட வேண்டும்?\n\nதலைமைச் செயலாளர் மற்றும் கலெக்டர் அலுவலக உத்தரவுகள் குறித்தும், விஜய் அரசியல் பின்னணி குறித்தும் சவுக்கு சங்கர் இந்த கிளிப்பில் விளக்குகிறார்.\n\n▶ Watch the full video: https://www.youtube.com/watch?v=eB6mnO4-nCk\nCredit: @savukkumedianetwork (Savukku Media Network) - watch the full video on the main channel.\nAI voice was used for the opening hook in this Short.\n\n#shorts #SavukkuShankar #TamilNaduPolitics #TVK #TamilNews\n"
         }
       },
       {
-        "video_id": "7INUKeIss9c",
+        "video_id": "eB6mnO4-nCk",
         "style": "arasiyal_poster",
         "format": "commentary_intro",
-        "start": 61.293,
-        "end": 100.103,
-        "title": "செந்தில் பாலாஜி வழக்கு தீர்ப்பு என்ன?",
+        "start": 54.08,
+        "end": 97.39,
+        "title": "உதயநிதி ஸ்டாலின் உத்தரவு என்ன? | Savukku Shankar",
         "status": "blocked",
         "status_detail": "gate",
         "error": null,
-        "warning": "7INUKeIss9c @61s: upload blocked after regenerate - glossary/spelling/hook gate: hook gate: spoken hook scored 52 (WEAK) - needs WORKABLE >= 55; weakest SPECIFICITY: swap one adjective for a number, a name or a date",
+        "warning": "eB6mnO4-nCk @54s: upload blocked after regenerate - glossary/spelling/hook gate: hook gate: spoken hook scored 52 (WEAK) - needs WORKABLE >= 55; weakest SPECIFICITY: swap one adjective for a number, a name or a date",
         "warnings": [
-          "7INUKeIss9c @61s: upload blocked after regenerate - glossary/spelling/hook gate: hook gate: spoken hook scored 52 (WEAK) - needs WORKABLE >= 55; weakest SPECIFICITY: swap one adjective for a number, a name or a date"
+          "eB6mnO4-nCk @54s: upload blocked after regenerate - glossary/spelling/hook gate: hook gate: spoken hook scored 52 (WEAK) - needs WORKABLE >= 55; weakest SPECIFICITY: swap one adjective for a number, a name or a date"
         ],
         "proofread_changes": [],
         "corrected_text": {
-          "spoken_hook": "ஏன் நீங்கள் செந்தில் பாலாஜி வழக்கில் தவறு செய்யக்கூடாது?",
-          "on_screen_hook": "பிரிவென்ஷன் ஆஃப் கரப்ஷன் ஆக்ட் ஏன் இன்னும் இன்வோக் செய்யப்படவில்லை?",
-          "commentary": "செந்தில் பாலாஜி வழக்கில் உச்ச நீதிமன்றம் எழுப்பிய முக்கியமான கேள்விகளைப் பற்றி சவுக்கு சங்கர் விவரிக்கிறார். இதில் ஊழல் வழக்குகளின் சட்ட விதிகள் எவ்வாறு மீறப்படுகின்றன என்பதைப் பார்வையாளர்கள் தெரிந்து கொள்ளலாம்.",
-          "title": "செந்தில் பாலாஜி வழக்கு தீர்ப்பு என்ன?",
-          "description": "பிரிவென்ஷன் ஆஃப் கரப்ஷன் ஆக்ட் ஏன் இன்னும் இன்வோக் செய்யப்படவில்லை?\nஉச்ச நீதிமன்ற தீர்ப்பை சுட்டிக்காட்டி எழுப்பப்படும் முக்கிய கேள்வி!\n\nசெந்தில் பாலாஜி வழக்கு மற்றும் உச்ச நீதிமன்ற தீர்ப்பை மேற்கோள் காட்டி, அருண் ஐபிஎஸ் வழக்கில் ஊழல் தடுப்பு சட்டம் ஏன் இன்னும் பாயவில்லை என்று கேள்வி எழுப்புகிறார் சவுக்கு சங்கர்.\n\n▶ Watch the full video: https://www.youtube.com/watch?v=7INUKeIss9c\nCredit: @savukkumedianetwork (Savukku Media Network) - watch the full video on the main channel.\nAI voice was used for the opening hook in this Short.\n\n#shorts #SavukkuShankar #TamilNaduPolitics #TamilNews #SupremeCourt\n"
+          "spoken_hook": "ஏன் நீங்கள் அஸ்ரா கார்க் உத்தரவால் இந்த வேலையை இழக்கிறீர்கள்?",
+          "on_screen_hook": "கட்டுமானப் பணிகள் நிறுத்தம்!\nதண்ணீர் தட்டுப்பாடு காரணம் என்ன?",
+          "commentary": "அதிகாரிகளின் ஒத்துழையாமை இயக்கமும் ஐஏஎஸ் அதிகாரிகளைச் சிக்கலில் மாட்டிவிடும் உத்தரவுகளும் தமிழக அரசியலில் பெரும் விவாதத்தை ஏற்படுத்தியுள்ளன. தண்ணீர் தட்டுப்பாட்டைக் காரணம் காட்டி கட்டுமானப் பணிகளை நிறுத்துவதன் பின்னணியில் உள்ள உண்மைகளை இவள் பார்க்கிறோம்.",
+          "title": "உதயநிதி ஸ்டாலின் உத்தரவு என்ன? | Savukku Shankar",
+          "description": "Savukku Shankar latest analysis on IAS officers and construction work halts.\nஅதிகாரிகள் மீது பாயும் உத்தரவும் தண்ணீர் தட்டுப்பாடு காரணமும் என்ன?\n\nசவுக்கு சங்கர் ஐஏஎஸ் அதிகாரிகள் முகம்கொடுக்கும் பிரச்சினைகள் மற்றும் கட்டுமானப் பணிகள் நிறுத்தம் குறித்து விவாதிக்கிறார்.\n\n▶ Watch the full video: https://www.youtube.com/watch?v=eB6mnO4-nCk\nCredit: @savukkumedianetwork (Savukku Media Network) - watch the full video on the main channel.\nAI voice was used for the opening hook in this Short.\n\n#shorts #SavukkuShankar #TamilNaduPolitics #DMK #TamilNews\n"
         }
       }
     ]
   },
   "weekly": {
-    "period_start": "2026-12-18T21:05:37Z",
-    "period_end": "2026-12-25T21:05:37Z",
+    "period_start": "2026-12-19T04:24:20Z",
+    "period_end": "2026-12-26T04:24:20Z",
     "uploads": 20,
-    "views": 64385,
-    "likes": 644,
-    "failures": 6,
-    "runs": 66,
-    "actions_minutes": 47.3,
+    "views": 86153,
+    "likes": 824,
+    "failures": 5,
+    "runs": 64,
+    "actions_minutes": 44.5,
     "channels": [
       {
         "name": "pdoggspeaks",
         "display_name": "Pdoggspeaks Shorts",
         "uploads": 7,
-        "views": 113,
-        "likes": 1,
-        "failures": 6,
-        "runs": 33,
-        "actions_minutes": 20.8,
+        "views": 257,
+        "likes": 2,
+        "failures": 5,
+        "runs": 32,
+        "actions_minutes": 18.4,
         "top": [
+          {
+            "title": "DC IPL 2027 bowling attack: Will the new combination fail?",
+            "views": 144,
+            "youtube_url": "https://youtube.com/shorts/NQt-jpqHL9g",
+            "publish_at": "2026-12-24T06:30:00Z"
+          },
           {
             "title": "IND vs SL 1st T20I preview: Why is Shivam Dube still here?",
             "views": 49,
@@ -2064,15 +2066,9 @@
           },
           {
             "title": "RR IPL 2027 auction review: Why trades backfire?",
-            "views": 31,
+            "views": 33,
             "youtube_url": "https://youtube.com/shorts/HN4JiDymEqk",
             "publish_at": "2026-12-23T06:30:00Z"
-          },
-          {
-            "title": "IND vs SL 3rd ODI preview: Why is the middle child ignored?",
-            "views": 13,
-            "youtube_url": "https://youtube.com/shorts/Dnbl_sKANvg",
-            "publish_at": "2026-12-19T06:30:00Z"
           }
         ]
       },
@@ -2080,27 +2076,27 @@
         "name": "savukku",
         "display_name": "Savukku Vagayara",
         "uploads": 13,
-        "views": 64272,
-        "likes": 643,
+        "views": 85896,
+        "likes": 822,
         "failures": 0,
-        "runs": 33,
-        "actions_minutes": 26.4,
+        "runs": 32,
+        "actions_minutes": 26.1,
         "top": [
           {
             "title": "90களில் இருந்த தண்ணீர் பஞ்சம் மீண்டும் வருகிறதா?",
-            "views": 27971,
+            "views": 36828,
             "youtube_url": "https://youtube.com/shorts/7AKr0QfZZiU",
             "publish_at": "2026-12-23T13:30:00Z"
           },
           {
             "title": "பாஜக வெற்றி விழா விமர்சனம்: Savukku Shankar",
-            "views": 8041,
+            "views": 13370,
             "youtube_url": "https://youtube.com/shorts/EJJqbc0sSu4",
             "publish_at": "2026-12-24T06:30:00Z"
           },
           {
             "title": "நார்வே பயணம்: ரூ.3.5 கோடி செலவு ஏன்?",
-            "views": 7714,
+            "views": 7887,
             "youtube_url": "https://youtube.com/shorts/wdHKboFJDCE",
             "publish_at": "2026-12-21T13:30:00Z"
           }
@@ -2142,13 +2138,6 @@
         "subject": "PDogg: CSK used Pathirana wrongly — MI just unlocked a cheat code! #shorts #cricket #ipl",
         "error": "TypeError: open() got an unexpected keyword argument 'metadata_errors'",
         "at": "2026-12-19T09:50:34Z"
-      },
-      {
-        "kind": "video",
-        "channel": "pdoggspeaks",
-        "subject": "When a young Shreyas Iyer told PDogg: 'Cheer up, chill!' #shorts #cricket #shreyasiyer",
-        "error": "TypeError: open() got an unexpected keyword argument 'metadata_errors'",
-        "at": "2026-12-19T03:41:42Z"
       }
     ]
   },
