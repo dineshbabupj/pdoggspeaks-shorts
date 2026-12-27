@@ -57,17 +57,25 @@ def minimal_channel_yaml(
     extra: str = "",
     max_per_day: int = 2,
     max_clips_per_run: int = 2,
+    sources: list[tuple[str, str]] | None = None,
 ) -> str:
+    if sources:
+        source_block = "sources:\n" + "".join(
+            f'  - channel_id: {sid}\n    handle: "{handle}"\n'
+            f"    url: https://www.youtube.com/channel/{sid}\n"
+            for sid, handle in sources
+        )
+    else:
+        source_block = (
+            f"source:\n  channel_id: {source_id}\n  handle: \"@test\"\n"
+            f"  url: https://www.youtube.com/channel/{source_id}\n"
+        )
     return f"""
 name: {name}
 display_name: "Test Channel"
 enabled: true
 language: {language}
-source:
-  channel_id: {source_id}
-  handle: "@test"
-  url: https://www.youtube.com/channel/{source_id}
-destination:
+{source_block}destination:
   channel_id: ""
   refresh_token_secret: YT_REFRESH_TOKEN_TEST
   client_id_secret: YT_CLIENT_ID

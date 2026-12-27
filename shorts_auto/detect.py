@@ -1,11 +1,15 @@
 """Detect new uploads on a source channel via its public YouTube RSS feed."""
 from __future__ import annotations
 
+import logging
 import urllib.request
 import xml.etree.ElementTree as ET
-from typing import Any
+from typing import Any, Callable
 
+from .config import channel_source_ids
 from .db import DB
+
+log = logging.getLogger("shorts_auto.detect")
 
 RSS_URL = "https://www.youtube.com/feeds/videos.xml?channel_id={channel_id}"
 NS = {
@@ -62,6 +66,45 @@ def parse_rss(xml_bytes: bytes | str) -> list[dict[str, Any]]:
     return entries
 
 
+def fetch_channel_entries(
+    channel: dict,
+    rss_fn: Callable[[str], list[dict[str, Any]]] | None = None,
+) -> list[dict[str, Any]]:
+    """Fetch RSS entries for every source channel configured on *channel*.
+
+    Single-source channels behave exactly like before. For multi-source
+    channels the feeds are merged and de-duplicated by video_id (newest first).
+    If one feed fails the remaining feeds are still used; DetectError is raised
+    only when every source feed fails.
+    """
+    fn = rss_fn or fetch_rss
+    ids = channel_source_ids(channel)
+    if not ids:
+        raise DetectError("No source channel IDs configured for this channel")
+    if len(ids) == 1:
+        return list(fn(ids[0]))
+    merged: list[dict[str, Any]] = []
+    seen: set[str] = set()
+    errors: list[str] = []
+    for cid in ids:
+        try:
+            entries = fn(cid)
+        except Exception as exc:
+            errors.append(f"{cid}: {exc}")
+            log.warning("RSS fetch failed for source %s: %s", cid, exc)
+            continue
+        for entry in entries or []:
+            vid = str(entry.get("video_id") or "").strip()
+            if not vid or vid in seen:
+                continue
+            seen.add(vid)
+            merged.append(entry)
+    if errors and len(errors) == len(ids):
+        raise DetectError("; ".join(errors))
+    merged.sort(key=lambda e: str(e.get("published_at") or ""), reverse=True)
+    return merged
+
+
 def detect_new_videos(db: DB, channel: dict, entries: list[dict[str, Any]] | None = None) -> dict[str, Any]:
     """Store unseen RSS entries in the DB.
 
@@ -71,7 +114,7 @@ def detect_new_videos(db: DB, channel: dict, entries: list[dict[str, Any]] | Non
     """
     name = channel["name"]
     if entries is None:
-        entries = fetch_rss(channel["source"]["channel_id"])
+        entries = fetch_channel_entries(channel)
     boot_key = f"bootstrapped:{name}"
     first_time = db.get_kv(boot_key) is None
     process_backlog = bool(channel.get("process_backlog", False))

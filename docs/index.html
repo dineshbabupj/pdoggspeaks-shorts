@@ -553,7 +553,7 @@
 
   function renderChannel(ch, data) {
     var tz = data.timezone || "UTC";
-    var src = ch.source || {};
+    var srcs = (Array.isArray(ch.sources) && ch.sources.length) ? ch.sources : (ch.source ? [ch.source] : []);
     var dest = ch.destination || {};
     var tot = ch.totals || {};
     var quota = ch.quota || {};
@@ -561,7 +561,9 @@
     var today = Number(ch.shorts_today || 0);
 
     var links = [];
-    if (safeUrl(src.url)) links.push(a(src.url, "▶ " + esc(src.handle || "Source channel")));
+    srcs.forEach(function (s) {
+      if (s && safeUrl(s.url)) links.push(a(s.url, "▶ " + esc(s.handle || "Source channel")));
+    });
     if (safeUrl(dest.url)) links.push(a(dest.url, "▶ " + esc(dest.handle || "Shorts channel")));
 
     var head = '<div class="ch-head">' +

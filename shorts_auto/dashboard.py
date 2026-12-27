@@ -7,6 +7,7 @@ from typing import Any
 
 from . import crosspost as crosspost_mod
 from . import styles as styles_mod
+from .config import channel_sources
 from .db import DB, REAL_UPLOAD_STATUSES
 from .scheduling import QuotaTracker, upcoming_slots
 from .util import (
@@ -264,7 +265,23 @@ def build_dashboard_data(app: Any, db: DB, now: datetime | None = None) -> dict[
         quota = QuotaTracker(db, ch.quota_project, int(app.limits.get("daily_quota_units", 10000)))
         q_snap = quota.snapshot(now)
         quota_out.append(q_snap)
-        src = ch.get("source") or {}
+        sources_out: list[dict[str, Any]] = []
+        for source_cfg in channel_sources(ch):
+            if not isinstance(source_cfg, dict):
+                continue
+            source_id = str(source_cfg.get("channel_id") or "")
+            sources_out.append(
+                {
+                    "channel_id": source_id,
+                    "handle": source_cfg.get("handle") or "",
+                    "url": source_cfg.get("url") or (f"https://www.youtube.com/channel/{source_id}" if source_id else ""),
+                }
+            )
+        src = sources_out[0] if sources_out else {
+            "channel_id": str(ch.get_path("source.channel_id") or ""),
+            "handle": str(ch.get_path("source.handle") or ""),
+            "url": str(ch.get_path("source.url") or ""),
+        }
         dest = ch.get("destination") or {}
         dest_id = dest.get("channel_id") or ""
         runs = db.recent_runs(8, name)
@@ -310,6 +327,7 @@ def build_dashboard_data(app: Any, db: DB, now: datetime | None = None) -> dict[
                     "handle": src.get("handle") or "",
                     "url": src.get("url") or f"https://www.youtube.com/channel/{src.get('channel_id', '')}",
                 },
+                "sources": sources_out,
                 "destination": {
                     "channel_id": dest_id,
                     "handle": dest.get("handle") or "",

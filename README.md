@@ -19,6 +19,11 @@ Configured channels (adding a channel = one YAML file + one machine secret, no c
 - **@Pdoggspeaks** (`UCDA9RcW2ftEWIh5wS6dkhJA`) → **Pdoggspeaks Shorts**
   (`UCyW8Dh8yICriRekbwvBGjqg`), English cricket Shorts — `channels/pdoggspeaks.yaml`
   (cross-posting enabled with its own `*_PDOGGSPEAKS` Meta secrets)
+- **@letslearnrise7348** (LET'S LEARN, RISE), **@jeyasdo** (BattiEye) and
+  **@rajtecinfotamil** (Rajtecinfo) → **Trichy360Students** (`UC2L_zDrZlaNqZL9WevDgcLQ`,
+  `@trichy360_students`), Tamil education & current-affairs Shorts —
+  `channels/trichy360students.yaml` (multi-source `sources:` list; shares project
+  `youtube`, 3 × 2 × 1,650 = 9,900 ≤ 10,000 units/day)
 
 - **Daily cap:** 2 Shorts per channel, publish slots 12:00 and 19:00 IST
 - **Length:** **30–60 seconds** (hard gate before and after render — a Short under
@@ -144,6 +149,7 @@ log and dashboard.
 config.yaml                     root settings: LLM, TTS, render, quota, formats, channel defaults (incl. crosspost; duration 30-60 s)
 channels/savukku.yaml           Savukku Media Network → "Savukku Vagayara" (Tamil news/politics, cross-posting on)
 channels/pdoggspeaks.yaml       @Pdoggspeaks → "Pdoggspeaks Shorts" (English cricket)
+channels/trichy360students.yaml @letslearnrise7348 + @jeyasdo + @rajtecinfotamil → "Trichy360Students" (multi-source)
 channels/_template.yaml         copy this to add a channel (no code changes)
 channels/terms/<channel>.yaml   name/spelling glossary: canonical Tamil + English names, aliases, misheard forms
 shorts_auto/                    the pipeline package (CLI: python -m shorts_auto ...)
@@ -544,7 +550,7 @@ failures with reasons. It is also embedded in the dashboard.
 
 | Rule | How it is enforced |
 |---|---|
-| Only the owner's own main-channel videos | Video metadata must report the configured `source.channel_id`; anything else raises `SourceMismatchError` and the video is refused. Config validation rejects duplicate source channels across enabled channels. |
+| Only the owner's own main-channel videos | Video metadata must report one of the configured source channel IDs (`source.channel_id`, or any entry in the multi-source `sources:` list); anything else raises `SourceMismatchError` and the video is refused. Config validation rejects invalid or duplicate source channels within and across enabled channels. |
 | Every Short adds real value | New hook line/card, word-by-word karaoke captions, per-3–5 s zooms/cuts, layout treatment, format variety, and AI commentary/voice on some formats. No plain crop + re-upload path exists. |
 | No duplicate or near-identical Shorts | Exact + fuzzy quote similarity against all previous clips of the channel (selection stage) and a dedupe-hash uniqueness constraint at render time. |
 | Daily cap 2 per channel | Scheduled slot picking counts real uploads on the channel's **publish local day** (`max_shorts_per_day`, default 2); dry-run rows never count. |
@@ -567,7 +573,10 @@ failures with reasons. It is also embedded in the dashboard.
 1. Copy `channels/_template.yaml` to `channels/<name>.yaml` and fill it in:
    - `name` (must match the filename), `display_name`, `language` (`en`, `ta`, `hi`, …)
    - `source.channel_id` — your own main channel (must be different from other channels'
-     sources)
+     sources). For a multi-source channel use a `sources:` list of
+     `{channel_id, handle, url}` entries instead; RSS feeds are merged/deduped, ownership
+     accepts any listed source, and `{handle}` / `{channel_id}` / `{url}` placeholders in
+     `metadata.credit` / `channel_handle` resolve to the source of each video.
    - `destination.refresh_token_secret: YT_REFRESH_TOKEN_<NAME>` — the env-var name of
      this channel's refresh token secret
    - `destination.quota_project` — the Google Cloud project that pays for this channel's

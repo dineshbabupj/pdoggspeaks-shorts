@@ -8,9 +8,9 @@ from pathlib import Path
 from typing import Any, Callable
 
 from . import alerts, analyse, crosspost, dashboard, fetcher, formats, metadata, render, skills, styles, terms
-from .config import AppConfig, ChannelConfig
+from .config import AppConfig, ChannelConfig, channel_source_ids
 from .db import DB, REAL_UPLOAD_STATUSES
-from .detect import detect_new_videos, fetch_rss
+from .detect import detect_new_videos, fetch_channel_entries, fetch_rss
 from .llm import LLMClient, LLMError
 from .probe import check_short, format_check_report
 from .scheduling import QuotaExceeded, QuotaTracker, choose_publish_slot
@@ -272,7 +272,7 @@ class Pipeline:
             self.db.promote_due_uploads(now)
             # 1) detect new uploads via RSS (cheap; keeps idle runs around a minute)
             try:
-                entries = self.rss_fn(channel["source"]["channel_id"])
+                entries = fetch_channel_entries(channel, rss_fn=self.rss_fn)
             except Exception as exc:
                 log.warning("RSS fetch failed for %s: %s", name, exc)
                 entries = None
@@ -374,10 +374,11 @@ class Pipeline:
         self.db.update_video(name, vid, status="processing", attempts=attempts, error=None)
         try:
             info = self.fetch_info_fn(url, self.app.cache_dir)
-            expected = str(channel["source"]["channel_id"])
-            if info.get("channel_id") and info["channel_id"] != expected:
+            expected_ids = channel_source_ids(channel)
+            if info.get("channel_id") and expected_ids and str(info["channel_id"]) not in expected_ids:
                 raise fetcher.SourceMismatchError(
-                    f"Video {vid} belongs to channel {info['channel_id']}, not the owned source {expected}; refusing to clip it"
+                    f"Video {vid} belongs to channel {info['channel_id']}, not an owned source channel "
+                    f"({', '.join(expected_ids)}); refusing to clip it"
                 )
             if info.get("title"):
                 self.db.update_video(name, vid, title=info["title"][:500])
@@ -478,8 +479,12 @@ class Pipeline:
         caps = channel.get("captions") or {}
         langs = list(caps.get("languages") or [channel.language])
         prefer = str(caps.get("prefer", "auto"))
+        source_ids = channel_source_ids(channel)
+        source_id = str(info.get("channel_id") or "")
+        if source_id not in source_ids:
+            source_id = source_ids[0] if source_ids else str(channel.get_path("source.channel_id", ""))
         try:
-            return self.transcript_fn(url, langs, prefer, self.app.cache_dir, info=info, channel_id=str(channel["source"]["channel_id"]))
+            return self.transcript_fn(url, langs, prefer, self.app.cache_dir, info=info, channel_id=source_id)
         except fetcher.NoCaptionsError as exc:
             log.info("%s: no captions (%s); falling back to faster-whisper", vid, str(exc)[:120])
             model_size = str(caps.get("whisper_model", "small"))

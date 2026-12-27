@@ -12,6 +12,7 @@ import re
 from typing import Any
 
 from . import terms
+from .config import channel_sources
 from .scoring import (
     DESKTOP_LIMIT,
     choose_best_title,
@@ -27,6 +28,26 @@ MIN_TAGS, MAX_TAGS = 10, 15
 MAX_HASHTAGS, MIN_HASHTAGS = 5, 3
 
 DISCLOSURE_DEFAULT = "AI voice was used for the opening hook in this Short."
+
+
+def _source_placeholders(channel: dict, main_info: dict[str, Any]) -> dict[str, str]:
+    """Resolve {handle}/{channel_id}/{url} for the source that owns this video."""
+    sources = [s for s in channel_sources(channel) if isinstance(s, dict)]
+    cid = str((main_info or {}).get("channel_id") or "").strip()
+    chosen: dict[str, Any] = {}
+    if cid:
+        for src in sources:
+            if str(src.get("channel_id") or "").strip() == cid:
+                chosen = src
+                break
+    if not chosen and sources:
+        chosen = sources[0]
+    channel_id = str(chosen.get("channel_id") or "")
+    return {
+        "handle": str(chosen.get("handle") or ""),
+        "channel_id": channel_id,
+        "url": str(chosen.get("url") or (f"https://www.youtube.com/channel/{channel_id}" if channel_id else "")),
+    }
 
 
 def _clean_hashtag(h: str) -> str:
@@ -168,6 +189,11 @@ def build_metadata(
     hint_phrases = list(meta_cfg.get("search_phrase_hints") or [])
     credit = str(meta_cfg.get("credit") or "")
     handle = str(meta_cfg.get("channel_handle") or "")
+    # Multi-source channels can use {handle}/{channel_id}/{url} in credit /
+    # channel_handle; they resolve to the source that owns the current video.
+    for key, value in _source_placeholders(channel, main_info).items():
+        credit = credit.replace("{" + key + "}", value)
+        handle = handle.replace("{" + key + "}", value)
 
     on_screen = str(moment.get("on_screen_hook") or moment.get("hook_text") or "").strip()
     hook = str(moment.get("hook_voice") or moment.get("hook_text") or "").strip()

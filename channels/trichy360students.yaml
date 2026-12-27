@@ -1,0 +1,104 @@
+# Multi-source destination: Trichy360Students (@trichy360_students)
+# Clips uploads from three owner-authorised Tamil education / current-affairs
+# channels into the Trichy360Students Shorts channel. Each Short links the
+# original video and credits the source channel it came from.
+name: trichy360students
+display_name: "Trichy360Students"
+enabled: true
+language: ta
+# First launch: clip the uploads currently in the three source RSS feeds
+# instead of waiting for the next new upload. Turn off after the first run if
+# you only want brand-new uploads.
+process_backlog: true
+
+sources:
+  - channel_id: UCGupctr_Cwu_fRgJFHBcmcw     # LET'S LEARN, RISE
+    handle: "@letslearnrise7348"
+    url: https://www.youtube.com/@letslearnrise7348
+  - channel_id: UCuJmg9Gw1uO-JGVLk9iACDw     # BattiEye
+    handle: "@jeyasdo"
+    url: https://www.youtube.com/@jeyasdo
+  - channel_id: UCOYIUzi3QFBhxKWBQL-NbBA     # Rajtecinfo
+    handle: "@rajtecinfotamil"
+    url: https://www.youtube.com/@rajtecinfotamil
+
+destination:
+  channel_id: UC2L_zDrZlaNqZL9WevDgcLQ       # Trichy360Students
+  handle: "@trichy360_students"
+  refresh_token_secret: YT_REFRESH_TOKEN_TRICHY360STUDENTS
+  client_id_secret: YT_CLIENT_ID
+  client_secret_secret: YT_CLIENT_SECRET
+  # Shares the existing Google Cloud project: 3 channels x 2 Shorts/day x
+  # (1600 + 50) = 9,900 units/day <= 10,000 daily quota.
+  quota_project: youtube
+  category_id: "27"                          # Education
+  made_for_kids: false
+
+schedule:
+  timezone: Asia/Kolkata
+  slots: ["12:00", "19:00"]                  # 2 Shorts/day
+  publish_lead_minutes: 15
+
+limits:
+  max_shorts_per_day: 2
+  max_duration_sec: 60
+  min_duration_sec: 30
+  max_clips_per_run: 2
+
+# Source videos are 16:9 educational/current-affairs footage; keep the full
+# frame in a centred panel over a blurred backdrop, hook card above and
+# captions below.
+reframe:
+  layout: blur_frame
+
+captions:
+  languages: ["ta", "en"]                    # auto Tamil captions first, English fallback
+  prefer: auto
+  whisper_model: small
+
+formats:
+  enabled: [hook_card, stat_card, question_hook, commentary_intro]
+
+metadata:
+  search_phrase_hints:
+    - "Tamil education"
+    - "Tamil current affairs"
+    - "Rajtecinfo"
+    - "BattiEye"
+    - "LET'S LEARN RISE"
+  # {handle}/{url}/{channel_id} resolve to the source channel that owns the
+  # video being clipped (multi-source aware).
+  credit: "Credit: {handle} - watch the full video on the original channel."
+  channel_handle: "{handle}"
+  hashtags_base: ["#shorts", "#tamilnews", "#tamileducation", "#tnpsc", "#trichy360students"]
+  tag_fallbacks:
+    - "tamil education"
+    - "tamil current affairs"
+    - "tamil nadu news"
+    - "tnpsc"
+    - "tamil students"
+    - "rajtecinfo"
+    - "battieye"
+    - "lets learn rise"
+    - "tamil shorts"
+    - "education shorts"
+
+prompts:
+  extra_instructions: >-
+    Trichy360Students clips Tamil-language education, current affairs and
+    public-welfare videos from LET'S LEARN RISE, BattiEye and Rajtecinfo. The
+    audience is Tamil-speaking students and general viewers who search for
+    exams, education, current affairs and public issues. Keep every name,
+    place, scheme, exam detail, figure and quote exactly as spoken in the clip
+    or stated in the main video title; never add facts, dates, statistics or
+    claims that are not in the transcript. Write the title, description and
+    comment in Tamil, keeping names and search terms in English where Tamil
+    viewers actually search in English.
+  voice_profile: >-
+    Clear, friendly, factual Tamil educational tone. Short sentences, plain
+    Tamil. Attribute opinions and allegations to the speaker; no sensationalism
+    the clip does not support.
+  forbidden_claims: "Do not invent exam dates, syllabus details, government schemes, statistics, court verdicts or allegations that are not spoken in the clip or stated in the main video title; never present allegations as proven facts."
+
+policy:
+  disclose_synthetic_voice: true

@@ -198,6 +198,30 @@ class MetadataTests(TempDirMixin, unittest.TestCase):
         self.assertEqual(meta["issues"], [])
         self.assertEqual(meta["pinned_comment"], f"▶ Full video: {MAIN_URL}")
 
+    def test_credit_and_handle_placeholders_use_matching_source(self):
+        src_a = "UCsrcA" + "0" * 18
+        src_b = "UCsrcB" + "0" * 18
+        self.ch["sources"] = [
+            {"channel_id": src_a, "handle": "@alpha_src", "url": f"https://www.youtube.com/channel/{src_a}"},
+            {"channel_id": src_b, "handle": "@beta_src", "url": f"https://www.youtube.com/channel/{src_b}"},
+        ]
+        self.ch["source"] = self.ch["sources"][0]
+        self.ch["metadata"]["credit"] = "Credit: {handle} - watch the full video on the original channel."
+        self.ch["metadata"]["channel_handle"] = "{handle}"
+        info = {**MAIN_INFO, "channel_id": src_b}
+        meta = metadata.build_metadata(self._raw(), sample_moment_dict(), info, self.ch, MAIN_URL, False)
+        self.assertIn("Credit: @beta_src - watch the full video on the original channel.", meta["description"])
+        self.assertNotIn("{handle}", meta["description"])
+        # With no LLM tags the source handle is used as a fallback tag.
+        raw_no_tags = {**self._raw(), "tags": [], "search_phrase": "beta", "hashtags": []}
+        info_no_tags = {**info, "tags": []}
+        meta_tags = metadata.build_metadata(raw_no_tags, sample_moment_dict(), info_no_tags, self.ch, MAIN_URL, False)
+        self.assertIn("beta_src", meta_tags["tags"])
+        self.assertNotIn("alpha_src", meta_tags["tags"])
+        # Without a channel_id match the first configured source is used.
+        meta_first = metadata.build_metadata(self._raw(), sample_moment_dict(), MAIN_INFO, self.ch, MAIN_URL, False)
+        self.assertIn("Credit: @alpha_src", meta_first["description"])
+
     def test_title_is_trimmed_and_sanitised(self):
         raw = self._raw()
         raw["title_options"] = ["<b>" + "Extremely long title about India versus Sri Lanka ODI review " * 2 + "</b>"]

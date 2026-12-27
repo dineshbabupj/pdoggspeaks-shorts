@@ -8,9 +8,9 @@ import sys
 from pathlib import Path
 
 from . import __version__, crosspost, dashboard, styles
-from .config import ConfigError, load_config, validate_config
+from .config import ConfigError, channel_source_ids, load_config, validate_config
 from .db import DB
-from .detect import detect_new_videos, fetch_rss
+from .detect import detect_new_videos, fetch_channel_entries, fetch_rss
 from .pipeline import Pipeline, run_all
 from .util import iso, now_utc
 
@@ -137,7 +137,7 @@ def cmd_detect(args: argparse.Namespace) -> int:
     db = DB(app.db_path)
     try:
         for ch in app.enabled_channels(args.channel):
-            entries = fetch_rss(ch["source"]["channel_id"])
+            entries = fetch_channel_entries(ch, rss_fn=fetch_rss)
             det = detect_new_videos(db, ch, entries)
             db.mark_checked(ch.name)
             print(f"{ch.name}: {len(entries)} in feed, {det['new_videos']} new, {det['bootstrap_skipped']} bootstrap-skipped")
@@ -192,7 +192,9 @@ def cmd_check_config(args: argparse.Namespace) -> int:
         if crosspost.crosspost_enabled(ch):
             missing = crosspost.missing_secrets(ch)
             cp_status = "ready (" + ",".join(crosspost.crosspost_platforms(ch)) + ")" if not missing else "waiting for " + ",".join(missing)
-        print(f"  - {name}: source={ch.get_path('source.channel_id')} slots={ch.slots} cap={ch.max_per_day}/day "
+        src_ids = channel_source_ids(ch)
+        src_display = ",".join(src_ids) or str(ch.get_path("source.channel_id") or "")
+        print(f"  - {name}: source={src_display} slots={ch.slots} cap={ch.max_per_day}/day "
               f"refresh_token={present('destination.refresh_token_secret')} "
               f"client_id={present('destination.client_id_secret')} client_secret={present('destination.client_secret_secret')} "
               f"crosspost={cp_status}")
@@ -217,7 +219,8 @@ def cmd_list_channels(args: argparse.Namespace) -> int:
         state = "enabled" if ch.enabled else "disabled"
         st = styles.styles_summary(ch)
         rot = ",".join(f"{k}={v}" for k, v in st["slot_rotation"].items())
-        print(f"{name:24} {state:8} lang={ch.language} src={ch.get_path('source.channel_id')} "
+        src_display = ",".join(channel_source_ids(ch)) or str(ch.get_path("source.channel_id") or "")
+        print(f"{name:24} {state:8} lang={ch.language} src={src_display} "
               f"slots={','.join(ch.slots)} cap={ch.max_per_day}/day layout={ch.get_path('reframe.layout')} "
               f"style={st['default']}{'+rotation' if st['enabled'] else ''}"
               + (f" ({rot})" if rot else ""))

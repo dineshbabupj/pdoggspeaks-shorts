@@ -60,6 +60,41 @@ def deep_merge(base: dict, override: dict) -> dict:
     return out
 
 
+def channel_sources(channel: Any) -> list[Any]:
+    """Return a channel's configured sources.
+
+    Supports the original single ``source:`` mapping and a multi-source
+    ``sources:`` list. The loader normalises every channel to ``sources`` and
+    keeps ``source`` as the primary (first) source for backwards compatibility.
+    """
+    if not hasattr(channel, "get"):
+        return []
+    srcs = channel.get("sources")
+    if isinstance(srcs, list):
+        return list(srcs)
+    if "sources" in channel and srcs is not None:
+        return []  # malformed sources declaration; validate_config reports it
+    src = channel.get("source")
+    return [src] if isinstance(src, dict) else []
+
+
+def channel_source_ids(channel: Any) -> list[str]:
+    """Valid source channel IDs for a channel, in declaration order (deduped)."""
+    ids: list[str] = []
+    for src in channel_sources(channel):
+        if not isinstance(src, dict):
+            continue
+        cid = str(src.get("channel_id") or "").strip()
+        if cid and cid not in ids:
+            ids.append(cid)
+    return ids
+
+
+def _valid_channel_id(value: Any) -> bool:
+    cid = str(value or "")
+    return cid.startswith("UC") and len(cid) == 24
+
+
 class ChannelConfig(AttrDict):
     """Merged per-channel config (root defaults + channels/<name>.yaml)."""
 
@@ -216,6 +251,21 @@ def load_config(root: str | os.PathLike) -> AppConfig:
             cdata = _read_yaml(path)
             name = str(cdata.get("name") or path.stem)
             merged = deep_merge(deep_merge(base_channel, cdata), {"name": name})
+            # Normalise single-source and multi-source declarations. A channel
+            # YAML may keep using `source:` (one source) or declare `sources:`
+            # (a list). `source` always mirrors the first source for legacy
+            # callers/tests; runtime code reads the full list via helpers.
+            if "sources" in cdata:
+                declared = copy.deepcopy(cdata.get("sources"))
+                merged["sources"] = declared
+                merged["source"] = (
+                    copy.deepcopy(declared[0])
+                    if isinstance(declared, list) and declared and isinstance(declared[0], dict)
+                    else {}
+                )
+            else:
+                src = merged.get("source")
+                merged["sources"] = [copy.deepcopy(src)] if isinstance(src, dict) else []
             ch = ChannelConfig(_wrap(merged))
             ch["_path"] = str(path)
             channels[name] = ch
@@ -235,12 +285,28 @@ def validate_config(app: AppConfig) -> list[str]:
     for name, ch in app.channels.items():
         if not ch.enabled:
             continue
-        src = ch.get_path("source.channel_id", "")
-        if not src or not str(src).startswith("UC") or len(str(src)) != 24:
-            issues.append(f"{name}: source.channel_id looks invalid ({src!r})")
-        if src in seen_ids:
-            issues.append(f"{name}: source channel {src} also used by {seen_ids[src]} (duplicate content risk)")
-        seen_ids[src] = name
+        raw_sources = ch.get("sources")
+        malformed_sources = "sources" in ch and not isinstance(raw_sources, list)
+        if malformed_sources:
+            issues.append(f"{name}: sources must be a list of source channels")
+            srcs: list[Any] = []
+        else:
+            srcs = list(raw_sources) if isinstance(raw_sources, list) else []
+        if not srcs and not malformed_sources:
+            issues.append(f"{name}: no source channels configured (set source.channel_id or sources)")
+        for idx, src_cfg in enumerate(srcs):
+            label = "source.channel_id" if len(srcs) == 1 else f"sources[{idx}].channel_id"
+            src = str(src_cfg.get("channel_id") or "").strip() if isinstance(src_cfg, dict) else ""
+            if not _valid_channel_id(src):
+                issues.append(f"{name}: {label} looks invalid ({src!r})")
+                continue
+            if src in seen_ids:
+                if seen_ids[src] == name:
+                    issues.append(f"{name}: duplicate source channel {src}")
+                else:
+                    issues.append(f"{name}: source channel {src} also used by {seen_ids[src]} (duplicate content risk)")
+            else:
+                seen_ids[src] = name
         if not ch.get_path("destination.refresh_token_secret"):
             issues.append(f"{name}: destination.refresh_token_secret is missing")
         slots_list = ch.slots

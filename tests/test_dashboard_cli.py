@@ -84,6 +84,7 @@ class DashboardTests(TempDirMixin, unittest.TestCase):
         ch = data["channels"][0]
         self.assertEqual(ch["name"], "alpha")
         self.assertEqual(ch["display_name"], "Test Channel")
+        self.assertEqual(ch["sources"], [ch["source"]])
         self.assertEqual(ch["shorts_today"], 1)
         self.assertEqual(ch["cap_today"], 2)
         self.assertEqual(ch["slots"], ["12:00", "19:00"])
@@ -147,6 +148,24 @@ class DashboardTests(TempDirMixin, unittest.TestCase):
         self.assertTrue(all(c["uploads"] == 0 for c in data["chart_7d"]))
         self.assertEqual(data["channels"][0]["next_slots"][0]["local"], "2026-12-18 12:00")
 
+    def test_dashboard_lists_all_sources_for_multi_source_channel(self):
+        src_a = "UCsrcA" + "0" * 18
+        src_b = "UCsrcB" + "0" * 18
+        root = make_project(self.tmp / "multi", channels={
+            "multi.yaml": minimal_channel_yaml("multi", sources=[(src_a, "@source_a"), (src_b, "@source_b")]),
+        })
+        app = load_config(root)
+        db = DB(":memory:")
+        try:
+            data = dashboard.build_dashboard_data(app, db, self.now)
+        finally:
+            db.close()
+        ch = data["channels"][0]
+        self.assertEqual(ch["source"]["channel_id"], src_a)
+        self.assertEqual([s["channel_id"] for s in ch["sources"]], [src_a, src_b])
+        self.assertEqual(ch["sources"][1]["handle"], "@source_b")
+        self.assertEqual(ch["sources"][1]["url"], f"https://www.youtube.com/channel/{src_b}")
+
     def test_promote_due_uploads_reflected(self):
         c1 = self._add("a", "hook_card", "q1")
         self._upload(c1, "2026-12-17T06:30:00Z", "scheduled", youtube_video_id="YTAAA1111111")
@@ -193,6 +212,36 @@ class CliTests(TempDirMixin, unittest.TestCase):
         self.assertEqual(code, 0)  # problems list only covers config file issues
         self.assertIn("MISSING (YT_REFRESH_TOKEN_PDOGGSPEAKS)", out)
         self.assertIn("OPENCODE_API_KEY MISSING", out)
+
+    def test_check_config_and_list_channels_show_all_sources(self):
+        code, out = self._run("check-config")
+        self.assertEqual(code, 0)
+        joined = "UCGupctr_Cwu_fRgJFHBcmcw,UCuJmg9Gw1uO-JGVLk9iACDw,UCOYIUzi3QFBhxKWBQL-NbBA"
+        self.assertIn(f"trichy360students: source={joined}", out)
+        self.assertIn("MISSING (YT_REFRESH_TOKEN_TRICHY360STUDENTS)", out)
+        code, out = self._run("list-channels")
+        self.assertEqual(code, 0)
+        self.assertIn(f"src={joined}", out)
+
+    def test_detect_uses_all_sources_of_trichy_channel(self):
+        entries_by_src = {
+            "UCGupctr_Cwu_fRgJFHBcmcw": [{"video_id": "vidA", "title": "A", "published_at": "2026-12-16T10:00:00+00:00"}],
+            "UCuJmg9Gw1uO-JGVLk9iACDw": [{"video_id": "vidB", "title": "B", "published_at": "2026-12-17T10:00:00+00:00"}],
+            "UCOYIUzi3QFBhxKWBQL-NbBA": [{"video_id": "vidC", "title": "C", "published_at": "2026-12-18T10:00:00+00:00"}],
+        }
+        seen: list[str] = []
+
+        def fake_rss(cid):
+            seen.append(cid)
+            return entries_by_src[cid]
+
+        with mock.patch.object(cli, "fetch_rss", side_effect=fake_rss):
+            code, out = self._run("detect", "--channel", "trichy360students")
+        self.assertEqual(code, 0)
+        self.assertEqual(seen, list(entries_by_src))
+        self.assertIn("3 in feed, 3 new, 0 bootstrap-skipped", out)
+        self.assertIn("NEW vidC", out)
+        self.assertEqual(out.count("NEW "), 3)
 
     def test_list_channels_and_init_db_and_dashboard(self):
         code, out = self._run("list-channels")

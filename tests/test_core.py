@@ -10,10 +10,10 @@ from unittest import mock
 
 from tests.helpers import FIXTURES, ROOT, TempDirMixin, make_project, minimal_channel_yaml
 
-from shorts_auto import captions, util
-from shorts_auto.config import ConfigError, deep_merge, load_config, validate_config
+from shorts_auto import captions, detect as detect_mod, util
+from shorts_auto.config import ConfigError, channel_source_ids, channel_sources, deep_merge, load_config, validate_config
 from shorts_auto.db import DB
-from shorts_auto.detect import detect_new_videos, parse_rss
+from shorts_auto.detect import DetectError, detect_new_videos, fetch_channel_entries, parse_rss
 from shorts_auto.transcript import Transcript, distribute_words
 
 UTC = timezone.utc
@@ -98,6 +98,72 @@ class ConfigTests(TempDirMixin, unittest.TestCase):
         self.assertEqual(app.llm.get("model"), "deepseek-v4.1-flash-free")
         self.assertEqual(app.llm.get("fallback_model"), "big-pickle")
         self.assertEqual(validate_config(app), [])
+
+    def test_real_config_includes_multi_source_trichy_channel(self):
+        app = load_config(ROOT)
+        self.assertIn("trichy360students", app.channels)
+        ch = app.channels["trichy360students"]
+        self.assertTrue(ch.enabled)
+        self.assertEqual(ch.language, "ta")
+        self.assertEqual(ch.get_path("destination.channel_id"), "UC2L_zDrZlaNqZL9WevDgcLQ")
+        self.assertEqual(ch.get_path("destination.refresh_token_secret"), "YT_REFRESH_TOKEN_TRICHY360STUDENTS")
+        self.assertEqual(ch.get_path("destination.handle"), "@trichy360_students")
+        self.assertEqual(ch.quota_project, "youtube")
+        self.assertEqual(ch.max_per_day, 2)
+        self.assertEqual(ch.slots, ["12:00", "19:00"])
+        self.assertEqual(ch.get_path("reframe.layout"), "blur_frame")
+        self.assertEqual(
+            channel_source_ids(ch),
+            [
+                "UCGupctr_Cwu_fRgJFHBcmcw",
+                "UCuJmg9Gw1uO-JGVLk9iACDw",
+                "UCOYIUzi3QFBhxKWBQL-NbBA",
+            ],
+        )
+        # `source` stays the primary (first) source for legacy callers.
+        self.assertEqual(ch["source"]["channel_id"], "UCGupctr_Cwu_fRgJFHBcmcw")
+        self.assertEqual(len(channel_sources(ch)), 3)
+        self.assertTrue(ch.get("process_backlog"))
+        self.assertEqual(validate_config(app), [])
+        # Existing channels keep their single source unchanged.
+        self.assertEqual(channel_source_ids(app.channels["savukku"]), ["UC3MiyqRMvE5GZm8mqmbOQBg"])
+        self.assertEqual(channel_source_ids(app.channels["pdoggspeaks"]), ["UCDA9RcW2ftEWIh5wS6dkhJA"])
+
+    def test_multi_source_channel_loading_and_validation(self):
+        src_a = "UCsrcA" + "0" * 18
+        src_b = "UCsrcB" + "0" * 18
+        root = make_project(self.tmp / "multi", channels={
+            "multi.yaml": minimal_channel_yaml("multi", sources=[(src_a, "@source_a"), (src_b, "@source_b")]),
+        })
+        app = load_config(root)
+        ch = app.channels["multi"]
+        self.assertEqual(channel_source_ids(ch), [src_a, src_b])
+        self.assertEqual(ch["source"]["channel_id"], src_a)  # primary mirror
+        self.assertEqual(len(channel_sources(ch)), 2)
+        self.assertEqual(validate_config(app), [])
+
+    def test_multi_source_validation_flags_duplicates_and_bad_ids(self):
+        src_a = "UCsrcA" + "0" * 18
+        root = make_project(self.tmp / "badmulti", channels={
+            "multi.yaml": minimal_channel_yaml("multi", sources=[
+                (src_a, "@source_a"),
+                (src_a, "@source_a_again"),
+                ("not-a-source-id", "@bad"),
+            ]),
+        })
+        issues = "\n".join(validate_config(load_config(root)))
+        self.assertIn(f"multi: duplicate source channel {src_a}", issues)
+        self.assertIn("multi: sources[2].channel_id looks invalid", issues)
+
+    def test_multi_source_sharing_source_with_other_channel_is_flagged(self):
+        src_a = "UCsrcA" + "0" * 18
+        src_b = "UCsrcB" + "0" * 18
+        root = make_project(self.tmp / "dup", channels={
+            "alpha.yaml": minimal_channel_yaml("alpha", src_a),
+            "beta.yaml": minimal_channel_yaml("beta", "UCsrcC" + "0" * 18, sources=[(src_b, "@b"), (src_a, "@a")]),
+        })
+        issues = "\n".join(validate_config(load_config(root)))
+        self.assertIn(f"beta: source channel {src_a} also used by alpha (duplicate content risk)", issues)
 
     def test_deep_merge_nested(self):
         merged = deep_merge({"a": {"b": 1, "c": 2}}, {"a": {"c": 3}, "d": 4})
@@ -334,6 +400,64 @@ class DetectAndDbTests(TempDirMixin, unittest.TestCase):
         det = detect_new_videos(self.db, self.ch, parse_rss(RSS_XML))
         self.assertEqual(det["new_videos"], 2)
         self.assertEqual(det["bootstrap_skipped"], 0)
+
+    def test_fetch_channel_entries_merges_and_dedupes_sources(self):
+        src_a = "UCsrcA" + "0" * 18
+        src_b = "UCsrcB" + "0" * 18
+        ch = {"name": "multi", "sources": [{"channel_id": src_a}, {"channel_id": src_b}]}
+        feeds = {
+            src_a: [
+                {"video_id": "v1", "title": "A1", "published_at": "2026-12-16T10:00:00+00:00"},
+                {"video_id": "v3", "title": "A3", "published_at": "2026-12-18T10:00:00+00:00"},
+            ],
+            src_b: [
+                {"video_id": "v2", "title": "B2", "published_at": "2026-12-17T10:00:00+00:00"},
+                {"video_id": "v1", "title": "dup", "published_at": "2026-12-16T10:00:00+00:00"},
+            ],
+        }
+        called: list[str] = []
+
+        def fake_rss(cid):
+            called.append(cid)
+            return feeds[cid]
+
+        entries = fetch_channel_entries(ch, rss_fn=fake_rss)
+        self.assertEqual(called, [src_a, src_b])
+        self.assertEqual([e["video_id"] for e in entries], ["v3", "v2", "v1"])
+        self.assertEqual(entries[2]["title"], "A1")  # first feed wins on duplicates
+
+    def test_fetch_channel_entries_partial_failure_and_total_failure(self):
+        src_a = "UCsrcA" + "0" * 18
+        src_b = "UCsrcB" + "0" * 18
+        ch = {"name": "multi", "sources": [{"channel_id": src_a}, {"channel_id": src_b}]}
+
+        def partial(cid):
+            if cid == src_a:
+                raise DetectError("feed down")
+            return [{"video_id": "v2", "title": "B", "published_at": "2026-12-17T10:00:00+00:00"}]
+
+        self.assertEqual([e["video_id"] for e in fetch_channel_entries(ch, rss_fn=partial)], ["v2"])
+
+        def broken(_cid):
+            raise RuntimeError("network down")
+
+        with self.assertRaises(DetectError):
+            fetch_channel_entries(ch, rss_fn=broken)
+
+    def test_detect_new_videos_fetches_all_sources_when_entries_omitted(self):
+        src_a = "UCsrcA" + "0" * 18
+        src_b = "UCsrcB" + "0" * 18
+        self.ch["sources"] = [{"channel_id": src_a}, {"channel_id": src_b}]
+        self.ch["source"] = self.ch["sources"][0]
+        self.ch["process_backlog"] = True
+        by_channel = {
+            src_a: [{"video_id": "vidA1", "title": "A1", "published_at": "2026-12-16T10:00:00+00:00"}],
+            src_b: [{"video_id": "vidB1", "title": "B1", "published_at": "2026-12-17T10:00:00+00:00"}],
+        }
+        with mock.patch.object(detect_mod, "fetch_rss", side_effect=lambda cid: by_channel[cid]):
+            det = detect_new_videos(self.db, self.ch)
+        self.assertEqual(det["new_videos"], 2)
+        self.assertEqual({v["video_id"] for v in self.db.list_videos("alpha")}, {"vidA1", "vidB1"})
 
     def test_clip_dedupe_and_upload_queries(self):
         kw = dict(channel="alpha", video_id="v1", start_sec=1.0, end_sec=15.0, duration_sec=14.0,

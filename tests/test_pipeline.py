@@ -364,6 +364,53 @@ class PipelineUnitTests(TempDirMixin, unittest.TestCase):
         self.assertIn("refusing to clip", row["error"])
         self.assertEqual(self.render_calls, [])
 
+    def test_multi_source_channel_aggregates_feeds_and_accepts_owned_source(self):
+        source_b = "UCbeta" + "0" * 18
+        self.ch["sources"] = [
+            {"channel_id": MAIN_CHANNEL_ID, "handle": "@alpha_src"},
+            {"channel_id": source_b, "handle": "@beta_src"},
+        ]
+        self.ch["source"] = self.ch["sources"][0]
+        feeds = {
+            MAIN_CHANNEL_ID: [],
+            source_b: [{"video_id": "vidA0000001", "title": "B video", "published_at": "2026-12-16T10:00:00+00:00"}],
+        }
+        requested: list[str] = []
+
+        def rss_fn(cid):
+            requested.append(cid)
+            return feeds[cid]
+
+        self.info_channel_id = source_b  # video belongs to the second source
+        transcript_ids: list[str | None] = []
+
+        def transcript_fn(url, langs, prefer, cache_dir, info=None, channel_id=None):
+            transcript_ids.append(channel_id)
+            return REAL_TR
+
+        res = self.make_pipe(rss_fn=rss_fn, transcript_fn=transcript_fn).run_channel(
+            self.ch, dry_run=True, now=self.now
+        )
+        self.assertEqual(requested, [MAIN_CHANNEL_ID, source_b])
+        self.assertEqual(res["outcome"], "ok", res)
+        self.assertEqual(res["new_videos"], 1)
+        self.assertEqual(res["shorts_made"], 1)
+        self.assertEqual(transcript_ids, [source_b])
+        self.assertEqual(len(self.render_calls), 1)
+
+    def test_multi_source_channel_refuses_unlisted_source(self):
+        self.ch["sources"] = [
+            {"channel_id": MAIN_CHANNEL_ID, "handle": "@alpha_src"},
+            {"channel_id": "UCbeta" + "0" * 18, "handle": "@beta_src"},
+        ]
+        self.ch["source"] = self.ch["sources"][0]
+        self.info_channel_id = "UCgamma" + "0" * 17
+        self.add_video("vidA0000001")
+        res = self.make_pipe().run_channel(self.ch, dry_run=False, now=self.now)
+        self.assertEqual(res["outcome"], "failed")
+        self.assertIn("refusing to clip", self.db.get_video("alpha", "vidA0000001")["error"])
+        self.assertEqual(self.render_calls, [])
+
     def test_tts_failure_falls_back_to_text_only_format(self):
         def broken_tts(*_a, **_kw):
             raise TTSError("voice service down")
