@@ -107,10 +107,15 @@ class ConfigTests(TempDirMixin, unittest.TestCase):
         self.assertEqual(ch.language, "ta")
         self.assertEqual(ch.get_path("destination.channel_id"), "UC2L_zDrZlaNqZL9WevDgcLQ")
         self.assertEqual(ch.get_path("destination.refresh_token_secret"), "YT_REFRESH_TOKEN_TRICHY360STUDENTS")
+        self.assertEqual(ch.get_path("destination.client_id_secret"), "YT_CLIENT_ID_TRICHY360STUDENTS")
+        self.assertEqual(ch.get_path("destination.client_secret_secret"), "YT_CLIENT_SECRET_TRICHY360STUDENTS")
         self.assertEqual(ch.get_path("destination.handle"), "@trichy360_students")
-        self.assertEqual(ch.quota_project, "youtube")
-        self.assertEqual(ch.max_per_day, 2)
-        self.assertEqual(ch.slots, ["12:00", "19:00"])
+        # Dedicated Google Cloud project quota: 5/day x 1650 = 8250 units <= 10000.
+        self.assertEqual(ch.quota_project, "milk-feed-app")
+        self.assertEqual(ch.max_per_day, 5)
+        self.assertEqual(ch.max_per_source_per_day, 2)
+        self.assertEqual(ch.get_path("limits.max_clips_per_run"), 5)
+        self.assertEqual(ch.slots, ["09:00", "11:30", "14:00", "17:00", "20:00"])
         self.assertEqual(ch.get_path("reframe.layout"), "blur_frame")
         self.assertEqual(
             channel_source_ids(ch),
@@ -141,6 +146,13 @@ class ConfigTests(TempDirMixin, unittest.TestCase):
         self.assertEqual(ch["source"]["channel_id"], src_a)  # primary mirror
         self.assertEqual(len(channel_sources(ch)), 2)
         self.assertEqual(validate_config(app), [])
+
+    def test_negative_per_source_cap_is_rejected(self):
+        root = make_project(self.tmp / "badcap", channels={
+            "alpha.yaml": minimal_channel_yaml("alpha", max_per_source_per_day=-1),
+        })
+        issues = validate_config(load_config(root))
+        self.assertTrue(any("max_per_source_per_day" in i for i in issues), issues)
 
     def test_multi_source_validation_flags_duplicates_and_bad_ids(self):
         src_a = "UCsrcA" + "0" * 18

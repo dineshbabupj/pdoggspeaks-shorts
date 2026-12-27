@@ -84,9 +84,14 @@ class DashboardTests(TempDirMixin, unittest.TestCase):
         ch = data["channels"][0]
         self.assertEqual(ch["name"], "alpha")
         self.assertEqual(ch["display_name"], "Test Channel")
-        self.assertEqual(ch["sources"], [ch["source"]])
+        self.assertEqual(len(ch["sources"]), 1)
+        for key, val in ch["source"].items():
+            self.assertEqual(ch["sources"][0][key], val)
+        self.assertEqual(ch["sources"][0]["shorts_today"], 1)
+        self.assertEqual(ch["sources"][0]["cap_today"], 0)
         self.assertEqual(ch["shorts_today"], 1)
         self.assertEqual(ch["cap_today"], 2)
+        self.assertEqual(ch["source_cap_today"], 0)
         self.assertEqual(ch["slots"], ["12:00", "19:00"])
         self.assertEqual(ch["totals"], {"uploads": 2, "clips": 4, "clips_7d": 4, "views": 500, "likes": 25})
         self.assertEqual(ch["quota"]["used"], 1650)

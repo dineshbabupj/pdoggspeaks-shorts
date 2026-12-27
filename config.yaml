@@ -116,6 +116,7 @@ channel_defaults:
     publish_lead_minutes: 15
   limits:
     max_shorts_per_day: 2
+    max_per_source_per_day: 0     # optional per-source channel cap (0 = off)
     max_duration_sec: 60
     min_duration_sec: 30
     max_clips_per_run: 2

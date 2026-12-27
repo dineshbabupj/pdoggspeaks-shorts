@@ -44,34 +44,56 @@ def choose_publish_slot(
     now: datetime | None = None,
     extra_booked: Iterable[str] = (),
     horizon_days: int = 14,
+    source_id: str | None = None,
+    extra_source_booked: Iterable[str] = (),
 ) -> datetime | None:
     """Return the next free slot as a UTC datetime, or None if the horizon is full.
 
     Respects: configured local slots, the publish lead time, already-booked
-    slots (scheduled/uploaded), and the per-channel daily cap (counted on the
-    slot's local calendar day).
+    slots (scheduled/uploaded), the per-channel daily cap (counted on the
+    slot's local calendar day), and the optional per-source daily cap
+    (``limits.max_per_source_per_day``) for *source_id*. ``extra_source_booked``
+    holds preview times (e.g. dry-run rows) that should count toward the
+    source cap; include them in ``extra_booked`` as well so the slot itself is
+    treated as taken.
     """
     now = to_utc(now or now_utc())
     name = _ch_get(channel, "name")
     tz_name = _ch_get(channel, "timezone", "Asia/Kolkata")
+    tz = get_tz(tz_name)
     lead = timedelta(minutes=int(_ch_get(channel, "publish_lead_minutes", 15) or 0))
     booked = db.booked_publish_times(name, REAL_UPLOAD_STATUSES) | set(extra_booked)
     slots = sorted(_ch_get(channel, "slots", ["12:00", "19:00"]))
     cap = int(_ch_get(channel, "max_per_day", 2))
-    start_local_day = now.astimezone(get_tz(tz_name)).date()
+    source_cap = int(_ch_get(channel, "max_per_source_per_day", 0) or 0)
+    enforce_source = source_cap > 0 and bool(source_id)
+    extra_source = set(extra_source_booked)
+    start_local_day = now.astimezone(tz).date()
 
     for offset in range(horizon_days + 1):
         day = (start_local_day + timedelta(days=offset)).strftime("%Y-%m-%d")
         existing_today = db.uploads_on_local_day(name, day, tz_name, REAL_UPLOAD_STATUSES)
+        existing_times = {e["publish_at"] for e in existing_today}
         count_today = len(existing_today) + sum(
             1
             for t in booked
-            if t not in {e["publish_at"] for e in existing_today}
+            if t not in existing_times
             and parse_iso(t)
-            and parse_iso(t).astimezone(get_tz(tz_name)).strftime("%Y-%m-%d") == day  # type: ignore[union-attr]
+            and parse_iso(t).astimezone(tz).strftime("%Y-%m-%d") == day  # type: ignore[union-attr]
         )
         if count_today >= cap:
             continue
+        if enforce_source:
+            source_today = sum(1 for e in existing_today if e.get("source_channel_id") == source_id)
+            source_today += sum(
+                1
+                for t in extra_source
+                if t not in existing_times
+                and parse_iso(t)
+                and parse_iso(t).astimezone(tz).strftime("%Y-%m-%d") == day  # type: ignore[union-attr]
+            )
+            if source_today >= source_cap:
+                continue
         for hhmm in slots:
             slot_utc = slot_datetime_utc(day, hhmm, tz_name)
             if slot_utc <= now + lead:
@@ -111,6 +133,10 @@ def upcoming_slots(
 # ---------------------------------------------------------------- quota
 class QuotaExceeded(Exception):
     pass
+
+
+class NoPublishSlot(RuntimeError):
+    """No free publish slot exists within the planning horizon for this source."""
 
 
 def quota_day(now: datetime | None = None) -> str:

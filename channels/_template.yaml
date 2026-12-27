@@ -30,6 +30,7 @@ schedule:
 
 limits:
   max_shorts_per_day: 2
+  max_per_source_per_day: 0     # optional cap per source channel/day (0 = off)
   max_duration_sec: 60
   max_clips_per_run: 2
 

@@ -559,6 +559,7 @@
     var quota = ch.quota || {};
     var cap = Number(ch.cap_today || 0);
     var today = Number(ch.shorts_today || 0);
+    var srcCap = Number(ch.source_cap_today || 0);
 
     var links = [];
     srcs.forEach(function (s) {
@@ -580,6 +581,12 @@
       ["Clips produced", num(tot.clips) + ' <small>· ' + num(tot.clips_7d) + " in 7 days</small>"],
       ["Last checked main channel", ch.last_checked_local ? esc(ch.last_checked_local) : '<small>not yet</small>']
     ];
+    if (srcCap > 0) {
+      var perSrc = srcs.map(function (s) {
+        return esc(s.handle || s.channel_id || "source") + " " + num(Number(s.shorts_today || 0)) + "/" + esc(srcCap);
+      }).join(" · ");
+      facts.push(["Per-source cap", perSrc || ("max " + esc(srcCap) + " per source/day")]);
+    }
     var stCfg = ch.styles || {};
     if (stCfg.default) {
       var stRot = Object.keys(stCfg.slot_rotation || {}).map(function (k) {

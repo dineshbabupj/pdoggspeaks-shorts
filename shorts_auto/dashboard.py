@@ -95,6 +95,7 @@ def _public_upload(
         "style_label": style_label,
         "source_title": meta.get("source_title") or "",
         "source_video_id": src_id,
+        "source_channel_id": row.get("source_channel_id") or "",
         "source_url": f"https://www.youtube.com/watch?v={src_id}" if src_id else "",
         "quote": row.get("quote") or "",
         "hook": row.get("hook_text") or "",
@@ -229,7 +230,8 @@ def weekly_report_markdown(report: dict[str, Any], app: Any = None) -> str:
             lines.append(f"- [{f['at']}] `{f['channel']}` {f['kind']}: {f['subject']} - {str(f['error'])[:200]}")
     if app is not None:
         cap = app.raw.get("limits") or {}
-        lines += ["", f"_Daily cap per channel: {cap.get('max_shorts_per_day', 2)} Shorts; quota budget: "
+        lines += ["", f"_Daily caps are per channel (default {cap.get('max_shorts_per_day', 2)} Shorts, plus optional "
+                      f"limits.max_per_source_per_day per source); quota budget: "
                       f"{cap.get('daily_quota_units', 10000)} units per Google Cloud project per day._"]
     return "\n".join(lines).strip() + "\n"
 
@@ -282,6 +284,17 @@ def build_dashboard_data(app: Any, db: DB, now: datetime | None = None) -> dict[
             "handle": str(ch.get_path("source.handle") or ""),
             "url": str(ch.get_path("source.url") or ""),
         }
+        per_source_cap = ch.max_per_source_per_day
+        source_counts_today: dict[str, int] = {}
+        for row in today_real:
+            sid = str(row.get("source_channel_id") or "").strip()
+            if not sid and len(sources_out) == 1:
+                sid = str(sources_out[0].get("channel_id") or "")
+            if sid:
+                source_counts_today[sid] = source_counts_today.get(sid, 0) + 1
+        for item in sources_out:
+            item["shorts_today"] = source_counts_today.get(item["channel_id"], 0)
+            item["cap_today"] = per_source_cap
         dest = ch.get("destination") or {}
         dest_id = dest.get("channel_id") or ""
         runs = db.recent_runs(8, name)
@@ -313,6 +326,9 @@ def build_dashboard_data(app: Any, db: DB, now: datetime | None = None) -> dict[
             )
             for r in all_uploads[:12]
         ]
+        source_handles = {s["channel_id"]: s.get("handle") or "" for s in sources_out}
+        for row in recent_public:
+            row["source_handle"] = source_handles.get(str(row.get("source_channel_id") or ""), "")
         totals_uploads = len(real_rows)
         totals_views = sum(int(r.get("views") or 0) for r in real_rows)
         totals_likes = sum(int(r.get("likes") or 0) for r in real_rows)
@@ -335,6 +351,7 @@ def build_dashboard_data(app: Any, db: DB, now: datetime | None = None) -> dict[
                 },
                 "shorts_today": len(today_real),
                 "cap_today": ch.max_per_day,
+                "source_cap_today": per_source_cap,
                 "planned_today": [
                     {"title": r.get("title") or "", "publish_at": r.get("publish_at"), "format": r.get("format") or "",
                      "style": _row_style(r)}
@@ -424,7 +441,10 @@ def build_dashboard_data(app: Any, db: DB, now: datetime | None = None) -> dict[
         "weekly": build_weekly_report(app, db, now),
         "policy": {
             "source": "Only the owner's own channels are clipped; every Short adds a new hook, captions, edits and (for some formats) an AI voice.",
-            "max_per_day": "Daily cap is enforced per channel in code (default 2).",
+            "max_per_day": (
+                "Daily caps are enforced per channel in code (default 2); channels that set "
+                "limits.max_per_source_per_day also cap each source channel per local publish day."
+            ),
             "ai_disclosure": "Formats that use an AI voice carry a synthetic-voice disclosure line in the description; the dashboard badges those Shorts as AI voice.",
         },
     }

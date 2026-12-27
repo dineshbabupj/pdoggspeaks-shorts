@@ -61,6 +61,7 @@ def parse_rss(xml_bytes: bytes | str) -> list[dict[str, Any]]:
                 "published_at": published,
                 "link": link or f"https://www.youtube.com/watch?v={vid}",
                 "description": description,
+                "source_channel_id": (entry.findtext("yt:channelId", default="", namespaces=NS) or "").strip() or None,
             }
         )
     return entries
@@ -82,7 +83,8 @@ def fetch_channel_entries(
     if not ids:
         raise DetectError("No source channel IDs configured for this channel")
     if len(ids) == 1:
-        return list(fn(ids[0]))
+        cid = ids[0]
+        return [{**e, "source_channel_id": cid} for e in fn(cid)]
     merged: list[dict[str, Any]] = []
     seen: set[str] = set()
     errors: list[str] = []
@@ -98,7 +100,9 @@ def fetch_channel_entries(
             if not vid or vid in seen:
                 continue
             seen.add(vid)
-            merged.append(entry)
+            # Remember which configured source feed this video came from so the
+            # per-source daily cap can be enforced later.
+            merged.append({**entry, "source_channel_id": cid})
     if errors and len(errors) == len(ids):
         raise DetectError("; ".join(errors))
     merged.sort(key=lambda e: str(e.get("published_at") or ""), reverse=True)
@@ -115,6 +119,8 @@ def detect_new_videos(db: DB, channel: dict, entries: list[dict[str, Any]] | Non
     name = channel["name"]
     if entries is None:
         entries = fetch_channel_entries(channel)
+    ids = channel_source_ids(channel)
+    fallback_source = ids[0] if len(ids) == 1 else None
     boot_key = f"bootstrapped:{name}"
     first_time = db.get_kv(boot_key) is None
     process_backlog = bool(channel.get("process_backlog", False))
@@ -124,7 +130,15 @@ def detect_new_videos(db: DB, channel: dict, entries: list[dict[str, Any]] | Non
         status = "new"
         if first_time and not process_backlog:
             status = "skipped"
-        added = db.add_seen(name, e["video_id"], e.get("title", ""), e.get("published_at"), status=status)
+        source_id = e.get("source_channel_id") or fallback_source
+        added = db.add_seen(
+            name,
+            e["video_id"],
+            e.get("title", ""),
+            e.get("published_at"),
+            status=status,
+            source_channel_id=source_id,
+        )
         if added:
             if status == "new":
                 new_count += 1

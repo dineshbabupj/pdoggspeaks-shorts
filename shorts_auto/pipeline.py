@@ -13,7 +13,7 @@ from .db import DB, REAL_UPLOAD_STATUSES
 from .detect import detect_new_videos, fetch_channel_entries, fetch_rss
 from .llm import LLMClient, LLMError
 from .probe import check_short, format_check_report
-from .scheduling import QuotaExceeded, QuotaTracker, choose_publish_slot
+from .scheduling import NoPublishSlot, QuotaExceeded, QuotaTracker, choose_publish_slot
 from .scoring import quote_dedupe_hash
 from .transcript import Word
 from .tts import TTSError, synthesize_speech, tts_available, tts_settings, voice_for
@@ -292,6 +292,15 @@ class Pipeline:
             today = local_date(now, channel.timezone)
             real_today = self.db.uploads_on_local_day(name, today, channel.timezone, REAL_UPLOAD_STATUSES)
             remaining_today = max(0, channel.max_per_day - len(real_today))
+            source_ids = channel_source_ids(channel)
+            max_per_source = channel.max_per_source_per_day
+            source_today: dict[str, int] = {}
+            for row in real_today:
+                sid = str(row.get("source_channel_id") or "").strip()
+                if not sid and len(source_ids) == 1:
+                    sid = source_ids[0]
+                if sid:
+                    source_today[sid] = source_today.get(sid, 0) + 1
             max_clips_run = int(channel.get_path("limits.max_clips_per_run", self.app.limits.get("max_clips_per_run", 2)))
             res["remaining_today"] = remaining_today
             if remaining_today <= 0:
@@ -309,21 +318,52 @@ class Pipeline:
                     res["outcome"] = "idle" if res["outcome"] == "idle" else res["outcome"]
                     details["message"] = details.get("message", "No new main-channel video to process")
                 else:
+                    skipped_for_source = 0
                     for v in pending:
                         made_so_far = sum(1 for c in res["clips"] if c.get("status") != "failed")
-                        budget = min(max_clips_run - made_so_far, channel.max_per_day - len(real_today))
+                        v_source = str(v.get("source_channel_id") or "").strip()
+                        if not v_source and len(source_ids) == 1:
+                            v_source = source_ids[0]
+                        source_left: int | None = None
+                        if max_per_source > 0 and v_source:
+                            source_left = max(0, max_per_source - source_today.get(v_source, 0))
+                        budget = min(
+                            max_clips_run - made_so_far,
+                            channel.max_per_day - len(real_today),
+                            source_left if source_left is not None else max_clips_run,
+                        )
                         if budget <= 0:
-                            break
-                        vres = self._process_video(channel, v, budget, dry_run, now, style=style)
+                            if source_left is not None and source_left <= 0:
+                                skipped_for_source += 1
+                            continue
+                        vres = self._process_video(
+                            channel, v, budget, dry_run, now, style=style, source_id=v_source or None
+                        )
                         res["clips"].extend(vres["clips"])
                         res["shorts_made"] += vres["made"]
                         res["shorts_uploaded"] += vres["uploaded"]
                         res["errors"].extend(vres["errors"])
                         res["warnings"].extend(vres.get("warnings", []))
-                        # account for dry-run too so a single run never exceeds the cap
+                        if vres.get("deferred") == "source_cap":
+                            skipped_for_source += 1
+                        # account for real uploads so one run never exceeds the caps
                         if not dry_run and vres["uploaded"] > 0:
-                            real_today.append({})
-                    res["outcome"] = "ok" if res["shorts_made"] > 0 else ("failed" if res["errors"] else "no_clips")
+                            uploaded_source = vres.get("source_channel_id") or v_source
+                            for _ in range(int(vres["uploaded"])):
+                                real_today.append({})
+                                if uploaded_source:
+                                    source_today[uploaded_source] = source_today.get(uploaded_source, 0) + 1
+                    if res["shorts_made"] > 0:
+                        res["outcome"] = "ok"
+                    elif res["errors"]:
+                        res["outcome"] = "failed"
+                    elif skipped_for_source and skipped_for_source == len(pending):
+                        res["outcome"] = "source_cap_reached"
+                        details["message"] = (
+                            f"Every pending source reached limits.max_per_source_per_day={max_per_source} for {today}"
+                        )
+                    else:
+                        res["outcome"] = "no_clips"
         except Exception as exc:  # channel-level failure
             log.exception("Channel %s failed", name)
             res["outcome"] = "failed"
@@ -365,21 +405,78 @@ class Pipeline:
         dry_run: bool,
         now: datetime,
         style: str | None = None,
+        source_id: str | None = None,
     ) -> dict[str, Any]:
         name = channel.name
         vid = video["video_id"]
         url = f"https://www.youtube.com/watch?v={vid}"
-        out: dict[str, Any] = {"clips": [], "made": 0, "uploaded": 0, "errors": [], "warnings": []}
+        out: dict[str, Any] = {
+            "clips": [], "made": 0, "uploaded": 0, "errors": [], "warnings": [],
+            "source_channel_id": source_id or video.get("source_channel_id") or "",
+        }
+        source_ids = channel_source_ids(channel)
+        max_per_source = channel.max_per_source_per_day
+        today = local_date(now, channel.timezone)
+        video_status = str(video.get("status") or "new")
         attempts = int(video.get("attempts") or 0) + 1
         self.db.update_video(name, vid, status="processing", attempts=attempts, error=None)
+
+        def _source_count_today(sid: str) -> int:
+            rows = self.db.uploads_on_local_day(name, today, channel.timezone, REAL_UPLOAD_STATUSES)
+            return sum(
+                1 for r in rows
+                if r.get("source_channel_id") == sid
+                or (len(source_ids) == 1 and not r.get("source_channel_id"))
+            )
+
+        def _defer(reason: str, kind: str) -> dict[str, Any]:
+            """Put the video back in the queue without burning an attempt."""
+            self.db.update_video(
+                name, vid,
+                status=video_status if video_status in ("new", "processing") else "new",
+                attempts=max(0, attempts - 1), processed_at=None, error=None,
+            )
+            out["warnings"].append(reason)
+            out["deferred"] = kind
+            return out
+
+        def _source_cap_reason(sid: str | None) -> str | None:
+            if not (max_per_source > 0 and sid):
+                return None
+            used = _source_count_today(sid)
+            if used < max_per_source:
+                return None
+            return (
+                f"{vid}: source {sid} already has {used}/{max_per_source} Shorts scheduled for {today}; "
+                "skipping this source until a later day"
+            )
+
+        initial_source = str(source_id or video.get("source_channel_id") or "").strip()
+        if not initial_source and len(source_ids) == 1:
+            initial_source = source_ids[0]
+        out["source_channel_id"] = initial_source
+        reason = _source_cap_reason(initial_source)
+        if reason:
+            return _defer(reason, "source_cap")
         try:
             info = self.fetch_info_fn(url, self.app.cache_dir)
-            expected_ids = channel_source_ids(channel)
+            expected_ids = source_ids
             if info.get("channel_id") and expected_ids and str(info["channel_id"]) not in expected_ids:
                 raise fetcher.SourceMismatchError(
                     f"Video {vid} belongs to channel {info['channel_id']}, not an owned source channel "
                     f"({', '.join(expected_ids)}); refusing to clip it"
                 )
+            resolved_source = str(info.get("channel_id") or "").strip() or initial_source
+            if resolved_source:
+                out["source_channel_id"] = resolved_source
+                if str(video.get("source_channel_id") or "") != resolved_source:
+                    self.db.update_video(name, vid, source_channel_id=resolved_source)
+                self.db.backfill_source_for_video(name, vid, resolved_source)
+            reason = _source_cap_reason(resolved_source or None)
+            if reason:
+                return _defer(reason, "source_cap")
+            if max_per_source > 0 and resolved_source:
+                max_clips = max(1, min(max_clips, max_per_source - _source_count_today(resolved_source)))
             if info.get("title"):
                 self.db.update_video(name, vid, title=info["title"][:500])
 
@@ -439,9 +536,13 @@ class Pipeline:
                 out["warnings"].append(msg)
                 return out
 
+            no_slot_reason: str | None = None
             for idx, moment in enumerate(selected):
                 try:
-                    clip_res = self._make_clip(channel, info, transcript, moment, idx, dry_run, now, quota, style=style)
+                    clip_res = self._make_clip(
+                        channel, info, transcript, moment, idx, dry_run, now, quota,
+                        style=style, source_id=resolved_source or None,
+                    )
                     if clip_res:
                         out["clips"].append(clip_res)
                         if clip_res.get("status") in ("dry_run", "scheduled", "uploaded"):
@@ -455,12 +556,19 @@ class Pipeline:
                                 out["warnings"].append(str(w))
                         if clip_res.get("status") == "blocked" and clip_res.get("warning") and clip_res["warning"] not in out["warnings"]:
                             out["warnings"].append(str(clip_res["warning"]))
+                except NoPublishSlot as exc:
+                    no_slot_reason = str(exc)
+                    break
                 except QuotaExceeded as exc:
                     out["errors"].append(str(exc))
                     break
                 except Exception as exc:
                     log.exception("Clip failed for %s @%ss", vid, int(moment["start"]))
                     out["errors"].append(f"{vid} @{int(moment['start'])}s [{type(exc).__name__}]: {exc}")
+            if out["made"] == 0 and no_slot_reason:
+                return _defer(no_slot_reason, "no_slot")
+            if no_slot_reason:
+                out["warnings"].append(no_slot_reason)
             if out["made"] > 0:
                 self.db.update_video(name, vid, status="done", processed_at=iso(now), error="; ".join(out["errors"])[:1000] or None)
             elif out["errors"]:
@@ -508,6 +616,7 @@ class Pipeline:
         now: datetime,
         quota: QuotaTracker,
         style: str | None = None,
+        source_id: str | None = None,
     ) -> dict[str, Any] | None:
         name = channel.name
         vid = str(info.get("video_id") or "")
@@ -520,10 +629,28 @@ class Pipeline:
             return None
 
         # --- publish slot + edit style (slot-aware rotation / CLI --style override)
+        if not source_id:
+            source_cfg_ids = channel_source_ids(channel)
+            source_id = source_cfg_ids[0] if len(source_cfg_ids) == 1 else None
+        if channel.max_per_source_per_day > 0 and not source_id:
+            raise NoPublishSlot("Cannot enforce limits.max_per_source_per_day without a source channel id")
         preview_booked = self.db.booked_publish_times(name, ("dry_run",)) if dry_run else ()
-        slot = choose_publish_slot(self.db, channel, now, extra_booked=preview_booked)
+        preview_source_booked = (
+            self.db.booked_publish_times(name, ("dry_run",), source_id=source_id)
+            if dry_run and source_id else ()
+        )
+        slot = choose_publish_slot(
+            self.db, channel, now, extra_booked=preview_booked,
+            source_id=source_id, extra_source_booked=preview_source_booked,
+        )
         if slot is None:
-            raise RuntimeError("No free publish slot in the next 14 days (raise limits.max_shorts_per_day or add slots)")
+            if channel.max_per_source_per_day > 0 and source_id:
+                raise NoPublishSlot(
+                    f"No free publish slot for source {source_id} in the next 14 days "
+                    f"(caps: {channel.max_per_day}/day total, {channel.max_per_source_per_day}/day per source; "
+                    "add slots or raise the caps)"
+                )
+            raise NoPublishSlot("No free publish slot in the next 14 days (raise limits.max_shorts_per_day or add slots)")
         style_name = styles.resolve_style(channel, self.app, slot=slot, override=style)
 
         # --- glossary: every LLM prompt gets it, every output is validated against it
@@ -773,6 +900,7 @@ class Pipeline:
         clip_id = self.db.add_clip(
             channel=name,
             video_id=vid,
+            source_channel_id=source_id,
             start_sec=start,
             end_sec=end,
             duration_sec=delivered,
@@ -805,7 +933,10 @@ class Pipeline:
             "pinned_comment": meta["pinned_comment"],
             "format": used_format,
             "style": style_name,
-            "source": {"video_id": vid, "title": info.get("title"), "url": main_url, "start": start, "end": end},
+            "source": {
+                "video_id": vid, "channel_id": source_id or info.get("channel_id"),
+                "title": info.get("title"), "url": main_url, "start": start, "end": end,
+            },
             "clip": {"start_sec": start, "end_sec": end, "length_sec": delivered, "quote": quote},
             "corrected_text": corrected_text,
             "proofread_changes": proof.get("changes", []),

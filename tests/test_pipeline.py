@@ -114,6 +114,7 @@ class PipelineUnitTests(TempDirMixin, unittest.TestCase):
         self.tts_calls: list[tuple] = []
         self.alert_calls: list[tuple] = []
         self.info_channel_id = MAIN_CHANNEL_ID
+        self.info_channels: dict[str, str] = {}
         self.source_video = self.tmp / "source.mp4"
         self.source_video.write_bytes(b"0" * 2048)
         self.yt = SeqYouTube(["YT1", "YT2", "YT3"])
@@ -124,6 +125,8 @@ class PipelineUnitTests(TempDirMixin, unittest.TestCase):
 
     # ------------------------------------------------------------ fakes
     def fake_rss(self, channel_id):
+        if any(e.get("source_channel_id") for e in self.entries):
+            return [e for e in self.entries if e.get("source_channel_id") == channel_id]
         return list(self.entries)
 
     def fake_info(self, url, cache_dir=None, **_kw):
@@ -132,7 +135,7 @@ class PipelineUnitTests(TempDirMixin, unittest.TestCase):
             "video_id": vid,
             "title": f"INDIA SQUARE THE SERIES | 2nd ODI Review {vid}",
             "description": "Review of the second ODI between India and Sri Lanka.",
-            "channel_id": self.info_channel_id,
+            "channel_id": self.info_channels.get(vid, self.info_channel_id),
             "tags": ["cricket", "IND vs SL", "Pdoggspeaks", "ODI review", "Team India"],
             "webpage_url": f"https://www.youtube.com/watch?v={vid}",
             "duration": 1777,
@@ -190,8 +193,11 @@ class PipelineUnitTests(TempDirMixin, unittest.TestCase):
         kwargs.update(over)
         return Pipeline(self.app, self.db, **kwargs)
 
-    def add_video(self, vid: str, title: str = "New video") -> None:
-        self.entries.append({"video_id": vid, "title": title, "published_at": "2026-12-16T10:00:00+00:00"})
+    def add_video(self, vid: str, title: str = "New video", source_channel_id: str | None = None) -> None:
+        entry = {"video_id": vid, "title": title, "published_at": "2026-12-16T10:00:00+00:00"}
+        if source_channel_id:
+            entry["source_channel_id"] = source_channel_id
+        self.entries.append(entry)
 
     # ------------------------------------------------------------ tests
     def test_helpers(self):
@@ -331,6 +337,54 @@ class PipelineUnitTests(TempDirMixin, unittest.TestCase):
         self.assertEqual(res4["outcome"], "ok", res4)
         self.assertEqual(res4["clips"][0]["publish_at"], "2026-12-18T06:30:00Z")
         self.assertEqual(res4["clips"][0]["youtube_video_id"], "YT3")
+
+    def test_multi_source_five_per_day_and_per_source_cap(self):
+        src_a = "UCsrcA" + "0" * 18
+        src_b = "UCsrcB" + "0" * 18
+        src_c = "UCsrcC" + "0" * 18
+        root = make_project(self.tmp / "multi", channels={
+            "trichy.yaml": minimal_channel_yaml(
+                "trichy", max_per_day=5, max_per_source_per_day=2, max_clips_per_run=5,
+                slots='["09:00", "11:30", "14:00", "17:00", "20:00"]',
+                sources=[(src_a, "@a"), (src_b, "@b"), (src_c, "@c")],
+            ),
+        })
+        app = load_config(root)
+        db = DB(app.db_path)
+        db.set_kv("bootstrapped:trichy", "1")
+        old = (self.app, self.db, self.ch, self.yt, self.info_channels)
+        self.app, self.db, self.ch = app, db, app.channels["trichy"]
+        self.yt = SeqYouTube(["YTE1", "YTE2", "YTE3", "YTE4", "YTE5"])
+        self.info_channels = {
+            "vidA0000001": src_a, "vidA0000002": src_a,
+            "vidB0000001": src_b, "vidB0000002": src_b,
+            "vidC0000001": src_c,
+        }
+        try:
+            for vid, sid in [("vidA0000001", src_a), ("vidA0000002", src_a),
+                             ("vidB0000001", src_b), ("vidB0000002", src_b),
+                             ("vidC0000001", src_c)]:
+                self.add_video(vid, source_channel_id=sid)
+            windows = [(10, 15), (17, 28), (1, 11), (24, 34), (14, 20)]
+            res = self.make_pipe(llm=WindowedLLM(windows)).run_channel(self.ch, dry_run=False, now=self.now)
+            self.assertEqual(res["outcome"], "ok", res)
+            self.assertEqual(res["shorts_uploaded"], 5, res)
+            counts: dict[str, int] = {}
+            for u in self.db.uploads_with_clips("trichy"):
+                counts[u["source_channel_id"]] = counts.get(u["source_channel_id"], 0) + 1
+            self.assertEqual(counts, {src_a: 2, src_b: 2, src_c: 1})
+            # The second A video was deferred without burning an attempt.
+            row = self.db.get_video("trichy", "vidA0000002")
+            self.assertEqual(row["status"], "new")
+            self.assertEqual(row["attempts"], 0)
+            # Same-day run stops at the 5/day total cap.
+            self.add_video("vidC0000002", source_channel_id=src_c)
+            res2 = self.make_pipe(llm=WindowedLLM(windows)).run_channel(self.ch, dry_run=False, now=self.now)
+            self.assertEqual(res2["outcome"], "daily_cap_reached")
+            self.assertEqual(res2["shorts_uploaded"], 0)
+        finally:
+            self.db.close()
+            self.app, self.db, self.ch, self.yt, self.info_channels = old
 
     def test_quota_exhausted_blocks_processing_before_download_or_llm(self):
         self.db.add_quota(quota_day(self.now), "alpha", 9000)

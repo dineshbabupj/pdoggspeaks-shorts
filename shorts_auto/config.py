@@ -123,6 +123,11 @@ class ChannelConfig(AttrDict):
         return int(self.get_path("limits.max_shorts_per_day", 2))
 
     @property
+    def max_per_source_per_day(self) -> int:
+        """Optional per-source daily cap (0 = disabled; total cap still applies)."""
+        return int(self.get_path("limits.max_per_source_per_day", 0) or 0)
+
+    @property
     def max_duration(self) -> int:
         return int(self.get_path("limits.max_duration_sec", 60))
 
@@ -332,6 +337,12 @@ def validate_config(app: AppConfig) -> list[str]:
                 issues.append(f"{name}: limits.max_duration_sec ({max_d}) exceeds YouTube's 180 s Shorts limit")
         except (TypeError, ValueError):
             issues.append(f"{name}: limits.min_duration_sec / max_duration_sec must be integers")
+        try:
+            per_source = int(ch.get_path("limits.max_per_source_per_day", 0) or 0)
+            if per_source < 0:
+                issues.append(f"{name}: limits.max_per_source_per_day must be >= 0 (got {per_source})")
+        except (TypeError, ValueError):
+            issues.append(f"{name}: limits.max_per_source_per_day must be an integer")
         issues.extend(styles_mod.validate_style_config(name, ch.get("styles")))
         proj = ch.quota_project
         # One Google Cloud project = 10,000 quota units/day shared by every
@@ -341,13 +352,21 @@ def validate_config(app: AppConfig) -> list[str]:
         entry["channels"].append(name)
         entry["units"] += max(0, ch.max_per_day) * (upload_cost + comment_cost)
     for proj, entry in projects.items():
-        if len(entry["channels"]) > 1 and entry["units"] > daily_quota:
+        if entry["units"] <= daily_quota:
+            continue
+        if len(entry["channels"]) > 1:
             later = entry["channels"][1:]
             for name in later:
                 issues.append(
                     f"{name}: quota_project '{proj}' also used by {entry['channels'][0]} "
                     f"(worst-case {entry['units']} units/day > {daily_quota}; "
                     f"lower limits.max_shorts_per_day or give each channel its own Google Cloud project)"
+                )
+        else:
+            for name in entry["channels"]:
+                issues.append(
+                    f"{name}: quota_project '{proj}' worst-case {entry['units']} units/day exceeds "
+                    f"{daily_quota} daily quota (lower limits.max_shorts_per_day or add slots/another project)"
                 )
     llm = app.llm
     if not llm.get("model"):

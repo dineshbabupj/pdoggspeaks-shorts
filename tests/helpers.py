@@ -57,6 +57,7 @@ def minimal_channel_yaml(
     extra: str = "",
     max_per_day: int = 2,
     max_clips_per_run: int = 2,
+    max_per_source_per_day: int = 0,
     sources: list[tuple[str, str]] | None = None,
 ) -> str:
     if sources:
@@ -88,6 +89,7 @@ schedule:
   publish_lead_minutes: 15
 limits:
   max_shorts_per_day: {max_per_day}
+  max_per_source_per_day: {max_per_source_per_day}
   max_duration_sec: 60
   min_duration_sec: 30
   max_clips_per_run: {max_clips_per_run}

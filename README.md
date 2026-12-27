@@ -1,7 +1,7 @@
 # Auto Shorts Channel
 
 Turns new videos from **your own** main YouTube channels into original vertical Shorts,
-uploads 1–2 per day per channel to a Shorts channel, commits state + a static dashboard
+uploads 2–5 per day per channel to a Shorts channel, commits state + a static dashboard
 for GitHub Pages, and cross-posts the same Short to a **Facebook Page Reel** and an
 **Instagram Reel** at the publish slot.
 
@@ -22,10 +22,12 @@ Configured channels (adding a channel = one YAML file + one machine secret, no c
 - **@letslearnrise7348** (LET'S LEARN, RISE), **@jeyasdo** (BattiEye) and
   **@rajtecinfotamil** (Rajtecinfo) → **Trichy360Students** (`UC2L_zDrZlaNqZL9WevDgcLQ`,
   `@trichy360_students`), Tamil education & current-affairs Shorts —
-  `channels/trichy360students.yaml` (multi-source `sources:` list; shares project
-  `youtube`, 3 × 2 × 1,650 = 9,900 ≤ 10,000 units/day)
+  `channels/trichy360students.yaml` (multi-source `sources:` list, 5 Shorts/day at
+  09:00/11:30/14:00/17:00/20:00 IST, max 2/day per source, dedicated Google Cloud
+  project `milk-feed-app`: 5 × 1,650 = 8,250 ≤ 10,000 units/day)
 
-- **Daily cap:** 2 Shorts per channel, publish slots 12:00 and 19:00 IST
+- **Daily cap:** 2 Shorts per single-source channel (12:00 and 19:00 IST); up to 5 Shorts
+  per day on the dedicated-quota multi-source channel (with an optional per-source cap)
 - **Length:** **30–60 seconds** (hard gate before and after render — a Short under
   30 s or over 60 s is never uploaded; the run is skipped with a warning in the
   log and dashboard), 1080×1920, H.264/AAC, −14 LUFS. Clips are cut only on
@@ -295,9 +297,10 @@ the pipeline runs on the persistent **InstaBox cloud machine** (section 4.7).
 2. A **Google Cloud project** with the YouTube Data API v3 enabled. Each project gets
    10,000 quota units/day; one project can be shared by channels while their combined
    worst-case daily spend fits (2 Shorts/day × (1,600 upload + 50 comment) = 3,300 units
-   per channel; the current setup shares project `youtube` across both channels =
-   ~6,600 units worst case). `check-config` warns when a shared project exceeds the
-   budget — give a channel its own project if you raise the cap.
+   per channel; the current setup shares project `youtube` across Savukku and
+   Pdoggspeaks = ~6,600 units worst case, while Trichy360Students uses its own project
+   `milk-feed-app` at 5 × 1,650 = 8,250 units/day). `check-config` warns when a shared
+   project exceeds the budget — give a channel its own project if you raise the cap.
 3. An **OpenCode Console** key (`oc_sk_...`). For automation, create a **service-account key**
    in the Console rather than a personal key.
 4. Optionally a free **Gemini API key** for the secondary LLM fallback.
@@ -553,10 +556,10 @@ failures with reasons. It is also embedded in the dashboard.
 | Only the owner's own main-channel videos | Video metadata must report one of the configured source channel IDs (`source.channel_id`, or any entry in the multi-source `sources:` list); anything else raises `SourceMismatchError` and the video is refused. Config validation rejects invalid or duplicate source channels within and across enabled channels. |
 | Every Short adds real value | New hook line/card, word-by-word karaoke captions, per-3–5 s zooms/cuts, layout treatment, format variety, and AI commentary/voice on some formats. No plain crop + re-upload path exists. |
 | No duplicate or near-identical Shorts | Exact + fuzzy quote similarity against all previous clips of the channel (selection stage) and a dedupe-hash uniqueness constraint at render time. |
-| Daily cap 2 per channel | Scheduled slot picking counts real uploads on the channel's **publish local day** (`max_shorts_per_day`, default 2); dry-run rows never count. |
+| Daily caps | Scheduled slot picking counts real uploads on the channel's **publish local day** (`max_shorts_per_day`, default 2; Trichy360Students 5); channels that set `limits.max_per_source_per_day` (Trichy360Students: 2) also cap each source channel per local day. Dry-run rows never count. |
 | Weekly format mix | Least-used eligible format in the last 7 days, never repeating the last format back-to-back; rotation and enabled list in config. |
 | Credit + link to the full video | Description: credit line + "▶ Watch the full video" URL + source title; first comment repeats the question hook + full-video link. Pinning that comment is **not exposed by the YouTube Data API** — it is posted automatically; open YouTube Studio and pin it if you want it at the top. |
-| Quota tracking | Every spending call goes through `QuotaTracker` per Google Cloud project (10,000 units/day, Pacific reset; upload 1,600 + comment 50 + stats 1). Uploads are refused when the remaining budget cannot cover them. At 2 Shorts/day a channel uses ≈ 3,300 units/day (< 35%). |
+| Quota tracking | Every spending call goes through `QuotaTracker` per Google Cloud project (10,000 units/day, Pacific reset; upload 1,600 + comment 50 + stats 1). Uploads are refused when the remaining budget cannot cover them. At 2 Shorts/day a channel uses ≈ 3,300 units/day (< 35%); Trichy360Students at 5/day uses 8,250/day on its dedicated project (≤ 10,000). |
 | No invented numbers | Prompts require exact spoken player/team names and numbers; hook and metadata candidates containing numbers not present in the clip text are rejected by grounding checks; the stat-card format only appears when a real figure was spoken. |
 | 30–60 s only, sentence-boundary clips | Channel + root limits are `min_duration_sec: 30`, `max_duration_sec: 60`. Candidate moments are derived from an exact verbatim `quote` that must match the transcript's words and contiguous word timecodes, start/end on sentence boundaries (never mid-sentence/mid-word, never by loudness/motion/still seconds, never filler-only), and span 30–60 s. The rendered duration is checked again before upload; any failure skips the clip/run with a warning in the log and dashboard. No usable transcript or no 30 s span → skip with warning. |
 | Name & spelling accuracy | `channels/terms/<channel>.yaml` (canonical Tamil/English names, aliases, misheard forms) is sent to every LLM prompt. A proofread pass checks Tamil + English spelling/grammar/sandhi and returns corrected text + change list; deterministic NFC/glossary correction is the baseline. Wrong/misheard names, non-NFC/mixed/unexpected scripts block upload; names regenerate once then block with a warning. Caption text over the style's size budget is flagged (warning). Applies to on-screen hook, spoken hook, commentary, title, description, tags, pinned comment, title options and the FB/IG caption. |
@@ -627,7 +630,8 @@ views in 90 days). Start with one channel, prove it, then add more.
 | Key | Meaning |
 |---|---|
 | `app.*` | paths (`state/db.sqlite`, `cache/`, `output/`, `docs/`), default timezone `Asia/Kolkata` |
-| `limits.max_shorts_per_day` | hard cap per channel (default 2) |
+| `limits.max_shorts_per_day` | hard cap per channel (default 2; Trichy360Students 5) |
+| `limits.max_per_source_per_day` | optional per-source-channel daily cap (0 = off; Trichy360Students 2, so 5/day across 3 sources is 2 + 2 + 1) |
 | `limits.max_duration_sec` / `min_duration_sec` | clip length limits (60 / 30) — also repeated per channel (`savukku`, `pdoggspeaks` both 30–60) |
 | `limits.max_clips_per_run` | clips made per channel per run (2) — keeps each run under ~10 min |
 | `limits.max_moments_candidates` | candidate moments requested from the LLM (8–12) |

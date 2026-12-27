@@ -38,8 +38,9 @@ class SchedulingTests(TempDirMixin, unittest.TestCase):
         self.db.close()
         super().tearDown()
 
-    def _book(self, publish_at: str, status: str = "scheduled") -> int:
-        cid = self.db.add_clip(channel="alpha", video_id="v", start_sec=0.0, end_sec=15.0, duration_sec=15.0,
+    def _book(self, publish_at: str, status: str = "scheduled", source_id: str | None = None) -> int:
+        cid = self.db.add_clip(channel="alpha", video_id="v", source_channel_id=source_id,
+                               start_sec=0.0, end_sec=15.0, duration_sec=15.0,
                                quote=f"q{publish_at}", format="hook_card", dedupe_hash=quote_dedupe_hash(publish_at))
         return self.db.add_upload(clip_id=cid, channel="alpha", video_id="v", title="t", publish_at=publish_at,
                                   status=status, quota_units=1600, uploaded_at="2026-12-17T00:00:00Z")
@@ -87,6 +88,38 @@ class SchedulingTests(TempDirMixin, unittest.TestCase):
         now = datetime(2026, 12, 17, 1, 0, tzinfo=UTC)
         self.assertIsNone(scheduling.choose_publish_slot(self.db, self.ch, now, horizon_days=0,
                                                          extra_booked=["2026-12-17T06:30:00Z", "2026-12-17T13:30:00Z"]))
+
+    def test_per_source_cap_moves_that_source_to_next_day(self):
+        src_a = "UCsrcA" + "0" * 18
+        src_b = "UCsrcB" + "0" * 18
+        ch = {
+            "name": "alpha", "timezone": "Asia/Kolkata", "publish_lead_minutes": 15,
+            "slots": ["09:00", "11:30", "14:00", "17:00", "20:00"],
+            "max_per_day": 5, "max_per_source_per_day": 2,
+        }
+        now = datetime(2026, 12, 17, 1, 0, tzinfo=UTC)  # 06:30 IST
+        # Two Shorts from source A already booked on 17 Dec (09:00 and 11:30 IST).
+        self._book("2026-12-17T03:30:00Z", source_id=src_a)
+        self._book("2026-12-17T06:00:00Z", source_id=src_a)
+        # Source A is at its per-source cap -> next day, even though the total cap is 5.
+        self.assertEqual(
+            scheduling.choose_publish_slot(self.db, ch, now, source_id=src_a),
+            datetime(2026, 12, 18, 3, 30, tzinfo=UTC),
+        )
+        # Source B still gets today's next free slot (14:00 IST) and is not affected by A's cap.
+        self.assertEqual(
+            scheduling.choose_publish_slot(self.db, ch, now, source_id=src_b),
+            datetime(2026, 12, 17, 8, 30, tzinfo=UTC),
+        )
+        # Two dry-run previews from B count toward B's source cap only.
+        self.assertEqual(
+            scheduling.choose_publish_slot(
+                self.db, ch, now, source_id=src_b,
+                extra_booked=["2026-12-17T08:30:00Z", "2026-12-17T11:30:00Z"],
+                extra_source_booked=["2026-12-17T08:30:00Z", "2026-12-17T11:30:00Z"],
+            ),
+            datetime(2026, 12, 18, 3, 30, tzinfo=UTC),
+        )
 
     def test_upcoming_slots_states(self):
         now = datetime(2026, 12, 17, 1, 0, tzinfo=UTC)

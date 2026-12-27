@@ -18,6 +18,7 @@ CREATE TABLE IF NOT EXISTS seen_videos (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     channel TEXT NOT NULL,
     video_id TEXT NOT NULL,
+    source_channel_id TEXT,
     title TEXT,
     published_at TEXT,
     first_seen_at TEXT NOT NULL,
@@ -32,6 +33,7 @@ CREATE TABLE IF NOT EXISTS clips (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     channel TEXT NOT NULL,
     video_id TEXT NOT NULL,
+    source_channel_id TEXT,
     start_sec REAL NOT NULL,
     end_sec REAL NOT NULL,
     duration_sec REAL NOT NULL,
@@ -137,6 +139,11 @@ class DB:
         cols = {r[1] for r in self.conn.execute("PRAGMA table_info(clips)").fetchall()}
         if "style" not in cols:
             self.conn.execute("ALTER TABLE clips ADD COLUMN style TEXT")
+        if "source_channel_id" not in cols:
+            self.conn.execute("ALTER TABLE clips ADD COLUMN source_channel_id TEXT")
+        seen_cols = {r[1] for r in self.conn.execute("PRAGMA table_info(seen_videos)").fetchall()}
+        if "source_channel_id" not in seen_cols:
+            self.conn.execute("ALTER TABLE seen_videos ADD COLUMN source_channel_id TEXT")
 
     def close(self) -> None:
         try:
@@ -174,16 +181,28 @@ class DB:
         title: str = "",
         published_at: str | None = None,
         status: str = "new",
+        source_channel_id: str | None = None,
     ) -> bool:
         """Insert a video row. Returns True if it was new."""
+        source = (source_channel_id or "").strip() or None
         cur = self.conn.execute(
             """INSERT OR IGNORE INTO seen_videos
-               (channel, video_id, title, published_at, first_seen_at, status)
-               VALUES (?, ?, ?, ?, ?, ?)""",
-            (channel, video_id, title, published_at, iso(now_utc()), status),
+               (channel, video_id, source_channel_id, title, published_at, first_seen_at, status)
+               VALUES (?, ?, ?, ?, ?, ?, ?)""",
+            (channel, video_id, source, title, published_at, iso(now_utc()), status),
         )
         self.conn.commit()
-        return cur.rowcount > 0
+        if cur.rowcount > 0:
+            return True
+        if source:
+            # Backfill source attribution for rows recorded before multi-source tracking.
+            self.conn.execute(
+                """UPDATE seen_videos SET source_channel_id=?
+                   WHERE channel=? AND video_id=? AND (source_channel_id IS NULL OR source_channel_id='')""",
+                (source, channel, video_id),
+            )
+            self.conn.commit()
+        return False
 
     def get_video(self, channel: str, video_id: str) -> dict | None:
         row = self.conn.execute(
@@ -208,6 +227,15 @@ class DB:
         cols = ", ".join(f"{k}=?" for k in fields)
         vals = list(fields.values()) + [channel, video_id]
         self.conn.execute(f"UPDATE seen_videos SET {cols} WHERE channel=? AND video_id=?", vals)
+        self.conn.commit()
+
+    def backfill_source_for_video(self, channel: str, video_id: str, source_channel_id: str) -> None:
+        """Fill source attribution on old clips of this video once its source is known."""
+        self.conn.execute(
+            """UPDATE clips SET source_channel_id=?
+               WHERE channel=? AND video_id=? AND (source_channel_id IS NULL OR source_channel_id='')""",
+            (source_channel_id, channel, video_id),
+        )
         self.conn.commit()
 
     def mark_checked(self, channel: str) -> None:
@@ -310,8 +338,10 @@ class DB:
     ) -> list[dict]:
         marks = ",".join("?" for _ in statuses)
         rows = self.conn.execute(
-            f"""SELECT * FROM uploads WHERE channel=? AND status IN ({marks})
-                AND publish_at >= ? AND publish_at < ? ORDER BY publish_at""",
+            f"""SELECT u.*, c.source_channel_id AS source_channel_id
+                FROM uploads u LEFT JOIN clips c ON c.id = u.clip_id
+                WHERE u.channel=? AND u.status IN ({marks})
+                AND u.publish_at >= ? AND u.publish_at < ? ORDER BY u.publish_at""",
             [channel, *statuses, iso(start), iso(end)],
         ).fetchall()
         return [dict(r) for r in rows]
@@ -322,12 +352,25 @@ class DB:
         start, end = local_day_bounds_utc(day, tz_name)
         return self.uploads_between(channel, start, end, statuses)
 
-    def booked_publish_times(self, channel: str, statuses: Iterable[str] = REAL_UPLOAD_STATUSES) -> set[str]:
+    def booked_publish_times(
+        self,
+        channel: str,
+        statuses: Iterable[str] = REAL_UPLOAD_STATUSES,
+        source_id: str | None = None,
+    ) -> set[str]:
         marks = ",".join("?" for _ in statuses)
-        rows = self.conn.execute(
-            f"SELECT publish_at FROM uploads WHERE channel=? AND status IN ({marks}) AND publish_at IS NOT NULL",
-            [channel, *statuses],
-        ).fetchall()
+        if source_id is not None:
+            rows = self.conn.execute(
+                f"""SELECT u.publish_at FROM uploads u JOIN clips c ON c.id = u.clip_id
+                    WHERE u.channel=? AND u.status IN ({marks}) AND u.publish_at IS NOT NULL
+                    AND c.source_channel_id=?""",
+                [channel, *statuses, source_id],
+            ).fetchall()
+        else:
+            rows = self.conn.execute(
+                f"SELECT publish_at FROM uploads WHERE channel=? AND status IN ({marks}) AND publish_at IS NOT NULL",
+                [channel, *statuses],
+            ).fetchall()
         return {r["publish_at"] for r in rows}
 
     def real_upload_counts_by_day(self, channel: str, since: datetime) -> dict[str, int]:
@@ -346,7 +389,8 @@ class DB:
 
     def uploads_with_clips(self, channel: str | None = None, limit: int | None = None) -> list[dict]:
         sql = """
-            SELECT u.*, c.video_id AS source_video_id, c.start_sec, c.end_sec, c.quote,
+            SELECT u.*, c.video_id AS source_video_id, c.source_channel_id AS source_channel_id,
+                   c.start_sec, c.end_sec, c.quote,
                    c.hook_text, c.on_screen_hook, c.format, c.style, c.score, c.meta_json, c.file_path
             FROM uploads u JOIN clips c ON c.id = u.clip_id
         """

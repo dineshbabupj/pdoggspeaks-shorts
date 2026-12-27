@@ -26,24 +26,27 @@ destination:
   channel_id: UC2L_zDrZlaNqZL9WevDgcLQ       # Trichy360Students
   handle: "@trichy360_students"
   refresh_token_secret: YT_REFRESH_TOKEN_TRICHY360STUDENTS
-  client_id_secret: YT_CLIENT_ID
-  client_secret_secret: YT_CLIENT_SECRET
-  # Shares the existing Google Cloud project: 3 channels x 2 Shorts/day x
-  # (1600 + 50) = 9,900 units/day <= 10,000 daily quota.
-  quota_project: youtube
+  # Dedicated OAuth client in the Google Cloud project "milk feed app"
+  # (bhvcd-c9ec0), separate from the shared `youtube` project.
+  client_id_secret: YT_CLIENT_ID_TRICHY360STUDENTS
+  client_secret_secret: YT_CLIENT_SECRET_TRICHY360STUDENTS
+  # Dedicated Google Cloud project quota: 5 Shorts/day x (1600 upload + 50
+  # comment) = 8,250 units/day <= 10,000, leaving 1,750 units buffer/day.
+  quota_project: milk-feed-app
   category_id: "27"                          # Education
   made_for_kids: false
 
 schedule:
   timezone: Asia/Kolkata
-  slots: ["12:00", "19:00"]                  # 2 Shorts/day
+  slots: ["09:00", "11:30", "14:00", "17:00", "20:00"]   # 5 Shorts/day
   publish_lead_minutes: 15
 
 limits:
-  max_shorts_per_day: 2
+  max_shorts_per_day: 5
+  max_per_source_per_day: 2                  # at most 2/day from any one source
   max_duration_sec: 60
   min_duration_sec: 30
-  max_clips_per_run: 2
+  max_clips_per_run: 5
 
 # Source videos are 16:9 educational/current-affairs footage; keep the full
 # frame in a centred panel over a blurred backdrop, hook card above and

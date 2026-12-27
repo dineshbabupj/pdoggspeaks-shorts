@@ -194,7 +194,10 @@ def cmd_check_config(args: argparse.Namespace) -> int:
             cp_status = "ready (" + ",".join(crosspost.crosspost_platforms(ch)) + ")" if not missing else "waiting for " + ",".join(missing)
         src_ids = channel_source_ids(ch)
         src_display = ",".join(src_ids) or str(ch.get_path("source.channel_id") or "")
-        print(f"  - {name}: source={src_display} slots={ch.slots} cap={ch.max_per_day}/day "
+        cap_text = f"cap={ch.max_per_day}/day"
+        if ch.max_per_source_per_day:
+            cap_text += f" per-source={ch.max_per_source_per_day}/day"
+        print(f"  - {name}: source={src_display} slots={ch.slots} {cap_text} "
               f"refresh_token={present('destination.refresh_token_secret')} "
               f"client_id={present('destination.client_id_secret')} client_secret={present('destination.client_secret_secret')} "
               f"crosspost={cp_status}")
@@ -220,8 +223,11 @@ def cmd_list_channels(args: argparse.Namespace) -> int:
         st = styles.styles_summary(ch)
         rot = ",".join(f"{k}={v}" for k, v in st["slot_rotation"].items())
         src_display = ",".join(channel_source_ids(ch)) or str(ch.get_path("source.channel_id") or "")
+        cap_text = f"cap={ch.max_per_day}/day"
+        if ch.max_per_source_per_day:
+            cap_text += f" per_source={ch.max_per_source_per_day}/day"
         print(f"{name:24} {state:8} lang={ch.language} src={src_display} "
-              f"slots={','.join(ch.slots)} cap={ch.max_per_day}/day layout={ch.get_path('reframe.layout')} "
+              f"slots={','.join(ch.slots)} {cap_text} layout={ch.get_path('reframe.layout')} "
               f"style={st['default']}{'+rotation' if st['enabled'] else ''}"
               + (f" ({rot})" if rot else ""))
     return 0
