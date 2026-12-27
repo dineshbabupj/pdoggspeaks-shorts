@@ -1,31 +1,31 @@
 # Weekly report - Auto Shorts
 
-Period: 2026-12-19T23:22:04Z -> 2026-12-26T23:22:04Z
+Period: 2026-12-20T04:02:13Z -> 2026-12-27T04:02:13Z
 
 | Metric | Value |
 |---|---|
 | Shorts uploaded | 17 |
-| Views | 82052 |
-| Likes | 808 |
+| Views | 87259 |
+| Likes | 842 |
 | Failures | 2 |
 | Workflow runs | 62 |
-| GitHub Actions minutes used | 46.5 |
+| GitHub Actions minutes used | 45.8 |
 
 ## Channels
 
 | Channel | Uploads | Views | Likes | Failures | Runs | Actions minutes |
 |---|---:|---:|---:|---:|---:|---:|
-| Pdoggspeaks Shorts (`pdoggspeaks`) | 6 | 238 | 2 | 2 | 31 | 18.0 |
-| Savukku Vagayara (`savukku`) | 11 | 81814 | 806 | 0 | 31 | 28.4 |
+| Pdoggspeaks Shorts (`pdoggspeaks`) | 6 | 291 | 2 | 2 | 31 | 18.0 |
+| Savukku Vagayara (`savukku`) | 11 | 86968 | 840 | 0 | 31 | 27.8 |
 
 ## Top Shorts this week
 
-- `pdoggspeaks` DC IPL 2027 bowling attack: Will the new combination fail? - 144 views - https://youtube.com/shorts/NQt-jpqHL9g
+- `pdoggspeaks` DC IPL 2027 bowling attack: Will the new combination fail? - 145 views - https://youtube.com/shorts/NQt-jpqHL9g
 - `pdoggspeaks` IND vs SL 1st T20I preview: Why is Shivam Dube still here? - 49 views - https://youtube.com/shorts/IebOSRCxop4
-- `pdoggspeaks` RR IPL 2027 auction review: Why trades backfire? - 33 views - https://youtube.com/shorts/HN4JiDymEqk
-- `savukku` 90களில் இருந்த தண்ணீர் பஞ்சம் மீண்டும் வருகிறதா? - 36828 views - https://youtube.com/shorts/7AKr0QfZZiU
-- `savukku` பாஜக வெற்றி விழா விமர்சனம்: Savukku Shankar - 13370 views - https://youtube.com/shorts/EJJqbc0sSu4
-- `savukku` நார்வே பயணம்: ரூ.3.5 கோடி செலவு ஏன்? - 7887 views - https://youtube.com/shorts/wdHKboFJDCE
+- `pdoggspeaks` Ben Stokes IPL auction KKR: Why he gives his life - 48 views - https://youtube.com/shorts/iHoJtxXI3r8
+- `savukku` 90களில் இருந்த தண்ணீர் பஞ்சம் மீண்டும் வருகிறதா? - 37553 views - https://youtube.com/shorts/7AKr0QfZZiU
+- `savukku` பாஜக வெற்றி விழா விமர்சனம்: Savukku Shankar - 13447 views - https://youtube.com/shorts/EJJqbc0sSu4
+- `savukku` நார்வே பயணம்: ரூ.3.5 கோடி செலவு ஏன்? - 7983 views - https://youtube.com/shorts/wdHKboFJDCE
 
 ## Failures this week
 
