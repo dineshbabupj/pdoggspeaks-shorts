@@ -1,23 +1,23 @@
 # Weekly report - Auto Shorts
 
-Period: 2026-12-22T11:58:07Z -> 2026-12-29T11:58:07Z
+Period: 2026-12-22T15:20:49Z -> 2026-12-29T15:20:49Z
 
 | Metric | Value |
 |---|---|
-| Shorts uploaded | 20 |
-| Views | 83653 |
-| Likes | 846 |
-| Failures | 73 |
-| Workflow runs | 66 |
-| GitHub Actions minutes used | 100.0 |
+| Shorts uploaded | 21 |
+| Views | 80706 |
+| Likes | 833 |
+| Failures | 80 |
+| Workflow runs | 67 |
+| GitHub Actions minutes used | 105.9 |
 
 ## Channels
 
 | Channel | Uploads | Views | Likes | Failures | Runs | Actions minutes |
 |---|---:|---:|---:|---:|---:|---:|
-| Pdoggspeaks Shorts (`pdoggspeaks`) | 8 | 943 | 6 | 1 | 29 | 18.9 |
-| Savukku Vagayara (`savukku`) | 12 | 82710 | 840 | 0 | 29 | 28.4 |
-| Trichy360Students (`trichy360students`) | 0 | 0 | 0 | 72 | 8 | 52.7 |
+| Pdoggspeaks Shorts (`pdoggspeaks`) | 9 | 943 | 6 | 1 | 29 | 15.8 |
+| Savukku Vagayara (`savukku`) | 12 | 79763 | 827 | 0 | 29 | 28.4 |
+| Trichy360Students (`trichy360students`) | 0 | 0 | 0 | 79 | 9 | 61.7 |
 
 ## Top Shorts this week
 
@@ -30,6 +30,13 @@ Period: 2026-12-22T11:58:07Z -> 2026-12-29T11:58:07Z
 
 ## Failures this week
 
+- [2026-12-29T15:29:50Z] `trichy360students` upload: 84 ஆண்டு கொள்கை கைவிடுதலா? | AIADMK DMK policy - ConfigError: Channel 'trichy360students': environment variable 'YT_CLIENT_ID_TRICHY360STUDENTS' (from 'destination.client_id_secret') is not set
+- [2026-12-29T15:28:12Z] `trichy360students` upload: DMK vs Congress political violence: 91-ல் என்ன நடந்தது? - ConfigError: Channel 'trichy360students': environment variable 'YT_CLIENT_ID_TRICHY360STUDENTS' (from 'destination.client_id_secret') is not set
+- [2026-12-29T15:26:52Z] `trichy360students` upload: DMK Congress history: 1989 தேர்தல் மோதல் என்ன? - ConfigError: Channel 'trichy360students': environment variable 'YT_CLIENT_ID_TRICHY360STUDENTS' (from 'destination.client_id_secret') is not set
+- [2026-12-29T15:25:22Z] `trichy360students` upload: AIADMK vs DMK politics: 50 ஆண்டுகள் முரண் பற்றி EPS - ConfigError: Channel 'trichy360students': environment variable 'YT_CLIENT_ID_TRICHY360STUDENTS' (from 'destination.client_id_secret') is not set
+- [2026-12-29T15:21:58Z] `trichy360students` video: DMKவுக்கு எதிராக ஒரு தீர்மானம் இல்லையே எடப்பாடி சார் மிச்சசொச்ச வாக்கையும் தனுஷ் கொண்டல்லபோறார்- மணி - yHi_f3XHjFI @74s: ConfigError: Channel 'trichy360students': environment variable 'YT_CLIENT_ID_TRICHY360STUDENTS' (from 'destination.client_id_secret') is not set
+- [2026-12-29T15:21:58Z] `trichy360students` video: திமுக காங்கிரஸ் மோதல் பழைய நினைவுகளை ஞாபகப்படுத்துகின்றது - மணி - OrCHCyTXmxE @22s: ConfigError: Channel 'trichy360students': environment variable 'YT_CLIENT_ID_TRICHY360STUDENTS' (from 'destination.client_id_secret') is not set; OrCHCyTXmxE @124s: ConfigError: Chan
+- [2026-12-29T15:21:58Z] `trichy360students` video: #cmvijay #cmjosephvijay #thalapathy #tvk #tamiltrending #jananayagan #vijay #tamilshorts #dmk - fvpgn7dQTng @15s: ConfigError: Channel 'trichy360students': environment variable 'YT_CLIENT_ID_TRICHY360STUDENTS' (from 'destination.client_id_secret') is not set
 - [2026-12-29T12:04:08Z] `trichy360students` upload: 6000 கோடி நிவாரணம் அறிவிப்பு | CM vijay tvk - ConfigError: Channel 'trichy360students': environment variable 'YT_CLIENT_ID_TRICHY360STUDENTS' (from 'destination.client_id_secret') is not set
 - [2026-12-29T11:59:02Z] `trichy360students` video: #cmvijay #cmjosephvijay #thalapathy #tvk #tamiltrending #jananayagan #vijay #tamilshorts #dmk - 7p9GMf-jR0I @23s: ConfigError: Channel 'trichy360students': environment variable 'YT_CLIENT_ID_TRICHY360STUDENTS' (from 'destination.client_id_secret') is not set
 - [2026-12-29T11:59:02Z] `trichy360students` video: #cmvijay #cmjosephvijay #thalapathy #tvk #tamiltrending #jananayagan #vijay #tamilshorts #dmk - FetchError: Whisper returned an empty transcript
@@ -38,12 +45,5 @@ Period: 2026-12-22T11:58:07Z -> 2026-12-29T11:58:07Z
 - [2026-12-29T02:57:20Z] `trichy360students` upload: Annamalai BJP face பற்றி மணி கூறுவது என்ன? - ConfigError: Channel 'trichy360students': environment variable 'YT_CLIENT_ID_TRICHY360STUDENTS' (from 'destination.client_id_secret') is not set
 - [2026-12-29T02:56:35Z] `trichy360students` upload: 30 நாள் சிறை! விஜயகாந்த் செய்த அதிரடி உதவி பற்றி தியாகு - ConfigError: Channel 'trichy360students': environment variable 'YT_CLIENT_ID_TRICHY360STUDENTS' (from 'destination.client_id_secret') is not set
 - [2026-12-29T02:55:36Z] `trichy360students` upload: மேகதாது பிரச்சனை: அனைத்துக் கட்சிக் கூட்டமா இல்லையா? - ConfigError: Channel 'trichy360students': environment variable 'YT_CLIENT_ID_TRICHY360STUDENTS' (from 'destination.client_id_secret') is not set
-- [2026-12-29T02:54:45Z] `trichy360students` upload: ADMK politics discussion: காங்கிரஸைப் போல சரியும் அதிமுக? - ConfigError: Channel 'trichy360students': environment variable 'YT_CLIENT_ID_TRICHY360STUDENTS' (from 'destination.client_id_secret') is not set
-- [2026-12-29T02:53:33Z] `trichy360students` upload: TVK Vijay speech: அமைச்சரவையில் 20 பெண்களுக்கு இடம்? - ConfigError: Channel 'trichy360students': environment variable 'YT_CLIENT_ID_TRICHY360STUDENTS' (from 'destination.client_id_secret') is not set
-- [2026-12-29T02:52:33Z] `trichy360students` video: அண்ணாமலை BJPயின் 2000மாவது முகமூடி இதற்கு தமிழ்நாட்டு மக்கள் தக்க பதிலடி கொடுப்பாங்க - மணி - 8GdqAIrZLdA @0s: ConfigError: Channel 'trichy360students': environment variable 'YT_CLIENT_ID_TRICHY360STUDENTS' (from 'destination.client_id_secret') is not set
-- [2026-12-29T02:52:33Z] `trichy360students` video: நான் விஜயகாந் கட்சியில சேருவேன் என திமுக எதிர்பார்த்த நேரம் எனக்கு ஒரு அழைப்பு - தியாகு - ki_vRljtvAI @26s: ConfigError: Channel 'trichy360students': environment variable 'YT_CLIENT_ID_TRICHY360STUDENTS' (from 'destination.client_id_secret') is not set
-- [2026-12-29T02:52:33Z] `trichy360students` video: மேகதாது பிரச்சனை பற்றி அனைத்து கட்சி கூட்டத்தை கூட்டி இருந்தால் சிறப்பாக இருந்திருக்கும் - மணி - owTOatGVjQA @48s: ConfigError: Channel 'trichy360students': environment variable 'YT_CLIENT_ID_TRICHY360STUDENTS' (from 'destination.client_id_secret') is not set
-- [2026-12-29T02:52:33Z] `trichy360students` video: #cmvijay #cmjosephvijay #thalapathy #tvk #tamiltrending #jananayagan #vijay #tamilshorts #dmk - MhxFabqkeZM @15s: ConfigError: Channel 'trichy360students': environment variable 'YT_CLIENT_ID_TRICHY360STUDENTS' (from 'destination.client_id_secret') is not set
-- [2026-12-29T02:52:33Z] `trichy360students` video: #cmvijay #cmjosephvijay #thalapathy #tvk #tamiltrending #jananayagan #vijay #tamilshorts #dmk - 3Tf0zS0n0Yo @0s: ConfigError: Channel 'trichy360students': environment variable 'YT_CLIENT_ID_TRICHY360STUDENTS' (from 'destination.client_id_secret') is not set
 
 _Daily caps are per channel (default 2 Shorts, plus optional limits.max_per_source_per_day per source); quota budget: 10000 units per Google Cloud project per day._

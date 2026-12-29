@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-29T11:58:07Z",
-  "generated_at_local": "29 Dec 2026, 5:28 PM",
+  "generated_at": "2026-12-29T15:20:49Z",
+  "generated_at_local": "29 Dec 2026, 8:50 PM",
   "timezone": "Asia/Kolkata",
   "today": "2026-12-29",
   "app": {
@@ -12,14 +12,14 @@
     "channels": 3,
     "enabled_channels": 3,
     "uploads": 38,
-    "clips": 68,
-    "clips_7d": 51,
+    "clips": 72,
+    "clips_7d": 54,
     "views": 109596,
     "likes": 1005,
     "short_today": 4,
     "cap_today": 9,
-    "actions_minutes_month": 126.5,
-    "runs_today": 6
+    "actions_minutes_month": 135.5,
+    "runs_today": 9
   },
   "channels": [
     {
@@ -68,11 +68,6 @@
       },
       "next_slots": [
         {
-          "at": "2026-12-29T13:30:00Z",
-          "local": "2026-12-29 19:00",
-          "state": "booked"
-        },
-        {
           "at": "2026-12-30T06:30:00Z",
           "local": "2026-12-30 12:00",
           "state": "free"
@@ -86,12 +81,17 @@
           "at": "2026-12-31T06:30:00Z",
           "local": "2026-12-31 12:00",
           "state": "free"
+        },
+        {
+          "at": "2026-12-31T13:30:00Z",
+          "local": "2026-12-31 19:00",
+          "state": "free"
         }
       ],
       "totals": {
         "uploads": 17,
         "clips": 17,
-        "clips_7d": 9,
+        "clips_7d": 8,
         "views": 1202,
         "likes": 7
       },
@@ -102,17 +102,17 @@
         "limit": 10000,
         "remaining": 10000
       },
-      "last_checked": "2026-12-29T11:59:01Z",
-      "last_checked_local": "29 Dec 2026, 5:29 PM",
-      "last_run_local": "29 Dec 2026, 5:29 PM",
+      "last_checked": "2026-12-29T15:21:57Z",
+      "last_checked_local": "29 Dec 2026, 8:51 PM",
+      "last_run_local": "29 Dec 2026, 8:51 PM",
       "recent": [
         {
           "id": 62,
           "title": "PBKS squad analysis: Why this team is unstoppable",
           "youtube_video_id": "HC4AqXpVtWU",
           "youtube_url": "https://youtube.com/shorts/HC4AqXpVtWU",
-          "status": "scheduled",
-          "status_label": "Scheduled",
+          "status": "uploaded",
+          "status_label": "Published",
           "publish_at": "2026-12-29T13:30:00Z",
           "publish_at_local": "29 Dec 2026, 7:00 PM",
           "uploaded_at_local": "29 Dec 2026, 8:17 AM",
@@ -135,13 +135,13 @@
             "facebook": {
               "status": "pending",
               "remote_id": null,
-              "error": null,
+              "error": "MetaError: Any of the pages_read_engagement, pages_manage_metadata,\n        pages_read_user_content, pages_manage_ads, pages_show_list or\n        pages_messaging permission(s) must be granted before impersonating a\n        user's page. | code=190 | http=400 | fbtrace=ApsPOOrkHeEC7jSeeTuaNRu",
               "posted_at": null
             },
             "instagram": {
               "status": "pending",
               "remote_id": null,
-              "error": null,
+              "error": "MetaError: Any of the pages_read_engagement, pages_manage_metadata,\n        pages_read_user_content, pages_manage_ads, pages_show_list or\n        pages_messaging permission(s) must be granted before impersonating a\n        user's page. | code=190 | http=400 | fbtrace=AuJqsC-ftbNUHDs-83_XC5r",
               "posted_at": null
             }
           },
@@ -176,13 +176,13 @@
             "facebook": {
               "status": "pending",
               "remote_id": null,
-              "error": "MetaError: Any of the pages_read_engagement, pages_manage_metadata,\n        pages_read_user_content, pages_manage_ads, pages_show_list or\n        pages_messaging permission(s) must be granted before impersonating a\n        user's page. | code=190 | http=400 | fbtrace=A0y-w0lEeUSkQXJOXP14N4L",
+              "error": "MetaError: Any of the pages_read_engagement, pages_manage_metadata,\n        pages_read_user_content, pages_manage_ads, pages_show_list or\n        pages_messaging permission(s) must be granted before impersonating a\n        user's page. | code=190 | http=400 | fbtrace=AZ5C_DvpCH7uBkBZpwQeRPP",
               "posted_at": null
             },
             "instagram": {
               "status": "pending",
               "remote_id": null,
-              "error": "MetaError: Any of the pages_read_engagement, pages_manage_metadata,\n        pages_read_user_content, pages_manage_ads, pages_show_list or\n        pages_messaging permission(s) must be granted before impersonating a\n        user's page. | code=190 | http=400 | fbtrace=ADIbrqmqqTwVzlazyF99AOs",
+              "error": "MetaError: Any of the pages_read_engagement, pages_manage_metadata,\n        pages_read_user_content, pages_manage_ads, pages_show_list or\n        pages_messaging permission(s) must be granted before impersonating a\n        user's page. | code=190 | http=400 | fbtrace=APQZEEX_omHcch-ExDd2Yum",
               "posted_at": null
             }
           },
@@ -665,11 +665,6 @@
       },
       "next_slots": [
         {
-          "at": "2026-12-29T13:30:00Z",
-          "local": "2026-12-29 19:00",
-          "state": "booked"
-        },
-        {
           "at": "2026-12-30T06:30:00Z",
           "local": "2026-12-30 12:00",
           "state": "free"
@@ -682,6 +677,11 @@
         {
           "at": "2026-12-31T06:30:00Z",
           "local": "2026-12-31 12:00",
+          "state": "free"
+        },
+        {
+          "at": "2026-12-31T13:30:00Z",
+          "local": "2026-12-31 19:00",
           "state": "free"
         }
       ],
@@ -699,17 +699,17 @@
         "limit": 10000,
         "remaining": 10000
       },
-      "last_checked": "2026-12-29T11:59:02Z",
-      "last_checked_local": "29 Dec 2026, 5:29 PM",
-      "last_run_local": "29 Dec 2026, 5:29 PM",
+      "last_checked": "2026-12-29T15:21:57Z",
+      "last_checked_local": "29 Dec 2026, 8:51 PM",
+      "last_run_local": "29 Dec 2026, 8:51 PM",
       "recent": [
         {
           "id": 64,
           "title": "20 நிமிட ரகசிய சந்திப்பு | Savukku Shankar",
           "youtube_video_id": "pRIrzF4UG1U",
           "youtube_url": "https://youtube.com/shorts/pRIrzF4UG1U",
-          "status": "scheduled",
-          "status_label": "Scheduled",
+          "status": "uploaded",
+          "status_label": "Published",
           "publish_at": "2026-12-29T13:30:00Z",
           "publish_at_local": "29 Dec 2026, 7:00 PM",
           "uploaded_at_local": "29 Dec 2026, 8:22 AM",
@@ -730,16 +730,16 @@
           "main_url": "https://www.youtube.com/watch?v=hCCUOxST0sE",
           "crossposts": {
             "facebook": {
-              "status": "pending",
-              "remote_id": null,
+              "status": "posted",
+              "remote_id": "1889958468858027",
               "error": null,
-              "posted_at": null
+              "posted_at": "2026-12-29T15:21:02Z"
             },
             "instagram": {
-              "status": "pending",
-              "remote_id": null,
+              "status": "posted",
+              "remote_id": "18385730719212651",
               "error": null,
-              "posted_at": null
+              "posted_at": "2026-12-29T15:21:56Z"
             }
           },
           "source_handle": "@savukkumedianetwork"
@@ -1210,8 +1210,8 @@
           "META_IG_USER_ID_SAVUKKU"
         ],
         "summary": {
-          "posted": 10,
-          "pending": 2,
+          "posted": 12,
+          "pending": 0,
           "failed": 22
         }
       },
@@ -1274,11 +1274,6 @@
       },
       "next_slots": [
         {
-          "at": "2026-12-29T14:30:00Z",
-          "local": "2026-12-29 20:00",
-          "state": "free"
-        },
-        {
           "at": "2026-12-30T03:30:00Z",
           "local": "2026-12-30 09:00",
           "state": "free"
@@ -1292,12 +1287,17 @@
           "at": "2026-12-30T08:30:00Z",
           "local": "2026-12-30 14:00",
           "state": "free"
+        },
+        {
+          "at": "2026-12-30T11:30:00Z",
+          "local": "2026-12-30 17:00",
+          "state": "free"
         }
       ],
       "totals": {
         "uploads": 0,
-        "clips": 30,
-        "clips_7d": 30,
+        "clips": 34,
+        "clips_7d": 34,
         "views": 0,
         "likes": 0
       },
@@ -1308,10 +1308,122 @@
         "limit": 10000,
         "remaining": 10000
       },
-      "last_checked": "2026-12-29T11:59:02Z",
-      "last_checked_local": "29 Dec 2026, 5:29 PM",
-      "last_run_local": "29 Dec 2026, 5:29 PM",
+      "last_checked": "2026-12-29T15:21:58Z",
+      "last_checked_local": "29 Dec 2026, 8:51 PM",
+      "last_run_local": "29 Dec 2026, 8:51 PM",
       "recent": [
+        {
+          "id": 74,
+          "title": "84 ஆண்டு கொள்கை கைவிடுதலா? | AIADMK DMK policy",
+          "youtube_video_id": "",
+          "youtube_url": "",
+          "status": "failed",
+          "status_label": "Failed",
+          "publish_at": "2026-12-30T03:30:00Z",
+          "publish_at_local": "30 Dec 2026, 9:00 AM",
+          "uploaded_at_local": "29 Dec 2026, 8:59 PM",
+          "format": "stat_card",
+          "style": "news_clean",
+          "style_label": "News clean (default)",
+          "source_title": "DMKவுக்கு எதிராக ஒரு தீர்மானம் இல்லையே எடப்பாடி சார் மிச்சசொச்ச வாக்கையும் தனுஷ் கொண்டல்லபோறார்- மணி",
+          "source_video_id": "yHi_f3XHjFI",
+          "source_channel_id": "UCuJmg9Gw1uO-JGVLk9iACDw",
+          "source_url": "https://www.youtube.com/watch?v=yHi_f3XHjFI",
+          "quote": "84 ஆண்டுகளாக அந்த கட்சிக்கு ஒரே ஒரு கொள்கை ஆன்டி டிஎம்கே. அதை மொத்தமா கைவிட்டாச்சு. ஜெயலலிதா இருந்த வரைக்கும் அந்த அரசியல் என்பது வேறு. பொது பார்வையில் பார்க்கும்பொழுது புதியதாக பார்ப்பவர்களுக்கு அது என்ன திருமணத்துல கலந்துக்கிறது என்னங்க தப்பு? அதை ஏன் அங்க ஒரு இஸ்யூ ஆக்குறீங்கன்னு. இங்க இருக்கக்கூடிய அரசியல் பின்புலம் தெரிந்தால், சம்பந்தப்பட்டவர்களின் லட்சணம் தெரிந்தால் அது எவ்வளவு பெரிய ஒரு தவறு. அதிமுகன்ற கட்சிய ஜெயலலிதாவ சின்னாபின்னமாக்கிய ஒரு ஒரு தொலைக்காட்சியோட திருமணம் அது. அந்த ஓனருடைய திருமணம். அங்க தனிமனித உறவுகளுக்கெல்லாம் எந்த இடமும் கிடையாது. அதை மீறி அவர்கள் பத்திரிக்கை தர்மமும் இல்லை, குறைந்தபட்ச அரசியல் நாகரிகமும் இல்லை. எந்த தர்மமும் இல்லாதவர்கள் அவர்கள். அவர்களுடைய நிகழ்ச்சிகள்ல போய் நீங்க கலந்துக்கிறீங்கன்னா ஜெயலலிதா இருந்தா அது நடக்குமா? ஜெயலலிதா மரணத்துக்கு அவர்கள் ஒரு விதத்தில் காரணமானவங்க. சோ, உங்க ஆங்கிள்ல இருந்து நீங்க பாத்தீங்கன்னா அதைவிட இதைவிட ஒரு பெரிய துரோகம் ஜெயலலிதாவுடைய நினைவுகளுக்கு செய்வது எதுவுமே இருக்க முடியாது.",
+          "hook": "84 ஆண்டு கொள்கை",
+          "search_phrase": "AIADMK DMK policy Mani analysis",
+          "views": null,
+          "likes": null,
+          "error": "ConfigError: Channel 'trichy360students': environment variable 'YT_CLIENT_ID_TRICHY360STUDENTS' (from 'destination.client_id_secret') is not set",
+          "has_synthetic_voice": false,
+          "main_url": "https://www.youtube.com/watch?v=yHi_f3XHjFI",
+          "crossposts": {},
+          "source_handle": "@jeyasdo"
+        },
+        {
+          "id": 73,
+          "title": "DMK vs Congress political violence: 91-ல் என்ன நடந்தது?",
+          "youtube_video_id": "",
+          "youtube_url": "",
+          "status": "failed",
+          "status_label": "Failed",
+          "publish_at": "2026-12-30T03:30:00Z",
+          "publish_at_local": "30 Dec 2026, 9:00 AM",
+          "uploaded_at_local": "29 Dec 2026, 8:58 PM",
+          "format": "hook_card",
+          "style": "news_clean",
+          "style_label": "News clean (default)",
+          "source_title": "திமுக காங்கிரஸ் மோதல் பழைய நினைவுகளை ஞாபகப்படுத்துகின்றது - மணி",
+          "source_video_id": "OrCHCyTXmxE",
+          "source_channel_id": "UCuJmg9Gw1uO-JGVLk9iACDw",
+          "source_url": "https://www.youtube.com/watch?v=OrCHCyTXmxE",
+          "quote": "நம்ம மவுண்ட் ரோடுல அண்ணா சாலை ஜெமினி ஃபிளை ஓவர் கீழ அந்த குதிரை சிலை இருக்குல்ல அதுக்கு கீழ வந்து கிட்டத்தட்ட காங்கிரஸ் அண்ணா திமுகவினர் ஒரு மூன்று மணி நேரம் சாலை மறியல் செஞ்சாங்க த்ரீ ஹவர்ஸ். நான் ஏன் இத சொல்றேன்னா இந்த பொலிட்டிகல் வயலன்ஸ் அதுக்கு பிறகு வந்து அந்த தேர்தல்ல ஸ்வீப் பண்ணாங்க. கலைஞர் அதன் பிறகு வந்து அந்த ராஜீவ் காந்தி தோத்து விபி சிங் கவர்மெண்ட் அப்புறம் சந்திரசேகர் கவர்மெண்ட் 91 ல வந்து கர்நாடக கவர்மெண்ட் டிஸ்மிஸ் பண்ணிட்டு காங்கிரஸ் அண்ணா திமுக கூட்டணி ராஜீவ் படுகொலை. ரெண்டாவது இன்சிடென்ட் நேர்ல பார்த்தது ராஜீவ் படுகொலைக்கு பிறகு திமுகவினருடைய வீடுகள், கடைகள், கொடிக்கம்பங்கள், கட்சி அலுவலகங்கள் சூறையாடப்பட்டது. பெரிய அளவுல சூறையாடப்பட்டது. அதிமுக காங்கிரஸ் ரெண்டு பேரும் ஏன்னா ராஜீவ் காந்தி படுகொலைக்கு திமுக தான் காரணம் என்று ஒரு பிரச்சாரம் நடந்தது. அதாவது பொலிட்டிகல் வயலன்ஸ்ல வந்து டிஎம்கே நிறைய ஈடுபட்டு இருக்கு. ஆனா திமுகவும் அதுக்கு விக்டிமாவும் இருந்துருக்கு. 91 ல நான் நேர்ல பார்த்தது பல இடங்கள்ல வந்து தமிழ்நாடு முழுவதும் வந்து திமுகவினருடைய கொடிக்கம்பங்கள் அதுவும் குறிப்பா திருவள்ளூர், ஸ்ரீபெரும்புதூர் போன்ற இடங்கள்ல வந்து ஏன்னா ஸ்ரீபெரும்புதூர்ல அந்த படுகொலைக்கு பிறகு அந்த கொடிக்கம்பங்கள் வெட்டப்பட்டன.",
+          "hook": "91 இல் பெரும் அதிர்ச்சி!",
+          "search_phrase": "DMK vs Congress political violence 1991",
+          "views": null,
+          "likes": null,
+          "error": "ConfigError: Channel 'trichy360students': environment variable 'YT_CLIENT_ID_TRICHY360STUDENTS' (from 'destination.client_id_secret') is not set",
+          "has_synthetic_voice": true,
+          "main_url": "https://www.youtube.com/watch?v=OrCHCyTXmxE",
+          "crossposts": {},
+          "source_handle": "@jeyasdo"
+        },
+        {
+          "id": 72,
+          "title": "DMK Congress history: 1989 தேர்தல் மோதல் என்ன?",
+          "youtube_video_id": "",
+          "youtube_url": "",
+          "status": "failed",
+          "status_label": "Failed",
+          "publish_at": "2026-12-30T03:30:00Z",
+          "publish_at_local": "30 Dec 2026, 9:00 AM",
+          "uploaded_at_local": "29 Dec 2026, 8:56 PM",
+          "format": "commentary_intro",
+          "style": "news_clean",
+          "style_label": "News clean (default)",
+          "source_title": "திமுக காங்கிரஸ் மோதல் பழைய நினைவுகளை ஞாபகப்படுத்துகின்றது - மணி",
+          "source_video_id": "OrCHCyTXmxE",
+          "source_channel_id": "UCuJmg9Gw1uO-JGVLk9iACDw",
+          "source_url": "https://www.youtube.com/watch?v=OrCHCyTXmxE",
+          "quote": "இது 67-ல கிட்டத்தட்ட 60 ஆண்டுகளுக்கு முன்பு திமுக காங்கிரஸ் ஆட்சி அதிகாரத்தை காங்கிரஸ் இழந்தப்ப அந்த தேர்தல் காலகட்டங்கள்ல அதுக்கு பிறகு காங்கிரஸ் திமுக கிட்ட இந்த மோதல் நடந்திருக்கு. அதன் பிறகு எனக்கு நன்றாக நினைவு இருக்கிறது 89 மக்களவைத் தேர்தல் நவம்பர் மாசம் தமிழகத்துல ஜெயலலிதா தலைமையிலான அதிமுகவும் தமிழ்நாடு காங்கிரஸ் கமிட்டி தலைவர் வாழப்பாடி அவர் தலைமையிலான மத்தியில ராஜீவ் காந்தி அவர் பதவி இழக்கிறார் அந்த பிரதமர் அந்த போட்டி போட்ட தேர்தல். காங்கிரஸ் அதிமுக கூட்டணி, ஐக்கிய கம்யூனிஸ்ட் கட்சின்னு, இந்திய கம்யூனிஸ்ட் கட்சின்னு பிரிஞ்ச தாப்பாண்டி இந்த மூணு கட்சிகள் சேர்ந்து நின்ன தொகுதியில வந்து பாண்டிச்சேரி உட்பட 40 சீட்ல 39 சீட் ஜெயிச்சாங்க. 39 சீட். நாகப்பட்டினம் மட்டும் சிபிஐ ஜெயிச்சது. நான் நேல பார்த்த ஒரு தேர்தல் நான் ஏன் இதை நினைவு கூர்றேன்னா அப்ப வந்து இந்த வன்முறை வந்து காங்கிரஸுக்கும் திமுகவுக்கும் நிறையவே நடக்கும் அப்ப.",
+          "hook": "40 தொகுதிகள்!",
+          "search_phrase": "DMK Congress history",
+          "views": null,
+          "likes": null,
+          "error": "ConfigError: Channel 'trichy360students': environment variable 'YT_CLIENT_ID_TRICHY360STUDENTS' (from 'destination.client_id_secret') is not set",
+          "has_synthetic_voice": true,
+          "main_url": "https://www.youtube.com/watch?v=OrCHCyTXmxE",
+          "crossposts": {},
+          "source_handle": "@jeyasdo"
+        },
+        {
+          "id": 71,
+          "title": "AIADMK vs DMK politics: 50 ஆண்டுகள் முரண் பற்றி EPS",
+          "youtube_video_id": "",
+          "youtube_url": "",
+          "status": "failed",
+          "status_label": "Failed",
+          "publish_at": "2026-12-30T03:30:00Z",
+          "publish_at_local": "30 Dec 2026, 9:00 AM",
+          "uploaded_at_local": "29 Dec 2026, 8:55 PM",
+          "format": "question_hook",
+          "style": "news_clean",
+          "style_label": "News clean (default)",
+          "source_title": "#cmvijay #cmjosephvijay #thalapathy #tvk #tamiltrending #jananayagan #vijay #tamilshorts #dmk",
+          "source_video_id": "fvpgn7dQTng",
+          "source_channel_id": "UCOYIUzi3QFBhxKWBQL-NbBA",
+          "source_url": "https://www.youtube.com/watch?v=fvpgn7dQTng",
+          "quote": "மக்கள் தீர்ப்பு திமுகவுக்கு எதிரானது. அந்த திமுகவின் தயவில் முதலமைச்சர் ஆவதற்காக எம்எல்ஏக்களை புதுச்சேரி விடுதியில் தங்க வைத்தது யார்? 50 ஆண்டுகள் எதிர்த்து போராடிய திமுகவுடன் கைகோர்த்ததை ஏற்காமல் உங்களை விட அதிகமான எம்எல்ஏக்களும் சுமார் 40க்கும் மேற்பட்ட மாவட்ட செயலாளர்களும் எங்களுடன் நின்றார்கள். திமுகவுடன் சேரக்கூடாது என்பதற்காக மக்கள் தீர்ப்பை மதித்து நாங்கள் தான் அண்ணா திமுக என்ற உணர்வோடு வாக்களித்தோம் என்று தெரிவித்திருக்கிறார். மேலும் ஆறு பேர் அமைச்சராக முயன்றோம் என்கிறீர்கள். நானோ என்னுடன் நிற்பவர்களோ யாரும் அமைச்சராகவில்லை. தாவேகாவுக்கோ வேறு கட்சிக்கோ போகவில்லை. இன்றும் இரட்டை இலையில் தான் நிற்கின்றோம். பதவிதான் வேண்டும் என்று நினைத்திருந்தால் இப்படி நின்றிருப்போமா?",
+          "hook": "50 ஆண்டு முரண்",
+          "search_phrase": "AIADMK vs DMK politics",
+          "views": null,
+          "likes": null,
+          "error": "ConfigError: Channel 'trichy360students': environment variable 'YT_CLIENT_ID_TRICHY360STUDENTS' (from 'destination.client_id_secret') is not set",
+          "has_synthetic_voice": false,
+          "main_url": "https://www.youtube.com/watch?v=fvpgn7dQTng",
+          "crossposts": {},
+          "source_handle": "@rajtecinfotamil"
+        },
         {
           "id": 70,
           "title": "6000 கோடி நிவாரணம் அறிவிப்பு | CM vijay tvk",
@@ -1535,118 +1647,6 @@
           "main_url": "https://www.youtube.com/watch?v=4ZTzNc7jqMI",
           "crossposts": {},
           "source_handle": "@rajtecinfotamil"
-        },
-        {
-          "id": 58,
-          "title": "Uzhavar Thiruvizha 38 கோடி | என்ன நடக்கிறது?",
-          "youtube_video_id": "",
-          "youtube_url": "",
-          "status": "failed",
-          "status_label": "Failed",
-          "publish_at": "2026-12-29T03:30:00Z",
-          "publish_at_local": "29 Dec 2026, 9:00 AM",
-          "uploaded_at_local": "28 Dec 2026, 10:42 PM",
-          "format": "stat_card",
-          "style": "news_clean",
-          "style_label": "News clean (default)",
-          "source_title": "#cmvijay #cmjosephvijay #thalapathy #tvk #tamiltrending #jananayagan #vijay #tamilshorts #dmk",
-          "source_video_id": "YLU6SP4yz3I",
-          "source_channel_id": "UCOYIUzi3QFBhxKWBQL-NbBA",
-          "source_url": "https://www.youtube.com/watch?v=YLU6SP4yz3I",
-          "quote": "38 கோடி ரூபாய் செலவுல உழவர் திருவிழா நடத்த போறாங்களாம். [இசை] என்ன பண்ணி கிழிச்சிட்டாங்கன்னு தெரியல. இந்தியாவுல இருக்கக்கூடிய அனைத்து மாநில அமைச்சர்களும் கலந்துகிட்டாங்க. நம்முடைய அமைச்சர் [இசை] எங்கயோ கொசுவண்டு அடிச்சிட்டு இருந்தாரு. இந்த அரசாங்கம் அரசாங்கம் இப்போ என்ன பண்ணி கிழிச்சிட்டாங்கன்னு தெரியல. வெற்றி தமிழர் திருநாள் அப்படின்னு சொல்லி 38 கோடி ரூபாய் செலவுல உழவர் திருவிழா நடத்த போறாங்களாம். அதுக்கு நம்முடைய விவசாயிகளுடைய இந்த துயரத்திற்கு, கண்ணீருக்கு, சாவுக்கு காரணமா இருக்கக்கூடிய கர்நாடக முதலமைச்சர் அவர்களையே சிறப்பு விருந்தினரா கூப்பிட்டு இருக்காங்க இந்த வெங்கட்ட தமிழக அரசு.",
-          "hook": "38 கோடி செலவு!",
-          "search_phrase": "Uzhavar Thiruvizha 38 crores",
-          "views": null,
-          "likes": null,
-          "error": "ConfigError: Channel 'trichy360students': environment variable 'YT_CLIENT_ID_TRICHY360STUDENTS' (from 'destination.client_id_secret') is not set",
-          "has_synthetic_voice": false,
-          "main_url": "https://www.youtube.com/watch?v=YLU6SP4yz3I",
-          "crossposts": {},
-          "source_handle": "@rajtecinfotamil"
-        },
-        {
-          "id": 57,
-          "title": "விஜயகாந்தின் உதவி: தியாகு சொன்ன உண்மை",
-          "youtube_video_id": "",
-          "youtube_url": "",
-          "status": "failed",
-          "status_label": "Failed",
-          "publish_at": "2026-12-28T06:00:00Z",
-          "publish_at_local": "28 Dec 2026, 11:30 AM",
-          "uploaded_at_local": "28 Dec 2026, 10:06 AM",
-          "format": "hook_card",
-          "style": "news_clean",
-          "style_label": "News clean (default)",
-          "source_title": "சிவாஜி சார் தொடக்கம் கடைநிலை நடிகர் வரை உதவிய கரம் தான் நண்பன் விஜயகாந் - நடிகர் தியாகு",
-          "source_video_id": "3AmqBDOo8Zc",
-          "source_channel_id": "UCuJmg9Gw1uO-JGVLk9iACDw",
-          "source_url": "https://www.youtube.com/watch?v=3AmqBDOo8Zc",
-          "quote": "சிவசிவா ஒருத்தர் ஓடி போயிட்டார் சார் வீட்டை விட்டு. ஒரு வாரமா அவங்க பொண்டாட்டி அழுகுது சார். அடிய சங்கத்துல வந்து அழுகுது. சார் விஜய் சொன்னா எல்லைம்மன் காலனி போயிட்டு வருவோம். எல்லைம்மன் கோயில் நாடக நடிகர் சாதாரண நடிகர். எளிச்சியான நடிகர் எல்லாம் கிடையாது. சாதாரண நடிகர் கேரக்டர் ஆர்டிஸ்ட். எல்லைம்மன் காலனில போய் பார்த்தா ஒரு வாரமா காணும். அவன் வீட்டுக்கு போன உடனே அந்த வீட்ல பொம்பளைங்க எல்லாம் ஓ ஓன்னு அழுகுது. அடிய சங்க தலைவர் என் வீட்டுக்கு வந்திருக்காரு. எங்க அப்பாவை கேக்குறாருன்னு சொல்லி அழுகுது. நாங்க ரெண்டு பேரும் வடலூருக்கு போயிருப்பாருடா அப்படின்னாங்க. நாங்க ரெண்டு பேரும் வடலூர் போனோம் சார். வடலூர்ல போய் தேடணும் சார். அந்த ராமலிங்க அடியார் ராமலிங்க சுவாமிகள் இதுல போய் வடலூர்ல இருப்பாரோ. நானும் சார் வண்டி எடுத்துட்டு போயிட்டேன் சார். போலீஸ் ஸ்டேஷன்ல கம்ப்ளைன்ட் பண்ணி எல்லாம் பண்ணி எல்லாம் செஞ்சுட்டு அவங்க வீட்ல வடலூர் பக்கம் போயிருக்காருன்னு நினைக்கிறாங்கன்னுட்டாங்க. வண்டி எடுத்துட்டு வடலூர் போயிட்டு சத்தியம் எங்க அம்மா மேல சத்தியம், நான் கும்பிடுற தெய்வத்தின் மேல, ஆஞ்சநேயர் மேல சத்தியம், நான் கும்பிடுற பாபா மேல சத்தியம் போயிட்டு கிடைக்கல. கவலைப்படாதீங்கன்னு சொல்லி அவங்க வீட்டுக்கு ஒரு அமௌன்ட்ட கொடுத்து விட்டு இருங்க நான் எப்படியாவது கண்டுபிடிச்சு கொடுக்கிறேன்.",
-          "hook": "தேடிய விஜயகாந்த்",
-          "search_phrase": "Vijayakanth and Thiagu",
-          "views": null,
-          "likes": null,
-          "error": "ConfigError: Channel 'trichy360students': environment variable 'YT_CLIENT_ID_TRICHY360STUDENTS' (from 'destination.client_id_secret') is not set",
-          "has_synthetic_voice": true,
-          "main_url": "https://www.youtube.com/watch?v=3AmqBDOo8Zc",
-          "crossposts": {},
-          "source_handle": "@jeyasdo"
-        },
-        {
-          "id": 56,
-          "title": "பொங்கல் பரிசு வேட்டி சேலை 800 கோடி டெண்டர் விவாதம்",
-          "youtube_video_id": "",
-          "youtube_url": "",
-          "status": "failed",
-          "status_label": "Failed",
-          "publish_at": "2026-12-28T06:00:00Z",
-          "publish_at_local": "28 Dec 2026, 11:30 AM",
-          "uploaded_at_local": "28 Dec 2026, 10:04 AM",
-          "format": "commentary_intro",
-          "style": "news_clean",
-          "style_label": "News clean (default)",
-          "source_title": "பொங்கல் பரிசு வேட்டி சேலை தனியாரிடம் கொடுக்கப்பட்டதா இதில் ஊழலா - மணி",
-          "source_video_id": "0-R83JA2hKg",
-          "source_channel_id": "UCuJmg9Gw1uO-JGVLk9iACDw",
-          "source_url": "https://www.youtube.com/watch?v=0-R83JA2hKg",
-          "quote": "எதிர்க்கட்சித் தலைவர் உதயநிதி ஸ்டாலின் குறிப்பிட்ட ஒரு விடயம் கவனிக்கத்தக்கது என்பதை நான் ஏற்றுக்கொள்கிறேன். அதாவது, இந்த அரசு ஒப்பந்தத்தின் மதிப்பு ஏறத்தாழ 800 கோடி ரூபாய் ஆகும் . இதை தமிழ்நாடு காதி வாரியம் போன்ற ஒரு அரசுத் துறைக்கு வழங்கினால் நன்றாக இருக்கும் . இவைதான் நடைமுறையில் உள்ள விதிகள் என்று கேள்விப்படுகிறோம். அந்தப் பகுதி வரை, உதயநிதி சொல்வதில் ஓரளவு நியாயம் இருப்பதாக நான் உணர்கிறேன் . அது ஏன் தனியார் தரப்பினருக்கு வழங்கப்பட்டது என்பது குறித்த முழு விவரங்கள் என்ன ? அவர்கள் பல்வேறு டெண்டர் விவகாரங்கள் குறித்துப் பேசிக்கொண்டிருக்கிறார்கள். இவையெல்லாம் மிகவும் சிக்கலானவை. இங்கே என்ன நடந்தது என்று எனக்குத் தெரியவில்லை . எனவே, ஊழல் நடந்ததா என்பதை என்னால் உறுதியாகச் சொல்ல முடியாது . உதயநிதி குறிப்பிட்ட ஒரு விடயம் கவனத்தில் கொள்ளத்தக்கது. அதை நிராகரிக்க முடியாது.",
-          "hook": "800 கோடி டெண்டர்",
-          "search_phrase": "பொங்கல் பரிசு வேட்டி சேலை டெண்டர்",
-          "views": null,
-          "likes": null,
-          "error": "ConfigError: Channel 'trichy360students': environment variable 'YT_CLIENT_ID_TRICHY360STUDENTS' (from 'destination.client_id_secret') is not set",
-          "has_synthetic_voice": true,
-          "main_url": "https://www.youtube.com/watch?v=0-R83JA2hKg",
-          "crossposts": {},
-          "source_handle": "@jeyasdo"
-        },
-        {
-          "id": 53,
-          "title": "CM Vijay & DMK டிராமா அரசியல் அம்பலம்!",
-          "youtube_video_id": "",
-          "youtube_url": "",
-          "status": "failed",
-          "status_label": "Failed",
-          "publish_at": "2026-12-28T03:30:00Z",
-          "publish_at_local": "28 Dec 2026, 9:00 AM",
-          "uploaded_at_local": "28 Dec 2026, 1:55 AM",
-          "format": "question_hook",
-          "style": "news_clean",
-          "style_label": "News clean (default)",
-          "source_title": "#cmvijay #cmjosephvijay #thalapathy #tvk #tamiltrending #jananayagan #vijay #tamilshorts #dmk",
-          "source_video_id": "I4QC5x-gilg",
-          "source_channel_id": "UCOYIUzi3QFBhxKWBQL-NbBA",
-          "source_url": "https://www.youtube.com/watch?v=I4QC5x-gilg",
-          "quote": "சிஎம் விஜய் அவர்கள் வந்து டெல்லில உள்ள ஸ்கிரிப்ட் தான் இங்க ஃபாலோ பண்ணி நடிச்சுக்கிட்டு இருக்காரு அப்படிங்கிற ஒரு >> இல்ல அப்படி சொல்லி தான் அவங்க அரசியல் பண்ண முடியும். இத்தனை ஆண்டு காலம் வந்து மக்களை அவர்கள் எப்படி நம்ப வைத்தார்கள் அப்படின்னா சிறுபான்மையினருக்கான அரசு யாருன்னா நாங்க தான். அதனாலதான் சிறுபான்மையினருக்கு மட்டும் வாழ்த்துக்கள் சொல்லுவாங்க. பெரும்பான்மையினர் இருக்கிறவங்களுடைய நிகழ்ச்சிகளுக்கோ அதுக்கு கூட வாழ்த்து சொல்ல மாட்டாங்க. ஏன்னா இவங்க ஓட்டு எங்களுக்கு போதும். இதை வச்சே நம்ம வாழ்ந்துக்கிடுவோம்னுவாங்க. ஆனா அவங்க போகாத கோவில்கள் இருக்காது. அவங்க பண்ணாத பூஜை விஷயங்கள் எதுவுமே இல்லை. எல்லாமே அவங்க ஃபாலோ பண்ணுவாங்க. ஆனாலும் இப்படி ஒரு டிராமா செட்டப்லயே அவங்க போய்கிட்டு இருப்பாங்க. அப்படி இருக்கும்போது இன்னைக்கு வந்து நீ முழுமையான சங்கின்னு எல்லாருக்குமே தெரிஞ்சு போச்சு. உதயநிதி ஒரு சங்கி, ஸ்டாலின் ஒரு சங்கி, கனிமொழி ஒரு டெல்லி சங்கி எல்லாமே நமக்கு நல்லா தெரிஞ்சு போச்சு. இதை எப்படி நம்ம உடைக்கிறது?",
-          "hook": "டெல்லி ஸ்கிரிப்ட்",
-          "search_phrase": "CM Vijay DMK politics",
-          "views": null,
-          "likes": null,
-          "error": "ConfigError: Channel 'trichy360students': environment variable 'YT_CLIENT_ID_TRICHY360STUDENTS' (from 'destination.client_id_secret') is not set",
-          "has_synthetic_voice": false,
-          "main_url": "https://www.youtube.com/watch?v=I4QC5x-gilg",
-          "crossposts": {},
-          "source_handle": "@rajtecinfotamil"
         }
       ],
       "crosspost": {
@@ -1662,6 +1662,48 @@
         }
       },
       "failures": [
+        {
+          "kind": "upload",
+          "subject": "84 ஆண்டு கொள்கை கைவிடுதலா? | AIADMK DMK policy",
+          "error": "ConfigError: Channel 'trichy360students': environment variable 'YT_CLIENT_ID_TRICHY360STUDENTS' (from 'destination.client_id_secret') is not set",
+          "at_local": "29 Dec 2026, 8:59 PM"
+        },
+        {
+          "kind": "upload",
+          "subject": "DMK vs Congress political violence: 91-ல் என்ன நடந்தது?",
+          "error": "ConfigError: Channel 'trichy360students': environment variable 'YT_CLIENT_ID_TRICHY360STUDENTS' (from 'destination.client_id_secret') is not set",
+          "at_local": "29 Dec 2026, 8:58 PM"
+        },
+        {
+          "kind": "upload",
+          "subject": "DMK Congress history: 1989 தேர்தல் மோதல் என்ன?",
+          "error": "ConfigError: Channel 'trichy360students': environment variable 'YT_CLIENT_ID_TRICHY360STUDENTS' (from 'destination.client_id_secret') is not set",
+          "at_local": "29 Dec 2026, 8:56 PM"
+        },
+        {
+          "kind": "upload",
+          "subject": "AIADMK vs DMK politics: 50 ஆண்டுகள் முரண் பற்றி EPS",
+          "error": "ConfigError: Channel 'trichy360students': environment variable 'YT_CLIENT_ID_TRICHY360STUDENTS' (from 'destination.client_id_secret') is not set",
+          "at_local": "29 Dec 2026, 8:55 PM"
+        },
+        {
+          "kind": "video",
+          "subject": "DMKவுக்கு எதிராக ஒரு தீர்மானம் இல்லையே எடப்பாடி சார் மிச்சசொச்ச வாக்கையும் தனுஷ் கொண்டல்லபோறார்- மணி",
+          "error": "yHi_f3XHjFI @74s: ConfigError: Channel 'trichy360students': environment variable 'YT_CLIENT_ID_TRICHY360STUDENTS' (from 'destination.client_id_secret') is not set",
+          "at_local": "29 Dec 2026, 8:51 PM"
+        },
+        {
+          "kind": "video",
+          "subject": "திமுக காங்கிரஸ் மோதல் பழைய நினைவுகளை ஞாபகப்படுத்துகின்றது - மணி",
+          "error": "OrCHCyTXmxE @22s: ConfigError: Channel 'trichy360students': environment variable 'YT_CLIENT_ID_TRICHY360STUDENTS' (from 'destination.client_id_secret') is not set; OrCHCyTXmxE @124s: ConfigError: Channel 'trichy360students': environment variable 'YT_CLIENT_ID_TRICHY360STUDENTS' (from 'destination.client_id_secret') is not set",
+          "at_local": "29 Dec 2026, 8:51 PM"
+        },
+        {
+          "kind": "video",
+          "subject": "#cmvijay #cmjosephvijay #thalapathy #tvk #tamiltrending #jananayagan #vijay #tamilshorts #dmk",
+          "error": "fvpgn7dQTng @15s: ConfigError: Channel 'trichy360students': environment variable 'YT_CLIENT_ID_TRICHY360STUDENTS' (from 'destination.client_id_secret') is not set",
+          "at_local": "29 Dec 2026, 8:51 PM"
+        },
         {
           "kind": "upload",
           "subject": "6000 கோடி நிவாரணம் அறிவிப்பு | CM vijay tvk",
@@ -1739,48 +1781,6 @@
           "subject": "மேகதாது பிரச்சனை பற்றி அனைத்து கட்சி கூட்டத்தை கூட்டி இருந்தால் சிறப்பாக இருந்திருக்கும் - மணி",
           "error": "owTOatGVjQA @48s: ConfigError: Channel 'trichy360students': environment variable 'YT_CLIENT_ID_TRICHY360STUDENTS' (from 'destination.client_id_secret') is not set",
           "at_local": "29 Dec 2026, 8:22 AM"
-        },
-        {
-          "kind": "video",
-          "subject": "#cmvijay #cmjosephvijay #thalapathy #tvk #tamiltrending #jananayagan #vijay #tamilshorts #dmk",
-          "error": "MhxFabqkeZM @15s: ConfigError: Channel 'trichy360students': environment variable 'YT_CLIENT_ID_TRICHY360STUDENTS' (from 'destination.client_id_secret') is not set",
-          "at_local": "29 Dec 2026, 8:22 AM"
-        },
-        {
-          "kind": "video",
-          "subject": "#cmvijay #cmjosephvijay #thalapathy #tvk #tamiltrending #jananayagan #vijay #tamilshorts #dmk",
-          "error": "3Tf0zS0n0Yo @0s: ConfigError: Channel 'trichy360students': environment variable 'YT_CLIENT_ID_TRICHY360STUDENTS' (from 'destination.client_id_secret') is not set",
-          "at_local": "29 Dec 2026, 8:22 AM"
-        },
-        {
-          "kind": "upload",
-          "subject": "Instagram rules India: யார் கட்டுப்பாட்டில் உள்ளது?",
-          "error": "ConfigError: Channel 'trichy360students': environment variable 'YT_CLIENT_ID_TRICHY360STUDENTS' (from 'destination.client_id_secret') is not set",
-          "at_local": "28 Dec 2026, 10:48 PM"
-        },
-        {
-          "kind": "upload",
-          "subject": "4000 கோடி ஒதுக்கீடு | CM Vijay Annapoorni scheme",
-          "error": "ConfigError: Channel 'trichy360students': environment variable 'YT_CLIENT_ID_TRICHY360STUDENTS' (from 'destination.client_id_secret') is not set",
-          "at_local": "28 Dec 2026, 10:44 PM"
-        },
-        {
-          "kind": "upload",
-          "subject": "Uzhavar Thiruvizha 38 கோடி | என்ன நடக்கிறது?",
-          "error": "ConfigError: Channel 'trichy360students': environment variable 'YT_CLIENT_ID_TRICHY360STUDENTS' (from 'destination.client_id_secret') is not set",
-          "at_local": "28 Dec 2026, 10:42 PM"
-        },
-        {
-          "kind": "video",
-          "subject": "#cmvijay #cmjosephvijay #thalapathy #tvk #tamiltrending #jananayagan #vijay #tamilshorts #dmk",
-          "error": "G_c72CHgOqA @28s: ConfigError: Channel 'trichy360students': environment variable 'YT_CLIENT_ID_TRICHY360STUDENTS' (from 'destination.client_id_secret') is not set",
-          "at_local": "28 Dec 2026, 10:40 PM"
-        },
-        {
-          "kind": "video",
-          "subject": "#cmvijay #cmjosephvijay #thalapathy #tvk #tamiltrending #jananayagan #vijay #tamilshorts #dmk",
-          "error": "4ZTzNc7jqMI @0s: ConfigError: Channel 'trichy360students': environment variable 'YT_CLIENT_ID_TRICHY360STUDENTS' (from 'destination.client_id_secret') is not set",
-          "at_local": "28 Dec 2026, 10:40 PM"
         }
       ]
     }
@@ -1830,6 +1830,272 @@
     }
   ],
   "runs": [
+    {
+      "id": 121,
+      "channel": "trichy360students",
+      "dry_run": false,
+      "started_at": "2026-12-29T15:21:57Z",
+      "started_local": "29 Dec 2026, 8:51 PM",
+      "duration_sec": 540.0,
+      "outcome": "failed",
+      "new_videos": 16,
+      "shorts_made": 0,
+      "shorts_uploaded": 0,
+      "error": "fvpgn7dQTng @15s: ConfigError: Channel 'trichy360students': environment variable 'YT_CLIENT_ID_TRICHY360STUDENTS' (from 'destination.client_id_secret') is not set; OrCHCyTXmxE @22s: ConfigError: Channel 'trichy360students': environment variable 'YT_CLIENT_ID_TRICHY360STUDENTS' (from 'destination.client_id_secret') is not set; OrCHCyTXmxE @124s: ConfigError: Channel 'trichy360students': environment variable 'YT_CLIENT_ID_TRICHY360STUDENTS' (from 'destination.client_id_secret') is not set; yHi_f3XHjFI @74s: ConfigError: Channel 'trichy360students': environment variable 'YT_CLIENT_ID_TRICHY360STUDENTS' (from 'destination.client_id_secret') is not set; vzX-84ujo_Y @62s: upload blocked after regenerate - glossary/spelling/hook gate: hook gate: spoken hook scored 52 (WEAK) - needs WORKABLE >= 55; weakest SPECIFICITY: swap one adjective for a number, a name or a date; 2chDSVHj1E4: skipped - no usable transcript for a 30-60s Short (8.9s of speech in 18 words); upload skipped with warning; NO3aTeAIjjU: skipped - no eligible 30-60s clip starting and ending on a complete sentence with an exact transcript quote; upload skipped with warning; L-yyEXCYVR0 @40s: upload blocked after regenerate - glossary/spelling/hook gate: hook gate: spoken hook scored 52 (WEAK) - needs WORKABLE >= 55; weakest SPECIFICITY: swap one adjective for a number, a name or a date; L-yyEXCYVR0 @0s: upload blocked after regenerate - glossary/spelling/hook gate: hook gate: spoken hook scored 52 (WEAK) - needs WORKABLE >= 55; weakest SPECIFICITY: swap one adjective for a number, a name or a date; T_Y4n-Ea8xM: skipped - no usable transcript for a 30-60s Short (27.5s of speech in 25 words); upload skipped with warning; TjAjqaOcBIE @24s: upload blocked after regenerate - glossary/spelling/hook gate: description: mixed-script token 'approval-ல்'; description: mixed-script token 'portal-ல்'; description: mixed-script token 'online-ல்'; comment_bait: mixed-script token 'portal-ல்'; pinned_comment: mixed-script toke",
+      "clips": [
+        {
+          "video_id": "vzX-84ujo_Y",
+          "style": "news_clean",
+          "format": "question_hook",
+          "start": 62.006,
+          "end": 102.044,
+          "title": "Vijayakanth பற்றி தியாகு கூறிய உண்மைகள் என்ன?",
+          "status": "blocked",
+          "status_detail": "gate",
+          "error": null,
+          "warning": "vzX-84ujo_Y @62s: upload blocked after regenerate - glossary/spelling/hook gate: hook gate: spoken hook scored 52 (WEAK) - needs WORKABLE >= 55; weakest SPECIFICITY: swap one adjective for a number, a name or a date",
+          "warnings": [
+            "vzX-84ujo_Y @62s: upload blocked after regenerate - glossary/spelling/hook gate: hook gate: spoken hook scored 52 (WEAK) - needs WORKABLE >= 55; weakest SPECIFICITY: swap one adjective for a number, a name or a date"
+          ],
+          "proofread_changes": [],
+          "corrected_text": {
+            "spoken_hook": "ஏன் நீங்கள் விஜயகாந்த் பற்றி பேசும்போது தவறு செய்கிறீர்கள்?",
+            "on_screen_hook": "நண்பன் விஜயகாந்த்",
+            "commentary": "நடிகர் தியாகு விஜயகாந்துடனான தனது நட்பையும், அரசியல் அழுத்தங்களையும் வெளிப்படையாகப் பேசுகிறார். இவர்களது நட்பின் ஆழத்தை இந்த வீடியோவில் தெரிந்து கொள்ளுங்கள்.",
+            "title": "Vijayakanth பற்றி தியாகு கூறிய உண்மைகள் என்ன?",
+            "description": "Vijayakanth பற்றி நடிகர் தியாகு பகிர்ந்த சுவாரஸ்யமான தகவல்களை இந்த ஷார்ட்ஸில் பாருங்கள்.\nஅரசியல் அழுத்தங்களையும் நட்பையும் பற்றிய தியாகுவின் உண்மையான அனுபவங்கள் இதோ.\n\nநடிகர் தியாகு தன் நண்பர் விஜயகாந்துடனான ஆழமான நட்பையும், அரசியல் அழுத்தங்களையும் ஜெயலலிதா சந்திப்பு பற்றியும் வெளிப்படையாகப் பேசுகிறார்.\n\n▶ Watch the full video: https://www.youtube.com/watch?v=vzX-84ujo_Y\nCredit: @jeyasdo - watch the full video on the original channel.\n\n#shorts #Vijayakanth #Thyagu #TamilCinema #TNPolitics\n"
+          }
+        },
+        {
+          "video_id": "L-yyEXCYVR0",
+          "style": "news_clean",
+          "format": "question_hook",
+          "start": 40.859,
+          "end": 75.379,
+          "title": "Udhayanidhi Stalin speech: ஏன் இந்த சர்ச்சை?",
+          "status": "blocked",
+          "status_detail": "gate",
+          "error": null,
+          "warning": "L-yyEXCYVR0 @40s: upload blocked after regenerate - glossary/spelling/hook gate: hook gate: spoken hook scored 52 (WEAK) - needs WORKABLE >= 55; weakest SPECIFICITY: swap one adjective for a number, a name or a date",
+          "warnings": [
+            "L-yyEXCYVR0 @40s: upload blocked after regenerate - glossary/spelling/hook gate: hook gate: spoken hook scored 52 (WEAK) - needs WORKABLE >= 55; weakest SPECIFICITY: swap one adjective for a number, a name or a date"
+          ],
+          "proofread_changes": [],
+          "corrected_text": {
+            "spoken_hook": "உதயநிதி ஸ்டாலின் பற்றி நீங்கள் ஏன் தவறு செய்யக்கூடாது?",
+            "on_screen_hook": "கிரிஸ்துமஸ் விழா",
+            "commentary": "சென்னை கிறிஸ்மஸ் விழாவில் உதயநிதி ஸ்டாலின் பேசியது தமிழக அரசியலில் பெரும் சர்ச்சையை ஏற்படுத்தியது. காங்கிரஸ் பெண் சட்டமன்ற உறுப்பினர் தாரகை கத்தப்பட்டை மறைமுகமாக குறிப்பிட்டுப் பேசியதாக எழுந்த குற்றச்சாட்டையும், அதற்கு அவர் வருத்தம் தெரிவித்ததையும் இந்த வீடியோ விளக்குகிறது.",
+            "title": "Udhayanidhi Stalin speech: ஏன் இந்த சர்ச்சை?",
+            "description": "Udhayanidhi Stalin speech பற்றிய முக்கிய தகவல்களை உடனுக்குடன் தெரிந்து கொள்ளுங்கள்.\nதமிழக அரசியலில் பரபரப்பை ஏற்படுத்திய உதயநிதி ஸ்டாலின் பேச்சு குறித்த முழு விவரம்.\n\nசென்னையில் நடைபெற்ற கிறிஸ்மஸ் விழாவில் உதயநிதி ஸ்டாலின் பேசியது தமிழக அரசியலில் புதிய சர்ச்சையை ஏற்படுத்தியது. காங்கிரஸ் பெண் சட்டமன்ற உறுப்பினர் தாரகை கத்தப்பத்து குறித்து பேசியதாக எழுந்துள்ள குற்றச்சாட்டு மற்றும் அதன் தொடர் நிகழ்வுகள் இதில் விளக்கப்பட்டுள்ளது. மேலும் தகவல்களுக்கு தொடர்ந்து இணைந்திருங்கள்.\n\n▶ Watch the full video: https://www.youtube.com/watch?v=L-yyEXCYVR0\nCredit: @rajtecinfotamil - watch the full video on the original channel.\n\n#shorts #UdhayanidhiStalin #DMK #TamilNews #TVK\n"
+          }
+        },
+        {
+          "video_id": "L-yyEXCYVR0",
+          "style": "news_clean",
+          "format": "question_hook",
+          "start": 0.139,
+          "end": 38.229,
+          "title": "DMK Stalin speech controversy: என்ன சொன்னார் ஸ்டாலின்?",
+          "status": "blocked",
+          "status_detail": "gate",
+          "error": null,
+          "warning": "L-yyEXCYVR0 @0s: upload blocked after regenerate - glossary/spelling/hook gate: hook gate: spoken hook scored 52 (WEAK) - needs WORKABLE >= 55; weakest SPECIFICITY: swap one adjective for a number, a name or a date",
+          "warnings": [
+            "L-yyEXCYVR0 @0s: upload blocked after regenerate - glossary/spelling/hook gate: hook gate: spoken hook scored 52 (WEAK) - needs WORKABLE >= 55; weakest SPECIFICITY: swap one adjective for a number, a name or a date"
+          ],
+          "proofread_changes": [],
+          "corrected_text": {
+            "spoken_hook": "ஏன் நீங்கள் ஸ்டாலின் பேச்சால் இழக்கப் போகிறீர்கள்?",
+            "on_screen_hook": "ஸ்டாலின் பேச்சு!",
+            "commentary": "திமுக தலைவர்களின் சர்ச்சைக்குரிய பேச்சுக்கள் மற்றும் இணையதள ட்ரெண்டிங் பற்றிய தகவல்களை இந்தப் பதிவு விளக்குகிறது. தாராபுரம் இடைத்தேர்தல் பிரச்சாரத்தின் போது ஸ்டாலின் பேசியதன் பின்னணியை இதில் அறியலாம்.",
+            "title": "DMK Stalin speech controversy: என்ன சொன்னார் ஸ்டாலின்?",
+            "description": "DMK Stalin speech controversy பற்றிய விவரங்கள் மற்றும் தாராபுரம் பிரச்சார பேச்சு.\nஸ்டாலின் பேச்சால் என்ன பிரச்சினை உருவானது? முழு விவரம்.\n\nDMK என்பதற்கு இணையத்தில் ட்ரெண்ட் ஆகும் விமர்சனங்கள் குறித்தும், தாராபுரம் இடைத்தேர்தல் பிரச்சாரத்தில் ஸ்டாலின் பேசிய சத்தியபாமா விவகாரம் குறித்தும் இந்த கிளிப்பில் விவாதிக்கப்படுகிறது.\n\n▶ Watch the full video: https://www.youtube.com/watch?v=L-yyEXCYVR0\nCredit: @rajtecinfotamil - watch the full video on the original channel.\n\n#shorts #DMK #Stalin #TVK #tamilnews\n"
+          }
+        },
+        {
+          "clip_id": 71,
+          "video_id": "fvpgn7dQTng",
+          "format": "question_hook",
+          "style": "news_clean",
+          "title": "AIADMK vs DMK politics: 50 ஆண்டுகள் முரண் பற்றி EPS",
+          "publish_at": "2026-12-30T03:30:00Z",
+          "file": "/data/shorts/repo/output/trichy360students/2026-12-29/fvpgn7dQTng_15_question_hook.mp4",
+          "status": "failed",
+          "youtube_video_id": null,
+          "error": "ConfigError: Channel 'trichy360students': environment variable 'YT_CLIENT_ID_TRICHY360STUDENTS' (from 'destination.client_id_secret') is not set",
+          "start": 15.742,
+          "end": 58.612,
+          "length_sec": 42.87,
+          "quote": "மக்கள் தீர்ப்பு திமுகவுக்கு எதிரானது. அந்த திமுகவின் தயவில் முதலமைச்சர் ஆவதற்காக எம்எல்ஏக்களை புதுச்சேரி விடுதியில் தங்க வைத்தது யார்? 50 ஆண்டுகள் எதிர்த்து போராடிய திமுகவுடன் கைகோர்த்ததை ஏற்காமல் உங்களை விட அதிகமான எம்எல்ஏக்களும் சுமார் 40க்கும் மேற்பட்ட மாவட்ட செயலாளர்களும் எங்களுடன் நின்றார்கள். திமுகவுடன் சேரக்கூடாது என்பதற்காக மக்கள் தீர்ப்பை மதித்து நாங்கள் தான் அண்ணா திமுக என்ற உணர்வோடு வாக்களித்தோம் என்று தெரிவித்திருக்கிறார். மேலும் ஆறு பேர் அமைச்சராக முயன்றோம் என்கிறீர்கள். நானோ என்னுடன் நிற்பவர்களோ யாரும் அமைச்சராகவில்லை. தாவேகாவுக்கோ வேறு கட்சிக்கோ போகவில்லை. இன்றும் இரட்டை இலையில் தான் நிற்கின்றோம். பதவிதான் வேண்டும் என்று நினைத்திருந்தால் இப்படி நின்றிருப்போமா?",
+          "corrected_text": {
+            "spoken_hook": "ஏன் நீங்கள் 50 ஆண்டுகள் எதிர்த்து கைகோர்த்ததை இழக்கிறீர்கள்?",
+            "on_screen_hook": "50 ஆண்டு முரண்",
+            "commentary": "மக்கள் தீர்ப்பு குறித்தும் திமுக கூட்டணி பற்றியும் எஸ்பி வேலுமணி எழுப்பும் கேள்விகள் என்ன என்பதை இந்த காணொளி விளக்குகிறது. அரசியல் நிலைப்பாடுகள் மற்றும் கட்சியில் நடக்கும் நிகழ்வுகள் பற்றிய உண்மைகளை இதில் தெரிந்து கொள்ளலாம்.",
+            "title": "AIADMK vs DMK politics: 50 ஆண்டுகள் முரண் பற்றி EPS",
+            "description": "AIADMK vs DMK politics குறித்த எஸ்பி வேலுமணி மற்றும் EPS இன் முக்கிய அரசியல் பேச்சு.\n50 ஆண்டுகள் எதிர்த்த திமுகவுடன் கைகோர்த்தது ஏன்? அதிர்ச்சி கேள்வி!\n\nதிமுகவுடன் கூட்டணி மற்றும் கட்சி நிலைப்பாடு குறித்து EPS மற்றும் எஸ்பி வேலுமணி எழுப்பிய கேள்விகள். மக்கள் தீர்ப்புக்கு எதிராக எம்எல்ஏக்களை புதுச்சேரி விடுதியில் தங்க வைத்தது யார் என்று விவாதிக்கிறது.\n\n▶ Watch the full video: https://www.youtube.com/watch?v=fvpgn7dQTng\nCredit: @rajtecinfotamil - watch the full video on the original channel.\n\n#shorts #AIADMK #EPS #SPVelumani #TamilPolitics\n"
+          },
+          "proofread_changes": [],
+          "hook_verdict": 69,
+          "hook_ok": true,
+          "warnings": []
+        },
+        {
+          "clip_id": 72,
+          "video_id": "OrCHCyTXmxE",
+          "format": "commentary_intro",
+          "style": "news_clean",
+          "title": "DMK Congress history: 1989 தேர்தல் மோதல் என்ன?",
+          "publish_at": "2026-12-30T03:30:00Z",
+          "file": "/data/shorts/repo/output/trichy360students/2026-12-29/OrCHCyTXmxE_22_commentary_intro.mp4",
+          "status": "failed",
+          "youtube_video_id": null,
+          "error": "ConfigError: Channel 'trichy360students': environment variable 'YT_CLIENT_ID_TRICHY360STUDENTS' (from 'destination.client_id_secret') is not set",
+          "start": 22.136,
+          "end": 67.55,
+          "length_sec": 58.564,
+          "quote": "இது 67-ல கிட்டத்தட்ட 60 ஆண்டுகளுக்கு முன்பு திமுக காங்கிரஸ் ஆட்சி அதிகாரத்தை காங்கிரஸ் இழந்தப்ப அந்த தேர்தல் காலகட்டங்கள்ல அதுக்கு பிறகு காங்கிரஸ் திமுக கிட்ட இந்த மோதல் நடந்திருக்கு. அதன் பிறகு எனக்கு நன்றாக நினைவு இருக்கிறது 89 மக்களவைத் தேர்தல் நவம்பர் மாசம் தமிழகத்துல ஜெயலலிதா தலைமையிலான அதிமுகவும் தமிழ்நாடு காங்கிரஸ் கமிட்டி தலைவர் வாழப்பாடி அவர் தலைமையிலான மத்தியில ராஜீவ் காந்தி அவர் பதவி இழக்கிறார் அந்த பிரதமர் அந்த போட்டி போட்ட தேர்தல். காங்கிரஸ் அதிமுக கூட்டணி, ஐக்கிய கம்யூனிஸ்ட் கட்சின்னு, இந்திய கம்யூனிஸ்ட் கட்சின்னு பிரிஞ்ச தாப்பாண்டி இந்த மூணு கட்சிகள் சேர்ந்து நின்ன தொகுதியில வந்து பாண்டிச்சேரி உட்பட 40 சீட்ல 39 சீட் ஜெயிச்சாங்க. 39 சீட். நாகப்பட்டினம் மட்டும் சிபிஐ ஜெயிச்சது. நான் நேல பார்த்த ஒரு தேர்தல் நான் ஏன் இதை நினைவு கூர்றேன்னா அப்ப வந்து இந்த வன்முறை வந்து காங்கிரஸுக்கும் திமுகவுக்கும் நிறையவே நடக்கும் அப்ப.",
+          "corrected_text": {
+            "spoken_hook": "ஏன் நீங்கள் 40 தொகுதிகளில் தேர்தல் தோல்வியை இழக்கிறீர்கள்?",
+            "on_screen_hook": "40 தொகுதிகள்!",
+            "commentary": "திமுக மற்றும் காங்கிரஸ் கட்சிகளுக்கு இடையிலான பழைய தேர்தல் மோதல்களைப் பற்றிய வரலாறு இந்தப் பகுதியில் விவரிக்கப்படுகிறது. கடந்த கால வன்முறை மற்றும் தேர்தல் முடிவுகளைப் பற்றி தெளிவாக தெரிந்து கொள்ளுங்கள்.",
+            "title": "DMK Congress history: 1989 தேர்தல் மோதல் என்ன?",
+            "description": "DMK Congress history மற்றும் தேர்தல் வன்முறை பற்றிய பழைய நினைவுகளை மணி விளக்குகிறார்.\n40 தொகுதிகளில் நடந்த தேர்தலில் எப்படிப்பட்ட மோதல்கள் ஏற்பட்டன?\n\n1989 மக்களவைத் தேர்தல் காலத்தில் திமுக மற்றும் காங்கிரஸ் இடையே நடைபெற்ற மோதல்கள் மற்றும் அரசியல் வன்முறைகளை மணி இந்த கிளிப்பில் நினைவு கூர்ந்துள்ளார்.\n\n▶ Watch the full video: https://www.youtube.com/watch?v=OrCHCyTXmxE\nCredit: @jeyasdo - watch the full video on the original channel.\nAI voice was used for the opening hook in this Short.\n\n#shorts #DMK #Congress #TamilPolitics #tamilnews\n"
+          },
+          "proofread_changes": [],
+          "hook_verdict": 65,
+          "hook_ok": true,
+          "warnings": []
+        },
+        {
+          "clip_id": 73,
+          "video_id": "OrCHCyTXmxE",
+          "format": "hook_card",
+          "style": "news_clean",
+          "title": "DMK vs Congress political violence: 91-ல் என்ன நடந்தது?",
+          "publish_at": "2026-12-30T03:30:00Z",
+          "file": "/data/shorts/repo/output/trichy360students/2026-12-29/OrCHCyTXmxE_124_hook_card.mp4",
+          "status": "failed",
+          "youtube_video_id": null,
+          "error": "ConfigError: Channel 'trichy360students': environment variable 'YT_CLIENT_ID_TRICHY360STUDENTS' (from 'destination.client_id_secret') is not set",
+          "start": 124.749,
+          "end": 179.892,
+          "length_sec": 55.143,
+          "quote": "நம்ம மவுண்ட் ரோடுல அண்ணா சாலை ஜெமினி ஃபிளை ஓவர் கீழ அந்த குதிரை சிலை இருக்குல்ல அதுக்கு கீழ வந்து கிட்டத்தட்ட காங்கிரஸ் அண்ணா திமுகவினர் ஒரு மூன்று மணி நேரம் சாலை மறியல் செஞ்சாங்க த்ரீ ஹவர்ஸ். நான் ஏன் இத சொல்றேன்னா இந்த பொலிட்டிகல் வயலன்ஸ் அதுக்கு பிறகு வந்து அந்த தேர்தல்ல ஸ்வீப் பண்ணாங்க. கலைஞர் அதன் பிறகு வந்து அந்த ராஜீவ் காந்தி தோத்து விபி சிங் கவர்மெண்ட் அப்புறம் சந்திரசேகர் கவர்மெண்ட் 91 ல வந்து கர்நாடக கவர்மெண்ட் டிஸ்மிஸ் பண்ணிட்டு காங்கிரஸ் அண்ணா திமுக கூட்டணி ராஜீவ் படுகொலை. ரெண்டாவது இன்சிடென்ட் நேர்ல பார்த்தது ராஜீவ் படுகொலைக்கு பிறகு திமுகவினருடைய வீடுகள், கடைகள், கொடிக்கம்பங்கள், கட்சி அலுவலகங்கள் சூறையாடப்பட்டது. பெரிய அளவுல சூறையாடப்பட்டது. அதிமுக காங்கிரஸ் ரெண்டு பேரும் ஏன்னா ராஜீவ் காந்தி படுகொலைக்கு திமுக தான் காரணம் என்று ஒரு பிரச்சாரம் நடந்தது. அதாவது பொலிட்டிகல் வயலன்ஸ்ல வந்து டிஎம்கே நிறைய ஈடுபட்டு இருக்கு. ஆனா திமுகவும் அதுக்கு விக்டிமாவும் இருந்துருக்கு. 91 ல நான் நேர்ல பார்த்தது பல இடங்கள்ல வந்து தமிழ்நாடு முழுவதும் வந்து திமுகவினருடைய கொடிக்கம்பங்கள் அதுவும் குறிப்பா திருவள்ளூர், ஸ்ரீபெரும்புதூர் போன்ற இடங்கள்ல வந்து ஏன்னா ஸ்ரீபெரும்புதூர்ல அந்த படுகொலைக்கு பிறகு அந்த கொடிக்கம்பங்கள் வெட்டப்பட்டன.",
+          "corrected_text": {
+            "spoken_hook": "எப்படி நீங்கள் 91 இல் பெரிய ஆபத்தை இழக்கிறீர்கள்?",
+            "on_screen_hook": "91 இல் பெரும் அதிர்ச்சி!",
+            "commentary": "திமுக காங்கிரஸ் மோதல்கள் மற்றும் ராஜீவ் காந்தி படுகொலைக்குப் பின் நடந்த அரசியல் வன்முறைகள் குறித்து மணி இந்த பகுதியில் விவரிக்கிறார். வரலாற்றில் பதிவான அந்த நேரடி சம்பவங்களின் உண்மைகளை இதில் தெரிந்து கொள்ளலாம்.",
+            "title": "DMK vs Congress political violence: 91-ல் என்ன நடந்தது?",
+            "description": "DMK vs Congress political violence வரலாற்றை இந்த வீடியோவில் தெரிந்து கொள்ளுங்கள்.\n91-ல் நடந்த அரசியல் வன்முறை மற்றும் அதன் பின்னணியை முழுமையாகப் பாருங்கள்.\n\nராஜீவ் காந்தி படுகொலைக்குப் பிறகு தமிழகத்தில் திமுக மீது நடந்த தாக்குதல்கள் மற்றும் 91-ல் நேரில் பார்த்த அரசியல் வன்முறை சம்பவங்களை மணி விவரிக்கிறார்.\n\n▶ Watch the full video: https://www.youtube.com/watch?v=OrCHCyTXmxE\nCredit: @jeyasdo - watch the full video on the original channel.\nAI voice was used for the opening hook in this Short.\n\n#shorts #DMK #Congress #TamilNaduPolitics #PoliticalViolence\n"
+          },
+          "proofread_changes": [],
+          "hook_verdict": 65,
+          "hook_ok": true,
+          "warnings": []
+        },
+        {
+          "video_id": "TjAjqaOcBIE",
+          "style": "news_clean",
+          "format": "stat_card",
+          "start": 24.5,
+          "end": 62.29,
+          "title": "Government portal 3:25 AM sign உண்மை என்ன?",
+          "status": "blocked",
+          "status_detail": "gate",
+          "error": null,
+          "warning": "TjAjqaOcBIE @24s: upload blocked after regenerate - glossary/spelling/hook gate: description: mixed-script token 'approval-ல்'; description: mixed-script token 'portal-ல்'; description: mixed-script token 'online-ல்'; comment_bait: mixed-script token 'portal-ல்'; pinned_comment: mixed-script token 'portal-ல்'; title_option_3: unexpected/mixed script(s): bengali (allowed: latin, tamil)",
+          "warnings": [
+            "TjAjqaOcBIE @24s: upload blocked after regenerate - glossary/spelling/hook gate: description: mixed-script token 'approval-ல்'; description: mixed-script token 'portal-ல்'; description: mixed-script token 'online-ல்'; comment_bait: mixed-script token 'portal-ல்'; pinned_comment: mixed-script token 'portal-ல்'; title_option_3: unexpected/mixed script(s): bengali (allowed: latin, tamil)"
+          ],
+          "proofread_changes": [],
+          "corrected_text": {
+            "spoken_hook": "ஏன் நீங்கள் 10 மணிக்குத் தவறு செய்கிறீர்கள்?",
+            "on_screen_hook": "நள்ளிரவு கையெழுத்து",
+            "commentary": "அரசு போர்டல் மூலம் தசில்தார்கள் எப்படி ஆன்லைனில் ஆவணங்களை ஒப்புதல் அளிக்கிறார்கள் என்பதை இக்கட்டுரை விளக்குகிறது. நள்ளிரவிலும் விடுமுறை நாட்களிலும் ஆவணங்கள் கையெழுத்தாவது பற்றிய உண்மைகளை இதில் தெரிந்து கொள்ளலாம்.",
+            "title": "Government portal 3:25 AM sign உண்மை என்ன?",
+            "description": "Government portal online documents approval பற்றிய முழு விளக்கம்.\nTahsildar office files approval-ல் நடக்கும் தவற்றின் பின்னணி என்ன?\n\nGovernment portal-ல் Tahsildars மற்றும் Deputy Tahsildars எப்படி online-ல் documents approve செய்கிறார்கள் என்பதை speaker விளக்குகிறார். நள்ளிரவு மற்றும் விடுமுறை நாட்களில் கையெழுத்தான சான்றுகளை அவர் காட்டுகிறார்.\n\n▶ Watch the full video: https://www.youtube.com/watch?v=TjAjqaOcBIE\nCredit: @rajtecinfotamil - watch the full video on the original channel.\n\n#shorts #governmentportal #tahsildar #tamilnews #tamileducation\n"
+          }
+        },
+        {
+          "clip_id": 74,
+          "video_id": "yHi_f3XHjFI",
+          "format": "stat_card",
+          "style": "news_clean",
+          "title": "84 ஆண்டு கொள்கை கைவிடுதலா? | AIADMK DMK policy",
+          "publish_at": "2026-12-30T03:30:00Z",
+          "file": "/data/shorts/repo/output/trichy360students/2026-12-29/yHi_f3XHjFI_74_stat_card.mp4",
+          "status": "failed",
+          "youtube_video_id": null,
+          "error": "ConfigError: Channel 'trichy360students': environment variable 'YT_CLIENT_ID_TRICHY360STUDENTS' (from 'destination.client_id_secret') is not set",
+          "start": 74.75,
+          "end": 114.967,
+          "length_sec": 40.217,
+          "quote": "84 ஆண்டுகளாக அந்த கட்சிக்கு ஒரே ஒரு கொள்கை ஆன்டி டிஎம்கே. அதை மொத்தமா கைவிட்டாச்சு. ஜெயலலிதா இருந்த வரைக்கும் அந்த அரசியல் என்பது வேறு. பொது பார்வையில் பார்க்கும்பொழுது புதியதாக பார்ப்பவர்களுக்கு அது என்ன திருமணத்துல கலந்துக்கிறது என்னங்க தப்பு? அதை ஏன் அங்க ஒரு இஸ்யூ ஆக்குறீங்கன்னு. இங்க இருக்கக்கூடிய அரசியல் பின்புலம் தெரிந்தால், சம்பந்தப்பட்டவர்களின் லட்சணம் தெரிந்தால் அது எவ்வளவு பெரிய ஒரு தவறு. அதிமுகன்ற கட்சிய ஜெயலலிதாவ சின்னாபின்னமாக்கிய ஒரு ஒரு தொலைக்காட்சியோட திருமணம் அது. அந்த ஓனருடைய திருமணம். அங்க தனிமனித உறவுகளுக்கெல்லாம் எந்த இடமும் கிடையாது. அதை மீறி அவர்கள் பத்திரிக்கை தர்மமும் இல்லை, குறைந்தபட்ச அரசியல் நாகரிகமும் இல்லை. எந்த தர்மமும் இல்லாதவர்கள் அவர்கள். அவர்களுடைய நிகழ்ச்சிகள்ல போய் நீங்க கலந்துக்கிறீங்கன்னா ஜெயலலிதா இருந்தா அது நடக்குமா? ஜெயலலிதா மரணத்துக்கு அவர்கள் ஒரு விதத்தில் காரணமானவங்க. சோ, உங்க ஆங்கிள்ல இருந்து நீங்க பாத்தீங்கன்னா அதைவிட இதைவிட ஒரு பெரிய துரோகம் ஜெயலலிதாவுடைய நினைவுகளுக்கு செய்வது எதுவுமே இருக்க முடியாது.",
+          "corrected_text": {
+            "spoken_hook": "ஏன் நீங்கள் 84 வருட கொள்கையை இப்படி இழக்கிறீர்கள்?",
+            "on_screen_hook": "84 ஆண்டு கொள்கை",
+            "commentary": "அதிமுகவின் நீண்ட கால கொள்கையான திமுக எதிர்ப்பு கைவிடப்பட்டது குறித்து இந்த வீடியோவில் விரிவாக அலசப்படுகிறது. இதன் அரசியல் தாக்கம் என்ன என்பதை நீங்கள் அறிந்துகொள்ளலாம்.",
+            "title": "84 ஆண்டு கொள்கை கைவிடுதலா? | AIADMK DMK policy",
+            "description": "AIADMK DMK policy பற்றிய மணி அவர்களின் கடுமையான விமர்சனத்தை இந்த ஷார்ட்ஸில் காண்க.\nஜெயலலிதா காலத்து அரசியல் கொள்கைகள் இப்போது கைவிடப்பட்டதா என்பதன் பின்னணி என்ன?\n\nஅதிமுக தன் அடிப்படை கொள்கையான திமுக எதிர்ப்பைக் கைவிட்டது மற்றும் ஜெயலலிதா நினைவுக்குச் செய்யும் துரோகம் குறித்து விமர்சகர் மணி விளக்குகிறார். கொள்கையைக் கைவிட்டால் வாக்கு வங்கி என்னவாகும் என்பதைப் பாருங்கள்.\n\n▶ Watch the full video: https://www.youtube.com/watch?v=yHi_f3XHjFI\nCredit: @jeyasdo - watch the full video on the original channel.\n\n#shorts #AIADMK #DMK #EdappadiPalaniswami #TamilPolitics\n"
+          },
+          "proofread_changes": [],
+          "hook_verdict": 65,
+          "hook_ok": true,
+          "warnings": []
+        },
+        {
+          "video_id": "yU3vnsjBUaA",
+          "style": "news_clean",
+          "format": "question_hook",
+          "start": 17.038,
+          "end": 65.973,
+          "title": "டெல்டா சாகுபடி பாதிப்பு | El Nino impact",
+          "status": "blocked",
+          "status_detail": "gate",
+          "error": null,
+          "warning": "yU3vnsjBUaA @17s: upload blocked after regenerate - glossary/spelling/hook gate: hook gate: spoken hook scored 52 (WEAK) - needs WORKABLE >= 55; weakest SPECIFICITY: swap one adjective for a number, a name or a date",
+          "warnings": [
+            "yU3vnsjBUaA @17s: upload blocked after regenerate - glossary/spelling/hook gate: hook gate: spoken hook scored 52 (WEAK) - needs WORKABLE >= 55; weakest SPECIFICITY: swap one adjective for a number, a name or a date"
+          ],
+          "proofread_changes": [],
+          "corrected_text": {
+            "spoken_hook": "ஏன் நீங்கள் மேட்டூர் அணையில் தவறு செய்யப் போகிறீர்கள்?",
+            "on_screen_hook": "டெல்டா சாகுபடி தவறு!",
+            "commentary": "பசிபிக் பெருங்கடலில் ஏற்படும் எல் நினோ விளைவால் தமிழ்நாட்டில் பருவமழை பொய்த்தது. இதனால் விவசாயமும் குடிநீரும் பாதிக்கப்பட்டுள்ள உண்மையை இந்தக் காணொளி விளக்குகிறது.",
+            "title": "டெல்டா சாகுபடி பாதிப்பு | El Nino impact",
+            "description": "El Nino impact Tamil Nadu காரணத்தால் டெல்டா சாகுபடி மற்றும் வறட்சி பாதிப்புகள்.\nஅரசாங்கத்தின் நிவாரண நடவடிக்கைகள் மற்றும் அரசியல் விமர்சனங்களின் முழு உண்மை.\n\nபசிபிக் பெருங்கடலில் ஏற்படும் எல் நினோ விளைவு காரணமாக தமிழ்நாட்டில் பருவமழை பொய்த்து விவசாயம் மற்றும் மேட்டூர் அணை பாதிக்கப்பட்டுள்ளதை இப்பகுதி விளக்குகிறது.\n\n▶ Watch the full video: https://www.youtube.com/watch?v=yU3vnsjBUaA\nCredit: @rajtecinfotamil - watch the full video on the original channel.\n\n#shorts #ElNino #TamilNadu #TVK #DMK\n"
+          }
+        }
+      ]
+    },
+    {
+      "id": 120,
+      "channel": "savukku",
+      "dry_run": false,
+      "started_at": "2026-12-29T15:21:57Z",
+      "started_local": "29 Dec 2026, 8:51 PM",
+      "duration_sec": 0.0,
+      "outcome": "daily_cap_reached",
+      "new_videos": 5,
+      "shorts_made": 0,
+      "shorts_uploaded": 0,
+      "error": null,
+      "clips": []
+    },
+    {
+      "id": 119,
+      "channel": "pdoggspeaks",
+      "dry_run": false,
+      "started_at": "2026-12-29T15:21:57Z",
+      "started_local": "29 Dec 2026, 8:51 PM",
+      "duration_sec": 0.0,
+      "outcome": "daily_cap_reached",
+      "new_videos": 0,
+      "shorts_made": 0,
+      "shorts_uploaded": 0,
+      "error": null,
+      "clips": []
+    },
     {
       "id": 118,
       "channel": "trichy360students",
@@ -3777,51 +4043,65 @@
           }
         }
       ]
-    },
-    {
-      "id": 96,
-      "channel": "savukku",
-      "dry_run": false,
-      "started_at": "2026-12-27T13:53:28Z",
-      "started_local": "27 Dec 2026, 7:23 PM",
-      "duration_sec": 0.0,
-      "outcome": "daily_cap_reached",
-      "new_videos": 1,
-      "shorts_made": 0,
-      "shorts_uploaded": 0,
-      "error": null,
-      "clips": []
-    },
-    {
-      "id": 95,
-      "channel": "pdoggspeaks",
-      "dry_run": false,
-      "started_at": "2026-12-27T13:53:28Z",
-      "started_local": "27 Dec 2026, 7:23 PM",
-      "duration_sec": 0.0,
-      "outcome": "daily_cap_reached",
-      "new_videos": 2,
-      "shorts_made": 0,
-      "shorts_uploaded": 0,
-      "error": null,
-      "clips": []
-    },
-    {
-      "id": 94,
-      "channel": "savukku",
-      "dry_run": false,
-      "started_at": "2026-12-27T04:02:13Z",
-      "started_local": "27 Dec 2026, 9:32 AM",
-      "duration_sec": 0.0,
-      "outcome": "daily_cap_reached",
-      "new_videos": 0,
-      "shorts_made": 0,
-      "shorts_uploaded": 0,
-      "error": null,
-      "clips": []
     }
   ],
   "failures": [
+    {
+      "kind": "upload",
+      "channel": "trichy360students",
+      "subject": "84 ஆண்டு கொள்கை கைவிடுதலா? | AIADMK DMK policy",
+      "error": "ConfigError: Channel 'trichy360students': environment variable 'YT_CLIENT_ID_TRICHY360STUDENTS' (from 'destination.client_id_secret') is not set",
+      "at": "2026-12-29T15:29:50Z",
+      "at_local": "29 Dec 2026, 8:59 PM"
+    },
+    {
+      "kind": "upload",
+      "channel": "trichy360students",
+      "subject": "DMK vs Congress political violence: 91-ல் என்ன நடந்தது?",
+      "error": "ConfigError: Channel 'trichy360students': environment variable 'YT_CLIENT_ID_TRICHY360STUDENTS' (from 'destination.client_id_secret') is not set",
+      "at": "2026-12-29T15:28:12Z",
+      "at_local": "29 Dec 2026, 8:58 PM"
+    },
+    {
+      "kind": "upload",
+      "channel": "trichy360students",
+      "subject": "DMK Congress history: 1989 தேர்தல் மோதல் என்ன?",
+      "error": "ConfigError: Channel 'trichy360students': environment variable 'YT_CLIENT_ID_TRICHY360STUDENTS' (from 'destination.client_id_secret') is not set",
+      "at": "2026-12-29T15:26:52Z",
+      "at_local": "29 Dec 2026, 8:56 PM"
+    },
+    {
+      "kind": "upload",
+      "channel": "trichy360students",
+      "subject": "AIADMK vs DMK politics: 50 ஆண்டுகள் முரண் பற்றி EPS",
+      "error": "ConfigError: Channel 'trichy360students': environment variable 'YT_CLIENT_ID_TRICHY360STUDENTS' (from 'destination.client_id_secret') is not set",
+      "at": "2026-12-29T15:25:22Z",
+      "at_local": "29 Dec 2026, 8:55 PM"
+    },
+    {
+      "kind": "video",
+      "channel": "trichy360students",
+      "subject": "DMKவுக்கு எதிராக ஒரு தீர்மானம் இல்லையே எடப்பாடி சார் மிச்சசொச்ச வாக்கையும் தனுஷ் கொண்டல்லபோறார்- மணி",
+      "error": "yHi_f3XHjFI @74s: ConfigError: Channel 'trichy360students': environment variable 'YT_CLIENT_ID_TRICHY360STUDENTS' (from 'destination.client_id_secret') is not set",
+      "at": "2026-12-29T15:21:58Z",
+      "at_local": "29 Dec 2026, 8:51 PM"
+    },
+    {
+      "kind": "video",
+      "channel": "trichy360students",
+      "subject": "திமுக காங்கிரஸ் மோதல் பழைய நினைவுகளை ஞாபகப்படுத்துகின்றது - மணி",
+      "error": "OrCHCyTXmxE @22s: ConfigError: Channel 'trichy360students': environment variable 'YT_CLIENT_ID_TRICHY360STUDENTS' (from 'destination.client_id_secret') is not set; OrCHCyTXmxE @124s: ConfigError: Channel 'trichy360students': environment variable 'YT_CLIENT_ID_TRICHY360STUDENTS' (from 'destination.client_id_secret') is not set",
+      "at": "2026-12-29T15:21:58Z",
+      "at_local": "29 Dec 2026, 8:51 PM"
+    },
+    {
+      "kind": "video",
+      "channel": "trichy360students",
+      "subject": "#cmvijay #cmjosephvijay #thalapathy #tvk #tamiltrending #jananayagan #vijay #tamilshorts #dmk",
+      "error": "fvpgn7dQTng @15s: ConfigError: Channel 'trichy360students': environment variable 'YT_CLIENT_ID_TRICHY360STUDENTS' (from 'destination.client_id_secret') is not set",
+      "at": "2026-12-29T15:21:58Z",
+      "at_local": "29 Dec 2026, 8:51 PM"
+    },
     {
       "kind": "upload",
       "channel": "trichy360students",
@@ -3925,62 +4205,6 @@
       "error": "owTOatGVjQA @48s: ConfigError: Channel 'trichy360students': environment variable 'YT_CLIENT_ID_TRICHY360STUDENTS' (from 'destination.client_id_secret') is not set",
       "at": "2026-12-29T02:52:33Z",
       "at_local": "29 Dec 2026, 8:22 AM"
-    },
-    {
-      "kind": "video",
-      "channel": "trichy360students",
-      "subject": "#cmvijay #cmjosephvijay #thalapathy #tvk #tamiltrending #jananayagan #vijay #tamilshorts #dmk",
-      "error": "MhxFabqkeZM @15s: ConfigError: Channel 'trichy360students': environment variable 'YT_CLIENT_ID_TRICHY360STUDENTS' (from 'destination.client_id_secret') is not set",
-      "at": "2026-12-29T02:52:33Z",
-      "at_local": "29 Dec 2026, 8:22 AM"
-    },
-    {
-      "kind": "video",
-      "channel": "trichy360students",
-      "subject": "#cmvijay #cmjosephvijay #thalapathy #tvk #tamiltrending #jananayagan #vijay #tamilshorts #dmk",
-      "error": "3Tf0zS0n0Yo @0s: ConfigError: Channel 'trichy360students': environment variable 'YT_CLIENT_ID_TRICHY360STUDENTS' (from 'destination.client_id_secret') is not set",
-      "at": "2026-12-29T02:52:33Z",
-      "at_local": "29 Dec 2026, 8:22 AM"
-    },
-    {
-      "kind": "upload",
-      "channel": "trichy360students",
-      "subject": "Instagram rules India: யார் கட்டுப்பாட்டில் உள்ளது?",
-      "error": "ConfigError: Channel 'trichy360students': environment variable 'YT_CLIENT_ID_TRICHY360STUDENTS' (from 'destination.client_id_secret') is not set",
-      "at": "2026-12-28T17:18:21Z",
-      "at_local": "28 Dec 2026, 10:48 PM"
-    },
-    {
-      "kind": "upload",
-      "channel": "trichy360students",
-      "subject": "4000 கோடி ஒதுக்கீடு | CM Vijay Annapoorni scheme",
-      "error": "ConfigError: Channel 'trichy360students': environment variable 'YT_CLIENT_ID_TRICHY360STUDENTS' (from 'destination.client_id_secret') is not set",
-      "at": "2026-12-28T17:14:29Z",
-      "at_local": "28 Dec 2026, 10:44 PM"
-    },
-    {
-      "kind": "upload",
-      "channel": "trichy360students",
-      "subject": "Uzhavar Thiruvizha 38 கோடி | என்ன நடக்கிறது?",
-      "error": "ConfigError: Channel 'trichy360students': environment variable 'YT_CLIENT_ID_TRICHY360STUDENTS' (from 'destination.client_id_secret') is not set",
-      "at": "2026-12-28T17:12:10Z",
-      "at_local": "28 Dec 2026, 10:42 PM"
-    },
-    {
-      "kind": "video",
-      "channel": "trichy360students",
-      "subject": "#cmvijay #cmjosephvijay #thalapathy #tvk #tamiltrending #jananayagan #vijay #tamilshorts #dmk",
-      "error": "G_c72CHgOqA @28s: ConfigError: Channel 'trichy360students': environment variable 'YT_CLIENT_ID_TRICHY360STUDENTS' (from 'destination.client_id_secret') is not set",
-      "at": "2026-12-28T17:10:17Z",
-      "at_local": "28 Dec 2026, 10:40 PM"
-    },
-    {
-      "kind": "video",
-      "channel": "trichy360students",
-      "subject": "#cmvijay #cmjosephvijay #thalapathy #tvk #tamiltrending #jananayagan #vijay #tamilshorts #dmk",
-      "error": "4ZTzNc7jqMI @0s: ConfigError: Channel 'trichy360students': environment variable 'YT_CLIENT_ID_TRICHY360STUDENTS' (from 'destination.client_id_secret') is not set",
-      "at": "2026-12-28T17:10:17Z",
-      "at_local": "28 Dec 2026, 10:40 PM"
     }
   ],
   "quota": [
@@ -4008,11 +4232,6 @@
   ],
   "next_slots": [
     {
-      "at": "2026-12-29T13:30:00Z",
-      "local": "2026-12-29 19:00",
-      "state": "booked"
-    },
-    {
       "at": "2026-12-30T06:30:00Z",
       "local": "2026-12-30 12:00",
       "state": "free"
@@ -4026,115 +4245,270 @@
       "at": "2026-12-31T06:30:00Z",
       "local": "2026-12-31 12:00",
       "state": "free"
+    },
+    {
+      "at": "2026-12-31T13:30:00Z",
+      "local": "2026-12-31 19:00",
+      "state": "free"
     }
   ],
   "latest_run": {
-    "id": 118,
+    "id": 121,
     "channel": "trichy360students",
     "dry_run": false,
-    "started_at": "2026-12-29T11:59:02Z",
-    "started_local": "29 Dec 2026, 5:29 PM",
-    "duration_sec": 319.0,
+    "started_at": "2026-12-29T15:21:57Z",
+    "started_local": "29 Dec 2026, 8:51 PM",
+    "duration_sec": 540.0,
     "outcome": "failed",
-    "new_videos": 12,
+    "new_videos": 16,
     "shorts_made": 0,
     "shorts_uploaded": 0,
-    "error": "BN8vU4ws28A: FetchError: Whisper returned an empty transcript; zeio1oO8Bao: FetchError: Whisper returned an empty transcript; uebWL0jAwhM: FetchError: Whisper returned an empty transcript; 7p9GMf-jR0I @23s: ConfigError: Channel 'trichy360students': environment variable 'YT_CLIENT_ID_TRICHY360STUDENTS' (from 'destination.client_id_secret') is not set; GeOmvZ5Y3Tc @14s: upload blocked after regenerate - glossary/spelling/hook gate: commentary: unexpected/mixed script(s): devanagari (allowed: latin, tamil); commentary: mixed-script token 'क्ளிப்'; hook gate: spoken hook scored 52 (WEAK) - needs WORKABLE >= 55; weakest SPECIFICITY: swap one adjective for a number, a name or a date; GeOmvZ5Y3Tc @57s: upload blocked after regenerate - glossary/spelling/hook gate: description: mixed-script token 'Sadiq-க்கு'; hook gate: spoken hook scored 52 (WEAK) - needs WORKABLE >= 55; weakest SPECIFICITY: swap one adjective for a number, a name or a date; Y5Oz-piG4Ko: skipped - no eligible 30-60s clip starting and ending on a complete sentence with an exact transcript quote (11.1-50.1s: quote starts mid-sentence or mid-word; 11.13-50.14s: quote starts mid-sentence or mid-word); upload skipped with warning; sHisyYMTRoY: skipped - no usable transcript for a 30-60s Short (0.4s of speech in 2 words); upload skipped with warning; E5oISmUb50w: skipped - no eligible 30-60s clip starting and ending on a complete sentence with an exact transcript quote; upload skipped with warning; QW3IMhd6wsY: skipped - no eligible 30-60s clip starting and ending on a complete sentence with an exact transcript quote; upload skipped with warning; 4IQ1kfq5KI4: skipped - no eligible 30-60s clip starting and ending on a complete sentence with an exact transcript quote; upload skipped with warning; kOC6qjzooxI: skipped - no eligible 30-60s clip starting and ending on a complete sentence with an exact transcript quote; upload skipped with warning; Z-_2oL8wmY8: skipped - no eligible 30-60s clip starting and ending on",
+    "error": "fvpgn7dQTng @15s: ConfigError: Channel 'trichy360students': environment variable 'YT_CLIENT_ID_TRICHY360STUDENTS' (from 'destination.client_id_secret') is not set; OrCHCyTXmxE @22s: ConfigError: Channel 'trichy360students': environment variable 'YT_CLIENT_ID_TRICHY360STUDENTS' (from 'destination.client_id_secret') is not set; OrCHCyTXmxE @124s: ConfigError: Channel 'trichy360students': environment variable 'YT_CLIENT_ID_TRICHY360STUDENTS' (from 'destination.client_id_secret') is not set; yHi_f3XHjFI @74s: ConfigError: Channel 'trichy360students': environment variable 'YT_CLIENT_ID_TRICHY360STUDENTS' (from 'destination.client_id_secret') is not set; vzX-84ujo_Y @62s: upload blocked after regenerate - glossary/spelling/hook gate: hook gate: spoken hook scored 52 (WEAK) - needs WORKABLE >= 55; weakest SPECIFICITY: swap one adjective for a number, a name or a date; 2chDSVHj1E4: skipped - no usable transcript for a 30-60s Short (8.9s of speech in 18 words); upload skipped with warning; NO3aTeAIjjU: skipped - no eligible 30-60s clip starting and ending on a complete sentence with an exact transcript quote; upload skipped with warning; L-yyEXCYVR0 @40s: upload blocked after regenerate - glossary/spelling/hook gate: hook gate: spoken hook scored 52 (WEAK) - needs WORKABLE >= 55; weakest SPECIFICITY: swap one adjective for a number, a name or a date; L-yyEXCYVR0 @0s: upload blocked after regenerate - glossary/spelling/hook gate: hook gate: spoken hook scored 52 (WEAK) - needs WORKABLE >= 55; weakest SPECIFICITY: swap one adjective for a number, a name or a date; T_Y4n-Ea8xM: skipped - no usable transcript for a 30-60s Short (27.5s of speech in 25 words); upload skipped with warning; TjAjqaOcBIE @24s: upload blocked after regenerate - glossary/spelling/hook gate: description: mixed-script token 'approval-ல்'; description: mixed-script token 'portal-ல்'; description: mixed-script token 'online-ல்'; comment_bait: mixed-script token 'portal-ல்'; pinned_comment: mixed-script toke",
     "clips": [
       {
-        "video_id": "GeOmvZ5Y3Tc",
+        "video_id": "vzX-84ujo_Y",
         "style": "news_clean",
         "format": "question_hook",
-        "start": 14.919,
-        "end": 46.949,
-        "title": "Durga Stalin விவகாரத்தில் தவறு என்ன?",
+        "start": 62.006,
+        "end": 102.044,
+        "title": "Vijayakanth பற்றி தியாகு கூறிய உண்மைகள் என்ன?",
         "status": "blocked",
         "status_detail": "gate",
         "error": null,
-        "warning": "GeOmvZ5Y3Tc @14s: upload blocked after regenerate - glossary/spelling/hook gate: commentary: unexpected/mixed script(s): devanagari (allowed: latin, tamil); commentary: mixed-script token 'क्ளிப்'; hook gate: spoken hook scored 52 (WEAK) - needs WORKABLE >= 55; weakest SPECIFICITY: swap one adjective for a number, a name or a date",
+        "warning": "vzX-84ujo_Y @62s: upload blocked after regenerate - glossary/spelling/hook gate: hook gate: spoken hook scored 52 (WEAK) - needs WORKABLE >= 55; weakest SPECIFICITY: swap one adjective for a number, a name or a date",
         "warnings": [
-          "GeOmvZ5Y3Tc @14s: upload blocked after regenerate - glossary/spelling/hook gate: commentary: unexpected/mixed script(s): devanagari (allowed: latin, tamil); commentary: mixed-script token 'क्ளிப்'; hook gate: spoken hook scored 52 (WEAK) - needs WORKABLE >= 55; weakest SPECIFICITY: swap one adjective for a number, a name or a date"
+          "vzX-84ujo_Y @62s: upload blocked after regenerate - glossary/spelling/hook gate: hook gate: spoken hook scored 52 (WEAK) - needs WORKABLE >= 55; weakest SPECIFICITY: swap one adjective for a number, a name or a date"
         ],
         "proofread_changes": [],
         "corrected_text": {
-          "spoken_hook": "எப்படி நீங்கள் துர்கா ஸ்டாலின் விவகாரத்தில் தவறு செய்கிறீர்கள்?",
-          "on_screen_hook": "துர்கா ஸ்டாலின் தவறு",
-          "commentary": "அரசியலில் பெண்களை அவமானப்படுத்துவது மற்றும் துர்கா ஸ்டாலின் அவர்களைத் தப்பாகப் பேசுவது குறித்த விவாதத்தை இந்தக் क्ளிப் காட்டுகிறது. இதில் உள்ள தவறு என்ன என்பதைப் பற்றி தெரிந்து கொள்ளுங்கள்.",
-          "title": "Durga Stalin விவகாரத்தில் தவறு என்ன?",
-          "description": "Durga Stalin விவகாரத்தில் நடந்த சர்ச்சை மற்றும் எதிர்வினை என்னவென்று பாருங்கள்.\nஅரசியலில் பெண்களை அவமானப்படுத்துவது குறித்த இந்த விவாதத்தை தவறவிடாதீர்கள்.\n\nஒரு TVK ஆதரவாளர் துர்கா ஸ்டாலின் அவர்களைப் பற்றி பேசிய சர்ச்சைக்குரிய கருத்தும், அதற்கு வக்கீலாக வாதாடும் விவகாரமும் மக்களிடையே பெரும் விவாதத்தை ஏற்படுத்துகிறது.\n\n▶ Watch the full video: https://www.youtube.com/watch?v=GeOmvZ5Y3Tc\nCredit: @rajtecinfotamil - watch the full video on the original channel.\n\n#shorts #DurgaStalin #TVK #Thalapathy #tamilnews\n"
+          "spoken_hook": "ஏன் நீங்கள் விஜயகாந்த் பற்றி பேசும்போது தவறு செய்கிறீர்கள்?",
+          "on_screen_hook": "நண்பன் விஜயகாந்த்",
+          "commentary": "நடிகர் தியாகு விஜயகாந்துடனான தனது நட்பையும், அரசியல் அழுத்தங்களையும் வெளிப்படையாகப் பேசுகிறார். இவர்களது நட்பின் ஆழத்தை இந்த வீடியோவில் தெரிந்து கொள்ளுங்கள்.",
+          "title": "Vijayakanth பற்றி தியாகு கூறிய உண்மைகள் என்ன?",
+          "description": "Vijayakanth பற்றி நடிகர் தியாகு பகிர்ந்த சுவாரஸ்யமான தகவல்களை இந்த ஷார்ட்ஸில் பாருங்கள்.\nஅரசியல் அழுத்தங்களையும் நட்பையும் பற்றிய தியாகுவின் உண்மையான அனுபவங்கள் இதோ.\n\nநடிகர் தியாகு தன் நண்பர் விஜயகாந்துடனான ஆழமான நட்பையும், அரசியல் அழுத்தங்களையும் ஜெயலலிதா சந்திப்பு பற்றியும் வெளிப்படையாகப் பேசுகிறார்.\n\n▶ Watch the full video: https://www.youtube.com/watch?v=vzX-84ujo_Y\nCredit: @jeyasdo - watch the full video on the original channel.\n\n#shorts #Vijayakanth #Thyagu #TamilCinema #TNPolitics\n"
         }
       },
       {
-        "video_id": "GeOmvZ5Y3Tc",
+        "video_id": "L-yyEXCYVR0",
         "style": "news_clean",
         "format": "question_hook",
-        "start": 57.6,
-        "end": 90.138,
-        "title": "Saidai Sadiq மீதான கேள்வி: தகுதி என்ன?",
+        "start": 40.859,
+        "end": 75.379,
+        "title": "Udhayanidhi Stalin speech: ஏன் இந்த சர்ச்சை?",
         "status": "blocked",
         "status_detail": "gate",
         "error": null,
-        "warning": "GeOmvZ5Y3Tc @57s: upload blocked after regenerate - glossary/spelling/hook gate: description: mixed-script token 'Sadiq-க்கு'; hook gate: spoken hook scored 52 (WEAK) - needs WORKABLE >= 55; weakest SPECIFICITY: swap one adjective for a number, a name or a date",
+        "warning": "L-yyEXCYVR0 @40s: upload blocked after regenerate - glossary/spelling/hook gate: hook gate: spoken hook scored 52 (WEAK) - needs WORKABLE >= 55; weakest SPECIFICITY: swap one adjective for a number, a name or a date",
         "warnings": [
-          "GeOmvZ5Y3Tc @57s: upload blocked after regenerate - glossary/spelling/hook gate: description: mixed-script token 'Sadiq-க்கு'; hook gate: spoken hook scored 52 (WEAK) - needs WORKABLE >= 55; weakest SPECIFICITY: swap one adjective for a number, a name or a date"
+          "L-yyEXCYVR0 @40s: upload blocked after regenerate - glossary/spelling/hook gate: hook gate: spoken hook scored 52 (WEAK) - needs WORKABLE >= 55; weakest SPECIFICITY: swap one adjective for a number, a name or a date"
         ],
         "proofread_changes": [],
         "corrected_text": {
-          "spoken_hook": "ஏன் நீங்கள் சைதை சாதிக்கை நம்பி ஏமாறத் தவறுகிறீர்கள்?",
-          "on_screen_hook": "சைதை சாதிக் யார்?",
-          "commentary": "சைதை சாதிக்கின் அரசியல் பேச்சு மற்றும் அவரது கடந்தகால வரலாற்றை இக்கட்டுரை கேள்வி எழுப்புகிறது. அரசியல் நாகரிகம் பற்றி பேசும் அவரது தகுதி என்ன என்பதை விளக்குகிறது.",
-          "title": "Saidai Sadiq மீதான கேள்வி: தகுதி என்ன?",
-          "description": "Saidai Sadiq speech controversy and questions on political background in Tamil.\nஅரசியல் நாகரிகம் பற்றி பேசும் Saidai Sadiq-க்கு இத கேட்க என்ன தகுதி இருக்கு?\n\nசைதை சாதிக் பேசிய வீடியோ குறித்து விமர்சிக்கும் இந்த கிளிப், அவரது முந்தைய அரசியல் வரலாற்றை சுட்டிக்காட்டி கேள்விகளை எழுப்புகிறது. பெண்களுக்கு எதிரான பேச்சுகளும் அதன் பின்னணியும் விவாதிக்கப்படுகிறது.\n\n▶ Watch the full video: https://www.youtube.com/watch?v=GeOmvZ5Y3Tc\nCredit: @rajtecinfotamil - watch the full video on the original channel.\n\n#shorts #SaidaiSadiq #DMK #TVK #TamilNews\n"
+          "spoken_hook": "உதயநிதி ஸ்டாலின் பற்றி நீங்கள் ஏன் தவறு செய்யக்கூடாது?",
+          "on_screen_hook": "கிரிஸ்துமஸ் விழா",
+          "commentary": "சென்னை கிறிஸ்மஸ் விழாவில் உதயநிதி ஸ்டாலின் பேசியது தமிழக அரசியலில் பெரும் சர்ச்சையை ஏற்படுத்தியது. காங்கிரஸ் பெண் சட்டமன்ற உறுப்பினர் தாரகை கத்தப்பட்டை மறைமுகமாக குறிப்பிட்டுப் பேசியதாக எழுந்த குற்றச்சாட்டையும், அதற்கு அவர் வருத்தம் தெரிவித்ததையும் இந்த வீடியோ விளக்குகிறது.",
+          "title": "Udhayanidhi Stalin speech: ஏன் இந்த சர்ச்சை?",
+          "description": "Udhayanidhi Stalin speech பற்றிய முக்கிய தகவல்களை உடனுக்குடன் தெரிந்து கொள்ளுங்கள்.\nதமிழக அரசியலில் பரபரப்பை ஏற்படுத்திய உதயநிதி ஸ்டாலின் பேச்சு குறித்த முழு விவரம்.\n\nசென்னையில் நடைபெற்ற கிறிஸ்மஸ் விழாவில் உதயநிதி ஸ்டாலின் பேசியது தமிழக அரசியலில் புதிய சர்ச்சையை ஏற்படுத்தியது. காங்கிரஸ் பெண் சட்டமன்ற உறுப்பினர் தாரகை கத்தப்பத்து குறித்து பேசியதாக எழுந்துள்ள குற்றச்சாட்டு மற்றும் அதன் தொடர் நிகழ்வுகள் இதில் விளக்கப்பட்டுள்ளது. மேலும் தகவல்களுக்கு தொடர்ந்து இணைந்திருங்கள்.\n\n▶ Watch the full video: https://www.youtube.com/watch?v=L-yyEXCYVR0\nCredit: @rajtecinfotamil - watch the full video on the original channel.\n\n#shorts #UdhayanidhiStalin #DMK #TamilNews #TVK\n"
         }
       },
       {
-        "clip_id": 70,
-        "video_id": "7p9GMf-jR0I",
-        "format": "stat_card",
+        "video_id": "L-yyEXCYVR0",
         "style": "news_clean",
-        "title": "6000 கோடி நிவாரணம் அறிவிப்பு | CM vijay tvk",
-        "publish_at": "2026-12-29T14:30:00Z",
-        "file": "/data/shorts/repo/output/trichy360students/2026-12-29/7p9GMf-jR0I_23_stat_card.mp4",
+        "format": "question_hook",
+        "start": 0.139,
+        "end": 38.229,
+        "title": "DMK Stalin speech controversy: என்ன சொன்னார் ஸ்டாலின்?",
+        "status": "blocked",
+        "status_detail": "gate",
+        "error": null,
+        "warning": "L-yyEXCYVR0 @0s: upload blocked after regenerate - glossary/spelling/hook gate: hook gate: spoken hook scored 52 (WEAK) - needs WORKABLE >= 55; weakest SPECIFICITY: swap one adjective for a number, a name or a date",
+        "warnings": [
+          "L-yyEXCYVR0 @0s: upload blocked after regenerate - glossary/spelling/hook gate: hook gate: spoken hook scored 52 (WEAK) - needs WORKABLE >= 55; weakest SPECIFICITY: swap one adjective for a number, a name or a date"
+        ],
+        "proofread_changes": [],
+        "corrected_text": {
+          "spoken_hook": "ஏன் நீங்கள் ஸ்டாலின் பேச்சால் இழக்கப் போகிறீர்கள்?",
+          "on_screen_hook": "ஸ்டாலின் பேச்சு!",
+          "commentary": "திமுக தலைவர்களின் சர்ச்சைக்குரிய பேச்சுக்கள் மற்றும் இணையதள ட்ரெண்டிங் பற்றிய தகவல்களை இந்தப் பதிவு விளக்குகிறது. தாராபுரம் இடைத்தேர்தல் பிரச்சாரத்தின் போது ஸ்டாலின் பேசியதன் பின்னணியை இதில் அறியலாம்.",
+          "title": "DMK Stalin speech controversy: என்ன சொன்னார் ஸ்டாலின்?",
+          "description": "DMK Stalin speech controversy பற்றிய விவரங்கள் மற்றும் தாராபுரம் பிரச்சார பேச்சு.\nஸ்டாலின் பேச்சால் என்ன பிரச்சினை உருவானது? முழு விவரம்.\n\nDMK என்பதற்கு இணையத்தில் ட்ரெண்ட் ஆகும் விமர்சனங்கள் குறித்தும், தாராபுரம் இடைத்தேர்தல் பிரச்சாரத்தில் ஸ்டாலின் பேசிய சத்தியபாமா விவகாரம் குறித்தும் இந்த கிளிப்பில் விவாதிக்கப்படுகிறது.\n\n▶ Watch the full video: https://www.youtube.com/watch?v=L-yyEXCYVR0\nCredit: @rajtecinfotamil - watch the full video on the original channel.\n\n#shorts #DMK #Stalin #TVK #tamilnews\n"
+        }
+      },
+      {
+        "clip_id": 71,
+        "video_id": "fvpgn7dQTng",
+        "format": "question_hook",
+        "style": "news_clean",
+        "title": "AIADMK vs DMK politics: 50 ஆண்டுகள் முரண் பற்றி EPS",
+        "publish_at": "2026-12-30T03:30:00Z",
+        "file": "/data/shorts/repo/output/trichy360students/2026-12-29/fvpgn7dQTng_15_question_hook.mp4",
         "status": "failed",
         "youtube_video_id": null,
         "error": "ConfigError: Channel 'trichy360students': environment variable 'YT_CLIENT_ID_TRICHY360STUDENTS' (from 'destination.client_id_secret') is not set",
-        "start": 23.679,
-        "end": 57.189,
-        "length_sec": 33.51,
-        "quote": ">> தமிழகத்தின் 38 மாவட்டங்களும் வறட்சியால் பாதிப்பு. நிவாரணம் குடிநீருக்கு 3000 கோடி. ஊரக வேலைவாய்ப்புக்கு 3000 கோடி. மொத்தம் 6000 கோடி ரூபாய் ஒதுக்க முதலமைச்சர் விஜய் உத்தரவு. >> எதுவுமே செய்யல. [மூச்சு வாங்குதல்] ஆமாமா 6000 கோடி. டேய் இதுக்குமா ஜால்ரா அடிப்ப? பழக்கத்துல வந்துருச்சுப்பா. இல்லை இல்லை நம்பாதீங்க. நம்பாதீங்க. வயல்ல நாங்க நாத்து நடுறோம். எங்க காதுல பூ சுத்துறீங்களா? எங்களை இன்னுமாடா முட்டாள் நினைக்கிறீங்க?",
+        "start": 15.742,
+        "end": 58.612,
+        "length_sec": 42.87,
+        "quote": "மக்கள் தீர்ப்பு திமுகவுக்கு எதிரானது. அந்த திமுகவின் தயவில் முதலமைச்சர் ஆவதற்காக எம்எல்ஏக்களை புதுச்சேரி விடுதியில் தங்க வைத்தது யார்? 50 ஆண்டுகள் எதிர்த்து போராடிய திமுகவுடன் கைகோர்த்ததை ஏற்காமல் உங்களை விட அதிகமான எம்எல்ஏக்களும் சுமார் 40க்கும் மேற்பட்ட மாவட்ட செயலாளர்களும் எங்களுடன் நின்றார்கள். திமுகவுடன் சேரக்கூடாது என்பதற்காக மக்கள் தீர்ப்பை மதித்து நாங்கள் தான் அண்ணா திமுக என்ற உணர்வோடு வாக்களித்தோம் என்று தெரிவித்திருக்கிறார். மேலும் ஆறு பேர் அமைச்சராக முயன்றோம் என்கிறீர்கள். நானோ என்னுடன் நிற்பவர்களோ யாரும் அமைச்சராகவில்லை. தாவேகாவுக்கோ வேறு கட்சிக்கோ போகவில்லை. இன்றும் இரட்டை இலையில் தான் நிற்கின்றோம். பதவிதான் வேண்டும் என்று நினைத்திருந்தால் இப்படி நின்றிருப்போமா?",
         "corrected_text": {
-          "spoken_hook": "ஏன் நீங்கள் 3000 கோடி நிவாரணத்தை இழக்கப் போகிறீர்கள்?",
-          "on_screen_hook": "38 மாவட்ட வறட்சி",
-          "commentary": "தமிழகத்தில் வறட்சி நிவாரணம் மற்றும் 6000 கோடி ரூபாய் ஒதுக்கீடு குறித்த விமர்சனங்களை இந்த வீடியோ காட்டுகிறது. இதன் பின்னணியில் உள்ள உண்மை என்ன என்பதை பார்க்கலாம்.",
-          "title": "6000 கோடி நிவாரணம் அறிவிப்பு | CM vijay tvk",
-          "description": "CM vijay tvk வறட்சி நிவாரணம் மற்றும் 6000 கோடி நிதி ஒதுக்கீடு குறித்த விவாதத்தை பாருங்கள்.\nதமிழகத்தில் 38 மாவட்ட வறட்சி நிவாரணம் பற்றிய இந்த காட்சியில் நடப்பது என்ன?\n\nதமிழகத்தில் 38 மாவட்டங்கள் வறட்சியால் பாதிக்கப்பட்டுள்ள நிலையில் குடிநீருக்கு 3000 கோடி மற்றும் ஊரக வேலைவாய்ப்புக்கு 3000 கோடி என மொத்தம் 6000 கோடி ரூபாய் ஒதுக்க முதலமைச்சர் விஜய் உத்தரவிட்டதாக கூறப்படும் விவாதத்தை இந்த வீடியோ காட்டுகிறது.\n\n▶ Watch the full video: https://www.youtube.com/watch?v=7p9GMf-jR0I\nCredit: @rajtecinfotamil - watch the full video on the original channel.\n\n#shorts #cmvijay #tvk #jananayagan #tamilshorts\n"
+          "spoken_hook": "ஏன் நீங்கள் 50 ஆண்டுகள் எதிர்த்து கைகோர்த்ததை இழக்கிறீர்கள்?",
+          "on_screen_hook": "50 ஆண்டு முரண்",
+          "commentary": "மக்கள் தீர்ப்பு குறித்தும் திமுக கூட்டணி பற்றியும் எஸ்பி வேலுமணி எழுப்பும் கேள்விகள் என்ன என்பதை இந்த காணொளி விளக்குகிறது. அரசியல் நிலைப்பாடுகள் மற்றும் கட்சியில் நடக்கும் நிகழ்வுகள் பற்றிய உண்மைகளை இதில் தெரிந்து கொள்ளலாம்.",
+          "title": "AIADMK vs DMK politics: 50 ஆண்டுகள் முரண் பற்றி EPS",
+          "description": "AIADMK vs DMK politics குறித்த எஸ்பி வேலுமணி மற்றும் EPS இன் முக்கிய அரசியல் பேச்சு.\n50 ஆண்டுகள் எதிர்த்த திமுகவுடன் கைகோர்த்தது ஏன்? அதிர்ச்சி கேள்வி!\n\nதிமுகவுடன் கூட்டணி மற்றும் கட்சி நிலைப்பாடு குறித்து EPS மற்றும் எஸ்பி வேலுமணி எழுப்பிய கேள்விகள். மக்கள் தீர்ப்புக்கு எதிராக எம்எல்ஏக்களை புதுச்சேரி விடுதியில் தங்க வைத்தது யார் என்று விவாதிக்கிறது.\n\n▶ Watch the full video: https://www.youtube.com/watch?v=fvpgn7dQTng\nCredit: @rajtecinfotamil - watch the full video on the original channel.\n\n#shorts #AIADMK #EPS #SPVelumani #TamilPolitics\n"
+        },
+        "proofread_changes": [],
+        "hook_verdict": 69,
+        "hook_ok": true,
+        "warnings": []
+      },
+      {
+        "clip_id": 72,
+        "video_id": "OrCHCyTXmxE",
+        "format": "commentary_intro",
+        "style": "news_clean",
+        "title": "DMK Congress history: 1989 தேர்தல் மோதல் என்ன?",
+        "publish_at": "2026-12-30T03:30:00Z",
+        "file": "/data/shorts/repo/output/trichy360students/2026-12-29/OrCHCyTXmxE_22_commentary_intro.mp4",
+        "status": "failed",
+        "youtube_video_id": null,
+        "error": "ConfigError: Channel 'trichy360students': environment variable 'YT_CLIENT_ID_TRICHY360STUDENTS' (from 'destination.client_id_secret') is not set",
+        "start": 22.136,
+        "end": 67.55,
+        "length_sec": 58.564,
+        "quote": "இது 67-ல கிட்டத்தட்ட 60 ஆண்டுகளுக்கு முன்பு திமுக காங்கிரஸ் ஆட்சி அதிகாரத்தை காங்கிரஸ் இழந்தப்ப அந்த தேர்தல் காலகட்டங்கள்ல அதுக்கு பிறகு காங்கிரஸ் திமுக கிட்ட இந்த மோதல் நடந்திருக்கு. அதன் பிறகு எனக்கு நன்றாக நினைவு இருக்கிறது 89 மக்களவைத் தேர்தல் நவம்பர் மாசம் தமிழகத்துல ஜெயலலிதா தலைமையிலான அதிமுகவும் தமிழ்நாடு காங்கிரஸ் கமிட்டி தலைவர் வாழப்பாடி அவர் தலைமையிலான மத்தியில ராஜீவ் காந்தி அவர் பதவி இழக்கிறார் அந்த பிரதமர் அந்த போட்டி போட்ட தேர்தல். காங்கிரஸ் அதிமுக கூட்டணி, ஐக்கிய கம்யூனிஸ்ட் கட்சின்னு, இந்திய கம்யூனிஸ்ட் கட்சின்னு பிரிஞ்ச தாப்பாண்டி இந்த மூணு கட்சிகள் சேர்ந்து நின்ன தொகுதியில வந்து பாண்டிச்சேரி உட்பட 40 சீட்ல 39 சீட் ஜெயிச்சாங்க. 39 சீட். நாகப்பட்டினம் மட்டும் சிபிஐ ஜெயிச்சது. நான் நேல பார்த்த ஒரு தேர்தல் நான் ஏன் இதை நினைவு கூர்றேன்னா அப்ப வந்து இந்த வன்முறை வந்து காங்கிரஸுக்கும் திமுகவுக்கும் நிறையவே நடக்கும் அப்ப.",
+        "corrected_text": {
+          "spoken_hook": "ஏன் நீங்கள் 40 தொகுதிகளில் தேர்தல் தோல்வியை இழக்கிறீர்கள்?",
+          "on_screen_hook": "40 தொகுதிகள்!",
+          "commentary": "திமுக மற்றும் காங்கிரஸ் கட்சிகளுக்கு இடையிலான பழைய தேர்தல் மோதல்களைப் பற்றிய வரலாறு இந்தப் பகுதியில் விவரிக்கப்படுகிறது. கடந்த கால வன்முறை மற்றும் தேர்தல் முடிவுகளைப் பற்றி தெளிவாக தெரிந்து கொள்ளுங்கள்.",
+          "title": "DMK Congress history: 1989 தேர்தல் மோதல் என்ன?",
+          "description": "DMK Congress history மற்றும் தேர்தல் வன்முறை பற்றிய பழைய நினைவுகளை மணி விளக்குகிறார்.\n40 தொகுதிகளில் நடந்த தேர்தலில் எப்படிப்பட்ட மோதல்கள் ஏற்பட்டன?\n\n1989 மக்களவைத் தேர்தல் காலத்தில் திமுக மற்றும் காங்கிரஸ் இடையே நடைபெற்ற மோதல்கள் மற்றும் அரசியல் வன்முறைகளை மணி இந்த கிளிப்பில் நினைவு கூர்ந்துள்ளார்.\n\n▶ Watch the full video: https://www.youtube.com/watch?v=OrCHCyTXmxE\nCredit: @jeyasdo - watch the full video on the original channel.\nAI voice was used for the opening hook in this Short.\n\n#shorts #DMK #Congress #TamilPolitics #tamilnews\n"
         },
         "proofread_changes": [],
         "hook_verdict": 65,
         "hook_ok": true,
         "warnings": []
+      },
+      {
+        "clip_id": 73,
+        "video_id": "OrCHCyTXmxE",
+        "format": "hook_card",
+        "style": "news_clean",
+        "title": "DMK vs Congress political violence: 91-ல் என்ன நடந்தது?",
+        "publish_at": "2026-12-30T03:30:00Z",
+        "file": "/data/shorts/repo/output/trichy360students/2026-12-29/OrCHCyTXmxE_124_hook_card.mp4",
+        "status": "failed",
+        "youtube_video_id": null,
+        "error": "ConfigError: Channel 'trichy360students': environment variable 'YT_CLIENT_ID_TRICHY360STUDENTS' (from 'destination.client_id_secret') is not set",
+        "start": 124.749,
+        "end": 179.892,
+        "length_sec": 55.143,
+        "quote": "நம்ம மவுண்ட் ரோடுல அண்ணா சாலை ஜெமினி ஃபிளை ஓவர் கீழ அந்த குதிரை சிலை இருக்குல்ல அதுக்கு கீழ வந்து கிட்டத்தட்ட காங்கிரஸ் அண்ணா திமுகவினர் ஒரு மூன்று மணி நேரம் சாலை மறியல் செஞ்சாங்க த்ரீ ஹவர்ஸ். நான் ஏன் இத சொல்றேன்னா இந்த பொலிட்டிகல் வயலன்ஸ் அதுக்கு பிறகு வந்து அந்த தேர்தல்ல ஸ்வீப் பண்ணாங்க. கலைஞர் அதன் பிறகு வந்து அந்த ராஜீவ் காந்தி தோத்து விபி சிங் கவர்மெண்ட் அப்புறம் சந்திரசேகர் கவர்மெண்ட் 91 ல வந்து கர்நாடக கவர்மெண்ட் டிஸ்மிஸ் பண்ணிட்டு காங்கிரஸ் அண்ணா திமுக கூட்டணி ராஜீவ் படுகொலை. ரெண்டாவது இன்சிடென்ட் நேர்ல பார்த்தது ராஜீவ் படுகொலைக்கு பிறகு திமுகவினருடைய வீடுகள், கடைகள், கொடிக்கம்பங்கள், கட்சி அலுவலகங்கள் சூறையாடப்பட்டது. பெரிய அளவுல சூறையாடப்பட்டது. அதிமுக காங்கிரஸ் ரெண்டு பேரும் ஏன்னா ராஜீவ் காந்தி படுகொலைக்கு திமுக தான் காரணம் என்று ஒரு பிரச்சாரம் நடந்தது. அதாவது பொலிட்டிகல் வயலன்ஸ்ல வந்து டிஎம்கே நிறைய ஈடுபட்டு இருக்கு. ஆனா திமுகவும் அதுக்கு விக்டிமாவும் இருந்துருக்கு. 91 ல நான் நேர்ல பார்த்தது பல இடங்கள்ல வந்து தமிழ்நாடு முழுவதும் வந்து திமுகவினருடைய கொடிக்கம்பங்கள் அதுவும் குறிப்பா திருவள்ளூர், ஸ்ரீபெரும்புதூர் போன்ற இடங்கள்ல வந்து ஏன்னா ஸ்ரீபெரும்புதூர்ல அந்த படுகொலைக்கு பிறகு அந்த கொடிக்கம்பங்கள் வெட்டப்பட்டன.",
+        "corrected_text": {
+          "spoken_hook": "எப்படி நீங்கள் 91 இல் பெரிய ஆபத்தை இழக்கிறீர்கள்?",
+          "on_screen_hook": "91 இல் பெரும் அதிர்ச்சி!",
+          "commentary": "திமுக காங்கிரஸ் மோதல்கள் மற்றும் ராஜீவ் காந்தி படுகொலைக்குப் பின் நடந்த அரசியல் வன்முறைகள் குறித்து மணி இந்த பகுதியில் விவரிக்கிறார். வரலாற்றில் பதிவான அந்த நேரடி சம்பவங்களின் உண்மைகளை இதில் தெரிந்து கொள்ளலாம்.",
+          "title": "DMK vs Congress political violence: 91-ல் என்ன நடந்தது?",
+          "description": "DMK vs Congress political violence வரலாற்றை இந்த வீடியோவில் தெரிந்து கொள்ளுங்கள்.\n91-ல் நடந்த அரசியல் வன்முறை மற்றும் அதன் பின்னணியை முழுமையாகப் பாருங்கள்.\n\nராஜீவ் காந்தி படுகொலைக்குப் பிறகு தமிழகத்தில் திமுக மீது நடந்த தாக்குதல்கள் மற்றும் 91-ல் நேரில் பார்த்த அரசியல் வன்முறை சம்பவங்களை மணி விவரிக்கிறார்.\n\n▶ Watch the full video: https://www.youtube.com/watch?v=OrCHCyTXmxE\nCredit: @jeyasdo - watch the full video on the original channel.\nAI voice was used for the opening hook in this Short.\n\n#shorts #DMK #Congress #TamilNaduPolitics #PoliticalViolence\n"
+        },
+        "proofread_changes": [],
+        "hook_verdict": 65,
+        "hook_ok": true,
+        "warnings": []
+      },
+      {
+        "video_id": "TjAjqaOcBIE",
+        "style": "news_clean",
+        "format": "stat_card",
+        "start": 24.5,
+        "end": 62.29,
+        "title": "Government portal 3:25 AM sign உண்மை என்ன?",
+        "status": "blocked",
+        "status_detail": "gate",
+        "error": null,
+        "warning": "TjAjqaOcBIE @24s: upload blocked after regenerate - glossary/spelling/hook gate: description: mixed-script token 'approval-ல்'; description: mixed-script token 'portal-ல்'; description: mixed-script token 'online-ல்'; comment_bait: mixed-script token 'portal-ல்'; pinned_comment: mixed-script token 'portal-ல்'; title_option_3: unexpected/mixed script(s): bengali (allowed: latin, tamil)",
+        "warnings": [
+          "TjAjqaOcBIE @24s: upload blocked after regenerate - glossary/spelling/hook gate: description: mixed-script token 'approval-ல்'; description: mixed-script token 'portal-ல்'; description: mixed-script token 'online-ல்'; comment_bait: mixed-script token 'portal-ல்'; pinned_comment: mixed-script token 'portal-ல்'; title_option_3: unexpected/mixed script(s): bengali (allowed: latin, tamil)"
+        ],
+        "proofread_changes": [],
+        "corrected_text": {
+          "spoken_hook": "ஏன் நீங்கள் 10 மணிக்குத் தவறு செய்கிறீர்கள்?",
+          "on_screen_hook": "நள்ளிரவு கையெழுத்து",
+          "commentary": "அரசு போர்டல் மூலம் தசில்தார்கள் எப்படி ஆன்லைனில் ஆவணங்களை ஒப்புதல் அளிக்கிறார்கள் என்பதை இக்கட்டுரை விளக்குகிறது. நள்ளிரவிலும் விடுமுறை நாட்களிலும் ஆவணங்கள் கையெழுத்தாவது பற்றிய உண்மைகளை இதில் தெரிந்து கொள்ளலாம்.",
+          "title": "Government portal 3:25 AM sign உண்மை என்ன?",
+          "description": "Government portal online documents approval பற்றிய முழு விளக்கம்.\nTahsildar office files approval-ல் நடக்கும் தவற்றின் பின்னணி என்ன?\n\nGovernment portal-ல் Tahsildars மற்றும் Deputy Tahsildars எப்படி online-ல் documents approve செய்கிறார்கள் என்பதை speaker விளக்குகிறார். நள்ளிரவு மற்றும் விடுமுறை நாட்களில் கையெழுத்தான சான்றுகளை அவர் காட்டுகிறார்.\n\n▶ Watch the full video: https://www.youtube.com/watch?v=TjAjqaOcBIE\nCredit: @rajtecinfotamil - watch the full video on the original channel.\n\n#shorts #governmentportal #tahsildar #tamilnews #tamileducation\n"
+        }
+      },
+      {
+        "clip_id": 74,
+        "video_id": "yHi_f3XHjFI",
+        "format": "stat_card",
+        "style": "news_clean",
+        "title": "84 ஆண்டு கொள்கை கைவிடுதலா? | AIADMK DMK policy",
+        "publish_at": "2026-12-30T03:30:00Z",
+        "file": "/data/shorts/repo/output/trichy360students/2026-12-29/yHi_f3XHjFI_74_stat_card.mp4",
+        "status": "failed",
+        "youtube_video_id": null,
+        "error": "ConfigError: Channel 'trichy360students': environment variable 'YT_CLIENT_ID_TRICHY360STUDENTS' (from 'destination.client_id_secret') is not set",
+        "start": 74.75,
+        "end": 114.967,
+        "length_sec": 40.217,
+        "quote": "84 ஆண்டுகளாக அந்த கட்சிக்கு ஒரே ஒரு கொள்கை ஆன்டி டிஎம்கே. அதை மொத்தமா கைவிட்டாச்சு. ஜெயலலிதா இருந்த வரைக்கும் அந்த அரசியல் என்பது வேறு. பொது பார்வையில் பார்க்கும்பொழுது புதியதாக பார்ப்பவர்களுக்கு அது என்ன திருமணத்துல கலந்துக்கிறது என்னங்க தப்பு? அதை ஏன் அங்க ஒரு இஸ்யூ ஆக்குறீங்கன்னு. இங்க இருக்கக்கூடிய அரசியல் பின்புலம் தெரிந்தால், சம்பந்தப்பட்டவர்களின் லட்சணம் தெரிந்தால் அது எவ்வளவு பெரிய ஒரு தவறு. அதிமுகன்ற கட்சிய ஜெயலலிதாவ சின்னாபின்னமாக்கிய ஒரு ஒரு தொலைக்காட்சியோட திருமணம் அது. அந்த ஓனருடைய திருமணம். அங்க தனிமனித உறவுகளுக்கெல்லாம் எந்த இடமும் கிடையாது. அதை மீறி அவர்கள் பத்திரிக்கை தர்மமும் இல்லை, குறைந்தபட்ச அரசியல் நாகரிகமும் இல்லை. எந்த தர்மமும் இல்லாதவர்கள் அவர்கள். அவர்களுடைய நிகழ்ச்சிகள்ல போய் நீங்க கலந்துக்கிறீங்கன்னா ஜெயலலிதா இருந்தா அது நடக்குமா? ஜெயலலிதா மரணத்துக்கு அவர்கள் ஒரு விதத்தில் காரணமானவங்க. சோ, உங்க ஆங்கிள்ல இருந்து நீங்க பாத்தீங்கன்னா அதைவிட இதைவிட ஒரு பெரிய துரோகம் ஜெயலலிதாவுடைய நினைவுகளுக்கு செய்வது எதுவுமே இருக்க முடியாது.",
+        "corrected_text": {
+          "spoken_hook": "ஏன் நீங்கள் 84 வருட கொள்கையை இப்படி இழக்கிறீர்கள்?",
+          "on_screen_hook": "84 ஆண்டு கொள்கை",
+          "commentary": "அதிமுகவின் நீண்ட கால கொள்கையான திமுக எதிர்ப்பு கைவிடப்பட்டது குறித்து இந்த வீடியோவில் விரிவாக அலசப்படுகிறது. இதன் அரசியல் தாக்கம் என்ன என்பதை நீங்கள் அறிந்துகொள்ளலாம்.",
+          "title": "84 ஆண்டு கொள்கை கைவிடுதலா? | AIADMK DMK policy",
+          "description": "AIADMK DMK policy பற்றிய மணி அவர்களின் கடுமையான விமர்சனத்தை இந்த ஷார்ட்ஸில் காண்க.\nஜெயலலிதா காலத்து அரசியல் கொள்கைகள் இப்போது கைவிடப்பட்டதா என்பதன் பின்னணி என்ன?\n\nஅதிமுக தன் அடிப்படை கொள்கையான திமுக எதிர்ப்பைக் கைவிட்டது மற்றும் ஜெயலலிதா நினைவுக்குச் செய்யும் துரோகம் குறித்து விமர்சகர் மணி விளக்குகிறார். கொள்கையைக் கைவிட்டால் வாக்கு வங்கி என்னவாகும் என்பதைப் பாருங்கள்.\n\n▶ Watch the full video: https://www.youtube.com/watch?v=yHi_f3XHjFI\nCredit: @jeyasdo - watch the full video on the original channel.\n\n#shorts #AIADMK #DMK #EdappadiPalaniswami #TamilPolitics\n"
+        },
+        "proofread_changes": [],
+        "hook_verdict": 65,
+        "hook_ok": true,
+        "warnings": []
+      },
+      {
+        "video_id": "yU3vnsjBUaA",
+        "style": "news_clean",
+        "format": "question_hook",
+        "start": 17.038,
+        "end": 65.973,
+        "title": "டெல்டா சாகுபடி பாதிப்பு | El Nino impact",
+        "status": "blocked",
+        "status_detail": "gate",
+        "error": null,
+        "warning": "yU3vnsjBUaA @17s: upload blocked after regenerate - glossary/spelling/hook gate: hook gate: spoken hook scored 52 (WEAK) - needs WORKABLE >= 55; weakest SPECIFICITY: swap one adjective for a number, a name or a date",
+        "warnings": [
+          "yU3vnsjBUaA @17s: upload blocked after regenerate - glossary/spelling/hook gate: hook gate: spoken hook scored 52 (WEAK) - needs WORKABLE >= 55; weakest SPECIFICITY: swap one adjective for a number, a name or a date"
+        ],
+        "proofread_changes": [],
+        "corrected_text": {
+          "spoken_hook": "ஏன் நீங்கள் மேட்டூர் அணையில் தவறு செய்யப் போகிறீர்கள்?",
+          "on_screen_hook": "டெல்டா சாகுபடி தவறு!",
+          "commentary": "பசிபிக் பெருங்கடலில் ஏற்படும் எல் நினோ விளைவால் தமிழ்நாட்டில் பருவமழை பொய்த்தது. இதனால் விவசாயமும் குடிநீரும் பாதிக்கப்பட்டுள்ள உண்மையை இந்தக் காணொளி விளக்குகிறது.",
+          "title": "டெல்டா சாகுபடி பாதிப்பு | El Nino impact",
+          "description": "El Nino impact Tamil Nadu காரணத்தால் டெல்டா சாகுபடி மற்றும் வறட்சி பாதிப்புகள்.\nஅரசாங்கத்தின் நிவாரண நடவடிக்கைகள் மற்றும் அரசியல் விமர்சனங்களின் முழு உண்மை.\n\nபசிபிக் பெருங்கடலில் ஏற்படும் எல் நினோ விளைவு காரணமாக தமிழ்நாட்டில் பருவமழை பொய்த்து விவசாயம் மற்றும் மேட்டூர் அணை பாதிக்கப்பட்டுள்ளதை இப்பகுதி விளக்குகிறது.\n\n▶ Watch the full video: https://www.youtube.com/watch?v=yU3vnsjBUaA\nCredit: @rajtecinfotamil - watch the full video on the original channel.\n\n#shorts #ElNino #TamilNadu #TVK #DMK\n"
+        }
       }
     ]
   },
   "weekly": {
-    "period_start": "2026-12-22T11:58:07Z",
-    "period_end": "2026-12-29T11:58:07Z",
-    "uploads": 20,
-    "views": 83653,
-    "likes": 846,
-    "failures": 73,
-    "runs": 66,
-    "actions_minutes": 100.0,
+    "period_start": "2026-12-22T15:20:49Z",
+    "period_end": "2026-12-29T15:20:49Z",
+    "uploads": 21,
+    "views": 80706,
+    "likes": 833,
+    "failures": 80,
+    "runs": 67,
+    "actions_minutes": 105.9,
     "channels": [
       {
         "name": "pdoggspeaks",
         "display_name": "Pdoggspeaks Shorts",
-        "uploads": 8,
+        "uploads": 9,
         "views": 943,
         "likes": 6,
         "failures": 1,
         "runs": 29,
-        "actions_minutes": 18.9,
+        "actions_minutes": 15.8,
         "top": [
           {
             "title": "Why India's T20 bowling isn't settled yet | IND vs SL",
@@ -4160,8 +4534,8 @@
         "name": "savukku",
         "display_name": "Savukku Vagayara",
         "uploads": 12,
-        "views": 82710,
-        "likes": 840,
+        "views": 79763,
+        "likes": 827,
         "failures": 0,
         "runs": 29,
         "actions_minutes": 28.4,
@@ -4192,13 +4566,62 @@
         "uploads": 0,
         "views": 0,
         "likes": 0,
-        "failures": 72,
-        "runs": 8,
-        "actions_minutes": 52.7,
+        "failures": 79,
+        "runs": 9,
+        "actions_minutes": 61.7,
         "top": []
       }
     ],
     "failure_items": [
+      {
+        "kind": "upload",
+        "channel": "trichy360students",
+        "subject": "84 ஆண்டு கொள்கை கைவிடுதலா? | AIADMK DMK policy",
+        "error": "ConfigError: Channel 'trichy360students': environment variable 'YT_CLIENT_ID_TRICHY360STUDENTS' (from 'destination.client_id_secret') is not set",
+        "at": "2026-12-29T15:29:50Z"
+      },
+      {
+        "kind": "upload",
+        "channel": "trichy360students",
+        "subject": "DMK vs Congress political violence: 91-ல் என்ன நடந்தது?",
+        "error": "ConfigError: Channel 'trichy360students': environment variable 'YT_CLIENT_ID_TRICHY360STUDENTS' (from 'destination.client_id_secret') is not set",
+        "at": "2026-12-29T15:28:12Z"
+      },
+      {
+        "kind": "upload",
+        "channel": "trichy360students",
+        "subject": "DMK Congress history: 1989 தேர்தல் மோதல் என்ன?",
+        "error": "ConfigError: Channel 'trichy360students': environment variable 'YT_CLIENT_ID_TRICHY360STUDENTS' (from 'destination.client_id_secret') is not set",
+        "at": "2026-12-29T15:26:52Z"
+      },
+      {
+        "kind": "upload",
+        "channel": "trichy360students",
+        "subject": "AIADMK vs DMK politics: 50 ஆண்டுகள் முரண் பற்றி EPS",
+        "error": "ConfigError: Channel 'trichy360students': environment variable 'YT_CLIENT_ID_TRICHY360STUDENTS' (from 'destination.client_id_secret') is not set",
+        "at": "2026-12-29T15:25:22Z"
+      },
+      {
+        "kind": "video",
+        "channel": "trichy360students",
+        "subject": "DMKவுக்கு எதிராக ஒரு தீர்மானம் இல்லையே எடப்பாடி சார் மிச்சசொச்ச வாக்கையும் தனுஷ் கொண்டல்லபோறார்- மணி",
+        "error": "yHi_f3XHjFI @74s: ConfigError: Channel 'trichy360students': environment variable 'YT_CLIENT_ID_TRICHY360STUDENTS' (from 'destination.client_id_secret') is not set",
+        "at": "2026-12-29T15:21:58Z"
+      },
+      {
+        "kind": "video",
+        "channel": "trichy360students",
+        "subject": "திமுக காங்கிரஸ் மோதல் பழைய நினைவுகளை ஞாபகப்படுத்துகின்றது - மணி",
+        "error": "OrCHCyTXmxE @22s: ConfigError: Channel 'trichy360students': environment variable 'YT_CLIENT_ID_TRICHY360STUDENTS' (from 'destination.client_id_secret') is not set; OrCHCyTXmxE @124s: ConfigError: Channel 'trichy360students': environment variable 'YT_CLIENT_ID_TRICHY360STUDENTS' (from 'destination.client_id_secret') is not set",
+        "at": "2026-12-29T15:21:58Z"
+      },
+      {
+        "kind": "video",
+        "channel": "trichy360students",
+        "subject": "#cmvijay #cmjosephvijay #thalapathy #tvk #tamiltrending #jananayagan #vijay #tamilshorts #dmk",
+        "error": "fvpgn7dQTng @15s: ConfigError: Channel 'trichy360students': environment variable 'YT_CLIENT_ID_TRICHY360STUDENTS' (from 'destination.client_id_secret') is not set",
+        "at": "2026-12-29T15:21:58Z"
+      },
       {
         "kind": "upload",
         "channel": "trichy360students",
@@ -4254,55 +4677,6 @@
         "subject": "மேகதாது பிரச்சனை: அனைத்துக் கட்சிக் கூட்டமா இல்லையா?",
         "error": "ConfigError: Channel 'trichy360students': environment variable 'YT_CLIENT_ID_TRICHY360STUDENTS' (from 'destination.client_id_secret') is not set",
         "at": "2026-12-29T02:55:36Z"
-      },
-      {
-        "kind": "upload",
-        "channel": "trichy360students",
-        "subject": "ADMK politics discussion: காங்கிரஸைப் போல சரியும் அதிமுக?",
-        "error": "ConfigError: Channel 'trichy360students': environment variable 'YT_CLIENT_ID_TRICHY360STUDENTS' (from 'destination.client_id_secret') is not set",
-        "at": "2026-12-29T02:54:45Z"
-      },
-      {
-        "kind": "upload",
-        "channel": "trichy360students",
-        "subject": "TVK Vijay speech: அமைச்சரவையில் 20 பெண்களுக்கு இடம்?",
-        "error": "ConfigError: Channel 'trichy360students': environment variable 'YT_CLIENT_ID_TRICHY360STUDENTS' (from 'destination.client_id_secret') is not set",
-        "at": "2026-12-29T02:53:33Z"
-      },
-      {
-        "kind": "video",
-        "channel": "trichy360students",
-        "subject": "அண்ணாமலை BJPயின் 2000மாவது முகமூடி இதற்கு தமிழ்நாட்டு மக்கள் தக்க பதிலடி கொடுப்பாங்க - மணி",
-        "error": "8GdqAIrZLdA @0s: ConfigError: Channel 'trichy360students': environment variable 'YT_CLIENT_ID_TRICHY360STUDENTS' (from 'destination.client_id_secret') is not set",
-        "at": "2026-12-29T02:52:33Z"
-      },
-      {
-        "kind": "video",
-        "channel": "trichy360students",
-        "subject": "நான் விஜயகாந் கட்சியில சேருவேன் என திமுக எதிர்பார்த்த நேரம் எனக்கு ஒரு அழைப்பு - தியாகு",
-        "error": "ki_vRljtvAI @26s: ConfigError: Channel 'trichy360students': environment variable 'YT_CLIENT_ID_TRICHY360STUDENTS' (from 'destination.client_id_secret') is not set",
-        "at": "2026-12-29T02:52:33Z"
-      },
-      {
-        "kind": "video",
-        "channel": "trichy360students",
-        "subject": "மேகதாது பிரச்சனை பற்றி அனைத்து கட்சி கூட்டத்தை கூட்டி இருந்தால் சிறப்பாக இருந்திருக்கும் - மணி",
-        "error": "owTOatGVjQA @48s: ConfigError: Channel 'trichy360students': environment variable 'YT_CLIENT_ID_TRICHY360STUDENTS' (from 'destination.client_id_secret') is not set",
-        "at": "2026-12-29T02:52:33Z"
-      },
-      {
-        "kind": "video",
-        "channel": "trichy360students",
-        "subject": "#cmvijay #cmjosephvijay #thalapathy #tvk #tamiltrending #jananayagan #vijay #tamilshorts #dmk",
-        "error": "MhxFabqkeZM @15s: ConfigError: Channel 'trichy360students': environment variable 'YT_CLIENT_ID_TRICHY360STUDENTS' (from 'destination.client_id_secret') is not set",
-        "at": "2026-12-29T02:52:33Z"
-      },
-      {
-        "kind": "video",
-        "channel": "trichy360students",
-        "subject": "#cmvijay #cmjosephvijay #thalapathy #tvk #tamiltrending #jananayagan #vijay #tamilshorts #dmk",
-        "error": "3Tf0zS0n0Yo @0s: ConfigError: Channel 'trichy360students': environment variable 'YT_CLIENT_ID_TRICHY360STUDENTS' (from 'destination.client_id_secret') is not set",
-        "at": "2026-12-29T02:52:33Z"
       }
     ]
   },
