@@ -1,8 +1,8 @@
 {
-  "generated_at": "2026-12-30T14:38:37Z",
-  "generated_at_local": "30 Dec 2026, 8:08 PM",
+  "generated_at": "2026-12-30T18:58:51Z",
+  "generated_at_local": "31 Dec 2026, 12:28 AM",
   "timezone": "Asia/Kolkata",
-  "today": "2026-12-30",
+  "today": "2026-12-31",
   "app": {
     "name": "shorts-auto",
     "llm_model": "deepseek-v4.1-flash-free",
@@ -11,15 +11,15 @@
   "totals": {
     "channels": 3,
     "enabled_channels": 3,
-    "uploads": 41,
-    "clips": 90,
-    "clips_7d": 70,
+    "uploads": 43,
+    "clips": 97,
+    "clips_7d": 76,
     "views": 115824,
     "likes": 1072,
-    "short_today": 3,
+    "short_today": 2,
     "cap_today": 9,
-    "actions_minutes_month": 166.6,
-    "runs_today": 12
+    "actions_minutes_month": 179.9,
+    "runs_today": 3
   },
   "channels": [
     {
@@ -37,7 +37,7 @@
           "channel_id": "UCDA9RcW2ftEWIh5wS6dkhJA",
           "handle": "@Pdoggspeaks",
           "url": "https://www.youtube.com/channel/UCDA9RcW2ftEWIh5wS6dkhJA",
-          "shorts_today": 1,
+          "shorts_today": 0,
           "cap_today": 0
         }
       ],
@@ -46,7 +46,7 @@
         "handle": "@pdoggspeaksshorts",
         "url": "https://www.youtube.com/channel/UCyW8Dh8yICriRekbwvBGjqg"
       },
-      "shorts_today": 1,
+      "shorts_today": 0,
       "cap_today": 2,
       "source_cap_today": 0,
       "planned_today": [],
@@ -91,20 +91,20 @@
       "totals": {
         "uploads": 18,
         "clips": 18,
-        "clips_7d": 9,
+        "clips_7d": 8,
         "views": 1225,
         "likes": 7
       },
       "quota": {
         "day": "2026-12-30",
         "project": "youtube",
-        "used": 3200,
+        "used": 6400,
         "limit": 10000,
-        "remaining": 6800
+        "remaining": 3600
       },
-      "last_checked": "2026-12-30T14:40:34Z",
-      "last_checked_local": "30 Dec 2026, 8:10 PM",
-      "last_run_local": "30 Dec 2026, 8:10 PM",
+      "last_checked": "2026-12-30T18:58:55Z",
+      "last_checked_local": "31 Dec 2026, 12:28 AM",
+      "last_run_local": "31 Dec 2026, 12:28 AM",
       "recent": [
         {
           "id": 83,
@@ -135,13 +135,13 @@
             "facebook": {
               "status": "pending",
               "remote_id": null,
-              "error": "MetaError: Any of the pages_read_engagement, pages_manage_metadata,\n        pages_read_user_content, pages_manage_ads, pages_show_list or\n        pages_messaging permission(s) must be granted before impersonating a\n        user's page. | code=190 | http=400 | fbtrace=A9u7xKQgxyyHlM45d7VWsTL",
+              "error": "MetaError: Any of the pages_read_engagement, pages_manage_metadata,\n        pages_read_user_content, pages_manage_ads, pages_show_list or\n        pages_messaging permission(s) must be granted before impersonating a\n        user's page. | code=190 | http=400 | fbtrace=A2oJCW6IDtR-FQxIOE-q-L6",
               "posted_at": null
             },
             "instagram": {
               "status": "pending",
               "remote_id": null,
-              "error": "MetaError: Any of the pages_read_engagement, pages_manage_metadata,\n        pages_read_user_content, pages_manage_ads, pages_show_list or\n        pages_messaging permission(s) must be granted before impersonating a\n        user's page. | code=190 | http=400 | fbtrace=AtsCPhELJ00IGDPbATmq_ZP",
+              "error": "MetaError: Any of the pages_read_engagement, pages_manage_metadata,\n        pages_read_user_content, pages_manage_ads, pages_show_list or\n        pages_messaging permission(s) must be granted before impersonating a\n        user's page. | code=190 | http=400 | fbtrace=AsthJgiNO3M_-vHeKh3hkC9",
               "posted_at": null
             }
           },
@@ -667,12 +667,12 @@
         {
           "at": "2026-12-31T06:30:00Z",
           "local": "2026-12-31 12:00",
-          "state": "free"
+          "state": "booked"
         },
         {
           "at": "2026-12-31T13:30:00Z",
           "local": "2026-12-31 19:00",
-          "state": "free"
+          "state": "booked"
         },
         {
           "at": "2027-01-01T06:30:00Z",
@@ -686,23 +686,105 @@
         }
       ],
       "totals": {
-        "uploads": 23,
-        "clips": 23,
-        "clips_7d": 12,
+        "uploads": 25,
+        "clips": 25,
+        "clips_7d": 14,
         "views": 114599,
         "likes": 1065
       },
       "quota": {
         "day": "2026-12-30",
         "project": "youtube",
-        "used": 3200,
+        "used": 6400,
         "limit": 10000,
-        "remaining": 6800
+        "remaining": 3600
       },
-      "last_checked": "2026-12-30T14:40:34Z",
-      "last_checked_local": "30 Dec 2026, 8:10 PM",
-      "last_run_local": "30 Dec 2026, 8:10 PM",
+      "last_checked": "2026-12-30T18:58:55Z",
+      "last_checked_local": "31 Dec 2026, 12:28 AM",
+      "last_run_local": "31 Dec 2026, 12:28 AM",
       "recent": [
+        {
+          "id": 94,
+          "title": "தமிழ்நாடு GST வருவாய் சரிவு | 50,000 கோடி முடக்கம் ஏன்?",
+          "youtube_video_id": "L7tKpRv_djU",
+          "youtube_url": "https://youtube.com/shorts/L7tKpRv_djU",
+          "status": "scheduled",
+          "status_label": "Scheduled",
+          "publish_at": "2026-12-31T13:30:00Z",
+          "publish_at_local": "31 Dec 2026, 7:00 PM",
+          "uploaded_at_local": "31 Dec 2026, 12:30 AM",
+          "format": "hook_card",
+          "style": "arasiyal_poster",
+          "style_label": "Arasiyal-style poster panel",
+          "source_title": "தமிழகத்தின் ஜிஎஸ்டி வரி வருவாய் குறைந்தது ஏன்?",
+          "source_video_id": "-Tzh6ltI1uk",
+          "source_channel_id": "UC3MiyqRMvE5GZm8mqmbOQBg",
+          "source_url": "https://www.youtube.com/watch?v=-Tzh6ltI1uk",
+          "quote": "கரஸ்பாண்டிங் பீரியட்ல தெலுங்கானா 14% வளர்ச்சி ஜிஎஸ்டி, கேரளா 12%, கர்நாடகா 9%, ஆந்திரா 6%, தமிழ்நாடு மட்டும் -4%. இது நாம் ஏற்கனவே விவாதித்த விஷயத்தோட நீட்சி தான் இது. 57,000 கோடி கேப்பிடல் எக்ஸ்பெண்டிச்சர்ல 50,000 கோடிய நீங்க அப்படியே பதுக்கி வச்சிட்டீங்கன்னா, அந்த 50,000 கோடி சந்தைக்கு வரல. இன்னைக்கு அந்த 50,000 கோடி உங்ககிட்ட இருக்கு. அந்த 50,000 கோடி வெளியில வந்திருந்துச்சுன்னா, எலக்ட்ரிக் ஒயர் விக்கிறவன்ட்ட போயிருக்கணும், சிமெண்ட் வியாபாரி கிட்ட போயிருக்கும், செங்கல் விக்கிறவன்ட்ட போயிருக்கும், மணல் விக்கிறவன்ட்ட போயிருக்கும், கம்பி விக்கிறவன்ட்ட போயிருக்கும், தொழிலாளிக்கு கூலியா போயிருக்கும். இவ்வளவு இடங்களில் இந்த பணம் சந்தைக்கு வந்திருக்கும். ஒவ்வொரு தரப்பும் போய் மார்க்கெட்ல செலவு பண்ணுவாங்க. அதுதான் வரி வருவாயை ஏத்தும்.",
+          "hook": "தெலுங்கானா 14% வளர்ச்சி, தமிழ்நாடு -4% சரிவு ஏன்?",
+          "search_phrase": "Tamil Nadu GST collection decline",
+          "views": null,
+          "likes": null,
+          "error": null,
+          "has_synthetic_voice": true,
+          "main_url": "https://www.youtube.com/watch?v=-Tzh6ltI1uk",
+          "crossposts": {
+            "facebook": {
+              "status": "pending",
+              "remote_id": null,
+              "error": null,
+              "posted_at": null
+            },
+            "instagram": {
+              "status": "pending",
+              "remote_id": null,
+              "error": null,
+              "posted_at": null
+            }
+          },
+          "source_handle": "@savukkumedianetwork"
+        },
+        {
+          "id": 93,
+          "title": "23 அதிகாரிகளை பைபாஸ் செய்த Siddique நியமனம்!",
+          "youtube_video_id": "ymYW3D6I9Yo",
+          "youtube_url": "https://youtube.com/shorts/ymYW3D6I9Yo",
+          "status": "scheduled",
+          "status_label": "Scheduled",
+          "publish_at": "2026-12-31T06:30:00Z",
+          "publish_at_local": "31 Dec 2026, 12:00 PM",
+          "uploaded_at_local": "31 Dec 2026, 12:29 AM",
+          "format": "hook_card",
+          "style": "arasiyal_poster",
+          "style_label": "Arasiyal-style poster panel",
+          "source_title": "சித்திக் IAS நியமனம்! கோபத்தில் மூத்த அதிகாரிகள்?",
+          "source_video_id": "5nVGWyayVx8",
+          "source_channel_id": "UC3MiyqRMvE5GZm8mqmbOQBg",
+          "source_url": "https://www.youtube.com/watch?v=5nVGWyayVx8",
+          "quote": "இந்த சர்வீஸ்ல ஐஏஎஸ் ஆகட்டும், ஐபிஎஸ் ஆகட்டும் இந்த சீனியாரிட்டின்றது ரொம்ப ரொம்ப முக்கியம். கடந்த காலங்களில் இது போன்ற சிக்கல் நடந்திருக்கிறது. நிதித்துறை செயலாளராக திரு உதயச்சந்திரன் அவர்கள் இருந்தபோது அவர்தான் கவர்மெண்ட்டே நடத்துனாருன்னு உங்களுக்கு தெரியும். அவரு நம்ம நம்மதான் கவர்மெண்ட்ட நடத்துறோம்ன்ற கித்தாப்புல இவரை விட சீனியர் ஆபீசர்ஸ் இருப்பாங்கல்ல அவங்க எல்லாம் போன் பண்ணி ஆபீஸ்க்கு மீட்டிங்க்கு வாங்கன்றது. அவிங்க நீ யாரு என்ன மீட்டிங் கூப்பிடுறது? நான் பேர் சொல்ல விரும்பல. நீ யாரு? வர முடியாது. ஒண்ணுமே பண்ண முடியாது. அண்ட் டிபார்ட்மெண்டல் செக்ரட்டரிஸ்க்கு இன்ஸ்ட்ரக்ஷன் ஏதாவது கம்யூனிகேட் பண்ணனும்னா த்ரூ சீஃப் செக்ரட்டரி தான் சொல்லுவாங்க. இன்னைக்கு திரு சாய்குமார் கிட்ட இன்ஸ்ட்ரக்ஷன் சொன்னோம்னா அவரு கூப்பிட்டு சொல்றாரு ஏம்பா இத பண்ணுப்பா அப்படின்றாரு. அவர்கள் அதை செய்வாங்க. இவரு 23 பேரை பைபாஸ் பண்ணிட்டு வந்திருக்காரு. சித்திக்கி. கூப்பிட்டு இந்த மாதிரிங்க சிஎம் ஆபீஸ்ல இந்த மாதிரி ஒரு விஷயம் சொன்னாங்க அதை செய்யுங்கன்னு சொன்னா ரைட் ரைட் வை. அப்படின்னு வச்சிருவாங்க. செய்ய மாட்டாங்க.",
+          "hook": "23 அதிகாரிகளை பைபாஸ் செய்த சித்திக் நியமனம்!",
+          "search_phrase": "Siddique IAS appointment Savukku Shankar",
+          "views": null,
+          "likes": null,
+          "error": null,
+          "has_synthetic_voice": true,
+          "main_url": "https://www.youtube.com/watch?v=5nVGWyayVx8",
+          "crossposts": {
+            "facebook": {
+              "status": "pending",
+              "remote_id": null,
+              "error": null,
+              "posted_at": null
+            },
+            "instagram": {
+              "status": "pending",
+              "remote_id": null,
+              "error": null,
+              "posted_at": null
+            }
+          },
+          "source_handle": "@savukkumedianetwork"
+        },
         {
           "id": 84,
           "title": "தமிழ்நாடு ஜிஎஸ்டி வருவாய் இழப்புக்கு யார் பொறுப்பு?",
@@ -1112,88 +1194,6 @@
             }
           },
           "source_handle": ""
-        },
-        {
-          "id": 25,
-          "title": "Arun IPS வழக்கு விவரங்கள் | Savukku Shankar",
-          "youtube_video_id": "JcMT-enG-ac",
-          "youtube_url": "https://youtube.com/shorts/JcMT-enG-ac",
-          "status": "uploaded",
-          "status_label": "Published",
-          "publish_at": "2026-12-24T13:30:00Z",
-          "publish_at_local": "24 Dec 2026, 7:00 PM",
-          "uploaded_at_local": "24 Dec 2026, 10:13 AM",
-          "format": "hook_card",
-          "style": "arasiyal_poster",
-          "style_label": "Arasiyal-style poster panel",
-          "source_title": "Accused No. 1 – Arun IPS | #savukkushankar #savukkumedia",
-          "source_video_id": "vjrH7eyXgtY",
-          "source_channel_id": "",
-          "source_url": "https://www.youtube.com/watch?v=vjrH7eyXgtY",
-          "quote": "Accused number one, A. Arun, IPS, Commissioner of Police, Greater Chennai. A. Radhika, IPS, Additional COP. Vanitha, Geethanjali, Yasmin, Rajalakshmi, AC and Mahesh Kumar, Inspector. Rajalakshmi Inspector விட்டாங்கப்பா. அதற்கு பிறகு நீதிமன்றம் ஒரு மிக முக்கியமான விஷயத்தை இதில் பதிவு செய்கிறது. The report further says that the investigation is supervised by the Commissioner of Police, Greater Chennai, an officer of the rank of Additional DGP who is senior to all the seven officers. இந்த வழக்கை Commissioner of Police,that is Amalraj மேற்பார்வை செய்கிறார். அவரு இதுல இன்வால்வ் ஆகிருக்க எல்லா ஆபீசரை விட சீனியர். தட் இஸ் ஹி இஸ் சீனியர் டு அருண்.",
-          "hook": "Arun IPS மற்றும் காவல் துறை அதிகாரிகள் மீது பாய்ந்த வழக்கு விவரங்கள் என்ன?",
-          "search_phrase": "Arun IPS Savukku Shankar",
-          "views": 8058,
-          "likes": 103,
-          "error": null,
-          "has_synthetic_voice": true,
-          "main_url": "https://www.youtube.com/watch?v=vjrH7eyXgtY",
-          "crossposts": {
-            "facebook": {
-              "status": "failed",
-              "remote_id": null,
-              "error": "MetaError: Cannot call API for app 1128681686875150 on behalf of user 122097499239594927 | code=200 | http=400 | fbtrace=AivwMYB_j2cAYgAWoh2-PEg",
-              "posted_at": null
-            },
-            "instagram": {
-              "status": "failed",
-              "remote_id": null,
-              "error": "MetaError: API access blocked. | code=200 | subcode=5258005 | http=400 | fbtrace=AjxsF5Uuovxr0kOocfr6L7D",
-              "posted_at": null
-            }
-          },
-          "source_handle": ""
-        },
-        {
-          "id": 24,
-          "title": "பாஜக வெற்றி விழா விமர்சனம்: Savukku Shankar",
-          "youtube_video_id": "EJJqbc0sSu4",
-          "youtube_url": "https://youtube.com/shorts/EJJqbc0sSu4",
-          "status": "uploaded",
-          "status_label": "Published",
-          "publish_at": "2026-12-24T06:30:00Z",
-          "publish_at_local": "24 Dec 2026, 12:00 PM",
-          "uploaded_at_local": "24 Dec 2026, 2:39 AM",
-          "format": "hook_card",
-          "style": "arasiyal_poster",
-          "style_label": "Arasiyal-style poster panel",
-          "source_title": "பாஜக நடத்தும் வெற்றி விழா.. #tvkgovernment #bjp #savukkushankar",
-          "source_video_id": "MyfAQDjw5Uc",
-          "source_channel_id": "",
-          "source_url": "https://www.youtube.com/watch?v=MyfAQDjw5Uc",
-          "quote": ">> சட்டமன்றத்தில் பார்ன் கிறிஸ்டின் என்று சொல்ல உரிமை இருக்கிறது. ஆனால் விளக்கேற்ற உரிமை இல்லையா? >> உரிமை இல்லையா? இந்த அரசை பின்னின்று நிழல் முதல்வராக சூப்பர் சிஎமாக இயக்குபவர் ஒரு கிறித்தவர். >> இவங்க ஏதாவது புள்ளிப்பட்டியல் எடுத்துட்டு வந்து பாருங்க இந்த அரசு வந்து ஆறு மாசத்துல ஒரு 1000 பேர்த்த வந்து இந்து மதத்துல இருந்து கிறிஸ்டினா மாத்துனாங்கன்னு சொன்னாலும் சொல்லுவாங்க சார். >> ஆறு லட்சம் பேருப்பா. ஆறு லட்சம். ஆயிரம் இல்ல. ஆறு லட்சம். >> அய்யய்யோ. >> 10 லட்சம் சொன்னா கூட நீ என்ன பண்ணுவ? 10 பேர் நம்புவாங்க. 10 லட்சம் இல்லையா? அப்ப எத்தனை லட்சம்னு சொல்லுன்னுவாங்க. நீ சொல்லு. எப்படி கேர்ஃபுல்லா பண்றாங்க பாருங்க. ஒரு சாதாரண விளக்கு ஏத்துன விஷயம் தானே. காட்டிட்டு அன்னைக்கு முடிஞ்சிருச்சா? சரி அன்னைக்கு தான் ஏத்தலன்னு சொல்லிட்டு திருப்பி விளக்கு ஏத்துனாங்களா? முடிஞ்சுச்சா அந்த மேட்டர்?",
-          "hook": "ஆறு லட்சம் புள்ளிவிவர விவாதம் என்ன?",
-          "search_phrase": "Savukku Shankar BJP",
-          "views": 13495,
-          "likes": 361,
-          "error": null,
-          "has_synthetic_voice": true,
-          "main_url": "https://www.youtube.com/watch?v=MyfAQDjw5Uc",
-          "crossposts": {
-            "facebook": {
-              "status": "failed",
-              "remote_id": null,
-              "error": "MetaError: Cannot call API for app 1128681686875150 on behalf of user 122097499239594927 | code=200 | http=400 | fbtrace=AaykR9JSpZLgY312wNg0rRL",
-              "posted_at": null
-            },
-            "instagram": {
-              "status": "failed",
-              "remote_id": null,
-              "error": "MetaError: API access blocked. | code=200 | subcode=5258005 | http=400 | fbtrace=A1evK8Ys2tbQsc-fy1Pn9VP",
-              "posted_at": null
-            }
-          },
-          "source_handle": ""
         }
       ],
       "crosspost": {
@@ -1211,7 +1211,7 @@
         ],
         "summary": {
           "posted": 16,
-          "pending": 0,
+          "pending": 4,
           "failed": 22
         }
       },
@@ -1296,8 +1296,8 @@
       ],
       "totals": {
         "uploads": 0,
-        "clips": 49,
-        "clips_7d": 49,
+        "clips": 54,
+        "clips_7d": 54,
         "views": 0,
         "likes": 0
       },
@@ -1308,10 +1308,150 @@
         "limit": 10000,
         "remaining": 10000
       },
-      "last_checked": "2026-12-30T14:40:34Z",
-      "last_checked_local": "30 Dec 2026, 8:10 PM",
-      "last_run_local": "30 Dec 2026, 8:10 PM",
+      "last_checked": "2026-12-30T19:00:51Z",
+      "last_checked_local": "31 Dec 2026, 12:30 AM",
+      "last_run_local": "31 Dec 2026, 12:30 AM",
       "recent": [
+        {
+          "id": 99,
+          "title": "7.5 கோடி நிலம் 200 கோடி ஆவது எப்படி?",
+          "youtube_video_id": "",
+          "youtube_url": "",
+          "status": "failed",
+          "status_label": "Failed",
+          "publish_at": "2026-12-31T03:30:00Z",
+          "publish_at_local": "31 Dec 2026, 9:00 AM",
+          "uploaded_at_local": "31 Dec 2026, 12:42 AM",
+          "format": "commentary_intro",
+          "style": "news_clean",
+          "style_label": "News clean (default)",
+          "source_title": "#cmvijay #cmjosephvijay #thalapathy #tvk #tamiltrending #jananayagan #vijay #tamilshorts #dmk",
+          "source_video_id": "LQ8qCtcCNmQ",
+          "source_channel_id": "UCOYIUzi3QFBhxKWBQL-NbBA",
+          "source_url": "https://www.youtube.com/watch?v=LQ8qCtcCNmQ",
+          "quote": "நிலத்தின் விலை வெறும் 7.5 கோடி ரூபாய். தடையில்லாச் சான்றிதழும் (NOC) சிஎம்டிஏ (CMDA) ஒப்புதலும் கிடைத்தவுடன், அது 200 கோடியாகிவிடும். அப்படிப்பட்ட ஒருவருக்கு அனுமதி கிடைத்தாலும் சரி, கிடைக்காவிட்டாலும் சரி , அது அவருடைய நிலம்தான். அது அவனுடைய பணமும் அவனுடைய நிலமும் ஆகும். அது அவருடைய நிலம். ஆம். அது அவருடைய நிலம். அவர் குடிசைகளைக் கட்டவோ, பிறருடைய சொத்தில் உரிமை கோரவோ இல்லை. அது நிச்சயமாக அவருடைய நிலம்தான். அதில் எந்த சந்தேகமும் இல்லை. அது அவருடைய நிலம்.",
+          "hook": "200 கோடி மதிப்பு",
+          "search_phrase": "CM Vijay land value CMDA NOC",
+          "views": null,
+          "likes": null,
+          "error": "ConfigError: Channel 'trichy360students': environment variable 'YT_CLIENT_ID_TRICHY360STUDENTS' (from 'destination.client_id_secret') is not set",
+          "has_synthetic_voice": true,
+          "main_url": "https://www.youtube.com/watch?v=LQ8qCtcCNmQ",
+          "crossposts": {},
+          "source_handle": "@rajtecinfotamil"
+        },
+        {
+          "id": 98,
+          "title": "TVK Vijay politics debate குறித்து விவாதம் என்ன?",
+          "youtube_video_id": "",
+          "youtube_url": "",
+          "status": "failed",
+          "status_label": "Failed",
+          "publish_at": "2026-12-31T03:30:00Z",
+          "publish_at_local": "31 Dec 2026, 9:00 AM",
+          "uploaded_at_local": "31 Dec 2026, 12:40 AM",
+          "format": "question_hook",
+          "style": "news_clean",
+          "style_label": "News clean (default)",
+          "source_title": "#cmvijay #cmjosephvijay #thalapathy #tvk #tamiltrending #jananayagan #vijay #tamilshorts #dmk",
+          "source_video_id": "eC8sB4zM0lk",
+          "source_channel_id": "UCOYIUzi3QFBhxKWBQL-NbBA",
+          "source_url": "https://www.youtube.com/watch?v=eC8sB4zM0lk",
+          "quote": "என் லாண்டுக்கு என்ஓசி வேணுங்க. ஐயா முதல்வரே, திரு மு.க. ஸ்டாலின் அவர்களே, நியாயத்தின்படி நடக்கக்கூடிய திரு மு.க. ஸ்டாலின் அவர்களே, நான் ஒரு நான் ஒரு லாண்டு வச்சிருக்கேன். அந்த லாண்டுக்கு என்ஓசி குடுங்க திரு மு.க. ஸ்டாலின் அவர்களே அப்படின்னு கடிதம் எழுதுனது யாரு? யாரு? தொடமாட்டேன். தொட்டவன விடமாட்டேன். யாரையும் தொட விடமாட்டேன்னு வீர வசனம் பேசிய திரு விஜய் அவர்கள். இப்படிப்பட்டவரு, இப்படிப்பட்டவரு நல்லாட்சியாங்க குடுப்பாரு? நீங்க திட்டத்த பத்தி பேசுறீங்க. கேட்டாரு கோவை சத்யன் கேட்டாரு, எந்த திட்டம் கொண்டு வந்திருக்கிறீர்கள்? அப்படின்னு சொல்லி கேட்டாரு. பதில் இல்லையே. ஏதாவது கொண்டு வந்தா தானங்க சொல்ல முடியும். ஒன்னத்தையுமே கொண்டு வரலன்னா எந்த திட்டத்த பத்தி யாரு பேச முடியும்? >> ஏங்க நீங்க 60 வருஷமா ஒரு வண்டிய ரிப்பேர் பண்ணி விட்டு போயிருக்கீங்க. அந்த வண்டிய ரிப்பேர் பண்ணி சரி பண்றதுக்கு நாளாகும். நீ அதுக்குள்ளயே ஆறு மாசம் ஆச்சு, ரேஸ்க்கு போனியா ரேஸ்க்கு. ஏப்பா ஒர்க்ஷாப்ல இருந்தே வண்டி வரலப்பான்றாங்க.",
+          "hook": "60 வருஷ வண்டி!",
+          "search_phrase": "TVK Vijay politics debate Tamil",
+          "views": null,
+          "likes": null,
+          "error": "ConfigError: Channel 'trichy360students': environment variable 'YT_CLIENT_ID_TRICHY360STUDENTS' (from 'destination.client_id_secret') is not set",
+          "has_synthetic_voice": false,
+          "main_url": "https://www.youtube.com/watch?v=eC8sB4zM0lk",
+          "crossposts": {},
+          "source_handle": "@rajtecinfotamil"
+        },
+        {
+          "id": 97,
+          "title": "TVK DMK Supreme Court case: 200 மீட்டர் சர்ச்சை விவாதம்",
+          "youtube_video_id": "",
+          "youtube_url": "",
+          "status": "failed",
+          "status_label": "Failed",
+          "publish_at": "2026-12-31T03:30:00Z",
+          "publish_at_local": "31 Dec 2026, 9:00 AM",
+          "uploaded_at_local": "31 Dec 2026, 12:39 AM",
+          "format": "stat_card",
+          "style": "news_clean",
+          "style_label": "News clean (default)",
+          "source_title": "#cmvijay #cmjosephvijay #thalapathy #tvk #tamiltrending #jananayagan #vijay #tamilshorts #dmk",
+          "source_video_id": "KgQbW9GCzkc",
+          "source_channel_id": "UCOYIUzi3QFBhxKWBQL-NbBA",
+          "source_url": "https://www.youtube.com/watch?v=KgQbW9GCzkc",
+          "quote": "ஒன்று சுப்ரீம் கோர்ட்ல தமிழ்நாடு கவர்மெண்ட் உடைய அபிடவிட் ரொம்ப தெளிவா அதை அளவைக்கல் என்று சொல்லிருக்கு. எனக்கு வேறபட்ட பார்வை உங்களுக்கு தெரியும். ஆனா தமிழ்நாடு அரசு அது வந்து சர்வே கல்லுதான் அங்க நாங்க தீபம் ஏற்றும்படி தெளிவா சொல்லிடுச்சு. >> அதுதான் அவங்க ஸ்டாண்ட்னு சொன்னேன். >> ரெண்டாவது கள்ளத்தி மரத்துல கொடி ஏத்துறது வந்து கால காலமா இருக்குற பழக்கம்னு சொல்லி. தே ஸ்டுட் வித் தர்கா. தே அப்போஸ்ட் தீபத்தூண். ரொம்ப கிளியரா. >> அதே வழக்குல உங்களுக்கும் தெரியும். இவங்க என்ன சொன்னாங்க? பிஜேபி காரங்க தர்கால இருந்து அது வந்து 90 மீட்டர் இருக்குன்னா இவங்க வந்து இல்ல இல்ல அது தர்கால இருந்து 200 மீட்டர் பிஜேபி ராம ரவிக்குமார் போட்டதை விட அதிகமா பிஜேபிக்கு சார்பா வந்து வாதாடுனது வந்து தாவேக்கா அரசு. >> நோ நோ >> கிடையாது கிடையாது. அவங்க வாதத்துல வைக்கவே இல்ல.",
+          "hook": "200 மீட்டர் சர்ச்சை",
+          "search_phrase": "TVK DMK Supreme Court case",
+          "views": null,
+          "likes": null,
+          "error": "ConfigError: Channel 'trichy360students': environment variable 'YT_CLIENT_ID_TRICHY360STUDENTS' (from 'destination.client_id_secret') is not set",
+          "has_synthetic_voice": false,
+          "main_url": "https://www.youtube.com/watch?v=KgQbW9GCzkc",
+          "crossposts": {},
+          "source_handle": "@rajtecinfotamil"
+        },
+        {
+          "id": 96,
+          "title": "Velmurugan raid: 50 லட்சம் முறைகேடு என்ன நடக்கிறது?",
+          "youtube_video_id": "",
+          "youtube_url": "",
+          "status": "failed",
+          "status_label": "Failed",
+          "publish_at": "2026-12-31T03:30:00Z",
+          "publish_at_local": "31 Dec 2026, 9:00 AM",
+          "uploaded_at_local": "31 Dec 2026, 12:35 AM",
+          "format": "commentary_intro",
+          "style": "news_clean",
+          "style_label": "News clean (default)",
+          "source_title": "#cmvijay #cmjosephvijay #thalapathy #tvk #tamiltrending #jananayagan #vijay #tamilshorts #dmk",
+          "source_video_id": "6R7d6ofpq48",
+          "source_channel_id": "UCOYIUzi3QFBhxKWBQL-NbBA",
+          "source_url": "https://www.youtube.com/watch?v=6R7d6ofpq48",
+          "quote": "வேலூர் மாவட்டம் காட்பாடி தாலுகா வள்ளிமலை பகுதியில் காட்பாடி ஒன்றிய குழு சேர்மன் வேல்முருகன் வசித்து வருகிறார். இவர் கடந்த திமுக ஆட்சிக் காலத்தில் காட்பாடி ஒன்றியத்தில் செய்யாத பணிகளுக்கு போலி பில் தயாரித்து சுமார் 50 லட்சம் ரூபாய் வரை முறைகேடு செய்ததாக காட்பாடி வட்டார வளர்ச்சி அலுவலர் காவல் நிலையத்தில் புகார் அளித்தார். அதன் அடிப்படையில் சம்பவத்தன்று [இசை] நள்ளிரவு காட்பாடி டிஎஸ்பி விஜயகுமார் தலைமையில் இரு காவல் ஆய்வாளர்கள் பத்துக்கும் மேற்பட்ட தனிப்படை போலீசார் வேல்முருகன் வீட்டிற்குள் [இசை] நுழைந்து திடீரென சோதனையில் ஈடுபட்டனர். [இசை] வீட்டிற்குள் நுழைந்து கதவுகளை உட்புறமாக பூட்டிக்கொண்டு அதிரடி சோதனையில் ஈடுபட்ட போலீசார் வேல்முருகன் மற்றும் அவரது குடும்ப உறுப்பினர்களின் செல்போன்களை பெற்று ஸ்விட்ச் ஆஃப் செய்தனர்.",
+          "hook": "50 லட்சம் முறைகேடு!",
+          "search_phrase": "Velmurugan raid",
+          "views": null,
+          "likes": null,
+          "error": "ConfigError: Channel 'trichy360students': environment variable 'YT_CLIENT_ID_TRICHY360STUDENTS' (from 'destination.client_id_secret') is not set",
+          "has_synthetic_voice": true,
+          "main_url": "https://www.youtube.com/watch?v=6R7d6ofpq48",
+          "crossposts": {},
+          "source_handle": "@rajtecinfotamil"
+        },
+        {
+          "id": 95,
+          "title": "Vijay politics review: ஏன் நீங்கள் தவறு செய்கிறீர்கள்?",
+          "youtube_video_id": "",
+          "youtube_url": "",
+          "status": "failed",
+          "status_label": "Failed",
+          "publish_at": "2026-12-31T03:30:00Z",
+          "publish_at_local": "31 Dec 2026, 9:00 AM",
+          "uploaded_at_local": "31 Dec 2026, 12:32 AM",
+          "format": "question_hook",
+          "style": "news_clean",
+          "style_label": "News clean (default)",
+          "source_title": "முதல்வர் விஜயை நீங்க என்ன சொல்லி திட்டினாலும் அவர் பேச மாட்டார் இது தான் உண்மை - மணி",
+          "source_video_id": "BpYqW0-VrZI",
+          "source_channel_id": "UCuJmg9Gw1uO-JGVLk9iACDw",
+          "source_url": "https://www.youtube.com/watch?v=BpYqW0-VrZI",
+          "quote": "எவ்வளவு குற்றச்சாட்டுகள் வச்சாலும் அவரை பேச வைப்பது என்பது வந்து உங்களுக்கு கின்னஸ் சாதனை மாதிரி ஆகிவிட்டது. நீங்கள் மட்டும் விஜயை பேச வைத்துவிட்டால் உங்களுக்கு நோபல் பரிசு கொடுக்கலாம் என்ற அளவுக்கு நிலைமை முற்றி போயிருக்கிறது. உங்களால ஒண்ணுமே அவரை பண்ண முடியல. அந்த வயிற்றெரிச்சல்லயும் கூட வந்து கட்சிகள், எதிர்கட்சிகள் ப்ளூரல்ல சொல்றேன். செய்யலாம் மறுக்கல. ஆனா அவங்க சொல்றது உண்மை. அந்த எதிர்கட்சிகள் அவர் மீதான விமர்சனத்தை வந்து தனிப்பட்ட பொறாமையில கூட சொல்லலாம். அது அதை நான் மறுக்கல. ஆனா அவங்க சொல்றது உண்மை. அவருடைய நோக்கம் தனிப்பட்ட காழ்ப்புணர்ச்சியாக இருக்கலாம். மறுக்கவில்லை. பட் அவர்கள் சொல்வது உண்மை. அவங்க சொன்னாலும் சொல்லாட்டியும் திருவாளர் பொதுஜனத்தின் பார்வையிலிருந்து பார்க்கும் பொழுது இடைத்தேர்தலை கூறி வைத்து அதை மனதில் வைத்துதான் முதலமைச்சர் ரோட் ஷோ போறாருன்றது யாரும் மறுக்க முடியாத உண்மை.",
+          "hook": "எதிர்கட்சிகள் விமர்சனம்",
+          "search_phrase": "Vijay politics review",
+          "views": null,
+          "likes": null,
+          "error": "ConfigError: Channel 'trichy360students': environment variable 'YT_CLIENT_ID_TRICHY360STUDENTS' (from 'destination.client_id_secret') is not set",
+          "has_synthetic_voice": false,
+          "main_url": "https://www.youtube.com/watch?v=BpYqW0-VrZI",
+          "crossposts": {},
+          "source_handle": "@jeyasdo"
+        },
         {
           "id": 92,
           "title": "Edappadi Palaniswami ADMK politics: வாக்கு வங்கியை இழந்தது",
@@ -1507,146 +1647,6 @@
           "main_url": "https://www.youtube.com/watch?v=gsLnXgBLzP4",
           "crossposts": {},
           "source_handle": "@jeyasdo"
-        },
-        {
-          "id": 85,
-          "title": "நன்றி கெட்ட உலகம் | Vadivelu salary 24 lakhs",
-          "youtube_video_id": "",
-          "youtube_url": "",
-          "status": "failed",
-          "status_label": "Failed",
-          "publish_at": "2026-12-30T14:30:00Z",
-          "publish_at_local": "30 Dec 2026, 8:00 PM",
-          "uploaded_at_local": "30 Dec 2026, 5:05 PM",
-          "format": "stat_card",
-          "style": "news_clean",
-          "style_label": "News clean (default)",
-          "source_title": "எங்க அண்ணா படத்தின் டப்பிங் பேசனும் என்னா 24 லட்சம் தந்தா தான் வருவேன் என்ற வடிவேல் - தியாகு",
-          "source_video_id": "2wnfluyD_C0",
-          "source_channel_id": "UCuJmg9Gw1uO-JGVLk9iACDw",
-          "source_url": "https://www.youtube.com/watch?v=2wnfluyD_C0",
-          "quote": "எங்கள அண்ணான்னு ஒரு படம் சார். ஆனா ஆக்ட் பண்ணதுல வடிவேலு வந்து டப்பிங் கூப்பிட்டு இருக்காரு. ஜெயகாந்த் சொந்த படம் அது. அவனுக்கு சம்பளம் 24 லட்சம் ரூபா சம்பளம் வடிவேலுவுக்கு. நிறைய டப்பிங் கூப்பிடுறாங்க. காசு கொண்டு வந்து வைக்க சொல்லு. தனுஷ் சாம்பார் கொண்டு வந்து வைக்க சொல்லுங்க. வரான் டப்பிங் வரேன்னு இருக்கான். 250 ரூபா சம்பளம் எங்க இருக்கு? கொண்டு போய் செந்தில் போய் யாரு சப்போர்ட் பண்ணா? இந்த படத்துல கொலை பிடிச்சிட்டு வரதுக்கு யாரு சப்போர்ட் பண்ணா? இந்த படத்துல கேரக்டர் பண்றதுக்கு யாரு சப்போர்ட் பண்ணா? சின்ன கவுண்டர்ல அந்த கேரக்டர் கேக்குது. எனக்கு பேலன்ஸ் சம்பளம் கொண்டு வந்து வைக்க சொல்லுங்க. என்கிட்ட சொன்னான் விஜி. இது 24 லட்சம் ரூபா எனக்கு அப்பதான் எனக்கு தெரியும் எனக்கு. 24 லட்சம் ரூபா கேக்குறான்டா காசுன்னுட்டு. அதெல்லாம் கொடுத்துட்டேன். இதான்டா நன்றி கெட்ட உலகம்டா. அவன் வீட்டுக்கு முன்னாடி வீடு வாங்கிட்டான்ன உடனே அது இருக்க முடியல.",
-          "hook": "வடிவேலு 24 லட்சம்",
-          "search_phrase": "Vadivelu salary 24 lakhs",
-          "views": null,
-          "likes": null,
-          "error": "ConfigError: Channel 'trichy360students': environment variable 'YT_CLIENT_ID_TRICHY360STUDENTS' (from 'destination.client_id_secret') is not set",
-          "has_synthetic_voice": false,
-          "main_url": "https://www.youtube.com/watch?v=2wnfluyD_C0",
-          "crossposts": {},
-          "source_handle": "@jeyasdo"
-        },
-        {
-          "id": 82,
-          "title": "MK Stalin Karaiyar dam: 65 ஆண்டுக்கு பின் முதல்வர் பயணம்",
-          "youtube_video_id": "",
-          "youtube_url": "",
-          "status": "failed",
-          "status_label": "Failed",
-          "publish_at": "2026-12-30T03:30:00Z",
-          "publish_at_local": "30 Dec 2026, 9:00 AM",
-          "uploaded_at_local": "30 Dec 2026, 1:29 AM",
-          "format": "hook_card",
-          "style": "news_clean",
-          "style_label": "News clean (default)",
-          "source_title": "#cmvijay #cmjosephvijay #thalapathy #tvk #tamiltrending #jananayagan #vijay #tamilshorts #dmk",
-          "source_video_id": "iqqwRdBmk-s",
-          "source_channel_id": "UCOYIUzi3QFBhxKWBQL-NbBA",
-          "source_url": "https://www.youtube.com/watch?v=iqqwRdBmk-s",
-          "quote": "காமராஜருக்கு அப்புறமா 65 ஆண்டுகள் கழிச்சு ஒரு தமிழக முதலமைச்சருடைய கால் தடம் இந்த மலை கிராமத்துல பதிஞ்சிருக்கு. [இசை] தமிழக முதலமைச்சர் ஸ்டாலினுடைய இன்றைய நெல்லை பயணத்துல இந்த சந்திப்புதான் ஒரு முக்கியமான நெகிழ்ச்சியான நிகழ்வா மாறியிருக்கு. திருநெல்வேலி மாவட்டம் அம்பாசமுத்திரம் அருகே இருக்கக்கூடிய மேற்கு தொடர்ச்சி மலையில அமைஞ்சிருக்கு காரையாறு அணை. அந்த அணையை ஒட்டி காணி பழங்குடி இன மக்கள் வசிச்சுட்டு வராங்க. சின்ன மயிலாறு, பெரிய மயிலாறு, இஞ்சிக்குழி உள்ளிட்ட ஐந்து குடியிருப்புகள்ல வாழும் இவங்களுக்கு வாழை, பலா, மிளகு, கிராம்பு போன்ற விவசாயம் தான் பிரதான வாழ்வாதாரமா இருந்திருக்கு. இயற்கையோட இணைஞ்சு வாழ்ற இவங்களுக்கு வெளி உலக தொடர்பு அப்படிங்கறது அவ்வளவு எளிதான விஷயமே கிடையாது.",
-          "hook": "65 ஆண்டுகள் பயணம்",
-          "search_phrase": "MK Stalin Karaiyar dam",
-          "views": null,
-          "likes": null,
-          "error": "ConfigError: Channel 'trichy360students': environment variable 'YT_CLIENT_ID_TRICHY360STUDENTS' (from 'destination.client_id_secret') is not set",
-          "has_synthetic_voice": true,
-          "main_url": "https://www.youtube.com/watch?v=iqqwRdBmk-s",
-          "crossposts": {},
-          "source_handle": "@rajtecinfotamil"
-        },
-        {
-          "id": 81,
-          "title": "TVK Vijay Ponnagudi Samathuvapuram patta: 28 வருஷ கனவு நனவு",
-          "youtube_video_id": "",
-          "youtube_url": "",
-          "status": "failed",
-          "status_label": "Failed",
-          "publish_at": "2026-12-30T03:30:00Z",
-          "publish_at_local": "30 Dec 2026, 9:00 AM",
-          "uploaded_at_local": "30 Dec 2026, 1:28 AM",
-          "format": "commentary_intro",
-          "style": "news_clean",
-          "style_label": "News clean (default)",
-          "source_title": "#cmvijay #cmjosephvijay #thalapathy #tvk #tamiltrending #jananayagan #vijay #tamilshorts #dmk",
-          "source_video_id": "meTjzN0VwYE",
-          "source_channel_id": "UCOYIUzi3QFBhxKWBQL-NbBA",
-          "source_url": "https://www.youtube.com/watch?v=meTjzN0VwYE",
-          "quote": "எங்களுக்கு 28 வருஷ கனவு. ஐயா எங்க கணவன் நிறைவேத்தி வச்சிருக்காரு. 100 வீட்டுக்கும் சமத்துவபுரத்துக்கும் பட்டா இல்லாம 28 வருஷம் கழிச்சு இன்னைக்கு அவங்க கையினால பட்டா வாங்கி இருக்கேன். ரொம்ப சந்தோசமா இருக்கு. இது வீடு குடுத்து எங்களுக்கு 28 வருஷம் ஆச்சு. கலைஞர் மூலமா சமத்துவபுரத்துல எல்லா சமத்துவபுரத்துக்கும் பட்டா குடுத்தாங்க. பொன்னாகுடி சமத்துவபுரத்துக்கு பட்டா குடுக்கவே மாட்டேன்னுட்டாங்க. 28 வருஷமா நாங்களும் ரொம்ப அலைஞ்சு கஷ்டப்பட்டோம். ஆனா இந்த ட்ரிப் ஐயா வந்ததுல விஜய் ஐயா வந்ததுல இருந்து எங்களுக்கு பட்டா எங்களுக்கு உடனே குடுத்துட்டாங்க. ரொம்ப சந்தோசம். எங்க ஐயா ரெட்டையார்பட்டி நாராயணன் அவங்களும் ஐயா அவங்களும் சேர்ந்து எங்களுக்கு ரெக்கமெண்ட் பண்ணி வாங்கி குடுத்துட்டாங்க.",
-          "hook": "28 வருஷ கனவு!",
-          "search_phrase": "TVK Vijay Ponnagudi Samathuvapuram patta",
-          "views": null,
-          "likes": null,
-          "error": "ConfigError: Channel 'trichy360students': environment variable 'YT_CLIENT_ID_TRICHY360STUDENTS' (from 'destination.client_id_secret') is not set",
-          "has_synthetic_voice": true,
-          "main_url": "https://www.youtube.com/watch?v=meTjzN0VwYE",
-          "crossposts": {},
-          "source_handle": "@rajtecinfotamil"
-        },
-        {
-          "id": 80,
-          "title": "DMK regime arts and science colleges: 9000 vacancies?",
-          "youtube_video_id": "",
-          "youtube_url": "",
-          "status": "failed",
-          "status_label": "Failed",
-          "publish_at": "2026-12-30T03:30:00Z",
-          "publish_at_local": "30 Dec 2026, 9:00 AM",
-          "uploaded_at_local": "30 Dec 2026, 1:27 AM",
-          "format": "question_hook",
-          "style": "news_clean",
-          "style_label": "News clean (default)",
-          "source_title": "#cmvijay #cmjosephvijay #thalapathy #tvk #tamiltrending #jananayagan #vijay #tamilshorts #dmk",
-          "source_video_id": "6vlH3z8O7kc",
-          "source_channel_id": "UCOYIUzi3QFBhxKWBQL-NbBA",
-          "source_url": "https://www.youtube.com/watch?v=6vlH3z8O7kc",
-          "quote": "The fact is , there are a total of 181 government arts and science colleges in Tamil Nadu . Arts and Science colleges . In these 181 government arts and science colleges , there should be 13,000 staff members . 9,000 positions are vacant . For the last five years , government arts and science colleges in Tamil Nadu have been running with only 3,000 staff members . You might wonder , how many staff members do you think were appointed to these colleges in the last five years ? During the DMK regime , 38 new colleges were established . But not a single new staff member was appointed . In the entire five-year period , only five professors were appointed to the arts and science colleges . They only appointed five professors in five years . And on top of that , they celebrate it as \" Educationally Excellent Tamil Nadu . \" So , won't they ask ?",
-          "hook": "38 புதிய கல்லூரிகள்",
-          "search_phrase": "DMK regime arts and science colleges",
-          "views": null,
-          "likes": null,
-          "error": "ConfigError: Channel 'trichy360students': environment variable 'YT_CLIENT_ID_TRICHY360STUDENTS' (from 'destination.client_id_secret') is not set",
-          "has_synthetic_voice": false,
-          "main_url": "https://www.youtube.com/watch?v=6vlH3z8O7kc",
-          "crossposts": {},
-          "source_handle": "@rajtecinfotamil"
-        },
-        {
-          "id": 79,
-          "title": "DMK laptop distribution event: 10 kids mistake?",
-          "youtube_video_id": "",
-          "youtube_url": "",
-          "status": "failed",
-          "status_label": "Failed",
-          "publish_at": "2026-12-30T03:30:00Z",
-          "publish_at_local": "30 Dec 2026, 9:00 AM",
-          "uploaded_at_local": "30 Dec 2026, 1:26 AM",
-          "format": "stat_card",
-          "style": "news_clean",
-          "style_label": "News clean (default)",
-          "source_title": "#cmvijay #cmjosephvijay #thalapathy #tvk #tamiltrending #jananayagan #vijay #tamilshorts #dmk",
-          "source_video_id": "TVaSiO7Ao90",
-          "source_channel_id": "UCOYIUzi3QFBhxKWBQL-NbBA",
-          "source_url": "https://www.youtube.com/watch?v=TVaSiO7Ao90",
-          "quote": "I repeat , this is not a celebration , this is strategy , this is diplomacy . But look at what the DMK did — programs like ' Maanaada Mayilaada ' , appreciation events for their dear leader , and the Tamil Classical Language Conference in Coimbatore where they sat their whole family down . Is that all ? During the last regime , I read a whole long list about Tamil Nadu being excellent in education . And how they brought along supporting actors for it . Then there was the laptop distribution event . What connection did Vijay Sethupathi have with that event ? They brought Vijay Sethupathi there intentionally — if you want to give laptops , just give laptops . Spending crores in Nandanam , putting up sets , and bringing in film stars — that is what is called a celebration . That was unnecessary . If you wanted to give them out , you could have called them to the Secretariat and given laptops to 10 kids and taken a photo . That would be the end of it , right ?",
-          "hook": "10 குழந்தைகள்",
-          "search_phrase": "DMK laptop distribution event",
-          "views": null,
-          "likes": null,
-          "error": "ConfigError: Channel 'trichy360students': environment variable 'YT_CLIENT_ID_TRICHY360STUDENTS' (from 'destination.client_id_secret') is not set",
-          "has_synthetic_voice": false,
-          "main_url": "https://www.youtube.com/watch?v=TVaSiO7Ao90",
-          "crossposts": {},
-          "source_handle": "@rajtecinfotamil"
         }
       ],
       "crosspost": {
@@ -1662,6 +1662,66 @@
         }
       },
       "failures": [
+        {
+          "kind": "upload",
+          "subject": "7.5 கோடி நிலம் 200 கோடி ஆவது எப்படி?",
+          "error": "ConfigError: Channel 'trichy360students': environment variable 'YT_CLIENT_ID_TRICHY360STUDENTS' (from 'destination.client_id_secret') is not set",
+          "at_local": "31 Dec 2026, 12:42 AM"
+        },
+        {
+          "kind": "upload",
+          "subject": "TVK Vijay politics debate குறித்து விவாதம் என்ன?",
+          "error": "ConfigError: Channel 'trichy360students': environment variable 'YT_CLIENT_ID_TRICHY360STUDENTS' (from 'destination.client_id_secret') is not set",
+          "at_local": "31 Dec 2026, 12:40 AM"
+        },
+        {
+          "kind": "upload",
+          "subject": "TVK DMK Supreme Court case: 200 மீட்டர் சர்ச்சை விவாதம்",
+          "error": "ConfigError: Channel 'trichy360students': environment variable 'YT_CLIENT_ID_TRICHY360STUDENTS' (from 'destination.client_id_secret') is not set",
+          "at_local": "31 Dec 2026, 12:39 AM"
+        },
+        {
+          "kind": "upload",
+          "subject": "Velmurugan raid: 50 லட்சம் முறைகேடு என்ன நடக்கிறது?",
+          "error": "ConfigError: Channel 'trichy360students': environment variable 'YT_CLIENT_ID_TRICHY360STUDENTS' (from 'destination.client_id_secret') is not set",
+          "at_local": "31 Dec 2026, 12:35 AM"
+        },
+        {
+          "kind": "upload",
+          "subject": "Vijay politics review: ஏன் நீங்கள் தவறு செய்கிறீர்கள்?",
+          "error": "ConfigError: Channel 'trichy360students': environment variable 'YT_CLIENT_ID_TRICHY360STUDENTS' (from 'destination.client_id_secret') is not set",
+          "at_local": "31 Dec 2026, 12:32 AM"
+        },
+        {
+          "kind": "video",
+          "subject": "#cmvijay #cmjosephvijay #thalapathy #tvk #tamiltrending #jananayagan #vijay #tamilshorts #dmk",
+          "error": "LQ8qCtcCNmQ @0s: ConfigError: Channel 'trichy360students': environment variable 'YT_CLIENT_ID_TRICHY360STUDENTS' (from 'destination.client_id_secret') is not set",
+          "at_local": "31 Dec 2026, 12:30 AM"
+        },
+        {
+          "kind": "video",
+          "subject": "#cmvijay #cmjosephvijay #thalapathy #tvk #tamiltrending #jananayagan #vijay #tamilshorts #dmk",
+          "error": "eC8sB4zM0lk @0s: ConfigError: Channel 'trichy360students': environment variable 'YT_CLIENT_ID_TRICHY360STUDENTS' (from 'destination.client_id_secret') is not set",
+          "at_local": "31 Dec 2026, 12:30 AM"
+        },
+        {
+          "kind": "video",
+          "subject": "#cmvijay #cmjosephvijay #thalapathy #tvk #tamiltrending #jananayagan #vijay #tamilshorts #dmk",
+          "error": "KgQbW9GCzkc @18s: ConfigError: Channel 'trichy360students': environment variable 'YT_CLIENT_ID_TRICHY360STUDENTS' (from 'destination.client_id_secret') is not set",
+          "at_local": "31 Dec 2026, 12:30 AM"
+        },
+        {
+          "kind": "video",
+          "subject": "#cmvijay #cmjosephvijay #thalapathy #tvk #tamiltrending #jananayagan #vijay #tamilshorts #dmk",
+          "error": "6R7d6ofpq48 @14s: ConfigError: Channel 'trichy360students': environment variable 'YT_CLIENT_ID_TRICHY360STUDENTS' (from 'destination.client_id_secret') is not set",
+          "at_local": "31 Dec 2026, 12:30 AM"
+        },
+        {
+          "kind": "video",
+          "subject": "முதல்வர் விஜயை நீங்க என்ன சொல்லி திட்டினாலும் அவர் பேச மாட்டார் இது தான் உண்மை - மணி",
+          "error": "BpYqW0-VrZI @141s: ConfigError: Channel 'trichy360students': environment variable 'YT_CLIENT_ID_TRICHY360STUDENTS' (from 'destination.client_id_secret') is not set",
+          "at_local": "31 Dec 2026, 12:30 AM"
+        },
         {
           "kind": "upload",
           "subject": "Edappadi Palaniswami ADMK politics: வாக்கு வங்கியை இழந்தது",
@@ -1721,77 +1781,11 @@
           "subject": "MGR வாங்கி கொடுத்த நிலம் சிவாஜி கட்டிய கட்டிடம் விஜயகாந் கடன் அடைத்தார் நடிகர் சங்கத்திற்கு - தியாகு",
           "error": "9yn3IUuMFrw @61s: ConfigError: Channel 'trichy360students': environment variable 'YT_CLIENT_ID_TRICHY360STUDENTS' (from 'destination.client_id_secret') is not set; 9yn3IUuMFrw @27s: ConfigError: Channel 'trichy360students': environment variable 'YT_CLIENT_ID_TRICHY360STUDENTS' (from 'destination.client_id_secret') is not set",
           "at_local": "30 Dec 2026, 5:04 PM"
-        },
-        {
-          "kind": "video",
-          "subject": "#cmvijay #cmjosephvijay #thalapathy #tvk #tamiltrending #jananayagan #vijay #tamilshorts #dmk",
-          "error": "YKoZE2DDXZ4 @0s: ConfigError: Channel 'trichy360students': environment variable 'YT_CLIENT_ID_TRICHY360STUDENTS' (from 'destination.client_id_secret') is not set",
-          "at_local": "30 Dec 2026, 5:04 PM"
-        },
-        {
-          "kind": "video",
-          "subject": "#cmvijay #cmjosephvijay #thalapathy #tvk #tamiltrending #jananayagan #vijay #tamilshorts #dmk",
-          "error": "WVRYFlQm-Fc @0s: ConfigError: Channel 'trichy360students': environment variable 'YT_CLIENT_ID_TRICHY360STUDENTS' (from 'destination.client_id_secret') is not set",
-          "at_local": "30 Dec 2026, 5:04 PM"
-        },
-        {
-          "kind": "video",
-          "subject": "உதயநிதி பேச்சு ஸ்டாலினை விட கழக மூத்தவர்கள் தற்போது கடுப்பில் இருக்கிறார்கள் - தேவபிரியன்",
-          "error": "gsLnXgBLzP4 @120s: ConfigError: Channel 'trichy360students': environment variable 'YT_CLIENT_ID_TRICHY360STUDENTS' (from 'destination.client_id_secret') is not set; gsLnXgBLzP4 @47s: ConfigError: Channel 'trichy360students': environment variable 'YT_CLIENT_ID_TRICHY360STUDENTS' (from 'destination.client_id_secret') is not set",
-          "at_local": "30 Dec 2026, 5:04 PM"
-        },
-        {
-          "kind": "video",
-          "subject": "எங்க அண்ணா படத்தின் டப்பிங் பேசனும் என்னா 24 லட்சம் தந்தா தான் வருவேன் என்ற வடிவேல் - தியாகு",
-          "error": "2wnfluyD_C0 @0s: ConfigError: Channel 'trichy360students': environment variable 'YT_CLIENT_ID_TRICHY360STUDENTS' (from 'destination.client_id_secret') is not set",
-          "at_local": "30 Dec 2026, 5:04 PM"
-        },
-        {
-          "kind": "upload",
-          "subject": "MK Stalin Karaiyar dam: 65 ஆண்டுக்கு பின் முதல்வர் பயணம்",
-          "error": "ConfigError: Channel 'trichy360students': environment variable 'YT_CLIENT_ID_TRICHY360STUDENTS' (from 'destination.client_id_secret') is not set",
-          "at_local": "30 Dec 2026, 1:29 AM"
-        },
-        {
-          "kind": "upload",
-          "subject": "TVK Vijay Ponnagudi Samathuvapuram patta: 28 வருஷ கனவு நனவு",
-          "error": "ConfigError: Channel 'trichy360students': environment variable 'YT_CLIENT_ID_TRICHY360STUDENTS' (from 'destination.client_id_secret') is not set",
-          "at_local": "30 Dec 2026, 1:28 AM"
-        },
-        {
-          "kind": "upload",
-          "subject": "DMK regime arts and science colleges: 9000 vacancies?",
-          "error": "ConfigError: Channel 'trichy360students': environment variable 'YT_CLIENT_ID_TRICHY360STUDENTS' (from 'destination.client_id_secret') is not set",
-          "at_local": "30 Dec 2026, 1:27 AM"
-        },
-        {
-          "kind": "upload",
-          "subject": "DMK laptop distribution event: 10 kids mistake?",
-          "error": "ConfigError: Channel 'trichy360students': environment variable 'YT_CLIENT_ID_TRICHY360STUDENTS' (from 'destination.client_id_secret') is not set",
-          "at_local": "30 Dec 2026, 1:26 AM"
-        },
-        {
-          "kind": "upload",
-          "subject": "Cauvery issue all party meeting: மென்மையான போக்கு ஏன்?",
-          "error": "ConfigError: Channel 'trichy360students': environment variable 'YT_CLIENT_ID_TRICHY360STUDENTS' (from 'destination.client_id_secret') is not set",
-          "at_local": "30 Dec 2026, 1:24 AM"
-        },
-        {
-          "kind": "upload",
-          "subject": "4 மணிக்கு போன் செய்த தியாகு: Vadivelu Vijayakanth",
-          "error": "ConfigError: Channel 'trichy360students': environment variable 'YT_CLIENT_ID_TRICHY360STUDENTS' (from 'destination.client_id_secret') is not set",
-          "at_local": "30 Dec 2026, 1:21 AM"
         }
       ]
     }
   ],
   "chart_7d": [
-    {
-      "date": "2026-12-24",
-      "label": "Thu",
-      "uploads": 3,
-      "views": 21702
-    },
     {
       "date": "2026-12-25",
       "label": "Fri",
@@ -1827,9 +1821,340 @@
       "label": "Wed",
       "uploads": 3,
       "views": 0
+    },
+    {
+      "date": "2026-12-31",
+      "label": "Thu",
+      "uploads": 2,
+      "views": 0
     }
   ],
   "runs": [
+    {
+      "id": 136,
+      "channel": "trichy360students",
+      "dry_run": false,
+      "started_at": "2026-12-30T19:00:51Z",
+      "started_local": "31 Dec 2026, 12:30 AM",
+      "duration_sec": 684.0,
+      "outcome": "failed",
+      "new_videos": 10,
+      "shorts_made": 0,
+      "shorts_uploaded": 0,
+      "error": "BpYqW0-VrZI @141s: ConfigError: Channel 'trichy360students': environment variable 'YT_CLIENT_ID_TRICHY360STUDENTS' (from 'destination.client_id_secret') is not set; 6R7d6ofpq48 @14s: ConfigError: Channel 'trichy360students': environment variable 'YT_CLIENT_ID_TRICHY360STUDENTS' (from 'destination.client_id_secret') is not set; KgQbW9GCzkc @18s: ConfigError: Channel 'trichy360students': environment variable 'YT_CLIENT_ID_TRICHY360STUDENTS' (from 'destination.client_id_secret') is not set; eC8sB4zM0lk @0s: ConfigError: Channel 'trichy360students': environment variable 'YT_CLIENT_ID_TRICHY360STUDENTS' (from 'destination.client_id_secret') is not set; LQ8qCtcCNmQ @0s: ConfigError: Channel 'trichy360students': environment variable 'YT_CLIENT_ID_TRICHY360STUDENTS' (from 'destination.client_id_secret') is not set; 9OB23y0TO9Y @34s: upload blocked after regenerate - glossary/spelling/hook gate: title_option_2: mixed-script token 'கார்<bos>'; title_option_3: mixed-script token 'கார்<bos>'; hook gate: spoken hook scored 27 (WEAK) - needs WORKABLE >= 55; weakest BREVITY: 9 to 24 words. Read it out loud and stop where you run out of breath; 6K6B5yuxWe0 @0s: upload blocked after regenerate - glossary/spelling/hook gate: hook gate: spoken hook scored 52 (WEAK) - needs WORKABLE >= 55; weakest SPECIFICITY: swap one adjective for a number, a name or a date; uUx0SC8yaaI @26s: upload blocked after regenerate - glossary/spelling/hook gate: hook gate: spoken hook scored 34 (WEAK) - needs WORKABLE >= 55; weakest STAKES: name what it costs them to keep doing it the current way; IpYktKvaGEA: skipped - no eligible 30-60s clip starting and ending on a complete sentence with an exact transcript quote; upload skipped with warning; vSQMbvEqSVo @6s: upload blocked after regenerate - glossary/spelling/hook gate: hook gate: spoken hook scored 52 (WEAK) - needs WORKABLE >= 55; weakest SPECIFICITY: swap one adjective for a number, a name or a date",
+      "clips": [
+        {
+          "video_id": "9OB23y0TO9Y",
+          "style": "news_clean",
+          "format": "stat_card",
+          "start": 34.069,
+          "end": 85.282,
+          "title": "Vijayakanth ரயிலை நிறுத்திய உண்மை காரணம் என்ன?",
+          "status": "blocked",
+          "status_detail": "gate",
+          "error": null,
+          "warning": "9OB23y0TO9Y @34s: upload blocked after regenerate - glossary/spelling/hook gate: title_option_2: mixed-script token 'கார்<bos>'; title_option_3: mixed-script token 'கார்<bos>'; hook gate: spoken hook scored 27 (WEAK) - needs WORKABLE >= 55; weakest BREVITY: 9 to 24 words. Read it out loud and stop where you run out of breath",
+          "warnings": [
+            "9OB23y0TO9Y @34s: upload blocked after regenerate - glossary/spelling/hook gate: title_option_2: mixed-script token 'கார்<bos>'; title_option_3: mixed-script token 'கார்<bos>'; hook gate: spoken hook scored 27 (WEAK) - needs WORKABLE >= 55; weakest BREVITY: 9 to 24 words. Read it out loud and stop where you run out of breath"
+          ],
+          "proofread_changes": [],
+          "corrected_text": {
+            "spoken_hook": "கார்கில் போர் நிதிக்காக வந்த விஜயகாந்த் ரயிலை திடீரென நிறுத்திய காரணம் என்ன தெரியுமா?",
+            "on_screen_hook": "ரயிலில் புரோட்டா!",
+            "commentary": "கார்கில் போர் நிதி திரட்டும்போது விஜயகாந்த் எப்படி ரயிலை நிறுத்தி அனைவருக்கும் புரோட்டா வாங்கி கொடுத்தார் என்பதை இந்த வீடியோ விவரிக்கிறது. இதன் மூலம் அவரது மனிதநேயத்தை தெரிந்து கொள்ளலாம்.",
+            "title": "Vijayakanth ரயிலை நிறுத்திய உண்மை காரணம் என்ன?",
+            "description": "Vijayakanth Kargil war train incident குறித்து தெரியுமா?\nரயிலை நிறுத்தி புரோட்டா வாங்கிய சுவாரஸ்யமான வரலாறு!\n\nகார்கில் போர் நிதி திரட்டும்போது Vijayakanth ரயிலை நிறுத்தி கலைஞர்களுக்கு புரோட்டா வாங்கி கொடுத்ததை விவரிக்கிறார்.\n\n▶ Watch the full video: https://www.youtube.com/watch?v=9OB23y0TO9Y\nCredit: @jeyasdo - watch the full video on the original channel.\n\n#shorts #Vijayakanth #Sarathkumar #KargilWar #TamilNews\n"
+          }
+        },
+        {
+          "clip_id": 95,
+          "video_id": "BpYqW0-VrZI",
+          "format": "question_hook",
+          "style": "news_clean",
+          "title": "Vijay politics review: ஏன் நீங்கள் தவறு செய்கிறீர்கள்?",
+          "publish_at": "2026-12-31T03:30:00Z",
+          "file": "/data/shorts/repo/output/trichy360students/2026-12-31/BpYqW0-VrZI_141_question_hook.mp4",
+          "status": "failed",
+          "youtube_video_id": null,
+          "error": "ConfigError: Channel 'trichy360students': environment variable 'YT_CLIENT_ID_TRICHY360STUDENTS' (from 'destination.client_id_secret') is not set",
+          "start": 141.612,
+          "end": 178.132,
+          "length_sec": 36.52,
+          "quote": "எவ்வளவு குற்றச்சாட்டுகள் வச்சாலும் அவரை பேச வைப்பது என்பது வந்து உங்களுக்கு கின்னஸ் சாதனை மாதிரி ஆகிவிட்டது. நீங்கள் மட்டும் விஜயை பேச வைத்துவிட்டால் உங்களுக்கு நோபல் பரிசு கொடுக்கலாம் என்ற அளவுக்கு நிலைமை முற்றி போயிருக்கிறது. உங்களால ஒண்ணுமே அவரை பண்ண முடியல. அந்த வயிற்றெரிச்சல்லயும் கூட வந்து கட்சிகள், எதிர்கட்சிகள் ப்ளூரல்ல சொல்றேன். செய்யலாம் மறுக்கல. ஆனா அவங்க சொல்றது உண்மை. அந்த எதிர்கட்சிகள் அவர் மீதான விமர்சனத்தை வந்து தனிப்பட்ட பொறாமையில கூட சொல்லலாம். அது அதை நான் மறுக்கல. ஆனா அவங்க சொல்றது உண்மை. அவருடைய நோக்கம் தனிப்பட்ட காழ்ப்புணர்ச்சியாக இருக்கலாம். மறுக்கவில்லை. பட் அவர்கள் சொல்வது உண்மை. அவங்க சொன்னாலும் சொல்லாட்டியும் திருவாளர் பொதுஜனத்தின் பார்வையிலிருந்து பார்க்கும் பொழுது இடைத்தேர்தலை கூறி வைத்து அதை மனதில் வைத்துதான் முதலமைச்சர் ரோட் ஷோ போறாருன்றது யாரும் மறுக்க முடியாத உண்மை.",
+          "corrected_text": {
+            "spoken_hook": "ஏன் நீங்கள் விஜய் மீது தவறு இழக்கிறீர்கள்?",
+            "on_screen_hook": "எதிர்கட்சிகள் விமர்சனம்",
+            "commentary": "விஜய் மீது எவ்வளவு குற்றச்சாட்டுகள் வைத்தாலும் அவர் பேசுவதில்லை என்ற அரசியல் விமர்சனத்தை இப்பகுதி விவரிக்கிறது. எதிர்கட்சிகளின் விமர்சனமும் பொதுமக்களின் பார்வையும் இதில் ஆராயப்படுகிறது.",
+            "title": "Vijay politics review: ஏன் நீங்கள் தவறு செய்கிறீர்கள்?",
+            "description": "Vijay politics review: ஏன் நீங்கள் விஜய் மீது தவறு இழக்கிறீர்கள் என்று பாருங்கள்.\nவிஜய் மீது எவ்வளவு குற்றச்சாட்டுகள் வைத்தாலும் அவர் பேச மறுப்பதன் உண்மைக் காரணம் என்ன?\n\nவிஜய் மீது வைக்கப்படும் அரசியல் குற்றச்சாட்டுகள் மற்றும் அவர் மீதான எதிர்க்கட்சிகளின் விமர்சனங்களை மணி இந்தப் பகுதியில் அலசுகிறார். இடைத்தேர்தலை மையமாக வைத்தே அரசியல் நகர்வுகள் நடப்பதாக அவர் கூறுகிறார்.\n\n▶ Watch the full video: https://www.youtube.com/watch?v=BpYqW0-VrZI\nCredit: @jeyasdo - watch the full video on the original channel.\n\n#shorts #Vijay #TamilPolitics #CurrentAffairs #tamilnews\n"
+          },
+          "proofread_changes": [],
+          "hook_verdict": 55,
+          "hook_ok": true,
+          "warnings": []
+        },
+        {
+          "video_id": "6K6B5yuxWe0",
+          "style": "news_clean",
+          "format": "commentary_intro",
+          "start": 0.06,
+          "end": 31.79,
+          "title": "Vijay government 8 months review in Tamil",
+          "status": "blocked",
+          "status_detail": "gate",
+          "error": null,
+          "warning": "6K6B5yuxWe0 @0s: upload blocked after regenerate - glossary/spelling/hook gate: hook gate: spoken hook scored 52 (WEAK) - needs WORKABLE >= 55; weakest SPECIFICITY: swap one adjective for a number, a name or a date",
+          "warnings": [
+            "6K6B5yuxWe0 @0s: upload blocked after regenerate - glossary/spelling/hook gate: hook gate: spoken hook scored 52 (WEAK) - needs WORKABLE >= 55; weakest SPECIFICITY: swap one adjective for a number, a name or a date"
+          ],
+          "proofread_changes": [],
+          "corrected_text": {
+            "spoken_hook": "ஏன் நீங்கள் இந்த எட்டு மாச ஆட்சியில் திட்டங்களை இழக்கிறீர்கள்?",
+            "on_screen_hook": "தவறுகள் என்ன?",
+            "commentary": "இந்தக் கிளிப்பில் விஜய் அரசாங்கத்தின் எட்டு மாத கால செயல்பாடு மற்றும் பத்திரிகை சுதந்திரம் குறித்து கேள்வி எழுப்பப்பட்டுள்ளது. மக்கள் என்ன எதிர்பார்க்கிறார்கள் என்பதை இதில் பார்க்கலாம்.",
+            "title": "Vijay government 8 months review in Tamil",
+            "description": "TVK Vijay ஆட்சி மீது கடுமையான கேள்விகள் மற்றும் விஜய் அரசாங்கம் என்ன நல்லது செய்தது?\nஇந்த எட்டு மாச ஆட்சியில் திட்டங்களை இழக்கிறீர்கள்? உண்மை என்ன?\n\nவிஜய் அரசாங்கத்தின் எட்டு மாத கால ஆட்சி மற்றும் திட்டங்கள் குறித்து எழுப்பப்படும் கடுமையான கேள்விகள் இந்த கிளிப்பில் விவாதிக்கப்படுகின்றன. பத்திரிகைகளுக்கு இருக்கும் உரிமை குறித்தும் விமர்சிக்கப்படுகிறது.\n\n▶ Watch the full video: https://www.youtube.com/watch?v=6K6B5yuxWe0\nCredit: @rajtecinfotamil - watch the full video on the original channel.\nAI voice was used for the opening hook in this Short.\n\n#shorts #TVK #ThalapathyVijay #CMVijay #tamilnews\n"
+          }
+        },
+        {
+          "video_id": "uUx0SC8yaaI",
+          "style": "news_clean",
+          "format": "commentary_intro",
+          "start": 26.249,
+          "end": 62.867,
+          "title": "TVK Vijay தேடி வந்து வழங்கிய உதவிகள் என்ன?",
+          "status": "blocked",
+          "status_detail": "gate",
+          "error": null,
+          "warning": "uUx0SC8yaaI @26s: upload blocked after regenerate - glossary/spelling/hook gate: hook gate: spoken hook scored 34 (WEAK) - needs WORKABLE >= 55; weakest STAKES: name what it costs them to keep doing it the current way",
+          "warnings": [
+            "uUx0SC8yaaI @26s: upload blocked after regenerate - glossary/spelling/hook gate: hook gate: spoken hook scored 34 (WEAK) - needs WORKABLE >= 55; weakest STAKES: name what it costs them to keep doing it the current way"
+          ],
+          "proofread_changes": [],
+          "corrected_text": {
+            "spoken_hook": "மலை அடிவார கிராமத்திற்கு நேரில் வந்து உதவி செய்த தலைவர்!",
+            "on_screen_hook": "தேவைகள் என்ன?",
+            "commentary": "மலை அடிவார கிராமத்திற்கு நேரில் வந்து மக்களின் தேவைகளைக் கேட்டறிந்து உதவிகள் செய்த தருணம் பற்றி இந்தப் பகுதி விவரிக்கிறது. குழந்தைகள் கல்வி மற்றும் அடிப்படைத் தேவைகளை நிறைவேற்றிய நிகழ்வை இதில் தெரிந்து கொள்ளலாம்.",
+            "title": "TVK Vijay தேடி வந்து வழங்கிய உதவிகள் என்ன?",
+            "description": "TVK Vijay மலை கிராம மக்களை தேடிச் சென்று செய்த உதவிகள் என்ன?\nவீடு இல்லாதவர்களுக்கு வீடு மற்றும் கல்வி உதவிகளை வழங்கிய தருணம்.\n\nமலை அடிவார கிராமத்திற்கு வந்த தலைவர், வீடு இல்லாதவர்களுக்கு வீடு மற்றும் மாற்றுத்திறனாளிகளுக்கு ஸ்கூட்டர் வழங்கினார். குழந்தைகள் கல்வி மற்றும் உயர்கல்விக்கு தேவையான உதவிகளை செய்வதாக உறுதியளித்தார்.\n\n▶ Watch the full video: https://www.youtube.com/watch?v=uUx0SC8yaaI\nCredit: @rajtecinfotamil - watch the full video on the original channel.\nAI voice was used for the opening hook in this Short.\n\n#shorts #tvk #vijay #cmvijay #tamilnews\n"
+          }
+        },
+        {
+          "clip_id": 96,
+          "video_id": "6R7d6ofpq48",
+          "format": "commentary_intro",
+          "style": "news_clean",
+          "title": "Velmurugan raid: 50 லட்சம் முறைகேடு என்ன நடக்கிறது?",
+          "publish_at": "2026-12-31T03:30:00Z",
+          "file": "/data/shorts/repo/output/trichy360students/2026-12-31/6R7d6ofpq48_14_commentary_intro.mp4",
+          "status": "failed",
+          "youtube_video_id": null,
+          "error": "ConfigError: Channel 'trichy360students': environment variable 'YT_CLIENT_ID_TRICHY360STUDENTS' (from 'destination.client_id_secret') is not set",
+          "start": 14.88,
+          "end": 69.29,
+          "length_sec": 60.0,
+          "quote": "வேலூர் மாவட்டம் காட்பாடி தாலுகா வள்ளிமலை பகுதியில் காட்பாடி ஒன்றிய குழு சேர்மன் வேல்முருகன் வசித்து வருகிறார். இவர் கடந்த திமுக ஆட்சிக் காலத்தில் காட்பாடி ஒன்றியத்தில் செய்யாத பணிகளுக்கு போலி பில் தயாரித்து சுமார் 50 லட்சம் ரூபாய் வரை முறைகேடு செய்ததாக காட்பாடி வட்டார வளர்ச்சி அலுவலர் காவல் நிலையத்தில் புகார் அளித்தார். அதன் அடிப்படையில் சம்பவத்தன்று [இசை] நள்ளிரவு காட்பாடி டிஎஸ்பி விஜயகுமார் தலைமையில் இரு காவல் ஆய்வாளர்கள் பத்துக்கும் மேற்பட்ட தனிப்படை போலீசார் வேல்முருகன் வீட்டிற்குள் [இசை] நுழைந்து திடீரென சோதனையில் ஈடுபட்டனர். [இசை] வீட்டிற்குள் நுழைந்து கதவுகளை உட்புறமாக பூட்டிக்கொண்டு அதிரடி சோதனையில் ஈடுபட்ட போலீசார் வேல்முருகன் மற்றும் அவரது குடும்ப உறுப்பினர்களின் செல்போன்களை பெற்று ஸ்விட்ச் ஆஃப் செய்தனர்.",
+          "corrected_text": {
+            "spoken_hook": "எப்படி நீங்கள் 50 லட்சம் முறைகேடு வழக்கில் சிக்கி தவறு செய்தீர்கள்?",
+            "on_screen_hook": "50 லட்சம் முறைகேடு!",
+            "commentary": "காட்பாடி ஒன்றிய குழு சேர்மன் வேல்முருகன் வீட்டில் நள்ளிரவில் போலீசார் நடத்திய அதிரடி சோதனை குறித்த முழு விவரங்களை இந்த வீடியோவில் பார்க்கலாம். இதில் செய்யாத பணிகளுக்கு போலி பில் தயாரித்து முறைகேடு செய்யப்பட்டது குறித்து அறியலாம்.",
+            "title": "Velmurugan raid: 50 லட்சம் முறைகேடு என்ன நடக்கிறது?",
+            "description": "Velmurugan raid குறித்த முழு உண்மைகளை தெரிந்து கொள்ள இந்த காணொளியை பார்க்கவும்.\nதிமுக சேர்மன் வீட்டில் நள்ளிரவில் நடந்த அதிரடி சோதனை மற்றும் முறைகேடு விவரங்கள்!\n\nவேலூர் மாவட்டம் காட்பாடி பகுதியில் திமுக ஒன்றிய குழு சேர்மன் வேல்முருகன் வீட்டில் நள்ளிரவில் போலீசார் நடத்திய திடீர் சோதனை பற்றிய தகவல்கள் இதில் இடம்பெற்றுள்ளன. போலி பில் தயாரித்து முறைகேடு செய்ததாக எழுந்த புகார் குறித்து பார்வையிடவும்.\n\n▶ Watch the full video: https://www.youtube.com/watch?v=6R7d6ofpq48\nCredit: @rajtecinfotamil - watch the full video on the original channel.\nAI voice was used for the opening hook in this Short.\n\n#shorts #Velmurugan #DMK #Vellore #TamilNews\n"
+          },
+          "proofread_changes": [],
+          "hook_verdict": 65,
+          "hook_ok": true,
+          "warnings": []
+        },
+        {
+          "clip_id": 97,
+          "video_id": "KgQbW9GCzkc",
+          "format": "stat_card",
+          "style": "news_clean",
+          "title": "TVK DMK Supreme Court case: 200 மீட்டர் சர்ச்சை விவாதம்",
+          "publish_at": "2026-12-31T03:30:00Z",
+          "file": "/data/shorts/repo/output/trichy360students/2026-12-31/KgQbW9GCzkc_18_stat_card.mp4",
+          "status": "failed",
+          "youtube_video_id": null,
+          "error": "ConfigError: Channel 'trichy360students': environment variable 'YT_CLIENT_ID_TRICHY360STUDENTS' (from 'destination.client_id_secret') is not set",
+          "start": 18.636,
+          "end": 52.68,
+          "length_sec": 34.044,
+          "quote": "ஒன்று சுப்ரீம் கோர்ட்ல தமிழ்நாடு கவர்மெண்ட் உடைய அபிடவிட் ரொம்ப தெளிவா அதை அளவைக்கல் என்று சொல்லிருக்கு. எனக்கு வேறபட்ட பார்வை உங்களுக்கு தெரியும். ஆனா தமிழ்நாடு அரசு அது வந்து சர்வே கல்லுதான் அங்க நாங்க தீபம் ஏற்றும்படி தெளிவா சொல்லிடுச்சு. >> அதுதான் அவங்க ஸ்டாண்ட்னு சொன்னேன். >> ரெண்டாவது கள்ளத்தி மரத்துல கொடி ஏத்துறது வந்து கால காலமா இருக்குற பழக்கம்னு சொல்லி. தே ஸ்டுட் வித் தர்கா. தே அப்போஸ்ட் தீபத்தூண். ரொம்ப கிளியரா. >> அதே வழக்குல உங்களுக்கும் தெரியும். இவங்க என்ன சொன்னாங்க? பிஜேபி காரங்க தர்கால இருந்து அது வந்து 90 மீட்டர் இருக்குன்னா இவங்க வந்து இல்ல இல்ல அது தர்கால இருந்து 200 மீட்டர் பிஜேபி ராம ரவிக்குமார் போட்டதை விட அதிகமா பிஜேபிக்கு சார்பா வந்து வாதாடுனது வந்து தாவேக்கா அரசு. >> நோ நோ >> கிடையாது கிடையாது. அவங்க வாதத்துல வைக்கவே இல்ல.",
+          "corrected_text": {
+            "spoken_hook": "ஏன் நீங்கள் 90 மீட்டர் தூரத்தை தவறாக இழக்கிறீர்கள்?",
+            "on_screen_hook": "200 மீட்டர் சர்ச்சை",
+            "commentary": "உச்ச நீதிமன்றத்தில் தமிழ்நாடு அரசு மற்றும் கட்சிகளின் நிலைப்பாடு குறித்து இந்த விவாதம் செல்கிறது. இதில் தர்கா மற்றும் தீபத்தூண் விவகாரத்தில் என்ன நடந்தது என்பதைப் பார்க்கலாம்.",
+            "title": "TVK DMK Supreme Court case: 200 மீட்டர் சர்ச்சை விவாதம்",
+            "description": "TVK DMK Supreme Court case விவகாரத்தில் உச்ச நீதிமன்ற அபிடவிட் குறித்த அனல் பறக்கும் விவாதம்.\nசர்வே கல் மற்றும் தீபத்தூண் பற்றிய விவாதத்தில் என்னதான் நடந்தது?\n\nசுப்ரீம் கோர்ட்டில் தமிழ்நாடு கவர்மெண்ட் அபிடவிட் மற்றும் தர்கா தீபத்தூண் விவகாரம் குறித்து விவாதிக்கப்படுகிறது. தீபத்தூண் மற்றும் சர்வே கல் பற்றிய வாதங்கள் இந்த கிளிப்பில் இடம்பெறுகின்றன.\n\n▶ Watch the full video: https://www.youtube.com/watch?v=KgQbW9GCzkc\nCredit: @rajtecinfotamil - watch the full video on the original channel.\n\n#shorts #tvk #dmk #cmvijay #tamilnews\n"
+          },
+          "proofread_changes": [],
+          "hook_verdict": 65,
+          "hook_ok": true,
+          "warnings": []
+        },
+        {
+          "video_id": "vSQMbvEqSVo",
+          "style": "news_clean",
+          "format": "question_hook",
+          "start": 6.789,
+          "end": 60.95,
+          "title": "Duraimurugan sand mining scam: Rs 4,730 cr loot?",
+          "status": "blocked",
+          "status_detail": "gate",
+          "error": null,
+          "warning": "vSQMbvEqSVo @6s: upload blocked after regenerate - glossary/spelling/hook gate: hook gate: spoken hook scored 52 (WEAK) - needs WORKABLE >= 55; weakest SPECIFICITY: swap one adjective for a number, a name or a date",
+          "warnings": [
+            "vSQMbvEqSVo @6s: upload blocked after regenerate - glossary/spelling/hook gate: hook gate: spoken hook scored 52 (WEAK) - needs WORKABLE >= 55; weakest SPECIFICITY: swap one adjective for a number, a name or a date"
+          ],
+          "proofread_changes": [],
+          "corrected_text": {
+            "spoken_hook": "துரைமுருகன் ஊழலில் ஏன் நீங்கள் பணத்தை இழக்கிறீர்கள்?",
+            "on_screen_hook": "துரைமுருகன் முறைகேடு!",
+            "commentary": "திமுக ஆட்சியில் நடந்த பல்வேறு ஊழல்கள் மற்றும் முறைகேடுகள் குறித்து இந்த வீடியோ பேசுகிறது. குறிப்பாக துரைமுருகன் செய்த மணல் கொள்ளை விவரங்களை இதில் தெரிந்து கொள்ளலாம்.",
+            "title": "Duraimurugan sand mining scam: Rs 4,730 cr loot?",
+            "description": "Duraimurugan sand mining scam worth Rs 4,730 crore exposed in Tamil Nadu politics.\nWhy are people losing faith as corruption lists grow longer under DMK rule?\n\nDuraimurugan is accused of illegal sand mining of 23.65 lakh units valued at about Rs 4,730 crore. The clip lists multiple corruption allegations against DMK ministers including K.N. Nehru and Senthil Balaji.\n\n▶ Watch the full video: https://www.youtube.com/watch?v=vSQMbvEqSVo\nCredit: @rajtecinfotamil - watch the full video on the original channel.\n\n#shorts #Duraimurugan #DMK #TamilNadu #tamilnews\n"
+          }
+        },
+        {
+          "clip_id": 98,
+          "video_id": "eC8sB4zM0lk",
+          "format": "question_hook",
+          "style": "news_clean",
+          "title": "TVK Vijay politics debate குறித்து விவாதம் என்ன?",
+          "publish_at": "2026-12-31T03:30:00Z",
+          "file": "/data/shorts/repo/output/trichy360students/2026-12-31/eC8sB4zM0lk_0_question_hook.mp4",
+          "status": "failed",
+          "youtube_video_id": null,
+          "error": "ConfigError: Channel 'trichy360students': environment variable 'YT_CLIENT_ID_TRICHY360STUDENTS' (from 'destination.client_id_secret') is not set",
+          "start": 0.0,
+          "end": 57.4,
+          "length_sec": 57.4,
+          "quote": "என் லாண்டுக்கு என்ஓசி வேணுங்க. ஐயா முதல்வரே, திரு மு.க. ஸ்டாலின் அவர்களே, நியாயத்தின்படி நடக்கக்கூடிய திரு மு.க. ஸ்டாலின் அவர்களே, நான் ஒரு நான் ஒரு லாண்டு வச்சிருக்கேன். அந்த லாண்டுக்கு என்ஓசி குடுங்க திரு மு.க. ஸ்டாலின் அவர்களே அப்படின்னு கடிதம் எழுதுனது யாரு? யாரு? தொடமாட்டேன். தொட்டவன விடமாட்டேன். யாரையும் தொட விடமாட்டேன்னு வீர வசனம் பேசிய திரு விஜய் அவர்கள். இப்படிப்பட்டவரு, இப்படிப்பட்டவரு நல்லாட்சியாங்க குடுப்பாரு? நீங்க திட்டத்த பத்தி பேசுறீங்க. கேட்டாரு கோவை சத்யன் கேட்டாரு, எந்த திட்டம் கொண்டு வந்திருக்கிறீர்கள்? அப்படின்னு சொல்லி கேட்டாரு. பதில் இல்லையே. ஏதாவது கொண்டு வந்தா தானங்க சொல்ல முடியும். ஒன்னத்தையுமே கொண்டு வரலன்னா எந்த திட்டத்த பத்தி யாரு பேச முடியும்? >> ஏங்க நீங்க 60 வருஷமா ஒரு வண்டிய ரிப்பேர் பண்ணி விட்டு போயிருக்கீங்க. அந்த வண்டிய ரிப்பேர் பண்ணி சரி பண்றதுக்கு நாளாகும். நீ அதுக்குள்ளயே ஆறு மாசம் ஆச்சு, ரேஸ்க்கு போனியா ரேஸ்க்கு. ஏப்பா ஒர்க்ஷாப்ல இருந்தே வண்டி வரலப்பான்றாங்க.",
+          "corrected_text": {
+            "spoken_hook": "ஏன் நீங்கள் 60 வருஷமா இந்த வண்டிய இழக்கப் போகிறீர்கள்?",
+            "on_screen_hook": "60 வருஷ வண்டி!",
+            "commentary": "இந்த வீடியோவில் அரசியல் விவாதங்கள் மற்றும் விஜய்யின் அரசியல் நிலைப்பாடு குறித்து விவாதிக்கப்பட்டுள்ளது. 60 வருட அரசியல் வரலாறு மற்றும் திட்டங்கள் பற்றிய வாதங்களை இதில் தெரிந்து கொள்ளலாம்.",
+            "title": "TVK Vijay politics debate குறித்து விவாதம் என்ன?",
+            "description": "TVK Vijay politics debate குறித்து அரசியல் விவாதம் மற்றும் கேள்விகள்.\nவிஜய் மற்றும் மு.க. ஸ்டாலின் அரசியல் குறித்த சுவாரஸ்யமான பேச்சு!\n\nவிஜய் மற்றும் மு.க. ஸ்டாலின் அரசியல் நிலைப்பாடு குறித்து விவாதிக்கப்படுகிறது. கோட்டை விட்டது யார் என்ற வாதம் இதில் இடம்பெறுகிறது.\n\n▶ Watch the full video: https://www.youtube.com/watch?v=eC8sB4zM0lk\nCredit: @rajtecinfotamil - watch the full video on the original channel.\n\n#shorts #tvk #vijay #dmk #stalin\n"
+          },
+          "proofread_changes": [],
+          "hook_verdict": 65,
+          "hook_ok": true,
+          "warnings": []
+        },
+        {
+          "clip_id": 99,
+          "video_id": "LQ8qCtcCNmQ",
+          "format": "commentary_intro",
+          "style": "news_clean",
+          "title": "7.5 கோடி நிலம் 200 கோடி ஆவது எப்படி?",
+          "publish_at": "2026-12-31T03:30:00Z",
+          "file": "/data/shorts/repo/output/trichy360students/2026-12-31/LQ8qCtcCNmQ_0_commentary_intro.mp4",
+          "status": "failed",
+          "youtube_video_id": null,
+          "error": "ConfigError: Channel 'trichy360students': environment variable 'YT_CLIENT_ID_TRICHY360STUDENTS' (from 'destination.client_id_secret') is not set",
+          "start": 0.394,
+          "end": 42.607,
+          "length_sec": 46.943,
+          "quote": "நிலத்தின் விலை வெறும் 7.5 கோடி ரூபாய். தடையில்லாச் சான்றிதழும் (NOC) சிஎம்டிஏ (CMDA) ஒப்புதலும் கிடைத்தவுடன், அது 200 கோடியாகிவிடும். அப்படிப்பட்ட ஒருவருக்கு அனுமதி கிடைத்தாலும் சரி, கிடைக்காவிட்டாலும் சரி , அது அவருடைய நிலம்தான். அது அவனுடைய பணமும் அவனுடைய நிலமும் ஆகும். அது அவருடைய நிலம். ஆம். அது அவருடைய நிலம். அவர் குடிசைகளைக் கட்டவோ, பிறருடைய சொத்தில் உரிமை கோரவோ இல்லை. அது நிச்சயமாக அவருடைய நிலம்தான். அதில் எந்த சந்தேகமும் இல்லை. அது அவருடைய நிலம்.",
+          "corrected_text": {
+            "spoken_hook": "எப்படி நீங்கள் 200 கோடியை ஆபத்தில் இழக்கிறீர்கள்?",
+            "on_screen_hook": "200 கோடி மதிப்பு",
+            "commentary": "200 கோடி மதிப்பு. நிலத்தின் விலை வெறும் 7",
+            "title": "7.5 கோடி நிலம் 200 கோடி ஆவது எப்படி?",
+            "description": "CM Vijay land value 7.5 கோடி முதல் 200 கோடி CMDA NOC விவரம் என்ன?\nஉங்கள் நிலத்தின் மதிப்பை எப்படி இழக்கிறீர்கள்? முழுமையான விளக்கம்.\n\nநிலத்தின் விலை வெறும் 7.5 கோடி ரூபாய். தடையில்லாச் சான்றிதழும் (NOC) சிஎம்டிஏ (CMDA) ஒப்புதலும் கிடைத்தவுடன் 200 கோடியாகிவிடும் நிலம் குறித்த தெளிவான விளக்கம்.\n\n▶ Watch the full video: https://www.youtube.com/watch?v=LQ8qCtcCNmQ\nCredit: @rajtecinfotamil - watch the full video on the original channel.\nAI voice was used for the opening hook in this Short.\n\n#shorts #cmvijay #tvk #jananayagan #tamilnews\n"
+          },
+          "proofread_changes": [],
+          "hook_verdict": 65,
+          "hook_ok": true,
+          "warnings": []
+        }
+      ]
+    },
+    {
+      "id": 135,
+      "channel": "savukku",
+      "dry_run": false,
+      "started_at": "2026-12-30T18:58:55Z",
+      "started_local": "31 Dec 2026, 12:28 AM",
+      "duration_sec": 116.0,
+      "outcome": "ok",
+      "new_videos": 2,
+      "shorts_made": 2,
+      "shorts_uploaded": 2,
+      "error": null,
+      "clips": [
+        {
+          "clip_id": 93,
+          "video_id": "5nVGWyayVx8",
+          "format": "hook_card",
+          "style": "arasiyal_poster",
+          "title": "23 அதிகாரிகளை பைபாஸ் செய்த Siddique நியமனம்!",
+          "publish_at": "2026-12-31T06:30:00Z",
+          "file": "/data/shorts/repo/output/savukku/2026-12-31/5nVGWyayVx8_16_commentary_intro.mp4",
+          "status": "scheduled",
+          "youtube_video_id": "ymYW3D6I9Yo",
+          "error": null,
+          "start": 16.749,
+          "end": 67.078,
+          "length_sec": 50.329,
+          "quote": "இந்த சர்வீஸ்ல ஐஏஎஸ் ஆகட்டும், ஐபிஎஸ் ஆகட்டும் இந்த சீனியாரிட்டின்றது ரொம்ப ரொம்ப முக்கியம். கடந்த காலங்களில் இது போன்ற சிக்கல் நடந்திருக்கிறது. நிதித்துறை செயலாளராக திரு உதயச்சந்திரன் அவர்கள் இருந்தபோது அவர்தான் கவர்மெண்ட்டே நடத்துனாருன்னு உங்களுக்கு தெரியும். அவரு நம்ம நம்மதான் கவர்மெண்ட்ட நடத்துறோம்ன்ற கித்தாப்புல இவரை விட சீனியர் ஆபீசர்ஸ் இருப்பாங்கல்ல அவங்க எல்லாம் போன் பண்ணி ஆபீஸ்க்கு மீட்டிங்க்கு வாங்கன்றது. அவிங்க நீ யாரு என்ன மீட்டிங் கூப்பிடுறது? நான் பேர் சொல்ல விரும்பல. நீ யாரு? வர முடியாது. ஒண்ணுமே பண்ண முடியாது. அண்ட் டிபார்ட்மெண்டல் செக்ரட்டரிஸ்க்கு இன்ஸ்ட்ரக்ஷன் ஏதாவது கம்யூனிகேட் பண்ணனும்னா த்ரூ சீஃப் செக்ரட்டரி தான் சொல்லுவாங்க. இன்னைக்கு திரு சாய்குமார் கிட்ட இன்ஸ்ட்ரக்ஷன் சொன்னோம்னா அவரு கூப்பிட்டு சொல்றாரு ஏம்பா இத பண்ணுப்பா அப்படின்றாரு. அவர்கள் அதை செய்வாங்க. இவரு 23 பேரை பைபாஸ் பண்ணிட்டு வந்திருக்காரு. சித்திக்கி. கூப்பிட்டு இந்த மாதிரிங்க சிஎம் ஆபீஸ்ல இந்த மாதிரி ஒரு விஷயம் சொன்னாங்க அதை செய்யுங்கன்னு சொன்னா ரைட் ரைட் வை. அப்படின்னு வச்சிருவாங்க. செய்ய மாட்டாங்க.",
+          "corrected_text": {
+            "spoken_hook": "ஏன் நீங்கள் 23 அதிகாரிகளை இழக்க தவறிவிட்டீர்கள்?",
+            "on_screen_hook": "23 அதிகாரிகளை பைபாஸ் செய்த சித்திக் நியமனம்!",
+            "commentary": "ஐஏஎஸ் மற்றும் ஐபிஎஸ் நியமனங்களில் சீனியாரிட்டி எத்தகைய சிக்கல்களை உருவாக்குகிறது என்பதை இந்த காணொளி விளக்குகிறது. 23 அதிகாரிகளை பைபாஸ் செய்து நியமிக்கப்பட்ட சித்திக் விவகாரத்தில் மூத்த அதிகாரிகளின் அதிருப்தியை இதில் பார்க்கலாம்.",
+            "title": "23 அதிகாரிகளை பைபாஸ் செய்த Siddique நியமனம்!",
+            "description": "Siddique IAS நியமனம் மற்றும் சீனியாரிட்டி விவகாரத்தில் மூத்த அதிகாரிகளின் அதிருப்தி அலசல்.\n23 அதிகாரிகளை பைபாஸ் செய்து நியமிக்கப்பட்டதால் அரசுத்துறையில் ஏற்பட்டியுள்ள சிக்கல் என்ன?\n\nஐஏஎஸ் மற்றும் ஐபிஎஸ் துறைகளில் சீனியாரிட்டியின் முக்கியத்துவம் குறித்தும், Siddique நியமனத்தால் மூத்த அதிகாரிகளிடம் ஏற்படும் அதிருப்தி குறித்தும் Savukku Shankar விவரிக்கிறார். மேலும் அறிய முழு காணொளியைக் காணுங்கள்.\n\n▶ Watch the full video: https://www.youtube.com/watch?v=5nVGWyayVx8\nCredit: @savukkumedianetwork (Savukku Media Network) - watch the full video on the main channel.\nAI voice was used for the opening hook in this Short.\n\n#shorts #SavukkuShankar #TamilNaduPolitics #DMK #TamilNews\n"
+          },
+          "proofread_changes": [],
+          "hook_verdict": 65,
+          "hook_ok": true,
+          "warnings": []
+        },
+        {
+          "clip_id": 94,
+          "video_id": "-Tzh6ltI1uk",
+          "format": "hook_card",
+          "style": "arasiyal_poster",
+          "title": "தமிழ்நாடு GST வருவாய் சரிவு | 50,000 கோடி முடக்கம் ஏன்?",
+          "publish_at": "2026-12-31T13:30:00Z",
+          "file": "/data/shorts/repo/output/savukku/2026-12-31/-Tzh6ltI1uk_0_commentary_intro.mp4",
+          "status": "scheduled",
+          "youtube_video_id": "L7tKpRv_djU",
+          "error": null,
+          "start": 0.02,
+          "end": 41.35,
+          "length_sec": 41.33,
+          "quote": "கரஸ்பாண்டிங் பீரியட்ல தெலுங்கானா 14% வளர்ச்சி ஜிஎஸ்டி, கேரளா 12%, கர்நாடகா 9%, ஆந்திரா 6%, தமிழ்நாடு மட்டும் -4%. இது நாம் ஏற்கனவே விவாதித்த விஷயத்தோட நீட்சி தான் இது. 57,000 கோடி கேப்பிடல் எக்ஸ்பெண்டிச்சர்ல 50,000 கோடிய நீங்க அப்படியே பதுக்கி வச்சிட்டீங்கன்னா, அந்த 50,000 கோடி சந்தைக்கு வரல. இன்னைக்கு அந்த 50,000 கோடி உங்ககிட்ட இருக்கு. அந்த 50,000 கோடி வெளியில வந்திருந்துச்சுன்னா, எலக்ட்ரிக் ஒயர் விக்கிறவன்ட்ட போயிருக்கணும், சிமெண்ட் வியாபாரி கிட்ட போயிருக்கும், செங்கல் விக்கிறவன்ட்ட போயிருக்கும், மணல் விக்கிறவன்ட்ட போயிருக்கும், கம்பி விக்கிறவன்ட்ட போயிருக்கும், தொழிலாளிக்கு கூலியா போயிருக்கும். இவ்வளவு இடங்களில் இந்த பணம் சந்தைக்கு வந்திருக்கும். ஒவ்வொரு தரப்பும் போய் மார்க்கெட்ல செலவு பண்ணுவாங்க. அதுதான் வரி வருவாயை ஏத்தும்.",
+          "corrected_text": {
+            "spoken_hook": "ஏன் நீங்கள் -4% ஜிஎஸ்டி வீழ்ச்சியை இழக்கிறீர்கள்?",
+            "on_screen_hook": "தெலுங்கானா 14% வளர்ச்சி, தமிழ்நாடு -4% சரிவு ஏன்?",
+            "commentary": "மக்களவையில் பதிவு செய்யப்பட்ட ஜிஎஸ்டி சரிவு பற்றிய அதிர்ச்சி தரும் புள்ளிவிவரங்களை இந்த காணொளி விளக்குகிறது. மூலதன செலவு முடக்கப்பட்டதன் பின்னணியில் உள்ள பொருளாதார காரணங்களை இதில் தெரிந்து கொள்ளலாம்.",
+            "title": "தமிழ்நாடு GST வருவாய் சரிவு | 50,000 கோடி முடக்கம் ஏன்?",
+            "description": "தமிழ்நாடு GST வரி வருவாய் -4% சரிந்தது ஏன் என்பதன் அதிர்ச்சி தரும் புள்ளிவிவரங்கள்.\nமக்களவையில் வெளியான தகவல்களும் மூலதன செலவு முடக்கப்பட்டதற்கான காரணமும்.\n\nதெலுங்கானா, கேரளா போன்ற மாநிலங்களுடன் ஒப்பிடும்போது தமிழ்நாட்டின் ஜிஎஸ்டி வருவாய் -4% சரிந்துள்ளது. 50,000 கோடி மூலதன செலவு தொகை சந்தைக்கு வராததே இந்த பொருளாதார சரிவுக்கான காரணம் என்பதை மக்களவை புள்ளிவிவரங்களுடன் விளக்குகிறது இந்த வீடியோ.\n\n▶ Watch the full video: https://www.youtube.com/watch?v=-Tzh6ltI1uk\nCredit: @savukkumedianetwork (Savukku Media Network) - watch the full video on the main channel.\nAI voice was used for the opening hook in this Short.\n\n#shorts #SavukkuShankar #TamilNaduPolitics #TamilNews #SavukkuMedia\n"
+          },
+          "proofread_changes": [],
+          "hook_verdict": 65,
+          "hook_ok": true,
+          "warnings": []
+        }
+      ]
+    },
+    {
+      "id": 134,
+      "channel": "pdoggspeaks",
+      "dry_run": false,
+      "started_at": "2026-12-30T18:58:54Z",
+      "started_local": "31 Dec 2026, 12:28 AM",
+      "duration_sec": 1.0,
+      "outcome": "idle",
+      "new_videos": 0,
+      "shorts_made": 0,
+      "shorts_uploaded": 0,
+      "error": null,
+      "clips": []
+    },
     {
       "id": 133,
       "channel": "trichy360students",
@@ -3559,248 +3884,89 @@
           }
         }
       ]
-    },
-    {
-      "id": 111,
-      "channel": "savukku",
-      "dry_run": false,
-      "started_at": "2026-12-28T18:28:55Z",
-      "started_local": "28 Dec 2026, 11:58 PM",
-      "duration_sec": 1.0,
-      "outcome": "daily_cap_reached",
-      "new_videos": 0,
-      "shorts_made": 0,
-      "shorts_uploaded": 0,
-      "error": null,
-      "clips": []
-    },
-    {
-      "id": 110,
-      "channel": "pdoggspeaks",
-      "dry_run": false,
-      "started_at": "2026-12-28T18:28:55Z",
-      "started_local": "28 Dec 2026, 11:58 PM",
-      "duration_sec": 0.0,
-      "outcome": "daily_cap_reached",
-      "new_videos": 0,
-      "shorts_made": 0,
-      "shorts_uploaded": 0,
-      "error": null,
-      "clips": []
-    },
-    {
-      "id": 109,
-      "channel": "trichy360students",
-      "dry_run": false,
-      "started_at": "2026-12-28T17:10:16Z",
-      "started_local": "28 Dec 2026, 10:40 PM",
-      "duration_sec": 542.0,
-      "outcome": "failed",
-      "new_videos": 19,
-      "shorts_made": 0,
-      "shorts_uploaded": 0,
-      "error": "YLU6SP4yz3I @0s: ConfigError: Channel 'trichy360students': environment variable 'YT_CLIENT_ID_TRICHY360STUDENTS' (from 'destination.client_id_secret') is not set; 4ZTzNc7jqMI @0s: ConfigError: Channel 'trichy360students': environment variable 'YT_CLIENT_ID_TRICHY360STUDENTS' (from 'destination.client_id_secret') is not set; G_c72CHgOqA @28s: ConfigError: Channel 'trichy360students': environment variable 'YT_CLIENT_ID_TRICHY360STUDENTS' (from 'destination.client_id_secret') is not set; jwchgGNkvU0 @0s: upload blocked after regenerate - glossary/spelling/hook gate: hook gate: spoken hook scored 52 (WEAK) - needs WORKABLE >= 55; weakest SPECIFICITY: swap one adjective for a number, a name or a date; h8q6MC709uY: skipped - no eligible 30-60s clip starting and ending on a complete sentence with an exact transcript quote (6.44-45.04s: quote starts mid-sentence or mid-word); upload skipped with warning; 7bPbvmMuG6M: skipped - no eligible 30-60s clip starting and ending on a complete sentence with an exact transcript quote; upload skipped with warning; 2A2BxFl7e6E @0s: upload blocked after regenerate - glossary/spelling/hook gate: hook gate: spoken hook scored 52 (WEAK) - needs WORKABLE >= 55; weakest SPECIFICITY: swap one adjective for a number, a name or a date; yUm8V5L7RJs: skipped - no eligible 30-60s clip starting and ending on a complete sentence with an exact transcript quote (19.3-62.68s: quote is not an exact substring of the transcript); upload skipped with warning; Y09L1IIPb58 @3s: upload blocked after regenerate - glossary/spelling/hook gate: hook gate: spoken hook scored 52 (WEAK) - needs WORKABLE >= 55; weakest SPECIFICITY: swap one adjective for a number, a name or a date; HGhHZB_lS0g @141s: upload blocked after regenerate - glossary/spelling/hook gate: hook gate: spoken hook scored 52 (WEAK) - needs WORKABLE >= 55; weakest SPECIFICITY: swap one adjective for a number, a name or a date; sJrMcvJGza8: skipped - no eligible 30-60s clip starting and ending on a c",
-      "clips": [
-        {
-          "video_id": "jwchgGNkvU0",
-          "style": "news_clean",
-          "format": "question_hook",
-          "start": 0.099,
-          "end": 44.459,
-          "title": "தினமும் குறை சொல்வதால் DMK இழப்பது என்ன?",
-          "status": "blocked",
-          "status_detail": "gate",
-          "error": null,
-          "warning": "jwchgGNkvU0 @0s: upload blocked after regenerate - glossary/spelling/hook gate: hook gate: spoken hook scored 52 (WEAK) - needs WORKABLE >= 55; weakest SPECIFICITY: swap one adjective for a number, a name or a date",
-          "warnings": [
-            "jwchgGNkvU0 @0s: upload blocked after regenerate - glossary/spelling/hook gate: hook gate: spoken hook scored 52 (WEAK) - needs WORKABLE >= 55; weakest SPECIFICITY: swap one adjective for a number, a name or a date"
-          ],
-          "proofread_changes": [],
-          "corrected_text": {
-            "spoken_hook": "ஏன் நீங்கள் திமுக மீது தவறு செய்யத் தூண்டுகிறீர்கள்?",
-            "on_screen_hook": "மக்கள் காதில் விழாது",
-            "commentary": "திமுகவின் தொடர் அறிக்கைகள் மற்றும் விமர்சனங்கள் குறித்து மணி அவர்கள் தனது பார்வையைப் பகிர்ந்து கொள்கிறார். தினசரி குற்றச்சாட்டுகளால் உண்மையான நியாயங்களும் எப்படி எடுபடாமல் போகிறது என்பதை இந்த வீடியோ மூலம் அறியலாம்.",
-            "title": "தினமும் குறை சொல்வதால் DMK இழப்பது என்ன?",
-            "description": "DMK daily statement Mani analysis குறித்து மணி கூறும் அரசியல் விமர்சனம்.\nதினம் ஒரு அறிக்கை விடுவதால் ஏற்படும் ஆபத்து என்ன?\n\nதிமுகவின் தொடர் அறிக்கைகள் மற்றும் விமர்சனங்கள் குறித்து மணி அவர்கள் தனது பார்வையை முன்வைக்கிறார். தினமும் குறை கூறுவதால் உண்மையான நியாயங்கள் கூட மக்கள் காதுகளில் விழாமல் போவதை இந்த வீடியோ விளக்குகிறது.\n\n▶ Watch the full video: https://www.youtube.com/watch?v=jwchgGNkvU0\nCredit: @jeyasdo - watch the full video on the original channel.\n\n#shorts #DMK #TamilNews #PoliticalAnalysis #tamileducation\n"
-          }
-        },
-        {
-          "clip_id": 58,
-          "video_id": "YLU6SP4yz3I",
-          "format": "stat_card",
-          "style": "news_clean",
-          "title": "Uzhavar Thiruvizha 38 கோடி | என்ன நடக்கிறது?",
-          "publish_at": "2026-12-29T03:30:00Z",
-          "file": "/data/shorts/repo/output/trichy360students/2026-12-28/YLU6SP4yz3I_0_stat_card.mp4",
-          "status": "failed",
-          "youtube_video_id": null,
-          "error": "ConfigError: Channel 'trichy360students': environment variable 'YT_CLIENT_ID_TRICHY360STUDENTS' (from 'destination.client_id_secret') is not set",
-          "start": 0.0,
-          "end": 43.36,
-          "length_sec": 43.36,
-          "quote": "38 கோடி ரூபாய் செலவுல உழவர் திருவிழா நடத்த போறாங்களாம். [இசை] என்ன பண்ணி கிழிச்சிட்டாங்கன்னு தெரியல. இந்தியாவுல இருக்கக்கூடிய அனைத்து மாநில அமைச்சர்களும் கலந்துகிட்டாங்க. நம்முடைய அமைச்சர் [இசை] எங்கயோ கொசுவண்டு அடிச்சிட்டு இருந்தாரு. இந்த அரசாங்கம் அரசாங்கம் இப்போ என்ன பண்ணி கிழிச்சிட்டாங்கன்னு தெரியல. வெற்றி தமிழர் திருநாள் அப்படின்னு சொல்லி 38 கோடி ரூபாய் செலவுல உழவர் திருவிழா நடத்த போறாங்களாம். அதுக்கு நம்முடைய விவசாயிகளுடைய இந்த துயரத்திற்கு, கண்ணீருக்கு, சாவுக்கு காரணமா இருக்கக்கூடிய கர்நாடக முதலமைச்சர் அவர்களையே சிறப்பு விருந்தினரா கூப்பிட்டு இருக்காங்க இந்த வெங்கட்ட தமிழக அரசு.",
-          "corrected_text": {
-            "spoken_hook": "ஏன் நீங்கள் 38 கோடி இழக்கக் கூடாது?",
-            "on_screen_hook": "38 கோடி செலவு!",
-            "commentary": "38 கோடி ரூபாய் செலவில் உழவர் திருவிழா நடத்தப்படுவது பற்றியும், அதில் சிறப்பு விருந்தினர் அழைக்கப்பட்டது பற்றியும் இந்த வீடியோவில் விவாதிக்கப்படுகிறது. இதன் மூலம் தமிழக அரசின் செயல்பாடுகள் குறித்து முழுமையாக தெரிந்து கொள்ளலாம்.",
-            "title": "Uzhavar Thiruvizha 38 கோடி | என்ன நடக்கிறது?",
-            "description": "Uzhavar Thiruvizha 38 crores செலவு மற்றும் தமிழக அரசின் செயல் குறித்து என்ன சொல்கிறார்?\n38 கோடி ரூபாய் செலவில் உழவர் திருவிழா மற்றும் சிறப்பு விருந்தினர் பற்றிய அதிர்ச்சி விமர்சனம்!\n\n38 கோடி ரூபாய் செலவில் வெற்றி தமிழர் திருநாள் மற்றும் உழவர் திருவிழா நடத்துவது குறித்தும், அதில் கர்நாடக முதலமைச்சர் சிறப்பு விருந்தினராக அழைக்கப்பட்டது குறித்தும் கடுமையாக விமர்சிக்கப்படுகிறது. விவசாயிகள் துயரத்திற்கு காரணமானவரை அழைக்கலாமா என்ற கேள்வியை எழுப்புகிறது.\n\n▶ Watch the full video: https://www.youtube.com/watch?v=YLU6SP4yz3I\nCredit: @rajtecinfotamil - watch the full video on the original channel.\n\n#shorts #UzhavarThiruvizha #TamilNadu #TVK #TamilNews\n"
-          },
-          "proofread_changes": [],
-          "hook_verdict": 65,
-          "hook_ok": true,
-          "warnings": []
-        },
-        {
-          "video_id": "2A2BxFl7e6E",
-          "style": "news_clean",
-          "format": "question_hook",
-          "start": 0.319,
-          "end": 33.65,
-          "title": "உதயநிதி மீது புகார் என்ன தவறு நடந்தது?",
-          "status": "blocked",
-          "status_detail": "gate",
-          "error": null,
-          "warning": "2A2BxFl7e6E @0s: upload blocked after regenerate - glossary/spelling/hook gate: hook gate: spoken hook scored 52 (WEAK) - needs WORKABLE >= 55; weakest SPECIFICITY: swap one adjective for a number, a name or a date",
-          "warnings": [
-            "2A2BxFl7e6E @0s: upload blocked after regenerate - glossary/spelling/hook gate: hook gate: spoken hook scored 52 (WEAK) - needs WORKABLE >= 55; weakest SPECIFICITY: swap one adjective for a number, a name or a date"
-          ],
-          "proofread_changes": [],
-          "corrected_text": {
-            "spoken_hook": "ஏன் நீங்கள் உதயநிதி மீது தவறு செய்யக் கூடாது?",
-            "on_screen_hook": "உதயநிதி மீது புகார்",
-            "commentary": "காங்கிரஸின் விளச்செல் தொகுதி சட்டமன்ற உறுப்பினர் தாரகை கத்வத், எதிர்க்கட்சித் தலைவர் உதயநிதி ஸ்டாலின் மீது உரிமை மீறல் புகார் அளித்துள்ளார். தலைமைச் செயலகத்தில் சபாநாயகரை நேரில் சந்தித்து அளிக்கப்பட்ட இந்த புகார் குறித்து இத்தொகுப்பு விளக்குகிறது.",
-            "title": "உதயநிதி மீது புகார் என்ன தவறு நடந்தது?",
-            "description": "உதயநிதி மீது உரிமை மீறல் புகார் குறித்த முழு விவரங்களை உடனே பாருங்கள்.\nசபாநாயகரை நேரில் சந்தித்து அளிக்கப்பட்ட இந்த புகாரில் என்ன தவறு நடந்தது?\n\nகாங்கிரஸ் சட்டமன்ற உறுப்பினர் தாரகை கத்பத் மற்றும் அமைச்சர்கள் சபாநாயகரை நேரில் சந்தித்து உதயநிதி ஸ்டாலின் மீது உரிமை மீறல் புகார் அளித்துள்ளனர். வரவிருக்கும் கூட்டத்தொடரிலேயே இது குறித்து விவாதிக்க வேண்டும் என கோரிக்கை விடுக்கப்பட்டுள்ளது.\n\n▶ Watch the full video: https://www.youtube.com/watch?v=2A2BxFl7e6E\nCredit: @rajtecinfotamil - watch the full video on the original channel.\n\n#shorts #UdhayanithiStalin #DMK #TamilNews #tamileducation\n"
-          }
-        },
-        {
-          "clip_id": 59,
-          "video_id": "4ZTzNc7jqMI",
-          "format": "question_hook",
-          "style": "news_clean",
-          "title": "4000 கோடி ஒதுக்கீடு | CM Vijay Annapoorni scheme",
-          "publish_at": "2026-12-29T03:30:00Z",
-          "file": "/data/shorts/repo/output/trichy360students/2026-12-28/4ZTzNc7jqMI_0_question_hook.mp4",
-          "status": "failed",
-          "youtube_video_id": null,
-          "error": "ConfigError: Channel 'trichy360students': environment variable 'YT_CLIENT_ID_TRICHY360STUDENTS' (from 'destination.client_id_secret') is not set",
-          "start": 0.0,
-          "end": 44.84,
-          "length_sec": 44.84,
-          "quote": "டிவிக்கு கொண்டு வரப்போற அடுத்த அதிரடியான சூப்பர் திட்டம் தான் அன்னபூர்ணி சூப்பர் திட்டம். வணக்கம் நான் உங்கள் விமலா வெங்கடesan சென்னை கிழக்கு மாவட்டம். டிவிக்கு எலக்சன் வாக்குறுதிகள்ல வருஷத்துக்கு ஆறு சிலிண்டர் இலவசம்னு சொல்லிருந்தாங்க. அதனுடைய முதற்கட்டமா மூன்று சிலிண்டர் கொடுத்து இந்த திட்டத்தை துவங்க போறாங்க. இந்த திட்டத்தை ஜனவரி 2027 ல இருந்து துவங்க போறாங்க. இதனால தமிழ்நாடு முழுக்க இருக்கிற ஒன்னே கால் கோடி குடும்பங்கள் இதன் மூலமா பயன்பெறுவாங்க. இதற்காக வருஷத்துக்கு 4000 கோடி ஒதுக்கி இருக்காங்க. எந்த ஒரு அலச்சலும் இல்லாம சிலிண்டருக்கான தொகை உங்க பேங்க் அக்கவுண்ட்டக்கே [இசை] வந்து சேரும். வீட்டு செலவை நினைச்சு கஷ்டப்படுற ஒவ்வொரு தாயோட கஷ்டத்தையும் புரிஞ்சுக்கிட்டு நம்ம சிஎம் விஜய் அவர்கள் கொண்டு வர இந்த திட்டம் வருங்காலத்துல தாய்மார்களுக்கு ஒரு பக்கபலமா இருக்கும்.",
-          "corrected_text": {
-            "spoken_hook": "என்ன தவறு செய்து நீங்கள் 4000 கோடி இழக்கிறீர்கள்?",
-            "on_screen_hook": "4000 கோடி நிதி",
-            "commentary": "டிவி கட்சியின் அன்னபூர்ணி சூப்பர் திட்டம் குறித்து விமலா வெங்கடேசன் இந்த வீடியோவில் விளக்குகிறார். இதன் மூலம் தாய்மார்களுக்கு வங்கி கணக்கில் எவ்வாறு தொகை சேரும் என்பதை பார்க்கிறோம்.",
-            "title": "4000 கோடி ஒதுக்கீடு | CM Vijay Annapoorni scheme",
-            "description": "CM Vijay Annapoorni scheme மூலம் ஆண்டுதோறும் 4000 கோடி நிதி ஒதுக்கீடு செய்யப்படுகிறது.\nஇலவச சிலிண்டர் திட்டம் எப்படி செயல்படும் என்பதை இந்த வீடியோவில் தெரிந்து கொள்ளுங்கள்.\n\nவிமலா வெங்கடேசன் விளக்கும் அன்னபூர்ணி சூப்பர் திட்டம் பற்றிய விவரங்கள். ஜனவரி 2027 முதல் மூன்று சிலிண்டர் வழங்கும் திட்டம் மற்றும் வங்கி கணக்கில் பணம் சேரும் முறை.\n\n▶ Watch the full video: https://www.youtube.com/watch?v=4ZTzNc7jqMI\nCredit: @rajtecinfotamil - watch the full video on the original channel.\n\n#shorts #CMVijay #TVK #AnnapoorniScheme #tamilnews\n"
-          },
-          "proofread_changes": [],
-          "hook_verdict": 68,
-          "hook_ok": true,
-          "warnings": []
-        },
-        {
-          "video_id": "Y09L1IIPb58",
-          "style": "news_clean",
-          "format": "commentary_intro",
-          "start": 3.4,
-          "end": 56.119,
-          "title": "TVK Sattai vs DMK: சன் டிவி பேச்சுக்கு காரணம் என்ன?",
-          "status": "blocked",
-          "status_detail": "gate",
-          "error": null,
-          "warning": "Y09L1IIPb58 @3s: upload blocked after regenerate - glossary/spelling/hook gate: hook gate: spoken hook scored 52 (WEAK) - needs WORKABLE >= 55; weakest SPECIFICITY: swap one adjective for a number, a name or a date",
-          "warnings": [
-            "Y09L1IIPb58 @3s: upload blocked after regenerate - glossary/spelling/hook gate: hook gate: spoken hook scored 52 (WEAK) - needs WORKABLE >= 55; weakest SPECIFICITY: swap one adjective for a number, a name or a date"
-          ],
-          "proofread_changes": [],
-          "corrected_text": {
-            "spoken_hook": "ஏன் நீங்கள் சாட்டை பற்றி தவறு செய்ய வேண்டும்?",
-            "on_screen_hook": "செந்தில்நாதன் தகவல்",
-            "commentary": "சாட்டை மற்றும் அரசியல் நிலவரம் குறித்து இந்த கிளிப்பில் விரிவாகப் பேசப்பட்டுள்ளது. திமுகவின் வியூகம் குறித்தும் பார்வையாளர்கள் தெரிந்து கொள்ள வேண்டிய முக்கியத் தகவல்கள் இதில் உள்ளன.",
-            "title": "TVK Sattai vs DMK: சன் டிவி பேச்சுக்கு காரணம் என்ன?",
-            "description": "TVK Sattai மற்றும் DMK அரசியல் நடவடிக்கைகள் பற்றி தெரிந்து கொள்ளுங்கள்.\nசன் டிவி சர்ச்சை பின்னணி என்ன என்பதை இந்த வீடியோவில் பாருங்கள்.\n\nயூடியூபர் சாட்டை மற்றும் கரிகாலன் குறித்து வீடியோவில் விவாதிக்கப்படுகிறது. DMK அரசியல் தந்திரங்கள் மற்றும் TVK பற்றிய முக்கிய தகவல்களைப் பற்றி இந்த கிளிப் பேசுகிறது.\n\n▶ Watch the full video: https://www.youtube.com/watch?v=Y09L1IIPb58\nCredit: @rajtecinfotamil - watch the full video on the original channel.\nAI voice was used for the opening hook in this Short.\n\n#shorts #TVK #DMK #SunTV #Vijay\n"
-          }
-        },
-        {
-          "video_id": "HGhHZB_lS0g",
-          "style": "news_clean",
-          "format": "commentary_intro",
-          "start": 141.344,
-          "end": 179.492,
-          "title": "Vijayakanth பத்தி பேசினதுக்கு கலைஞர் கொடுத்த ரியாக்ஷன்?",
-          "status": "blocked",
-          "status_detail": "gate",
-          "error": null,
-          "warning": "HGhHZB_lS0g @141s: upload blocked after regenerate - glossary/spelling/hook gate: hook gate: spoken hook scored 52 (WEAK) - needs WORKABLE >= 55; weakest SPECIFICITY: swap one adjective for a number, a name or a date",
-          "warnings": [
-            "HGhHZB_lS0g @141s: upload blocked after regenerate - glossary/spelling/hook gate: hook gate: spoken hook scored 52 (WEAK) - needs WORKABLE >= 55; weakest SPECIFICITY: swap one adjective for a number, a name or a date"
-          ],
-          "proofread_changes": [],
-          "corrected_text": {
-            "spoken_hook": "ஏன் நீங்கள் விஜயகாந்திடம் அந்தத் தவறை இழக்கப் போகிறீர்கள்?",
-            "on_screen_hook": "விஜயகாந்த் ரகசியம்",
-            "commentary": "விஜயகாந்தின் அரசியல் வருகை குறித்து கலைஞர் முன்பு தியாகு விளக்கம் அளித்த பரபரப்பான நிகழ்வு இந்த வீடியோவில் விவரிக்கப்படுகிறது. விஜயகாந்துடனான தொடர்பு மற்றும் திமுக சந்திப்பு பற்றிய உண்மையை இதில் தெரிந்து கொள்ளலாம்.",
-            "title": "Vijayakanth பத்தி பேசினதுக்கு கலைஞர் கொடுத்த ரியாக்ஷன்?",
-            "description": "Vijayakanth அரசியல் வருகை குறித்து கலைஞர் முன்பு தியாகு விளக்கம் அளித்த பரபரப்பான நிகழ்வு.\nநீங்கள் விஜயகாந்திடம் செய்த அந்தத் தவறு என்ன? கலைஞர் கேட்ட கேள்விக்கு தியாகு சொன்ன பதில்!\n\nஎம்ஜிஆர் பிரச்சார வாகனம் வழங்கியது குறித்து மேடையில் பேசிய தியாகுவை கலைஞர் அழைத்து விசாரித்தார். கொள்கை மாறவில்லை என்று தியாகு விளக்கம் அளித்த சுவாரஸ்யமான தருணம்.\n\n▶ Watch the full video: https://www.youtube.com/watch?v=HGhHZB_lS0g\nCredit: @jeyasdo - watch the full video on the original channel.\nAI voice was used for the opening hook in this Short.\n\n#shorts #Vijayakanth #Thyagu #Kalaignar #DMK\n"
-          }
-        },
-        {
-          "clip_id": 60,
-          "video_id": "G_c72CHgOqA",
-          "format": "commentary_intro",
-          "style": "news_clean",
-          "title": "Instagram rules India: யார் கட்டுப்பாட்டில் உள்ளது?",
-          "publish_at": "2026-12-29T03:30:00Z",
-          "file": "/data/shorts/repo/output/trichy360students/2026-12-28/G_c72CHgOqA_28_commentary_intro.mp4",
-          "status": "failed",
-          "youtube_video_id": null,
-          "error": "ConfigError: Channel 'trichy360students': environment variable 'YT_CLIENT_ID_TRICHY360STUDENTS' (from 'destination.client_id_secret') is not set",
-          "start": 28.577,
-          "end": 65.112,
-          "length_sec": 48.315,
-          "quote": "Instagram என்பது அமெரிக்காவை சேர்ந்த மெட்டா நிறுவனத்துக்கு சொந்தமான ஒரு சமூக வலைதளம். அது யார் கண்ட்ரோல்ல இருக்கு? மத்திய அரசு. அதாவது உங்க பாஷையில சொன்னா உங்க முதலாளி மோடிஜி. அது பிஜேபி, இது பிஜேபி 2.0 வீத லீடர்ஸ். ஓகே அதை விடுங்க. அது பின்னாடி அதை பாத்துக்கலாம். அந்த மத்திய அரசு கண்ட்ரோல்ல இருக்கு. Instagram இந்தியாவுல இருக்குறதுனால இந்திய மத்திய அரசின் சட்டங்களுக்கும், ஆ விதிமுறைகளுக்கும் உட்பட்டு தான் இருக்குது. புரிஞ்சுதா? மாநில அரசுகள் ஒன்னும் இல்லண்ணே. விஜய் அண்ணனுக்கு வேற வேலையே இல்ல. காலையில எந்திரிச்சு ஆ அண்ணாமலை இதை டெலீட் பண்ணு. ஆ அண்ணாமலை ரெண்டாவது போட்டிருக்கிறதை டெலீட் பண்ணு. நம்ம ஆட்சியை அடிக்கிறாங்க டெலீட் பண்ணு.",
-          "corrected_text": {
-            "spoken_hook": "ஏன் நீங்கள் இந்த Instagram விவகாரத்தில் ஆபத்தை இழக்கிறீர்கள்?",
-            "on_screen_hook": "Instagram விதிகள் என்ன?",
-            "commentary": "இந்த காணொளியில் Instagram சமூக வலைதளம் எதின் கட்டுப்பாட்டில் இயங்குகிறது என்பது விளக்கப்பட்டுள்ளது. மத்திய அரசு மற்றும் மெட்டா நிறுவனத்தின் விதிகளைப் பற்றி இதில் தெரிந்து கொள்ளலாம்.",
-            "title": "Instagram rules India: யார் கட்டுப்பாட்டில் உள்ளது?",
-            "description": "Instagram rules India பற்றிய உண்மை என்ன என்பதை இந்த வீடியோவில் தெரிந்து கொள்ளுங்கள்.\nசமூக வலைதளங்களின் கட்டுப்பாடு மற்றும் மத்திய அரசின் விதிமுறைகள் என்ன?\n\nInstagram மற்றும் மெட்டா நிறுவனத்தின் கட்டுப்பாடுகள் குறித்து இந்த வீடியோ விளக்குகிறது. மத்திய அரசின் சட்டங்களுக்கு உட்பட்டே சமூக வலைதளங்கள் இயங்குகின்றன.\n\n▶ Watch the full video: https://www.youtube.com/watch?v=G_c72CHgOqA\nCredit: @rajtecinfotamil - watch the full video on the original channel.\nAI voice was used for the opening hook in this Short.\n\n#shorts #Instagram #Annamalai #TVK #TamilNews\n"
-          },
-          "proofread_changes": [],
-          "hook_verdict": 55,
-          "hook_ok": true,
-          "warnings": []
-        },
-        {
-          "video_id": "5IpZFZggIYw",
-          "style": "news_clean",
-          "format": "hook_card",
-          "start": 125.232,
-          "end": 161.002,
-          "title": "ஏன் திமுக அரசியல் விமர்சனம் சர்ச்சையாகிறது?",
-          "status": "blocked",
-          "status_detail": "gate",
-          "error": null,
-          "warning": "5IpZFZggIYw @125s: upload blocked after regenerate - glossary/spelling/hook gate: tags: unexpected/mixed script(s): devanagari (allowed: latin, tamil)",
-          "warnings": [
-            "5IpZFZggIYw @125s: upload blocked after regenerate - glossary/spelling/hook gate: tags: unexpected/mixed script(s): devanagari (allowed: latin, tamil)"
-          ],
-          "proofread_changes": [],
-          "corrected_text": {
-            "spoken_hook": "ஏன் நீங்கள் உதயநிதியிடம் தவறு செய்யாமல் இழக்க வேண்டும்?",
-            "on_screen_hook": "பெண்கள் மீதான தாக்குதல்!",
-            "commentary": "பெண்களை இழிவுபடுத்தும் அரசியல் பேச்சுக்கள் குறித்து இந்த வீடியோவில் தெளிவாக விவாதிக்கப்பட்டுள்ளது. இதன் மூலம் அரசியல் கட்சிகளின் போக்கு எவ்வாறு மாறுகிறது என்பதை நீங்கள் அறியலாம்.",
-            "title": "ஏன் திமுக அரசியல் விமர்சனம் சர்ச்சையாகிறது?",
-            "description": "உதயநிதி சிவாஜி கிருஷ்ணமூர்த்தி அரசியல் விவாதம் குறித்து மணி என்ன சொல்கிறார்?\nபெண்கள் மீதான தாக்குதல் மற்றும் அரசியல் விமர்சனங்களின் உண்மையான சிக்கல் என்ன?\n\nஅரசியலில் பெண்களை இலக்காக வைத்து பேசும் விவகாரம் குறித்தும், உதயநிதி மற்றும் சிவாஜி கிருஷ்ணமூர்த்தி ஒப்பீடு பற்றியும் மணி விளக்குகிறார். பிரதான எதிர்க்கட்சியின் விமர்சனங்கள் அரசுக்கு எவ்வாறு உதவுகின்றன என்பதை இந்த குறும்படம் விவரிக்கிறது.\n\n▶ Watch the full video: https://www.youtube.com/watch?v=5IpZFZggIYw\nCredit: @jeyasdo - watch the full video on the original channel.\nAI voice was used for the opening hook in this Short.\n\n#shorts #UdhayanidhiStalin #DMK #TamilPolitics #Trichy360Students\n"
-          }
-        }
-      ]
     }
   ],
   "failures": [
+    {
+      "kind": "upload",
+      "channel": "trichy360students",
+      "subject": "7.5 கோடி நிலம் 200 கோடி ஆவது எப்படி?",
+      "error": "ConfigError: Channel 'trichy360students': environment variable 'YT_CLIENT_ID_TRICHY360STUDENTS' (from 'destination.client_id_secret') is not set",
+      "at": "2026-12-30T19:12:15Z",
+      "at_local": "31 Dec 2026, 12:42 AM"
+    },
+    {
+      "kind": "upload",
+      "channel": "trichy360students",
+      "subject": "TVK Vijay politics debate குறித்து விவாதம் என்ன?",
+      "error": "ConfigError: Channel 'trichy360students': environment variable 'YT_CLIENT_ID_TRICHY360STUDENTS' (from 'destination.client_id_secret') is not set",
+      "at": "2026-12-30T19:10:56Z",
+      "at_local": "31 Dec 2026, 12:40 AM"
+    },
+    {
+      "kind": "upload",
+      "channel": "trichy360students",
+      "subject": "TVK DMK Supreme Court case: 200 மீட்டர் சர்ச்சை விவாதம்",
+      "error": "ConfigError: Channel 'trichy360students': environment variable 'YT_CLIENT_ID_TRICHY360STUDENTS' (from 'destination.client_id_secret') is not set",
+      "at": "2026-12-30T19:09:12Z",
+      "at_local": "31 Dec 2026, 12:39 AM"
+    },
+    {
+      "kind": "upload",
+      "channel": "trichy360students",
+      "subject": "Velmurugan raid: 50 லட்சம் முறைகேடு என்ன நடக்கிறது?",
+      "error": "ConfigError: Channel 'trichy360students': environment variable 'YT_CLIENT_ID_TRICHY360STUDENTS' (from 'destination.client_id_secret') is not set",
+      "at": "2026-12-30T19:05:25Z",
+      "at_local": "31 Dec 2026, 12:35 AM"
+    },
+    {
+      "kind": "upload",
+      "channel": "trichy360students",
+      "subject": "Vijay politics review: ஏன் நீங்கள் தவறு செய்கிறீர்கள்?",
+      "error": "ConfigError: Channel 'trichy360students': environment variable 'YT_CLIENT_ID_TRICHY360STUDENTS' (from 'destination.client_id_secret') is not set",
+      "at": "2026-12-30T19:02:53Z",
+      "at_local": "31 Dec 2026, 12:32 AM"
+    },
+    {
+      "kind": "video",
+      "channel": "trichy360students",
+      "subject": "#cmvijay #cmjosephvijay #thalapathy #tvk #tamiltrending #jananayagan #vijay #tamilshorts #dmk",
+      "error": "LQ8qCtcCNmQ @0s: ConfigError: Channel 'trichy360students': environment variable 'YT_CLIENT_ID_TRICHY360STUDENTS' (from 'destination.client_id_secret') is not set",
+      "at": "2026-12-30T19:00:51Z",
+      "at_local": "31 Dec 2026, 12:30 AM"
+    },
+    {
+      "kind": "video",
+      "channel": "trichy360students",
+      "subject": "#cmvijay #cmjosephvijay #thalapathy #tvk #tamiltrending #jananayagan #vijay #tamilshorts #dmk",
+      "error": "eC8sB4zM0lk @0s: ConfigError: Channel 'trichy360students': environment variable 'YT_CLIENT_ID_TRICHY360STUDENTS' (from 'destination.client_id_secret') is not set",
+      "at": "2026-12-30T19:00:51Z",
+      "at_local": "31 Dec 2026, 12:30 AM"
+    },
+    {
+      "kind": "video",
+      "channel": "trichy360students",
+      "subject": "#cmvijay #cmjosephvijay #thalapathy #tvk #tamiltrending #jananayagan #vijay #tamilshorts #dmk",
+      "error": "KgQbW9GCzkc @18s: ConfigError: Channel 'trichy360students': environment variable 'YT_CLIENT_ID_TRICHY360STUDENTS' (from 'destination.client_id_secret') is not set",
+      "at": "2026-12-30T19:00:51Z",
+      "at_local": "31 Dec 2026, 12:30 AM"
+    },
+    {
+      "kind": "video",
+      "channel": "trichy360students",
+      "subject": "#cmvijay #cmjosephvijay #thalapathy #tvk #tamiltrending #jananayagan #vijay #tamilshorts #dmk",
+      "error": "6R7d6ofpq48 @14s: ConfigError: Channel 'trichy360students': environment variable 'YT_CLIENT_ID_TRICHY360STUDENTS' (from 'destination.client_id_secret') is not set",
+      "at": "2026-12-30T19:00:51Z",
+      "at_local": "31 Dec 2026, 12:30 AM"
+    },
+    {
+      "kind": "video",
+      "channel": "trichy360students",
+      "subject": "முதல்வர் விஜயை நீங்க என்ன சொல்லி திட்டினாலும் அவர் பேச மாட்டார் இது தான் உண்மை - மணி",
+      "error": "BpYqW0-VrZI @141s: ConfigError: Channel 'trichy360students': environment variable 'YT_CLIENT_ID_TRICHY360STUDENTS' (from 'destination.client_id_secret') is not set",
+      "at": "2026-12-30T19:00:51Z",
+      "at_local": "31 Dec 2026, 12:30 AM"
+    },
     {
       "kind": "upload",
       "channel": "trichy360students",
@@ -3880,102 +4046,22 @@
       "error": "9yn3IUuMFrw @61s: ConfigError: Channel 'trichy360students': environment variable 'YT_CLIENT_ID_TRICHY360STUDENTS' (from 'destination.client_id_secret') is not set; 9yn3IUuMFrw @27s: ConfigError: Channel 'trichy360students': environment variable 'YT_CLIENT_ID_TRICHY360STUDENTS' (from 'destination.client_id_secret') is not set",
       "at": "2026-12-30T11:34:34Z",
       "at_local": "30 Dec 2026, 5:04 PM"
-    },
-    {
-      "kind": "video",
-      "channel": "trichy360students",
-      "subject": "#cmvijay #cmjosephvijay #thalapathy #tvk #tamiltrending #jananayagan #vijay #tamilshorts #dmk",
-      "error": "YKoZE2DDXZ4 @0s: ConfigError: Channel 'trichy360students': environment variable 'YT_CLIENT_ID_TRICHY360STUDENTS' (from 'destination.client_id_secret') is not set",
-      "at": "2026-12-30T11:34:34Z",
-      "at_local": "30 Dec 2026, 5:04 PM"
-    },
-    {
-      "kind": "video",
-      "channel": "trichy360students",
-      "subject": "#cmvijay #cmjosephvijay #thalapathy #tvk #tamiltrending #jananayagan #vijay #tamilshorts #dmk",
-      "error": "WVRYFlQm-Fc @0s: ConfigError: Channel 'trichy360students': environment variable 'YT_CLIENT_ID_TRICHY360STUDENTS' (from 'destination.client_id_secret') is not set",
-      "at": "2026-12-30T11:34:34Z",
-      "at_local": "30 Dec 2026, 5:04 PM"
-    },
-    {
-      "kind": "video",
-      "channel": "trichy360students",
-      "subject": "உதயநிதி பேச்சு ஸ்டாலினை விட கழக மூத்தவர்கள் தற்போது கடுப்பில் இருக்கிறார்கள் - தேவபிரியன்",
-      "error": "gsLnXgBLzP4 @120s: ConfigError: Channel 'trichy360students': environment variable 'YT_CLIENT_ID_TRICHY360STUDENTS' (from 'destination.client_id_secret') is not set; gsLnXgBLzP4 @47s: ConfigError: Channel 'trichy360students': environment variable 'YT_CLIENT_ID_TRICHY360STUDENTS' (from 'destination.client_id_secret') is not set",
-      "at": "2026-12-30T11:34:34Z",
-      "at_local": "30 Dec 2026, 5:04 PM"
-    },
-    {
-      "kind": "video",
-      "channel": "trichy360students",
-      "subject": "எங்க அண்ணா படத்தின் டப்பிங் பேசனும் என்னா 24 லட்சம் தந்தா தான் வருவேன் என்ற வடிவேல் - தியாகு",
-      "error": "2wnfluyD_C0 @0s: ConfigError: Channel 'trichy360students': environment variable 'YT_CLIENT_ID_TRICHY360STUDENTS' (from 'destination.client_id_secret') is not set",
-      "at": "2026-12-30T11:34:34Z",
-      "at_local": "30 Dec 2026, 5:04 PM"
-    },
-    {
-      "kind": "upload",
-      "channel": "trichy360students",
-      "subject": "MK Stalin Karaiyar dam: 65 ஆண்டுக்கு பின் முதல்வர் பயணம்",
-      "error": "ConfigError: Channel 'trichy360students': environment variable 'YT_CLIENT_ID_TRICHY360STUDENTS' (from 'destination.client_id_secret') is not set",
-      "at": "2026-12-29T19:59:08Z",
-      "at_local": "30 Dec 2026, 1:29 AM"
-    },
-    {
-      "kind": "upload",
-      "channel": "trichy360students",
-      "subject": "TVK Vijay Ponnagudi Samathuvapuram patta: 28 வருஷ கனவு நனவு",
-      "error": "ConfigError: Channel 'trichy360students': environment variable 'YT_CLIENT_ID_TRICHY360STUDENTS' (from 'destination.client_id_secret') is not set",
-      "at": "2026-12-29T19:58:07Z",
-      "at_local": "30 Dec 2026, 1:28 AM"
-    },
-    {
-      "kind": "upload",
-      "channel": "trichy360students",
-      "subject": "DMK regime arts and science colleges: 9000 vacancies?",
-      "error": "ConfigError: Channel 'trichy360students': environment variable 'YT_CLIENT_ID_TRICHY360STUDENTS' (from 'destination.client_id_secret') is not set",
-      "at": "2026-12-29T19:57:07Z",
-      "at_local": "30 Dec 2026, 1:27 AM"
-    },
-    {
-      "kind": "upload",
-      "channel": "trichy360students",
-      "subject": "DMK laptop distribution event: 10 kids mistake?",
-      "error": "ConfigError: Channel 'trichy360students': environment variable 'YT_CLIENT_ID_TRICHY360STUDENTS' (from 'destination.client_id_secret') is not set",
-      "at": "2026-12-29T19:56:03Z",
-      "at_local": "30 Dec 2026, 1:26 AM"
-    },
-    {
-      "kind": "upload",
-      "channel": "trichy360students",
-      "subject": "Cauvery issue all party meeting: மென்மையான போக்கு ஏன்?",
-      "error": "ConfigError: Channel 'trichy360students': environment variable 'YT_CLIENT_ID_TRICHY360STUDENTS' (from 'destination.client_id_secret') is not set",
-      "at": "2026-12-29T19:54:02Z",
-      "at_local": "30 Dec 2026, 1:24 AM"
-    },
-    {
-      "kind": "upload",
-      "channel": "trichy360students",
-      "subject": "4 மணிக்கு போன் செய்த தியாகு: Vadivelu Vijayakanth",
-      "error": "ConfigError: Channel 'trichy360students': environment variable 'YT_CLIENT_ID_TRICHY360STUDENTS' (from 'destination.client_id_secret') is not set",
-      "at": "2026-12-29T19:51:22Z",
-      "at_local": "30 Dec 2026, 1:21 AM"
     }
   ],
   "quota": [
     {
       "day": "2026-12-30",
       "project": "youtube",
-      "used": 3200,
+      "used": 6400,
       "limit": 10000,
-      "remaining": 6800
+      "remaining": 3600
     },
     {
       "day": "2026-12-30",
       "project": "youtube",
-      "used": 3200,
+      "used": 6400,
       "limit": 10000,
-      "remaining": 6800
+      "remaining": 3600
     },
     {
       "day": "2026-12-30",
@@ -4008,110 +4094,256 @@
     }
   ],
   "latest_run": {
-    "id": 133,
+    "id": 136,
     "channel": "trichy360students",
     "dry_run": false,
-    "started_at": "2026-12-30T14:40:34Z",
-    "started_local": "30 Dec 2026, 8:10 PM",
-    "duration_sec": 187.0,
+    "started_at": "2026-12-30T19:00:51Z",
+    "started_local": "31 Dec 2026, 12:30 AM",
+    "duration_sec": 684.0,
     "outcome": "failed",
-    "new_videos": 1,
+    "new_videos": 10,
     "shorts_made": 0,
     "shorts_uploaded": 0,
-    "error": "9yn3IUuMFrw @61s: ConfigError: Channel 'trichy360students': environment variable 'YT_CLIENT_ID_TRICHY360STUDENTS' (from 'destination.client_id_secret') is not set; 9yn3IUuMFrw @27s: ConfigError: Channel 'trichy360students': environment variable 'YT_CLIENT_ID_TRICHY360STUDENTS' (from 'destination.client_id_secret') is not set; oUWoKQ-NC88 @62s: ConfigError: Channel 'trichy360students': environment variable 'YT_CLIENT_ID_TRICHY360STUDENTS' (from 'destination.client_id_secret') is not set",
+    "error": "BpYqW0-VrZI @141s: ConfigError: Channel 'trichy360students': environment variable 'YT_CLIENT_ID_TRICHY360STUDENTS' (from 'destination.client_id_secret') is not set; 6R7d6ofpq48 @14s: ConfigError: Channel 'trichy360students': environment variable 'YT_CLIENT_ID_TRICHY360STUDENTS' (from 'destination.client_id_secret') is not set; KgQbW9GCzkc @18s: ConfigError: Channel 'trichy360students': environment variable 'YT_CLIENT_ID_TRICHY360STUDENTS' (from 'destination.client_id_secret') is not set; eC8sB4zM0lk @0s: ConfigError: Channel 'trichy360students': environment variable 'YT_CLIENT_ID_TRICHY360STUDENTS' (from 'destination.client_id_secret') is not set; LQ8qCtcCNmQ @0s: ConfigError: Channel 'trichy360students': environment variable 'YT_CLIENT_ID_TRICHY360STUDENTS' (from 'destination.client_id_secret') is not set; 9OB23y0TO9Y @34s: upload blocked after regenerate - glossary/spelling/hook gate: title_option_2: mixed-script token 'கார்<bos>'; title_option_3: mixed-script token 'கார்<bos>'; hook gate: spoken hook scored 27 (WEAK) - needs WORKABLE >= 55; weakest BREVITY: 9 to 24 words. Read it out loud and stop where you run out of breath; 6K6B5yuxWe0 @0s: upload blocked after regenerate - glossary/spelling/hook gate: hook gate: spoken hook scored 52 (WEAK) - needs WORKABLE >= 55; weakest SPECIFICITY: swap one adjective for a number, a name or a date; uUx0SC8yaaI @26s: upload blocked after regenerate - glossary/spelling/hook gate: hook gate: spoken hook scored 34 (WEAK) - needs WORKABLE >= 55; weakest STAKES: name what it costs them to keep doing it the current way; IpYktKvaGEA: skipped - no eligible 30-60s clip starting and ending on a complete sentence with an exact transcript quote; upload skipped with warning; vSQMbvEqSVo @6s: upload blocked after regenerate - glossary/spelling/hook gate: hook gate: spoken hook scored 52 (WEAK) - needs WORKABLE >= 55; weakest SPECIFICITY: swap one adjective for a number, a name or a date",
     "clips": [
       {
-        "clip_id": 90,
-        "video_id": "9yn3IUuMFrw",
+        "video_id": "9OB23y0TO9Y",
+        "style": "news_clean",
+        "format": "stat_card",
+        "start": 34.069,
+        "end": 85.282,
+        "title": "Vijayakanth ரயிலை நிறுத்திய உண்மை காரணம் என்ன?",
+        "status": "blocked",
+        "status_detail": "gate",
+        "error": null,
+        "warning": "9OB23y0TO9Y @34s: upload blocked after regenerate - glossary/spelling/hook gate: title_option_2: mixed-script token 'கார்<bos>'; title_option_3: mixed-script token 'கார்<bos>'; hook gate: spoken hook scored 27 (WEAK) - needs WORKABLE >= 55; weakest BREVITY: 9 to 24 words. Read it out loud and stop where you run out of breath",
+        "warnings": [
+          "9OB23y0TO9Y @34s: upload blocked after regenerate - glossary/spelling/hook gate: title_option_2: mixed-script token 'கார்<bos>'; title_option_3: mixed-script token 'கார்<bos>'; hook gate: spoken hook scored 27 (WEAK) - needs WORKABLE >= 55; weakest BREVITY: 9 to 24 words. Read it out loud and stop where you run out of breath"
+        ],
+        "proofread_changes": [],
+        "corrected_text": {
+          "spoken_hook": "கார்கில் போர் நிதிக்காக வந்த விஜயகாந்த் ரயிலை திடீரென நிறுத்திய காரணம் என்ன தெரியுமா?",
+          "on_screen_hook": "ரயிலில் புரோட்டா!",
+          "commentary": "கார்கில் போர் நிதி திரட்டும்போது விஜயகாந்த் எப்படி ரயிலை நிறுத்தி அனைவருக்கும் புரோட்டா வாங்கி கொடுத்தார் என்பதை இந்த வீடியோ விவரிக்கிறது. இதன் மூலம் அவரது மனிதநேயத்தை தெரிந்து கொள்ளலாம்.",
+          "title": "Vijayakanth ரயிலை நிறுத்திய உண்மை காரணம் என்ன?",
+          "description": "Vijayakanth Kargil war train incident குறித்து தெரியுமா?\nரயிலை நிறுத்தி புரோட்டா வாங்கிய சுவாரஸ்யமான வரலாறு!\n\nகார்கில் போர் நிதி திரட்டும்போது Vijayakanth ரயிலை நிறுத்தி கலைஞர்களுக்கு புரோட்டா வாங்கி கொடுத்ததை விவரிக்கிறார்.\n\n▶ Watch the full video: https://www.youtube.com/watch?v=9OB23y0TO9Y\nCredit: @jeyasdo - watch the full video on the original channel.\n\n#shorts #Vijayakanth #Sarathkumar #KargilWar #TamilNews\n"
+        }
+      },
+      {
+        "clip_id": 95,
+        "video_id": "BpYqW0-VrZI",
         "format": "question_hook",
         "style": "news_clean",
-        "title": "Vijayakanth Rajini Kamal Nadigar Sangam: கடன் அடைத்த கதை!",
+        "title": "Vijay politics review: ஏன் நீங்கள் தவறு செய்கிறீர்கள்?",
         "publish_at": "2026-12-31T03:30:00Z",
-        "file": "/data/shorts/repo/output/trichy360students/2026-12-30/9yn3IUuMFrw_61_question_hook.mp4",
+        "file": "/data/shorts/repo/output/trichy360students/2026-12-31/BpYqW0-VrZI_141_question_hook.mp4",
         "status": "failed",
         "youtube_video_id": null,
         "error": "ConfigError: Channel 'trichy360students': environment variable 'YT_CLIENT_ID_TRICHY360STUDENTS' (from 'destination.client_id_secret') is not set",
-        "start": 61.493,
-        "end": 95.207,
-        "length_sec": 33.714,
-        "quote": "நேரா ரஜினி சார் பாஷா ஷூட்டிங்ல இருந்தாரு. நானும் கூட போயிருந்தேன். அண்ணே நம்ம வந்து விழா எடுக்குறோம்னா நடிகர் சங்க கடன் அடைக்கிறதுக்கு நீங்களும் வரணும்னு. அப்படியா? வரணுமான்னாரு. ஆமாண்ணா நீங்க வரணும்னா ஓகே அப்படின்ட்டாரு. கமலஹாசன் வீட்டுக்கு போனோம். அப்புறம் ஓகேன்ட்டாரு. எல்லா ஆர்டிஸ்ட்டையும் அழைச்சுக்கிட்டு தனி பிளைட் எல்லாருக்கும். எல்லாரையும் ஒரே பிளைட்ல அழைச்சிட்டு போயிட்டு ஃபங்ஷன் நடத்தி, அடுத்து சாமுவேல் மலேசியா மந்திரி தான் இருந்தாரு. அவங்க வைஃப் ருக்மணி அம்மா இவ்வளவு தூரம் சம்பாதிக்கிறீங்க, கடன் சங்கம் அடைக்க முடியலன்னு கிண்டலா பண்ணது. அடுத்து சாமுவேல் வைஃப் ருக்மணி அம்மான்னு இவ்வளவு சம்பாதிக்கிறீங்க, ஏன் உங்களால நடத்த முடியலையான்னு கேக்குறான். நடத்தி நடத்தி அதுல ஏமாத்த பாத்தானுங்க. பெரிய பிரச்சனை வந்து ஒரு கோடி 70 லட்சம் ரூபா கலெக்ட் ஆச்சு. அதை கொண்டு வந்து வச்சு நடிகர் சங்கத்தை மீட்டு கையில கொடுத்தான். அப்பா வரண்டாப்பா.",
+        "start": 141.612,
+        "end": 178.132,
+        "length_sec": 36.52,
+        "quote": "எவ்வளவு குற்றச்சாட்டுகள் வச்சாலும் அவரை பேச வைப்பது என்பது வந்து உங்களுக்கு கின்னஸ் சாதனை மாதிரி ஆகிவிட்டது. நீங்கள் மட்டும் விஜயை பேச வைத்துவிட்டால் உங்களுக்கு நோபல் பரிசு கொடுக்கலாம் என்ற அளவுக்கு நிலைமை முற்றி போயிருக்கிறது. உங்களால ஒண்ணுமே அவரை பண்ண முடியல. அந்த வயிற்றெரிச்சல்லயும் கூட வந்து கட்சிகள், எதிர்கட்சிகள் ப்ளூரல்ல சொல்றேன். செய்யலாம் மறுக்கல. ஆனா அவங்க சொல்றது உண்மை. அந்த எதிர்கட்சிகள் அவர் மீதான விமர்சனத்தை வந்து தனிப்பட்ட பொறாமையில கூட சொல்லலாம். அது அதை நான் மறுக்கல. ஆனா அவங்க சொல்றது உண்மை. அவருடைய நோக்கம் தனிப்பட்ட காழ்ப்புணர்ச்சியாக இருக்கலாம். மறுக்கவில்லை. பட் அவர்கள் சொல்வது உண்மை. அவங்க சொன்னாலும் சொல்லாட்டியும் திருவாளர் பொதுஜனத்தின் பார்வையிலிருந்து பார்க்கும் பொழுது இடைத்தேர்தலை கூறி வைத்து அதை மனதில் வைத்துதான் முதலமைச்சர் ரோட் ஷோ போறாருன்றது யாரும் மறுக்க முடியாத உண்மை.",
         "corrected_text": {
-          "spoken_hook": "ஏன் நீங்கள் ஒரு கோடி 70 லட்சம் இழக்கக் கூடாது?",
-          "on_screen_hook": "நடிகர் சங்கம் மீட்பு!",
-          "commentary": "நடிகர் சங்க கடனை அடைக்க விஜயகாந்த் எப்படி ரஜினி மற்றும் கமலை தனி விமானத்தில் அழைத்துச் சென்று ஒரு கோடி எழுபது லட்சம் ரூபாய் வசூலித்தார் என்பதை தியாகு விளக்குகிறார். இந்த சுவாரஸ்யமான பின்னணி தகவலை இக் கிளிப் மூலம் தெரிந்து கொள்ளுங்கள்.",
-          "title": "Vijayakanth Rajini Kamal Nadigar Sangam: கடன் அடைத்த கதை!",
-          "description": "Vijayakanth, Rajini மற்றும் Kamal Haasan இணைந்து Nadigar Sangam கடனை அடைத்த வரலாறு.\nமலேசியாவில் நடந்த நட்சத்திர கலை விழா மற்றும் திரைக்கு பின்னால் நடந்த சுவாரஸ்யமான உண்மை.\n\nவிஜயகாந்த் முயற்சியால் நடிகர் சங்க கடன் அடைக்க ரஜினி மற்றும் கமல் எப்படி உதவினார்கள் என்பதை நடிகர் தியாகு விவரிக்கிறார். மலேசியாவில் நடந்த கலை விழாவும் 1 கோடியே 70 லட்சம் ரூபாய் வசூலும் பற்றி இதில் பேசப்படுகிறது.\n\n▶ Watch the full video: https://www.youtube.com/watch?v=9yn3IUuMFrw\nCredit: @jeyasdo - watch the full video on the original channel.\n\n#shorts #Vijayakanth #Rajinikanth #KamalHaasan #NadigarSangam\n"
-        },
-        "proofread_changes": [],
-        "hook_verdict": 65,
-        "hook_ok": true,
-        "warnings": []
-      },
-      {
-        "clip_id": 91,
-        "video_id": "9yn3IUuMFrw",
-        "format": "commentary_intro",
-        "style": "news_clean",
-        "title": "Nadigar Sangam history: விஜயகாந்த் எப்படி மீட்டார்?",
-        "publish_at": "2026-12-31T03:30:00Z",
-        "file": "/data/shorts/repo/output/trichy360students/2026-12-30/9yn3IUuMFrw_27_commentary_intro.mp4",
-        "status": "failed",
-        "youtube_video_id": null,
-        "error": "ConfigError: Channel 'trichy360students': environment variable 'YT_CLIENT_ID_TRICHY360STUDENTS' (from 'destination.client_id_secret') is not set",
-        "start": 27.279,
-        "end": 61.863,
-        "length_sec": 45.574,
-        "quote": "தலைவர் ஆனவுடனே எம்ஜிஆர் வாங்கி கொடுத்த இடம். இந்த இடம் எம்ஜிஆர் வாங்கி கொடுத்த இடம். 16 கிரவுண்டோ, 17 கிரவுண்டோ அது எனக்கு தெரியல. நடிகர் சங்கத்தை கட்டுனது நடிகர் திலகம் சிவாஜி கணேசன் அவர்கள். ஒரு 17 லோன் வாங்கி ஸ்டேட் பேங்க் ஆப் இந்தியால லோன் வாங்கி அது கட்டுனது. கட்டுன உடனே பல அரசியல் உள்ளார புகுந்துச்சு. எஸ் எஸ் ராஜேந்திரன், ஐசரி வேலன் இப்படி எல்லாம் உள்ளார வந்துருச்சு. இதுல கடன் வந்து கரண்ட் பில்லே 11 லட்சம் ரூபாய் கட்டல. இதுக்கு நடுவுல பாத்தீங்கன்னா விஜயகாந்த் போனான். என்னடா இப்படி இருக்க? ஏதாவது பண்ணனும்டா நம்மன்னு சொல்லிட்டு பாரின்ல போய் ஒரு சிங்கப்பூர், மலேசியால போய் விழா எடுப்போம். நட்சத்திர கலை விழா எடுப்போம். நீயே ரஜினி, கமல் வரணும். எல்லா நடிகர்களும் வரணும். பிச்சிப்புடும் பிச்சி அப்படின்ட்டான்.",
-        "corrected_text": {
-          "spoken_hook": "ஏன் நீங்கள் 17 லோனை நினைத்து ஆபத்தை இழக்கப் போகிறீர்கள்?",
-          "on_screen_hook": "11 லட்சம் கடன்",
-          "commentary": "நடிகர் சங்க வரலாற்றில் எம்ஜிஆர் மற்றும் சிவாஜி பங்களிப்பை தியாகு விவரிக்கிறார். நடிகர் சங்கக் கடனை அடைக்க விஜயகாந்த் எடுத்த முயற்சிகளைப் பற்றி இப்படத்தில் அறியலாம்.",
-          "title": "Nadigar Sangam history: விஜயகாந்த் எப்படி மீட்டார்?",
-          "description": "Nadigar Sangam history குறித்து நடிகர் தியாகு பகிர்ந்த சுவாரஸ்யமான தகவல்.\nஎம்ஜிஆர், சிவாஜி மற்றும் விஜயகாந்த் பற்றிய முழு வரலாறு இதோ!\n\nஎம்ஜிஆர் வாங்கி கொடுத்த இடம் மற்றும் சிவாஜி கணேசன் கட்டிய தென்னிந்திய நடிகர் சங்கத்தின் பின்னணியை தியாகு விளக்குகிறார். கடன் பிரச்சனையை தீர்க்க விஜயகாந்த் நட்சத்திர கலை விழா நடத்திய வரலாற்றை இதில் காணலாம்.\n\n▶ Watch the full video: https://www.youtube.com/watch?v=9yn3IUuMFrw\nCredit: @jeyasdo - watch the full video on the original channel.\nAI voice was used for the opening hook in this Short.\n\n#shorts #NadigarSangam #Vijayakanth #SivajiGanesan #MGR\n"
-        },
-        "proofread_changes": [],
-        "hook_verdict": 65,
-        "hook_ok": true,
-        "warnings": []
-      },
-      {
-        "clip_id": 92,
-        "video_id": "oUWoKQ-NC88",
-        "format": "hook_card",
-        "style": "news_clean",
-        "title": "Edappadi Palaniswami ADMK politics: வாக்கு வங்கியை இழந்தது",
-        "publish_at": "2026-12-31T03:30:00Z",
-        "file": "/data/shorts/repo/output/trichy360students/2026-12-30/oUWoKQ-NC88_62_hook_card.mp4",
-        "status": "failed",
-        "youtube_video_id": null,
-        "error": "ConfigError: Channel 'trichy360students': environment variable 'YT_CLIENT_ID_TRICHY360STUDENTS' (from 'destination.client_id_secret') is not set",
-        "start": 62.017,
-        "end": 96.61,
-        "length_sec": 34.593,
-        "quote": "உங்களை விட்டு நீங்க போனவங்க தானங்க அதிகம். இந்த நீங்க தலைவரா பொறுப்பேத்த பிறகு கட்சியில இருந்து எவ்வளவு பேர் போனாங்க? ஜெயலலிதாவை விடவா நீங்கள் பெரிய தலைவர்? தன்னை மிக கடுமையாக விமர்சித்தவர்களை கூட அவர் தன்னுடன் சேர்த்துக் கொண்டார். நீங்க எல்லாரையும் வெளியில அனுப்புனீங்க. ஓபிஎஸ், செங்கோட்டையன், ஜெயசித்ரா பிரபாகரன், மனோஜ் பாண்டியன், வைத்திலிங்கம், அன்வர் ராஜா இன்னைக்கு எல்லாரையும் வெளியில அனுப்பிட்டு கடைசில நீங்க என்ன சாதிச்சீங்க? கட்சியை கொண்டு போய் திமுக கிட்ட அடகு வச்சீங்க. அவ்வளவுதான். உங்க வாக்கு வங்கி விஜய் கிட்ட போயிடுச்சு. டிவிகே, டிஎம்கேன்றது தான் தமிழ்நாடு அரசியல். ஏடிஎம் கே எங்க? நம்ம யாராவது பேசுறோமா? பொதுக்குழுன்றதுனால பேசுறோம். இல்லாட்டி இதை பத்தி பேசுறோமா? திமுகவுக்கும் தாவேகாவுக்கும் தான் இன்னைக்கு போட்டி. நீங்க எங்க இருக்கீங்க களத்துல? இல்லவே இல்லையே. கட்சியும் உங்களை விட்டு போயிடுச்சு. தலைவர்களும் உங்களை விட்டு போயிட்டாங்க. ஆகவே மிக பலவீனமான நிலையில் தான் அதிமுக இருக்கிறது.",
-        "corrected_text": {
-          "spoken_hook": "என்ன தவறு செய்து உங்கள் வாக்கு வங்கியை இழக்கிறீர்கள்?",
-          "on_screen_hook": "யார் காரணம்?",
-          "commentary": "ஜெயலலிதாவைத் தொடர்ந்து அதிமுகவில் ஏற்பட்ட சரிவு மற்றும் தலைவர்களின் விலகல் குறித்து இக்கட்டுரையில் விவாதிக்கப்படுகிறது. எடப்பாடி பழனிசாமியின் அரசியல் நடவடிக்கைகள் மற்றும் கட்சியின் தற்போதைய பலவீனமான நிலையை தெளிவுபடுத்துகிறது.",
-          "title": "Edappadi Palaniswami ADMK politics: வாக்கு வங்கியை இழந்தது",
-          "description": "Edappadi Palaniswami ADMK politics நிலவரம் என்னவென்று இந்த காணொளியில் பாருங்கள்.\nஅதிமுகவை விட்டு தலைவர்கள் சென்றதும் வாக்கு வங்கி குறைந்ததும் ஏன்?\n\nஅதிமுகவில் இருந்து விலகிய தலைவர்களையும் கட்சியின் தற்போதைய பலவீனமான நிலையையும் விமர்சிக்கும் பகுதி. வாக்கு வங்கி சரிந்ததற்கான காரணங்களை தெளிவுபடுத்துகிறது.\n\n▶ Watch the full video: https://www.youtube.com/watch?v=oUWoKQ-NC88\nCredit: @jeyasdo - watch the full video on the original channel.\nAI voice was used for the opening hook in this Short.\n\n#shorts #ADMK #EdappadiPalaniswami #TamilNaduPolitics #TVK\n"
+          "spoken_hook": "ஏன் நீங்கள் விஜய் மீது தவறு இழக்கிறீர்கள்?",
+          "on_screen_hook": "எதிர்கட்சிகள் விமர்சனம்",
+          "commentary": "விஜய் மீது எவ்வளவு குற்றச்சாட்டுகள் வைத்தாலும் அவர் பேசுவதில்லை என்ற அரசியல் விமர்சனத்தை இப்பகுதி விவரிக்கிறது. எதிர்கட்சிகளின் விமர்சனமும் பொதுமக்களின் பார்வையும் இதில் ஆராயப்படுகிறது.",
+          "title": "Vijay politics review: ஏன் நீங்கள் தவறு செய்கிறீர்கள்?",
+          "description": "Vijay politics review: ஏன் நீங்கள் விஜய் மீது தவறு இழக்கிறீர்கள் என்று பாருங்கள்.\nவிஜய் மீது எவ்வளவு குற்றச்சாட்டுகள் வைத்தாலும் அவர் பேச மறுப்பதன் உண்மைக் காரணம் என்ன?\n\nவிஜய் மீது வைக்கப்படும் அரசியல் குற்றச்சாட்டுகள் மற்றும் அவர் மீதான எதிர்க்கட்சிகளின் விமர்சனங்களை மணி இந்தப் பகுதியில் அலசுகிறார். இடைத்தேர்தலை மையமாக வைத்தே அரசியல் நகர்வுகள் நடப்பதாக அவர் கூறுகிறார்.\n\n▶ Watch the full video: https://www.youtube.com/watch?v=BpYqW0-VrZI\nCredit: @jeyasdo - watch the full video on the original channel.\n\n#shorts #Vijay #TamilPolitics #CurrentAffairs #tamilnews\n"
         },
         "proofread_changes": [],
         "hook_verdict": 55,
+        "hook_ok": true,
+        "warnings": []
+      },
+      {
+        "video_id": "6K6B5yuxWe0",
+        "style": "news_clean",
+        "format": "commentary_intro",
+        "start": 0.06,
+        "end": 31.79,
+        "title": "Vijay government 8 months review in Tamil",
+        "status": "blocked",
+        "status_detail": "gate",
+        "error": null,
+        "warning": "6K6B5yuxWe0 @0s: upload blocked after regenerate - glossary/spelling/hook gate: hook gate: spoken hook scored 52 (WEAK) - needs WORKABLE >= 55; weakest SPECIFICITY: swap one adjective for a number, a name or a date",
+        "warnings": [
+          "6K6B5yuxWe0 @0s: upload blocked after regenerate - glossary/spelling/hook gate: hook gate: spoken hook scored 52 (WEAK) - needs WORKABLE >= 55; weakest SPECIFICITY: swap one adjective for a number, a name or a date"
+        ],
+        "proofread_changes": [],
+        "corrected_text": {
+          "spoken_hook": "ஏன் நீங்கள் இந்த எட்டு மாச ஆட்சியில் திட்டங்களை இழக்கிறீர்கள்?",
+          "on_screen_hook": "தவறுகள் என்ன?",
+          "commentary": "இந்தக் கிளிப்பில் விஜய் அரசாங்கத்தின் எட்டு மாத கால செயல்பாடு மற்றும் பத்திரிகை சுதந்திரம் குறித்து கேள்வி எழுப்பப்பட்டுள்ளது. மக்கள் என்ன எதிர்பார்க்கிறார்கள் என்பதை இதில் பார்க்கலாம்.",
+          "title": "Vijay government 8 months review in Tamil",
+          "description": "TVK Vijay ஆட்சி மீது கடுமையான கேள்விகள் மற்றும் விஜய் அரசாங்கம் என்ன நல்லது செய்தது?\nஇந்த எட்டு மாச ஆட்சியில் திட்டங்களை இழக்கிறீர்கள்? உண்மை என்ன?\n\nவிஜய் அரசாங்கத்தின் எட்டு மாத கால ஆட்சி மற்றும் திட்டங்கள் குறித்து எழுப்பப்படும் கடுமையான கேள்விகள் இந்த கிளிப்பில் விவாதிக்கப்படுகின்றன. பத்திரிகைகளுக்கு இருக்கும் உரிமை குறித்தும் விமர்சிக்கப்படுகிறது.\n\n▶ Watch the full video: https://www.youtube.com/watch?v=6K6B5yuxWe0\nCredit: @rajtecinfotamil - watch the full video on the original channel.\nAI voice was used for the opening hook in this Short.\n\n#shorts #TVK #ThalapathyVijay #CMVijay #tamilnews\n"
+        }
+      },
+      {
+        "video_id": "uUx0SC8yaaI",
+        "style": "news_clean",
+        "format": "commentary_intro",
+        "start": 26.249,
+        "end": 62.867,
+        "title": "TVK Vijay தேடி வந்து வழங்கிய உதவிகள் என்ன?",
+        "status": "blocked",
+        "status_detail": "gate",
+        "error": null,
+        "warning": "uUx0SC8yaaI @26s: upload blocked after regenerate - glossary/spelling/hook gate: hook gate: spoken hook scored 34 (WEAK) - needs WORKABLE >= 55; weakest STAKES: name what it costs them to keep doing it the current way",
+        "warnings": [
+          "uUx0SC8yaaI @26s: upload blocked after regenerate - glossary/spelling/hook gate: hook gate: spoken hook scored 34 (WEAK) - needs WORKABLE >= 55; weakest STAKES: name what it costs them to keep doing it the current way"
+        ],
+        "proofread_changes": [],
+        "corrected_text": {
+          "spoken_hook": "மலை அடிவார கிராமத்திற்கு நேரில் வந்து உதவி செய்த தலைவர்!",
+          "on_screen_hook": "தேவைகள் என்ன?",
+          "commentary": "மலை அடிவார கிராமத்திற்கு நேரில் வந்து மக்களின் தேவைகளைக் கேட்டறிந்து உதவிகள் செய்த தருணம் பற்றி இந்தப் பகுதி விவரிக்கிறது. குழந்தைகள் கல்வி மற்றும் அடிப்படைத் தேவைகளை நிறைவேற்றிய நிகழ்வை இதில் தெரிந்து கொள்ளலாம்.",
+          "title": "TVK Vijay தேடி வந்து வழங்கிய உதவிகள் என்ன?",
+          "description": "TVK Vijay மலை கிராம மக்களை தேடிச் சென்று செய்த உதவிகள் என்ன?\nவீடு இல்லாதவர்களுக்கு வீடு மற்றும் கல்வி உதவிகளை வழங்கிய தருணம்.\n\nமலை அடிவார கிராமத்திற்கு வந்த தலைவர், வீடு இல்லாதவர்களுக்கு வீடு மற்றும் மாற்றுத்திறனாளிகளுக்கு ஸ்கூட்டர் வழங்கினார். குழந்தைகள் கல்வி மற்றும் உயர்கல்விக்கு தேவையான உதவிகளை செய்வதாக உறுதியளித்தார்.\n\n▶ Watch the full video: https://www.youtube.com/watch?v=uUx0SC8yaaI\nCredit: @rajtecinfotamil - watch the full video on the original channel.\nAI voice was used for the opening hook in this Short.\n\n#shorts #tvk #vijay #cmvijay #tamilnews\n"
+        }
+      },
+      {
+        "clip_id": 96,
+        "video_id": "6R7d6ofpq48",
+        "format": "commentary_intro",
+        "style": "news_clean",
+        "title": "Velmurugan raid: 50 லட்சம் முறைகேடு என்ன நடக்கிறது?",
+        "publish_at": "2026-12-31T03:30:00Z",
+        "file": "/data/shorts/repo/output/trichy360students/2026-12-31/6R7d6ofpq48_14_commentary_intro.mp4",
+        "status": "failed",
+        "youtube_video_id": null,
+        "error": "ConfigError: Channel 'trichy360students': environment variable 'YT_CLIENT_ID_TRICHY360STUDENTS' (from 'destination.client_id_secret') is not set",
+        "start": 14.88,
+        "end": 69.29,
+        "length_sec": 60.0,
+        "quote": "வேலூர் மாவட்டம் காட்பாடி தாலுகா வள்ளிமலை பகுதியில் காட்பாடி ஒன்றிய குழு சேர்மன் வேல்முருகன் வசித்து வருகிறார். இவர் கடந்த திமுக ஆட்சிக் காலத்தில் காட்பாடி ஒன்றியத்தில் செய்யாத பணிகளுக்கு போலி பில் தயாரித்து சுமார் 50 லட்சம் ரூபாய் வரை முறைகேடு செய்ததாக காட்பாடி வட்டார வளர்ச்சி அலுவலர் காவல் நிலையத்தில் புகார் அளித்தார். அதன் அடிப்படையில் சம்பவத்தன்று [இசை] நள்ளிரவு காட்பாடி டிஎஸ்பி விஜயகுமார் தலைமையில் இரு காவல் ஆய்வாளர்கள் பத்துக்கும் மேற்பட்ட தனிப்படை போலீசார் வேல்முருகன் வீட்டிற்குள் [இசை] நுழைந்து திடீரென சோதனையில் ஈடுபட்டனர். [இசை] வீட்டிற்குள் நுழைந்து கதவுகளை உட்புறமாக பூட்டிக்கொண்டு அதிரடி சோதனையில் ஈடுபட்ட போலீசார் வேல்முருகன் மற்றும் அவரது குடும்ப உறுப்பினர்களின் செல்போன்களை பெற்று ஸ்விட்ச் ஆஃப் செய்தனர்.",
+        "corrected_text": {
+          "spoken_hook": "எப்படி நீங்கள் 50 லட்சம் முறைகேடு வழக்கில் சிக்கி தவறு செய்தீர்கள்?",
+          "on_screen_hook": "50 லட்சம் முறைகேடு!",
+          "commentary": "காட்பாடி ஒன்றிய குழு சேர்மன் வேல்முருகன் வீட்டில் நள்ளிரவில் போலீசார் நடத்திய அதிரடி சோதனை குறித்த முழு விவரங்களை இந்த வீடியோவில் பார்க்கலாம். இதில் செய்யாத பணிகளுக்கு போலி பில் தயாரித்து முறைகேடு செய்யப்பட்டது குறித்து அறியலாம்.",
+          "title": "Velmurugan raid: 50 லட்சம் முறைகேடு என்ன நடக்கிறது?",
+          "description": "Velmurugan raid குறித்த முழு உண்மைகளை தெரிந்து கொள்ள இந்த காணொளியை பார்க்கவும்.\nதிமுக சேர்மன் வீட்டில் நள்ளிரவில் நடந்த அதிரடி சோதனை மற்றும் முறைகேடு விவரங்கள்!\n\nவேலூர் மாவட்டம் காட்பாடி பகுதியில் திமுக ஒன்றிய குழு சேர்மன் வேல்முருகன் வீட்டில் நள்ளிரவில் போலீசார் நடத்திய திடீர் சோதனை பற்றிய தகவல்கள் இதில் இடம்பெற்றுள்ளன. போலி பில் தயாரித்து முறைகேடு செய்ததாக எழுந்த புகார் குறித்து பார்வையிடவும்.\n\n▶ Watch the full video: https://www.youtube.com/watch?v=6R7d6ofpq48\nCredit: @rajtecinfotamil - watch the full video on the original channel.\nAI voice was used for the opening hook in this Short.\n\n#shorts #Velmurugan #DMK #Vellore #TamilNews\n"
+        },
+        "proofread_changes": [],
+        "hook_verdict": 65,
+        "hook_ok": true,
+        "warnings": []
+      },
+      {
+        "clip_id": 97,
+        "video_id": "KgQbW9GCzkc",
+        "format": "stat_card",
+        "style": "news_clean",
+        "title": "TVK DMK Supreme Court case: 200 மீட்டர் சர்ச்சை விவாதம்",
+        "publish_at": "2026-12-31T03:30:00Z",
+        "file": "/data/shorts/repo/output/trichy360students/2026-12-31/KgQbW9GCzkc_18_stat_card.mp4",
+        "status": "failed",
+        "youtube_video_id": null,
+        "error": "ConfigError: Channel 'trichy360students': environment variable 'YT_CLIENT_ID_TRICHY360STUDENTS' (from 'destination.client_id_secret') is not set",
+        "start": 18.636,
+        "end": 52.68,
+        "length_sec": 34.044,
+        "quote": "ஒன்று சுப்ரீம் கோர்ட்ல தமிழ்நாடு கவர்மெண்ட் உடைய அபிடவிட் ரொம்ப தெளிவா அதை அளவைக்கல் என்று சொல்லிருக்கு. எனக்கு வேறபட்ட பார்வை உங்களுக்கு தெரியும். ஆனா தமிழ்நாடு அரசு அது வந்து சர்வே கல்லுதான் அங்க நாங்க தீபம் ஏற்றும்படி தெளிவா சொல்லிடுச்சு. >> அதுதான் அவங்க ஸ்டாண்ட்னு சொன்னேன். >> ரெண்டாவது கள்ளத்தி மரத்துல கொடி ஏத்துறது வந்து கால காலமா இருக்குற பழக்கம்னு சொல்லி. தே ஸ்டுட் வித் தர்கா. தே அப்போஸ்ட் தீபத்தூண். ரொம்ப கிளியரா. >> அதே வழக்குல உங்களுக்கும் தெரியும். இவங்க என்ன சொன்னாங்க? பிஜேபி காரங்க தர்கால இருந்து அது வந்து 90 மீட்டர் இருக்குன்னா இவங்க வந்து இல்ல இல்ல அது தர்கால இருந்து 200 மீட்டர் பிஜேபி ராம ரவிக்குமார் போட்டதை விட அதிகமா பிஜேபிக்கு சார்பா வந்து வாதாடுனது வந்து தாவேக்கா அரசு. >> நோ நோ >> கிடையாது கிடையாது. அவங்க வாதத்துல வைக்கவே இல்ல.",
+        "corrected_text": {
+          "spoken_hook": "ஏன் நீங்கள் 90 மீட்டர் தூரத்தை தவறாக இழக்கிறீர்கள்?",
+          "on_screen_hook": "200 மீட்டர் சர்ச்சை",
+          "commentary": "உச்ச நீதிமன்றத்தில் தமிழ்நாடு அரசு மற்றும் கட்சிகளின் நிலைப்பாடு குறித்து இந்த விவாதம் செல்கிறது. இதில் தர்கா மற்றும் தீபத்தூண் விவகாரத்தில் என்ன நடந்தது என்பதைப் பார்க்கலாம்.",
+          "title": "TVK DMK Supreme Court case: 200 மீட்டர் சர்ச்சை விவாதம்",
+          "description": "TVK DMK Supreme Court case விவகாரத்தில் உச்ச நீதிமன்ற அபிடவிட் குறித்த அனல் பறக்கும் விவாதம்.\nசர்வே கல் மற்றும் தீபத்தூண் பற்றிய விவாதத்தில் என்னதான் நடந்தது?\n\nசுப்ரீம் கோர்ட்டில் தமிழ்நாடு கவர்மெண்ட் அபிடவிட் மற்றும் தர்கா தீபத்தூண் விவகாரம் குறித்து விவாதிக்கப்படுகிறது. தீபத்தூண் மற்றும் சர்வே கல் பற்றிய வாதங்கள் இந்த கிளிப்பில் இடம்பெறுகின்றன.\n\n▶ Watch the full video: https://www.youtube.com/watch?v=KgQbW9GCzkc\nCredit: @rajtecinfotamil - watch the full video on the original channel.\n\n#shorts #tvk #dmk #cmvijay #tamilnews\n"
+        },
+        "proofread_changes": [],
+        "hook_verdict": 65,
+        "hook_ok": true,
+        "warnings": []
+      },
+      {
+        "video_id": "vSQMbvEqSVo",
+        "style": "news_clean",
+        "format": "question_hook",
+        "start": 6.789,
+        "end": 60.95,
+        "title": "Duraimurugan sand mining scam: Rs 4,730 cr loot?",
+        "status": "blocked",
+        "status_detail": "gate",
+        "error": null,
+        "warning": "vSQMbvEqSVo @6s: upload blocked after regenerate - glossary/spelling/hook gate: hook gate: spoken hook scored 52 (WEAK) - needs WORKABLE >= 55; weakest SPECIFICITY: swap one adjective for a number, a name or a date",
+        "warnings": [
+          "vSQMbvEqSVo @6s: upload blocked after regenerate - glossary/spelling/hook gate: hook gate: spoken hook scored 52 (WEAK) - needs WORKABLE >= 55; weakest SPECIFICITY: swap one adjective for a number, a name or a date"
+        ],
+        "proofread_changes": [],
+        "corrected_text": {
+          "spoken_hook": "துரைமுருகன் ஊழலில் ஏன் நீங்கள் பணத்தை இழக்கிறீர்கள்?",
+          "on_screen_hook": "துரைமுருகன் முறைகேடு!",
+          "commentary": "திமுக ஆட்சியில் நடந்த பல்வேறு ஊழல்கள் மற்றும் முறைகேடுகள் குறித்து இந்த வீடியோ பேசுகிறது. குறிப்பாக துரைமுருகன் செய்த மணல் கொள்ளை விவரங்களை இதில் தெரிந்து கொள்ளலாம்.",
+          "title": "Duraimurugan sand mining scam: Rs 4,730 cr loot?",
+          "description": "Duraimurugan sand mining scam worth Rs 4,730 crore exposed in Tamil Nadu politics.\nWhy are people losing faith as corruption lists grow longer under DMK rule?\n\nDuraimurugan is accused of illegal sand mining of 23.65 lakh units valued at about Rs 4,730 crore. The clip lists multiple corruption allegations against DMK ministers including K.N. Nehru and Senthil Balaji.\n\n▶ Watch the full video: https://www.youtube.com/watch?v=vSQMbvEqSVo\nCredit: @rajtecinfotamil - watch the full video on the original channel.\n\n#shorts #Duraimurugan #DMK #TamilNadu #tamilnews\n"
+        }
+      },
+      {
+        "clip_id": 98,
+        "video_id": "eC8sB4zM0lk",
+        "format": "question_hook",
+        "style": "news_clean",
+        "title": "TVK Vijay politics debate குறித்து விவாதம் என்ன?",
+        "publish_at": "2026-12-31T03:30:00Z",
+        "file": "/data/shorts/repo/output/trichy360students/2026-12-31/eC8sB4zM0lk_0_question_hook.mp4",
+        "status": "failed",
+        "youtube_video_id": null,
+        "error": "ConfigError: Channel 'trichy360students': environment variable 'YT_CLIENT_ID_TRICHY360STUDENTS' (from 'destination.client_id_secret') is not set",
+        "start": 0.0,
+        "end": 57.4,
+        "length_sec": 57.4,
+        "quote": "என் லாண்டுக்கு என்ஓசி வேணுங்க. ஐயா முதல்வரே, திரு மு.க. ஸ்டாலின் அவர்களே, நியாயத்தின்படி நடக்கக்கூடிய திரு மு.க. ஸ்டாலின் அவர்களே, நான் ஒரு நான் ஒரு லாண்டு வச்சிருக்கேன். அந்த லாண்டுக்கு என்ஓசி குடுங்க திரு மு.க. ஸ்டாலின் அவர்களே அப்படின்னு கடிதம் எழுதுனது யாரு? யாரு? தொடமாட்டேன். தொட்டவன விடமாட்டேன். யாரையும் தொட விடமாட்டேன்னு வீர வசனம் பேசிய திரு விஜய் அவர்கள். இப்படிப்பட்டவரு, இப்படிப்பட்டவரு நல்லாட்சியாங்க குடுப்பாரு? நீங்க திட்டத்த பத்தி பேசுறீங்க. கேட்டாரு கோவை சத்யன் கேட்டாரு, எந்த திட்டம் கொண்டு வந்திருக்கிறீர்கள்? அப்படின்னு சொல்லி கேட்டாரு. பதில் இல்லையே. ஏதாவது கொண்டு வந்தா தானங்க சொல்ல முடியும். ஒன்னத்தையுமே கொண்டு வரலன்னா எந்த திட்டத்த பத்தி யாரு பேச முடியும்? >> ஏங்க நீங்க 60 வருஷமா ஒரு வண்டிய ரிப்பேர் பண்ணி விட்டு போயிருக்கீங்க. அந்த வண்டிய ரிப்பேர் பண்ணி சரி பண்றதுக்கு நாளாகும். நீ அதுக்குள்ளயே ஆறு மாசம் ஆச்சு, ரேஸ்க்கு போனியா ரேஸ்க்கு. ஏப்பா ஒர்க்ஷாப்ல இருந்தே வண்டி வரலப்பான்றாங்க.",
+        "corrected_text": {
+          "spoken_hook": "ஏன் நீங்கள் 60 வருஷமா இந்த வண்டிய இழக்கப் போகிறீர்கள்?",
+          "on_screen_hook": "60 வருஷ வண்டி!",
+          "commentary": "இந்த வீடியோவில் அரசியல் விவாதங்கள் மற்றும் விஜய்யின் அரசியல் நிலைப்பாடு குறித்து விவாதிக்கப்பட்டுள்ளது. 60 வருட அரசியல் வரலாறு மற்றும் திட்டங்கள் பற்றிய வாதங்களை இதில் தெரிந்து கொள்ளலாம்.",
+          "title": "TVK Vijay politics debate குறித்து விவாதம் என்ன?",
+          "description": "TVK Vijay politics debate குறித்து அரசியல் விவாதம் மற்றும் கேள்விகள்.\nவிஜய் மற்றும் மு.க. ஸ்டாலின் அரசியல் குறித்த சுவாரஸ்யமான பேச்சு!\n\nவிஜய் மற்றும் மு.க. ஸ்டாலின் அரசியல் நிலைப்பாடு குறித்து விவாதிக்கப்படுகிறது. கோட்டை விட்டது யார் என்ற வாதம் இதில் இடம்பெறுகிறது.\n\n▶ Watch the full video: https://www.youtube.com/watch?v=eC8sB4zM0lk\nCredit: @rajtecinfotamil - watch the full video on the original channel.\n\n#shorts #tvk #vijay #dmk #stalin\n"
+        },
+        "proofread_changes": [],
+        "hook_verdict": 65,
+        "hook_ok": true,
+        "warnings": []
+      },
+      {
+        "clip_id": 99,
+        "video_id": "LQ8qCtcCNmQ",
+        "format": "commentary_intro",
+        "style": "news_clean",
+        "title": "7.5 கோடி நிலம் 200 கோடி ஆவது எப்படி?",
+        "publish_at": "2026-12-31T03:30:00Z",
+        "file": "/data/shorts/repo/output/trichy360students/2026-12-31/LQ8qCtcCNmQ_0_commentary_intro.mp4",
+        "status": "failed",
+        "youtube_video_id": null,
+        "error": "ConfigError: Channel 'trichy360students': environment variable 'YT_CLIENT_ID_TRICHY360STUDENTS' (from 'destination.client_id_secret') is not set",
+        "start": 0.394,
+        "end": 42.607,
+        "length_sec": 46.943,
+        "quote": "நிலத்தின் விலை வெறும் 7.5 கோடி ரூபாய். தடையில்லாச் சான்றிதழும் (NOC) சிஎம்டிஏ (CMDA) ஒப்புதலும் கிடைத்தவுடன், அது 200 கோடியாகிவிடும். அப்படிப்பட்ட ஒருவருக்கு அனுமதி கிடைத்தாலும் சரி, கிடைக்காவிட்டாலும் சரி , அது அவருடைய நிலம்தான். அது அவனுடைய பணமும் அவனுடைய நிலமும் ஆகும். அது அவருடைய நிலம். ஆம். அது அவருடைய நிலம். அவர் குடிசைகளைக் கட்டவோ, பிறருடைய சொத்தில் உரிமை கோரவோ இல்லை. அது நிச்சயமாக அவருடைய நிலம்தான். அதில் எந்த சந்தேகமும் இல்லை. அது அவருடைய நிலம்.",
+        "corrected_text": {
+          "spoken_hook": "எப்படி நீங்கள் 200 கோடியை ஆபத்தில் இழக்கிறீர்கள்?",
+          "on_screen_hook": "200 கோடி மதிப்பு",
+          "commentary": "200 கோடி மதிப்பு. நிலத்தின் விலை வெறும் 7",
+          "title": "7.5 கோடி நிலம் 200 கோடி ஆவது எப்படி?",
+          "description": "CM Vijay land value 7.5 கோடி முதல் 200 கோடி CMDA NOC விவரம் என்ன?\nஉங்கள் நிலத்தின் மதிப்பை எப்படி இழக்கிறீர்கள்? முழுமையான விளக்கம்.\n\nநிலத்தின் விலை வெறும் 7.5 கோடி ரூபாய். தடையில்லாச் சான்றிதழும் (NOC) சிஎம்டிஏ (CMDA) ஒப்புதலும் கிடைத்தவுடன் 200 கோடியாகிவிடும் நிலம் குறித்த தெளிவான விளக்கம்.\n\n▶ Watch the full video: https://www.youtube.com/watch?v=LQ8qCtcCNmQ\nCredit: @rajtecinfotamil - watch the full video on the original channel.\nAI voice was used for the opening hook in this Short.\n\n#shorts #cmvijay #tvk #jananayagan #tamilnews\n"
+        },
+        "proofread_changes": [],
+        "hook_verdict": 65,
         "hook_ok": true,
         "warnings": []
       }
     ]
   },
   "weekly": {
-    "period_start": "2026-12-23T14:38:37Z",
-    "period_end": "2026-12-30T14:38:37Z",
+    "period_start": "2026-12-23T18:58:51Z",
+    "period_end": "2026-12-30T18:58:51Z",
     "uploads": 21,
     "views": 46523,
     "likes": 710,
-    "failures": 109,
-    "runs": 71,
-    "actions_minutes": 132.2,
+    "failures": 119,
+    "runs": 72,
+    "actions_minutes": 143.6,
     "channels": [
       {
         "name": "pdoggspeaks",
@@ -4121,7 +4353,7 @@
         "likes": 6,
         "failures": 2,
         "runs": 29,
-        "actions_minutes": 17.2,
+        "actions_minutes": 15.3,
         "top": [
           {
             "title": "Why India's T20 bowling isn't settled yet | IND vs SL",
@@ -4151,7 +4383,7 @@
         "likes": 704,
         "failures": 0,
         "runs": 29,
-        "actions_minutes": 30.9,
+        "actions_minutes": 32.8,
         "top": [
           {
             "title": "பாஜக வெற்றி விழா விமர்சனம்: Savukku Shankar",
@@ -4179,13 +4411,83 @@
         "uploads": 0,
         "views": 0,
         "likes": 0,
-        "failures": 107,
-        "runs": 13,
-        "actions_minutes": 84.1,
+        "failures": 117,
+        "runs": 14,
+        "actions_minutes": 95.5,
         "top": []
       }
     ],
     "failure_items": [
+      {
+        "kind": "upload",
+        "channel": "trichy360students",
+        "subject": "7.5 கோடி நிலம் 200 கோடி ஆவது எப்படி?",
+        "error": "ConfigError: Channel 'trichy360students': environment variable 'YT_CLIENT_ID_TRICHY360STUDENTS' (from 'destination.client_id_secret') is not set",
+        "at": "2026-12-30T19:12:15Z"
+      },
+      {
+        "kind": "upload",
+        "channel": "trichy360students",
+        "subject": "TVK Vijay politics debate குறித்து விவாதம் என்ன?",
+        "error": "ConfigError: Channel 'trichy360students': environment variable 'YT_CLIENT_ID_TRICHY360STUDENTS' (from 'destination.client_id_secret') is not set",
+        "at": "2026-12-30T19:10:56Z"
+      },
+      {
+        "kind": "upload",
+        "channel": "trichy360students",
+        "subject": "TVK DMK Supreme Court case: 200 மீட்டர் சர்ச்சை விவாதம்",
+        "error": "ConfigError: Channel 'trichy360students': environment variable 'YT_CLIENT_ID_TRICHY360STUDENTS' (from 'destination.client_id_secret') is not set",
+        "at": "2026-12-30T19:09:12Z"
+      },
+      {
+        "kind": "upload",
+        "channel": "trichy360students",
+        "subject": "Velmurugan raid: 50 லட்சம் முறைகேடு என்ன நடக்கிறது?",
+        "error": "ConfigError: Channel 'trichy360students': environment variable 'YT_CLIENT_ID_TRICHY360STUDENTS' (from 'destination.client_id_secret') is not set",
+        "at": "2026-12-30T19:05:25Z"
+      },
+      {
+        "kind": "upload",
+        "channel": "trichy360students",
+        "subject": "Vijay politics review: ஏன் நீங்கள் தவறு செய்கிறீர்கள்?",
+        "error": "ConfigError: Channel 'trichy360students': environment variable 'YT_CLIENT_ID_TRICHY360STUDENTS' (from 'destination.client_id_secret') is not set",
+        "at": "2026-12-30T19:02:53Z"
+      },
+      {
+        "kind": "video",
+        "channel": "trichy360students",
+        "subject": "#cmvijay #cmjosephvijay #thalapathy #tvk #tamiltrending #jananayagan #vijay #tamilshorts #dmk",
+        "error": "LQ8qCtcCNmQ @0s: ConfigError: Channel 'trichy360students': environment variable 'YT_CLIENT_ID_TRICHY360STUDENTS' (from 'destination.client_id_secret') is not set",
+        "at": "2026-12-30T19:00:51Z"
+      },
+      {
+        "kind": "video",
+        "channel": "trichy360students",
+        "subject": "#cmvijay #cmjosephvijay #thalapathy #tvk #tamiltrending #jananayagan #vijay #tamilshorts #dmk",
+        "error": "eC8sB4zM0lk @0s: ConfigError: Channel 'trichy360students': environment variable 'YT_CLIENT_ID_TRICHY360STUDENTS' (from 'destination.client_id_secret') is not set",
+        "at": "2026-12-30T19:00:51Z"
+      },
+      {
+        "kind": "video",
+        "channel": "trichy360students",
+        "subject": "#cmvijay #cmjosephvijay #thalapathy #tvk #tamiltrending #jananayagan #vijay #tamilshorts #dmk",
+        "error": "KgQbW9GCzkc @18s: ConfigError: Channel 'trichy360students': environment variable 'YT_CLIENT_ID_TRICHY360STUDENTS' (from 'destination.client_id_secret') is not set",
+        "at": "2026-12-30T19:00:51Z"
+      },
+      {
+        "kind": "video",
+        "channel": "trichy360students",
+        "subject": "#cmvijay #cmjosephvijay #thalapathy #tvk #tamiltrending #jananayagan #vijay #tamilshorts #dmk",
+        "error": "6R7d6ofpq48 @14s: ConfigError: Channel 'trichy360students': environment variable 'YT_CLIENT_ID_TRICHY360STUDENTS' (from 'destination.client_id_secret') is not set",
+        "at": "2026-12-30T19:00:51Z"
+      },
+      {
+        "kind": "video",
+        "channel": "trichy360students",
+        "subject": "முதல்வர் விஜயை நீங்க என்ன சொல்லி திட்டினாலும் அவர் பேச மாட்டார் இது தான் உண்மை - மணி",
+        "error": "BpYqW0-VrZI @141s: ConfigError: Channel 'trichy360students': environment variable 'YT_CLIENT_ID_TRICHY360STUDENTS' (from 'destination.client_id_secret') is not set",
+        "at": "2026-12-30T19:00:51Z"
+      },
       {
         "kind": "upload",
         "channel": "trichy360students",
@@ -4220,76 +4522,6 @@
         "subject": "58 லட்சம் பறிமுதல்! Katpadi Velmurugan வீட்டில் நள்ளிரவு",
         "error": "ConfigError: Channel 'trichy360students': environment variable 'YT_CLIENT_ID_TRICHY360STUDENTS' (from 'destination.client_id_secret') is not set",
         "at": "2026-12-30T11:39:53Z"
-      },
-      {
-        "kind": "upload",
-        "channel": "trichy360students",
-        "subject": "Karunanidhi vs Kalaignar: ஏன் இந்த தவறு?",
-        "error": "ConfigError: Channel 'trichy360students': environment variable 'YT_CLIENT_ID_TRICHY360STUDENTS' (from 'destination.client_id_secret') is not set",
-        "at": "2026-12-30T11:38:43Z"
-      },
-      {
-        "kind": "upload",
-        "channel": "trichy360students",
-        "subject": "Karunanidhi news reading habit: காலை 5 மணி ரகசியம் என்ன?",
-        "error": "ConfigError: Channel 'trichy360students': environment variable 'YT_CLIENT_ID_TRICHY360STUDENTS' (from 'destination.client_id_secret') is not set",
-        "at": "2026-12-30T11:37:13Z"
-      },
-      {
-        "kind": "upload",
-        "channel": "trichy360students",
-        "subject": "உதயநிதி பேச்சு: அதிகாலை 4 மணிக்குள் நடக்கும் உண்மை என்ன?",
-        "error": "ConfigError: Channel 'trichy360students': environment variable 'YT_CLIENT_ID_TRICHY360STUDENTS' (from 'destination.client_id_secret') is not set",
-        "at": "2026-12-30T11:36:18Z"
-      },
-      {
-        "kind": "upload",
-        "channel": "trichy360students",
-        "subject": "நன்றி கெட்ட உலகம் | Vadivelu salary 24 lakhs",
-        "error": "ConfigError: Channel 'trichy360students': environment variable 'YT_CLIENT_ID_TRICHY360STUDENTS' (from 'destination.client_id_secret') is not set",
-        "at": "2026-12-30T11:35:19Z"
-      },
-      {
-        "kind": "video",
-        "channel": "trichy360students",
-        "subject": "MGR வாங்கி கொடுத்த நிலம் சிவாஜி கட்டிய கட்டிடம் விஜயகாந் கடன் அடைத்தார் நடிகர் சங்கத்திற்கு - தியாகு",
-        "error": "9yn3IUuMFrw @61s: ConfigError: Channel 'trichy360students': environment variable 'YT_CLIENT_ID_TRICHY360STUDENTS' (from 'destination.client_id_secret') is not set; 9yn3IUuMFrw @27s: ConfigError: Channel 'trichy360students': environment variable 'YT_CLIENT_ID_TRICHY360STUDENTS' (from 'destination.client_id_secret') is not set",
-        "at": "2026-12-30T11:34:34Z"
-      },
-      {
-        "kind": "video",
-        "channel": "trichy360students",
-        "subject": "#cmvijay #cmjosephvijay #thalapathy #tvk #tamiltrending #jananayagan #vijay #tamilshorts #dmk",
-        "error": "YKoZE2DDXZ4 @0s: ConfigError: Channel 'trichy360students': environment variable 'YT_CLIENT_ID_TRICHY360STUDENTS' (from 'destination.client_id_secret') is not set",
-        "at": "2026-12-30T11:34:34Z"
-      },
-      {
-        "kind": "video",
-        "channel": "trichy360students",
-        "subject": "#cmvijay #cmjosephvijay #thalapathy #tvk #tamiltrending #jananayagan #vijay #tamilshorts #dmk",
-        "error": "WVRYFlQm-Fc @0s: ConfigError: Channel 'trichy360students': environment variable 'YT_CLIENT_ID_TRICHY360STUDENTS' (from 'destination.client_id_secret') is not set",
-        "at": "2026-12-30T11:34:34Z"
-      },
-      {
-        "kind": "video",
-        "channel": "trichy360students",
-        "subject": "உதயநிதி பேச்சு ஸ்டாலினை விட கழக மூத்தவர்கள் தற்போது கடுப்பில் இருக்கிறார்கள் - தேவபிரியன்",
-        "error": "gsLnXgBLzP4 @120s: ConfigError: Channel 'trichy360students': environment variable 'YT_CLIENT_ID_TRICHY360STUDENTS' (from 'destination.client_id_secret') is not set; gsLnXgBLzP4 @47s: ConfigError: Channel 'trichy360students': environment variable 'YT_CLIENT_ID_TRICHY360STUDENTS' (from 'destination.client_id_secret') is not set",
-        "at": "2026-12-30T11:34:34Z"
-      },
-      {
-        "kind": "video",
-        "channel": "trichy360students",
-        "subject": "எங்க அண்ணா படத்தின் டப்பிங் பேசனும் என்னா 24 லட்சம் தந்தா தான் வருவேன் என்ற வடிவேல் - தியாகு",
-        "error": "2wnfluyD_C0 @0s: ConfigError: Channel 'trichy360students': environment variable 'YT_CLIENT_ID_TRICHY360STUDENTS' (from 'destination.client_id_secret') is not set",
-        "at": "2026-12-30T11:34:34Z"
-      },
-      {
-        "kind": "upload",
-        "channel": "trichy360students",
-        "subject": "MK Stalin Karaiyar dam: 65 ஆண்டுக்கு பின் முதல்வர் பயணம்",
-        "error": "ConfigError: Channel 'trichy360students': environment variable 'YT_CLIENT_ID_TRICHY360STUDENTS' (from 'destination.client_id_secret') is not set",
-        "at": "2026-12-29T19:59:08Z"
       }
     ]
   },
