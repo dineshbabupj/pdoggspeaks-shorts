@@ -1,32 +1,32 @@
 # Weekly report - Auto Shorts
 
-Period: 2026-12-22T19:44:19Z -> 2026-12-29T19:44:19Z
+Period: 2026-12-23T01:09:38Z -> 2026-12-30T01:09:38Z
 
 | Metric | Value |
 |---|---|
 | Shorts uploaded | 21 |
-| Views | 80706 |
-| Likes | 833 |
-| Failures | 95 |
-| Workflow runs | 68 |
-| GitHub Actions minutes used | 119.8 |
+| Views | 86926 |
+| Likes | 900 |
+| Failures | 96 |
+| Workflow runs | 69 |
+| GitHub Actions minutes used | 119.7 |
 
 ## Channels
 
 | Channel | Uploads | Views | Likes | Failures | Runs | Actions minutes |
 |---|---:|---:|---:|---:|---:|---:|
-| Pdoggspeaks Shorts (`pdoggspeaks`) | 9 | 943 | 6 | 2 | 29 | 16.6 |
-| Savukku Vagayara (`savukku`) | 12 | 79763 | 827 | 0 | 29 | 30.9 |
-| Trichy360Students (`trichy360students`) | 0 | 0 | 0 | 93 | 10 | 72.2 |
+| Pdoggspeaks Shorts (`pdoggspeaks`) | 9 | 965 | 6 | 2 | 29 | 16.6 |
+| Savukku Vagayara (`savukku`) | 12 | 85961 | 894 | 1 | 29 | 30.8 |
+| Trichy360Students (`trichy360students`) | 0 | 0 | 0 | 93 | 11 | 72.2 |
 
 ## Top Shorts this week
 
-- `pdoggspeaks` Why India's T20 bowling isn't settled yet | IND vs SL - 431 views - https://youtube.com/shorts/34SeRHgGO1I
-- `pdoggspeaks` IND vs SL: Why is Sri Lanka losing every match? - 238 views - https://youtube.com/shorts/6Vm3Tn8tl34
-- `pdoggspeaks` DC IPL 2027 bowling attack: Will the new combination fail? - 148 views - https://youtube.com/shorts/NQt-jpqHL9g
-- `savukku` 90களில் இருந்த தண்ணீர் பஞ்சம் மீண்டும் வருகிறதா? - 38057 views - https://youtube.com/shorts/7AKr0QfZZiU
-- `savukku` பாஜக வெற்றி விழா விமர்சனம்: Savukku Shankar - 13484 views - https://youtube.com/shorts/EJJqbc0sSu4
-- `savukku` Arun IPS வழக்கு விவரங்கள் | Savukku Shankar - 7473 views - https://youtube.com/shorts/JcMT-enG-ac
+- `pdoggspeaks` Why India's T20 bowling isn't settled yet | IND vs SL - 434 views - https://youtube.com/shorts/34SeRHgGO1I
+- `pdoggspeaks` IND vs SL: Why is Sri Lanka losing every match? - 239 views - https://youtube.com/shorts/6Vm3Tn8tl34
+- `pdoggspeaks` DC IPL 2027 bowling attack: Will the new combination fail? - 149 views - https://youtube.com/shorts/NQt-jpqHL9g
+- `savukku` 90களில் இருந்த தண்ணீர் பஞ்சம் மீண்டும் வருகிறதா? - 38290 views - https://youtube.com/shorts/7AKr0QfZZiU
+- `savukku` பாஜக வெற்றி விழா விமர்சனம்: Savukku Shankar - 13495 views - https://youtube.com/shorts/EJJqbc0sSu4
+- `savukku` Arun IPS வழக்கு விவரங்கள் | Savukku Shankar - 8058 views - https://youtube.com/shorts/JcMT-enG-ac
 
 ## Failures this week
 
