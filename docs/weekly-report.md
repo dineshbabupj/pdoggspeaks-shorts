@@ -1,49 +1,49 @@
 # Weekly report - Auto Shorts
 
-Period: 2026-12-24T00:52:13Z -> 2026-12-31T00:52:13Z
+Period: 2026-12-24T11:53:11Z -> 2026-12-31T11:53:11Z
 
 | Metric | Value |
 |---|---|
-| Shorts uploaded | 21 |
-| Views | 54149 |
-| Likes | 790 |
-| Failures | 121 |
-| Workflow runs | 73 |
-| GitHub Actions minutes used | 137.7 |
+| Shorts uploaded | 20 |
+| Views | 40488 |
+| Likes | 428 |
+| Failures | 141 |
+| Workflow runs | 74 |
+| GitHub Actions minutes used | 147.0 |
 
 ## Channels
 
 | Channel | Uploads | Views | Likes | Failures | Runs | Actions minutes |
 |---|---:|---:|---:|---:|---:|---:|
-| Pdoggspeaks Shorts (`pdoggspeaks`) | 9 | 952 | 7 | 2 | 29 | 14.9 |
-| Savukku Vagayara (`savukku`) | 12 | 53197 | 783 | 0 | 29 | 24.9 |
-| Trichy360Students (`trichy360students`) | 0 | 0 | 0 | 119 | 15 | 97.8 |
+| Pdoggspeaks Shorts (`pdoggspeaks`) | 8 | 802 | 6 | 2 | 29 | 14.9 |
+| Savukku Vagayara (`savukku`) | 12 | 39686 | 422 | 0 | 29 | 24.1 |
+| Trichy360Students (`trichy360students`) | 0 | 0 | 0 | 139 | 16 | 107.9 |
 
 ## Top Shorts this week
 
 - `pdoggspeaks` Why India's T20 bowling isn't settled yet | IND vs SL - 435 views - https://youtube.com/shorts/34SeRHgGO1I
 - `pdoggspeaks` IND vs SL: Why is Sri Lanka losing every match? - 239 views - https://youtube.com/shorts/6Vm3Tn8tl34
-- `pdoggspeaks` DC IPL 2027 bowling attack: Will the new combination fail? - 150 views - https://youtube.com/shorts/NQt-jpqHL9g
-- `savukku` பாஜக வெற்றி விழா விமர்சனம்: Savukku Shankar - 13511 views - https://youtube.com/shorts/EJJqbc0sSu4
+- `pdoggspeaks` Ben Stokes IPL auction KKR: Why he gives his life - 61 views - https://youtube.com/shorts/iHoJtxXI3r8
 - `savukku` Arun IPS வழக்கு விவரங்கள் | Savukku Shankar - 8390 views - https://youtube.com/shorts/JcMT-enG-ac
 - `savukku` 234 வீடுகள் இடிப்பு: அமல்ராஜ் தந்த விளக்கம் என்ன? - 5224 views - https://youtube.com/shorts/R6tsrgiUsHA
+- `savukku` Arun IPS உச்ச நீதிமன்ற மனு: என்ன நடக்கிறது? - 4796 views - https://youtube.com/shorts/OmPUTMityp8
 
 ## Failures this week
 
-- [2026-12-31T00:54:36Z] `trichy360students` upload: Thalapathy Vijay TVK MLA speech: 15 வருஷ கேள்வி? - ConfigError: Channel 'trichy360students': environment variable 'YT_CLIENT_ID_TRICHY360STUDENTS' (from 'destination.client_id_secret') is not set
-- [2026-12-31T00:52:17Z] `trichy360students` video: #cmvijay #cmjosephvijay #thalapathy #tvk #tamiltrending #jananayagan #vijay #tamilshorts #dmk - G1BJgnT2BQk @10s: ConfigError: Channel 'trichy360students': environment variable 'YT_CLIENT_ID_TRICHY360STUDENTS' (from 'destination.client_id_secret') is not set
-- [2026-12-30T19:12:15Z] `trichy360students` upload: 7.5 கோடி நிலம் 200 கோடி ஆவது எப்படி? - ConfigError: Channel 'trichy360students': environment variable 'YT_CLIENT_ID_TRICHY360STUDENTS' (from 'destination.client_id_secret') is not set
-- [2026-12-30T19:10:56Z] `trichy360students` upload: TVK Vijay politics debate குறித்து விவாதம் என்ன? - ConfigError: Channel 'trichy360students': environment variable 'YT_CLIENT_ID_TRICHY360STUDENTS' (from 'destination.client_id_secret') is not set
-- [2026-12-30T19:09:12Z] `trichy360students` upload: TVK DMK Supreme Court case: 200 மீட்டர் சர்ச்சை விவாதம் - ConfigError: Channel 'trichy360students': environment variable 'YT_CLIENT_ID_TRICHY360STUDENTS' (from 'destination.client_id_secret') is not set
-- [2026-12-30T19:05:25Z] `trichy360students` upload: Velmurugan raid: 50 லட்சம் முறைகேடு என்ன நடக்கிறது? - ConfigError: Channel 'trichy360students': environment variable 'YT_CLIENT_ID_TRICHY360STUDENTS' (from 'destination.client_id_secret') is not set
-- [2026-12-30T19:02:53Z] `trichy360students` upload: Vijay politics review: ஏன் நீங்கள் தவறு செய்கிறீர்கள்? - ConfigError: Channel 'trichy360students': environment variable 'YT_CLIENT_ID_TRICHY360STUDENTS' (from 'destination.client_id_secret') is not set
-- [2026-12-30T19:00:51Z] `trichy360students` video: #cmvijay #cmjosephvijay #thalapathy #tvk #tamiltrending #jananayagan #vijay #tamilshorts #dmk - LQ8qCtcCNmQ @0s: ConfigError: Channel 'trichy360students': environment variable 'YT_CLIENT_ID_TRICHY360STUDENTS' (from 'destination.client_id_secret') is not set
-- [2026-12-30T19:00:51Z] `trichy360students` video: #cmvijay #cmjosephvijay #thalapathy #tvk #tamiltrending #jananayagan #vijay #tamilshorts #dmk - eC8sB4zM0lk @0s: ConfigError: Channel 'trichy360students': environment variable 'YT_CLIENT_ID_TRICHY360STUDENTS' (from 'destination.client_id_secret') is not set
-- [2026-12-30T19:00:51Z] `trichy360students` video: #cmvijay #cmjosephvijay #thalapathy #tvk #tamiltrending #jananayagan #vijay #tamilshorts #dmk - KgQbW9GCzkc @18s: ConfigError: Channel 'trichy360students': environment variable 'YT_CLIENT_ID_TRICHY360STUDENTS' (from 'destination.client_id_secret') is not set
-- [2026-12-30T19:00:51Z] `trichy360students` video: #cmvijay #cmjosephvijay #thalapathy #tvk #tamiltrending #jananayagan #vijay #tamilshorts #dmk - 6R7d6ofpq48 @14s: ConfigError: Channel 'trichy360students': environment variable 'YT_CLIENT_ID_TRICHY360STUDENTS' (from 'destination.client_id_secret') is not set
-- [2026-12-30T19:00:51Z] `trichy360students` video: முதல்வர் விஜயை நீங்க என்ன சொல்லி திட்டினாலும் அவர் பேச மாட்டார் இது தான் உண்மை - மணி - BpYqW0-VrZI @141s: ConfigError: Channel 'trichy360students': environment variable 'YT_CLIENT_ID_TRICHY360STUDENTS' (from 'destination.client_id_secret') is not set
-- [2026-12-30T14:43:41Z] `trichy360students` upload: Edappadi Palaniswami ADMK politics: வாக்கு வங்கியை இழந்தது - ConfigError: Channel 'trichy360students': environment variable 'YT_CLIENT_ID_TRICHY360STUDENTS' (from 'destination.client_id_secret') is not set
-- [2026-12-30T14:42:36Z] `trichy360students` upload: Nadigar Sangam history: விஜயகாந்த் எப்படி மீட்டார்? - ConfigError: Channel 'trichy360students': environment variable 'YT_CLIENT_ID_TRICHY360STUDENTS' (from 'destination.client_id_secret') is not set
-- [2026-12-30T14:41:33Z] `trichy360students` upload: Vijayakanth Rajini Kamal Nadigar Sangam: கடன் அடைத்த கதை! - ConfigError: Channel 'trichy360students': environment variable 'YT_CLIENT_ID_TRICHY360STUDENTS' (from 'destination.client_id_secret') is not set
+- [2026-12-31T12:03:41Z] `trichy360students` upload: Udhayanithi Stalin பற்றி நிர்மல் குமார் பேச்சு ஏன்? - ConfigError: Channel 'trichy360students': environment variable 'YT_CLIENT_ID_TRICHY360STUDENTS' (from 'destination.client_id_secret') is not set
+- [2026-12-31T12:02:57Z] `trichy360students` upload: நம்பிக்கையில்லா தீர்மானம் வரலாறு என்ன? | UK கண்ணன் - ConfigError: Channel 'trichy360students': environment variable 'YT_CLIENT_ID_TRICHY360STUDENTS' (from 'destination.client_id_secret') is not set
+- [2026-12-31T12:01:47Z] `trichy360students` upload: பூவே உனக்காக பட வாய்ப்பு கைநழுவிய கதை - ConfigError: Channel 'trichy360students': environment variable 'YT_CLIENT_ID_TRICHY360STUDENTS' (from 'destination.client_id_secret') is not set
+- [2026-12-31T12:01:07Z] `trichy360students` upload: TVK Vijay barricades safety பத்தி என்ன சொல்றாரு? - ConfigError: Channel 'trichy360students': environment variable 'YT_CLIENT_ID_TRICHY360STUDENTS' (from 'destination.client_id_secret') is not set
+- [2026-12-31T11:59:45Z] `trichy360students` upload: 47 கிரைம் சீன் வேன்கள்: CM Stalin என்ன கேட்டார்? - ConfigError: Channel 'trichy360students': environment variable 'YT_CLIENT_ID_TRICHY360STUDENTS' (from 'destination.client_id_secret') is not set
+- [2026-12-31T11:59:00Z] `trichy360students` upload: Vijay sign controversy: நீதிபதி கேட்ட கேள்வி? - ConfigError: Channel 'trichy360students': environment variable 'YT_CLIENT_ID_TRICHY360STUDENTS' (from 'destination.client_id_secret') is not set
+- [2026-12-31T11:57:56Z] `trichy360students` upload: 177 TMC நீர் தீர்ப்பு: மறுஆய்வு மனு தள்ளுபடி ஏன்? - ConfigError: Channel 'trichy360students': environment variable 'YT_CLIENT_ID_TRICHY360STUDENTS' (from 'destination.client_id_secret') is not set
+- [2026-12-31T11:57:14Z] `trichy360students` upload: Stalin birth prison memory பற்றிய சுவாரஸ்யமான உண்மை என்ன? - ConfigError: Channel 'trichy360students': environment variable 'YT_CLIENT_ID_TRICHY360STUDENTS' (from 'destination.client_id_secret') is not set
+- [2026-12-31T11:56:32Z] `trichy360students` upload: கலைஞருடன் 40 நாட்கள் சிறை! | Stalin jail memories - ConfigError: Channel 'trichy360students': environment variable 'YT_CLIENT_ID_TRICHY360STUDENTS' (from 'destination.client_id_secret') is not set
+- [2026-12-31T11:55:50Z] `trichy360students` upload: DMK கோபம் | Vijay selvaaku analysis - ConfigError: Channel 'trichy360students': environment variable 'YT_CLIENT_ID_TRICHY360STUDENTS' (from 'destination.client_id_secret') is not set
+- [2026-12-31T11:54:33Z] `trichy360students` video: #cmvijay #cmjosephvijay #thalapathy #tvk #tamiltrending #jananayagan #vijay #tamilshorts #dmk - 1tP5Vg0DhbE @22s: ConfigError: Channel 'trichy360students': environment variable 'YT_CLIENT_ID_TRICHY360STUDENTS' (from 'destination.client_id_secret') is not set
+- [2026-12-31T11:54:33Z] `trichy360students` video: தை மாதத்தில் சட்டசபை கூடினால் தவெகவிற்கு எதிராக நம்பிக்கையில்லா தீர்மானம் வருமா? கூறும் UK.கண்ணன் - SCwBeIzlB1M @93s: ConfigError: Channel 'trichy360students': environment variable 'YT_CLIENT_ID_TRICHY360STUDENTS' (from 'destination.client_id_secret') is not set
+- [2026-12-31T11:54:33Z] `trichy360students` video: விஜய் கூட பூவே உனக்காக படத்தில் நடிக்க இருந்தேன் அவன் படத்தில நடிச்சதால் நடிக்க முடியல்ல - தியாகு - u__4X9HVLtY @58s: ConfigError: Channel 'trichy360students': environment variable 'YT_CLIENT_ID_TRICHY360STUDENTS' (from 'destination.client_id_secret') is not set
+- [2026-12-31T11:54:33Z] `trichy360students` video: #cmvijay #cmjosephvijay #thalapathy #tvk #tamiltrending #jananayagan #vijay #tamilshorts #dmk - FYU-_bkNULc @35s: ConfigError: Channel 'trichy360students': environment variable 'YT_CLIENT_ID_TRICHY360STUDENTS' (from 'destination.client_id_secret') is not set
+- [2026-12-31T11:54:33Z] `trichy360students` video: #cmvijay #cmjosephvijay #thalapathy #tvk #tamiltrending #jananayagan #vijay #tamilshorts #dmk - FetchError: Whisper returned an empty transcript
 
 _Daily caps are per channel (default 2 Shorts, plus optional limits.max_per_source_per_day per source); quota budget: 10000 units per Google Cloud project per day._
