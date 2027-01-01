@@ -1,8 +1,8 @@
 {
-  "generated_at": "2027-01-01T15:16:13Z",
-  "generated_at_local": "01 Jan 2027, 8:46 PM",
+  "generated_at": "2027-01-01T21:56:18Z",
+  "generated_at_local": "02 Jan 2027, 3:26 AM",
   "timezone": "Asia/Kolkata",
-  "today": "2027-01-01",
+  "today": "2027-01-02",
   "app": {
     "name": "shorts-auto",
     "llm_model": "deepseek-v4.1-flash-free",
@@ -11,15 +11,15 @@
   "totals": {
     "channels": 3,
     "enabled_channels": 3,
-    "uploads": 47,
-    "clips": 123,
-    "clips_7d": 97,
+    "uploads": 48,
+    "clips": 126,
+    "clips_7d": 100,
     "views": 160098,
     "likes": 1566,
-    "short_today": 3,
+    "short_today": 2,
     "cap_today": 9,
-    "actions_minutes_month": 14.0,
-    "runs_today": 12
+    "actions_minutes_month": 17.9,
+    "runs_today": 3
   },
   "channels": [
     {
@@ -98,13 +98,13 @@
       "quota": {
         "day": "2027-01-01",
         "project": "youtube",
-        "used": 3200,
+        "used": 4800,
         "limit": 10000,
-        "remaining": 6800
+        "remaining": 5200
       },
-      "last_checked": "2027-01-01T15:17:27Z",
-      "last_checked_local": "01 Jan 2027, 8:47 PM",
-      "last_run_local": "01 Jan 2027, 8:47 PM",
+      "last_checked": "2027-01-01T21:56:21Z",
+      "last_checked_local": "02 Jan 2027, 3:26 AM",
+      "last_run_local": "02 Jan 2027, 3:26 AM",
       "recent": [
         {
           "id": 119,
@@ -176,13 +176,13 @@
             "facebook": {
               "status": "pending",
               "remote_id": null,
-              "error": "MetaError: Any of the pages_read_engagement, pages_manage_metadata,\n        pages_read_user_content, pages_manage_ads, pages_show_list or\n        pages_messaging permission(s) must be granted before impersonating a\n        user's page. | code=190 | http=400 | fbtrace=AYNMFDv4TlLRmc6KXZ6RB_g",
+              "error": "MetaError: Any of the pages_read_engagement, pages_manage_metadata,\n        pages_read_user_content, pages_manage_ads, pages_show_list or\n        pages_messaging permission(s) must be granted before impersonating a\n        user's page. | code=190 | http=400 | fbtrace=AoabGQOq7lrpW69EdmAmIRS",
               "posted_at": null
             },
             "instagram": {
               "status": "pending",
               "remote_id": null,
-              "error": "MetaError: Any of the pages_read_engagement, pages_manage_metadata,\n        pages_read_user_content, pages_manage_ads, pages_show_list or\n        pages_messaging permission(s) must be granted before impersonating a\n        user's page. | code=190 | http=400 | fbtrace=AhzCKMBztNpYA7OcYciPtf_",
+              "error": "MetaError: Any of the pages_read_engagement, pages_manage_metadata,\n        pages_read_user_content, pages_manage_ads, pages_show_list or\n        pages_messaging permission(s) must be granted before impersonating a\n        user's page. | code=190 | http=400 | fbtrace=AFwsqF8CsN12wE0eIYWzoyX",
               "posted_at": null
             }
           },
@@ -635,7 +635,7 @@
           "channel_id": "UC3MiyqRMvE5GZm8mqmbOQBg",
           "handle": "@savukkumedianetwork",
           "url": "https://www.youtube.com/@savukkumedianetwork",
-          "shorts_today": 2,
+          "shorts_today": 1,
           "cap_today": 0
         }
       ],
@@ -644,7 +644,7 @@
         "handle": "@SavukkuVagayara",
         "url": "https://www.youtube.com/channel/UCDPrvNpzQQduk80bJdcI0cQ"
       },
-      "shorts_today": 2,
+      "shorts_today": 1,
       "cap_today": 2,
       "source_cap_today": 0,
       "planned_today": [],
@@ -667,7 +667,7 @@
         {
           "at": "2027-01-02T06:30:00Z",
           "local": "2027-01-02 12:00",
-          "state": "free"
+          "state": "booked"
         },
         {
           "at": "2027-01-02T13:30:00Z",
@@ -686,23 +686,64 @@
         }
       ],
       "totals": {
-        "uploads": 27,
-        "clips": 27,
-        "clips_7d": 12,
+        "uploads": 28,
+        "clips": 28,
+        "clips_7d": 13,
         "views": 158801,
         "likes": 1558
       },
       "quota": {
         "day": "2027-01-01",
         "project": "youtube",
-        "used": 3200,
+        "used": 4800,
         "limit": 10000,
-        "remaining": 6800
+        "remaining": 5200
       },
-      "last_checked": "2027-01-01T15:17:27Z",
-      "last_checked_local": "01 Jan 2027, 8:47 PM",
-      "last_run_local": "01 Jan 2027, 8:47 PM",
+      "last_checked": "2027-01-01T21:56:21Z",
+      "last_checked_local": "02 Jan 2027, 3:26 AM",
+      "last_run_local": "02 Jan 2027, 3:26 AM",
       "recent": [
+        {
+          "id": 126,
+          "title": "ரீல்ஸ் போட ரூ.2 லட்சம் வழங்குவது முறையா?",
+          "youtube_video_id": "56aGeM1-o7U",
+          "youtube_url": "https://youtube.com/shorts/56aGeM1-o7U",
+          "status": "scheduled",
+          "status_label": "Scheduled",
+          "publish_at": "2027-01-02T06:30:00Z",
+          "publish_at_local": "02 Jan 2027, 12:00 PM",
+          "uploaded_at_local": "02 Jan 2027, 3:27 AM",
+          "format": "question_hook",
+          "style": "arasiyal_poster",
+          "style_label": "Arasiyal-style poster panel",
+          "source_title": "ரீல்ஸ் போட எம்.எல்.ஏ-க்களுக்கு ரூ.2 லட்சம் வழங்கிய முதல்வர் விஜய்!",
+          "source_video_id": "PauWumlB6i0",
+          "source_channel_id": "UC3MiyqRMvE5GZm8mqmbOQBg",
+          "source_url": "https://www.youtube.com/watch?v=PauWumlB6i0",
+          "quote": "எதிலிருந்து இந்த பணம் கொடுக்கப்படுகிறது என்று பார்த்தால், தொகுதி மேம்பாட்டு நிதியிலிருந்து இந்த பணம் கொடுக்கப்படுகிறது. தொகுதி மேம்பாட்டு நிதி எதற்கு என்றால், தொகுதியை மேம்படுத்த. >> அதுலதான் தெரு விளக்கு, அந்த தெருவுல ரோடு போடுறது எல்லாம். >> எல்லாமே ஸ்கூல் கட்டலாம், பில்டிங்ஸ் கட்டலாம், ரோடு போடலாம், குளம் வெட்டலாம், மராமத்து வேலைகளை பண்ணலாம். இதற்காகத்தான் அந்த பணம். சோ, சம்பந்தப்பட்ட மக்கள் பிரதிநிதி அந்த ப்ரோபோசல கலெக்டர்ட்ட அனுப்புவாரு. கலெக்டர் ஓகே, இத சாங்க்ஷன் பண்ணலாம் சார் அப்படின்ட்டு அவரு சாங்க்ஷன் பண்ண உடனே அது ஒரு கான்ட்ராக்டருக்கு வேலையாக கொடுக்கப்படும். அதுலதான் கமிஷன் வாங்கிப்பாங்க வழக்கமா. எப்படியாவது ஒரு வேலையாவது நடக்கும். ஒரு பள்ளிக்கூடம் கட்டுறாங்க, ஒரு ரோடு போடுறாங்க, ஒரு வாட்டர் டேங்க் கட்டுறாங்கன்னு வச்சுக்க. இதுக்கெல்லாம் ப்ராஜெக்ட் ரிப்போர்ட் வேணும், பில் வவுச்சர் ரெடி பண்ணனும், ஒர்க் நடக்குதான்னு இன்ஸ்பெக்ட் பண்ணனும். இந்த வேலைகளை முழுக்க முழுக்க செயல்படுத்துவது அரசுத்துறைகள்.",
+          "hook": "ரீல்ஸ் போட ரூ.2 லட்சம் வழங்குவது சரியா?",
+          "search_phrase": "Savukku Media",
+          "views": null,
+          "likes": null,
+          "error": null,
+          "has_synthetic_voice": false,
+          "main_url": "https://www.youtube.com/watch?v=PauWumlB6i0",
+          "crossposts": {
+            "facebook": {
+              "status": "pending",
+              "remote_id": null,
+              "error": null,
+              "posted_at": null
+            },
+            "instagram": {
+              "status": "pending",
+              "remote_id": null,
+              "error": null,
+              "posted_at": null
+            }
+          },
+          "source_handle": "@savukkumedianetwork"
+        },
         {
           "id": 113,
           "title": "ஜெகதீஷ் பிறந்தநாளுக்கு அரசுப் பணமா? | Savukku Shankar",
@@ -1153,47 +1194,6 @@
             }
           },
           "source_handle": ""
-        },
-        {
-          "id": 30,
-          "title": "Arun மீது 7 போக்சோ வழக்கு? அதிர்ச்சி தகவல்",
-          "youtube_video_id": "YJg75aGoNTo",
-          "youtube_url": "https://youtube.com/shorts/YJg75aGoNTo",
-          "status": "uploaded",
-          "status_label": "Published",
-          "publish_at": "2026-12-27T06:30:00Z",
-          "publish_at_local": "27 Dec 2026, 12:00 PM",
-          "uploaded_at_local": "26 Dec 2026, 7:09 PM",
-          "format": "hook_card",
-          "style": "arasiyal_poster",
-          "style_label": "Arasiyal-style poster panel",
-          "source_title": "ஜெயலலிதாவின் அவதாரமா விருதை மகள் கீர்த்தனா ? | Savukku Shankar",
-          "source_video_id": "JQR66Vsu9IY",
-          "source_channel_id": "",
-          "source_url": "https://www.youtube.com/watch?v=JQR66Vsu9IY",
-          "quote": "இந்த சூழலில் குழந்தைகளை பாலியல் வன்முறைக்கு உள்ளாக்கிய ஒரு கயவனை வழக்கிலிருந்து காப்பாற்றியதாக சென்னை மாநகரின் காவல்துறை ஆணையராக இருந்த அருண் முன்னாள் கூடுதல் காவல் ஆணையர் ராதிகா, துணை ஆணையர்கள் வனிதா, கீதாஞ்சலி, உதவி ஆணையர்கள் யாஸ்மின், ராஜலட்சுமி, ஆய்வாளர் மகேஷ் குமார் ஆகிய ஏழு அதிகாரிகள் மீது போக்சோ உள்ளிட்ட வழக்குகள் பதிவு செய்யப்பட்டிருப்பது அதிர்ச்சி அளிக்கிறது. சென்னை ஆணையரகத்தின் கீழ் 197 காவல் நிலையங்களும் 24 சிறப்பு பிரிவுகளும் செயல்படுகின்றன. 23,666 பேர் பணியாற்றுகிறார்கள். சுமார் ஒரு ஆண்டு ஒன்பது மாதங்கள் இந்த ஆணையரகத்தை தலைமை பொறுப்பில் இருந்து வழிநடத்தி இருக்கிறார் அருண். அவர் மீதும் பிற காவல்துறை அதிகாரிகள் மீதும் வைக்கப்பட்டிருக்கும் குற்றச்சாட்டுகள் சாதாரணமானவை அல்ல. பொறுப்பான இடத்தில் இருக்கும் அதிகாரிகளே இப்படி இருந்தால் அவருக்கு கீழே பணியாற்றுபவர்களின் நிலை என்னவாக இருக்கும்? அந்த காலகட்டத்தில் சென்னை மாநகரில் எடுக்கப்பட்டிருக்கும் அத்தனை காவல் முன்னெடுப்புகள் மீதும் சந்தேகத்தின் நிழல் படுகிறது.",
-          "hook": "அருண் உட்பட 7 அதிகாரிகள் மீது போக்சோ வழக்கு!\nசென்னை ஆணையரகத்தில் அதிர்ச்சி தகவல்!",
-          "search_phrase": "Arun Pocso case Savukku Shankar",
-          "views": 1372,
-          "likes": 11,
-          "error": null,
-          "has_synthetic_voice": true,
-          "main_url": "https://www.youtube.com/watch?v=JQR66Vsu9IY",
-          "crossposts": {
-            "facebook": {
-              "status": "posted",
-              "remote_id": "1764892871667210",
-              "error": null,
-              "posted_at": "2026-12-27T13:50:38Z"
-            },
-            "instagram": {
-              "status": "posted",
-              "remote_id": "18124049237084403",
-              "error": null,
-              "posted_at": "2026-12-27T13:52:25Z"
-            }
-          },
-          "source_handle": ""
         }
       ],
       "crosspost": {
@@ -1211,7 +1211,7 @@
         ],
         "summary": {
           "posted": 24,
-          "pending": 0,
+          "pending": 2,
           "failed": 22
         }
       },
@@ -1296,8 +1296,8 @@
       ],
       "totals": {
         "uploads": 0,
-        "clips": 76,
-        "clips_7d": 76,
+        "clips": 78,
+        "clips_7d": 78,
         "views": 0,
         "likes": 0
       },
@@ -1308,10 +1308,66 @@
         "limit": 10000,
         "remaining": 10000
       },
-      "last_checked": "2027-01-01T15:17:27Z",
-      "last_checked_local": "01 Jan 2027, 8:47 PM",
-      "last_run_local": "01 Jan 2027, 8:47 PM",
+      "last_checked": "2027-01-01T21:58:09Z",
+      "last_checked_local": "02 Jan 2027, 3:28 AM",
+      "last_run_local": "02 Jan 2027, 3:28 AM",
       "recent": [
+        {
+          "id": 128,
+          "title": "Hindu Religious and Charitable Endowments Department report",
+          "youtube_video_id": "",
+          "youtube_url": "",
+          "status": "failed",
+          "status_label": "Failed",
+          "publish_at": "2027-01-02T03:30:00Z",
+          "publish_at_local": "02 Jan 2027, 9:00 AM",
+          "uploaded_at_local": "02 Jan 2027, 3:30 AM",
+          "format": "commentary_intro",
+          "style": "news_clean",
+          "style_label": "News clean (default)",
+          "source_title": "#cmvijay #cmjosephvijay #thalapathy #tvk #tamiltrending #jananayagan #vijay #tamilshorts #dmk",
+          "source_video_id": "TI0C3cNljVI",
+          "source_channel_id": "UCOYIUzi3QFBhxKWBQL-NbBA",
+          "source_url": "https://www.youtube.com/watch?v=TI0C3cNljVI",
+          "quote": "காவேக்க அரசு ஆட்சி [இசை] பொறுப்பேற்ற பின் இதுவரை 768 திருக்கோயில்களில் குடமுழுக்கு நடைபெற்று உள்ளதாகவும் மேலும் 1186 [இசை] திருக்கோயில்களுக்கு திருப்பணி மேற்கொள்ள அனுமதி வழங்கப்பட்டு உள்ளதாகவும் இந்து சமய அறநிலையத்துறை தெரிவித்துள்ளது. மேலும் திருக்கோயில்களுக்கு சொந்தமான அசையா சொத்துக்களை முறையாக பராமரித்து குத்தகை [இசை] மற்றும் வாடகை உள்ளிட்ட வருவாய் இனங்களை சீரமைத்ததன் மூலம் இதுவரை 312.25 [இசை] கோடி ரூபாய் வருவாய் ஈட்டப்பட்டு உள்ளதாகவும் 264 கோடி ரூபாய் மதிப்பிலான [இசை] கோயில் சொத்துக்கள் மீட்கப்பட்டு உள்ளதாகவும் அறநிலையத்துறை வெளியிட்டுள்ள [இசை] அறிக்கையில் தெரிவிக்கப்பட்டுள்ளது.",
+          "hook": "768 குடமுழுக்கு",
+          "search_phrase": "Hindu Religious and Charitable Endowments Department report",
+          "views": null,
+          "likes": null,
+          "error": "ConfigError: Channel 'trichy360students': environment variable 'YT_CLIENT_ID_TRICHY360STUDENTS' (from 'destination.client_id_secret') is not set",
+          "has_synthetic_voice": true,
+          "main_url": "https://www.youtube.com/watch?v=TI0C3cNljVI",
+          "crossposts": {},
+          "source_handle": "@rajtecinfotamil"
+        },
+        {
+          "id": 127,
+          "title": "குடிக்க தண்ணி இல்ல! | TVK Vijay விவாதம்",
+          "youtube_video_id": "",
+          "youtube_url": "",
+          "status": "failed",
+          "status_label": "Failed",
+          "publish_at": "2027-01-02T03:30:00Z",
+          "publish_at_local": "02 Jan 2027, 9:00 AM",
+          "uploaded_at_local": "02 Jan 2027, 3:29 AM",
+          "format": "question_hook",
+          "style": "news_clean",
+          "style_label": "News clean (default)",
+          "source_title": "#cmvijay #cmjosephvijay #thalapathy #tvk #tamiltrending #jananayagan #vijay #tamilshorts #dmk",
+          "source_video_id": "iQUbptwzb-E",
+          "source_channel_id": "UCOYIUzi3QFBhxKWBQL-NbBA",
+          "source_url": "https://www.youtube.com/watch?v=iQUbptwzb-E",
+          "quote": ">> அதாவது இது கிட்டத்தட்ட 15 ஆண்டு காலத்துல இங்க யாரும் முறைப்படி எந்த வேலையும் செய்யல. எல்லாரும் வந்துருக்காங்க மாறி மாறி இருந்துருக்காங்க. >> யாரு யாரும் செய்யல சார். யாரும் செய்யல 15 வருஷமா. நீங்க வந்து இன்னைக்கு பாலிடிக்ஸ்க்கு வந்துருக்கீங்க சார். அதனால நீங்க யாரும் செய்யல. >> இல்ல இல்ல நான் ஆதாரம் இல்லாம பேச மாட்டேன். ஏன்னா இதுக்கு முன்ன ஆண்டவங்க முறைப்படி குடிக்க தண்ணி இல்ல. பெருகுளத்துல குடிக்க தண்ணி இருக்கா? இப்பமே எல்லா ஊரும் எல்லா வேலையும் >> குடிக்க தண்ணி இல்ல. தண்ணி இல்ல. யாராவது தண்ணி இல்லன்னு சொன்னா >> இல்ல இல்ல அது என்ன கேக்குறேன். ஆபீஸ்க்கு ரெண்டு குடத்தோட மேடம் வந்தாங்க. அது உங்களுக்கு தகவல் தெரியலையா? ஏய் மேடம் அது அதிகாரிங்க. என் பஞ்சாயத்துல இருக்கு தகவல் தெரியலையா?",
+          "hook": "15 வருஷ வேலை",
+          "search_phrase": "TVK Vijay",
+          "views": null,
+          "likes": null,
+          "error": "ConfigError: Channel 'trichy360students': environment variable 'YT_CLIENT_ID_TRICHY360STUDENTS' (from 'destination.client_id_secret') is not set",
+          "has_synthetic_voice": false,
+          "main_url": "https://www.youtube.com/watch?v=iQUbptwzb-E",
+          "crossposts": {},
+          "source_handle": "@rajtecinfotamil"
+        },
         {
           "id": 125,
           "title": "Perungulam Panchayat corruption allegation: உண்மையான ஆதாரம்",
@@ -1591,62 +1647,6 @@
           "main_url": "https://www.youtube.com/watch?v=C1HYn-xGInY",
           "crossposts": {},
           "source_handle": "@rajtecinfotamil"
-        },
-        {
-          "id": 111,
-          "title": "Edappadi Palaniswami speech: குட்கா வழக்கு உண்மை என்ன?",
-          "youtube_video_id": "",
-          "youtube_url": "",
-          "status": "failed",
-          "status_label": "Failed",
-          "publish_at": "2027-01-01T03:30:00Z",
-          "publish_at_local": "01 Jan 2027, 9:00 AM",
-          "uploaded_at_local": "31 Dec 2026, 8:23 PM",
-          "format": "hook_card",
-          "style": "news_clean",
-          "style_label": "News clean (default)",
-          "source_title": "எடப்பாடியார் திமுகவிற்கு வாக்காளத்து வாங்குகின்றார், செந்தில் பாலாஜியை புகழ்கின்றார்....",
-          "source_video_id": "tQvsyYpkCrE",
-          "source_channel_id": "UCuJmg9Gw1uO-JGVLk9iACDw",
-          "source_url": "https://www.youtube.com/watch?v=tQvsyYpkCrE",
-          "quote": "அதுல பேச்சோடு பேச்சா ஒரு விஷயத்தை தன்னை மறந்து ஒரு உண்மையை சொல்லிட்டார். அதாவது குட்கா வழக்கு அவர் மீது இருந்தபோது கூட நான் அவரை பதவியிலிருந்து நான் நீக்கவில்லை. பதவியிலேயே வச்சிருந்தேன் அப்படின்னு சொல்லி ஒரு உண்மையை போட்டு உடைச்சிட்டாரு. அப்ப நீ ஊழலுக்கு நீ துணை போன முதலமைச்சர் தான். அதாவது விஜயபாஸ்கரின் ஊழலுக்கு துணை போன முதலமைச்சர் எடப்பாடி பழனிசாமி அப்படிங்கிறது இன்னைக்கு வெளியில வந்துருச்சு. நேற்று எங்கப்பன் குதிரை கொளிலன்னு சொல்லுவாங்களே, அந்த மாதிரி வெளிய வந்துருச்சு. அவரு ராஜா மாதிரி இருந்தவரு இப்ப கூஜா பார் ஆயிட்டாரே. அவரை ராஜா மாதிரில வச்சிருந்தோம். இப்ப கூஜா பார் ஆயிட்டாரு. அப்படின்னு சொல்லி ரொம்ப பாவம் அவர் மேல வருத்தப்படுறாரு. அது அது அல்லாம இவங்க மற்ற பொதுக்குழுவுக்கு வராத ஆறு பேரையும் பத்தி புடிச்சு அப்படி வாங்கு வாங்கு வாங்குன்னு வாங்குறாரு. அதுல ஒரு விஷயத்தை சுட்டிக்காட்டுறாரு. அதாவது மூன்று மாவட்டங்கள் அவருடைய கண்ட்ரோல் அதாவது எஸ்பி வேலுமணி தான் பேர் சொல்லாம. இதெல்லாமே கிசுகிசு பாணிதான். அதாவது ஒரு இவரு தைரியம் இருந்தா, ஒரு வீரம் இருந்தா பேர் சொல்லி சொல்லி இருக்கணும். கிசுகிசு பாணில சொல்றாரு. அது விஜயபாஸ்கர் அப்படித்தான் சொன்னாரு. எஸ்பி வேலுமணி சொல்றாரு. மூணு மாவட்டங்கள் அவருடைய கண்ட்ரோல். கோவை, நீலகிரி, திருப்பூர் மாவட்டம். அந்த மூணு மாவட்டங்களும் அவருடைய பொறுப்புல தான் இருந்தது. அவருக்கு பொறுப்புலயே நான் கண்ணை மூடிக்கிட்டு விட்டுட்டேன்.",
-          "hook": "எடப்பாடி உண்மை",
-          "search_phrase": "Edappadi Palaniswami speech",
-          "views": null,
-          "likes": null,
-          "error": "ConfigError: Channel 'trichy360students': environment variable 'YT_CLIENT_ID_TRICHY360STUDENTS' (from 'destination.client_id_secret') is not set",
-          "has_synthetic_voice": true,
-          "main_url": "https://www.youtube.com/watch?v=tQvsyYpkCrE",
-          "crossposts": {},
-          "source_handle": "@jeyasdo"
-        },
-        {
-          "id": 110,
-          "title": "Udhayanithi Stalin பற்றி நிர்மல் குமார் பேச்சு ஏன்?",
-          "youtube_video_id": "",
-          "youtube_url": "",
-          "status": "failed",
-          "status_label": "Failed",
-          "publish_at": "2026-12-31T14:30:00Z",
-          "publish_at_local": "31 Dec 2026, 8:00 PM",
-          "uploaded_at_local": "31 Dec 2026, 5:33 PM",
-          "format": "question_hook",
-          "style": "news_clean",
-          "style_label": "News clean (default)",
-          "source_title": "#cmvijay #cmjosephvijay #thalapathy #tvk #tamiltrending #jananayagan #vijay #tamilshorts #dmk",
-          "source_video_id": "1tP5Vg0DhbE",
-          "source_channel_id": "UCOYIUzi3QFBhxKWBQL-NbBA",
-          "source_url": "https://www.youtube.com/watch?v=1tP5Vg0DhbE",
-          "quote": "[இசை] >> இன்னொருத்தர் சட்ட அமைச்சர். சட்டத்தை பத்தி தெரிஞ்ச அமைச்சரே சட்ட அமைச்சர். மாண்புமிகு நிர்மல் குமார். அவர் என்ன பண்றார்? எங்களுடைய எதிர்க்கட்சி தலைவரை பலமுறை விமர்சனம் பண்ணி இருக்கிறார். அவரும் அப்படித்தான். இதே 2026 ஆகஸ்ட் மாசம் 21 ஆம் தேதி செப்டம்பர் மாதம் 27 ஆம் தேதி அக்டோபர் மாசம் மூணாம் தேதி, அக்டோபர் மாசம் நாலாம் தேதி, டிசம்பர் மாசம் 22 ஆம் தேதி, டிசம்பர் மாசம் 26 ஆம் தேதி இப்படி. தொடர்ந்து எங்களுடைய எதிர்க்கட்சி தலைவர் மாண்புமிகு நம்முடைய உதயநிதி ஸ்டாலின் அவர்களை பேட்டி என்ற பெயரிலும், பொதுக்கூட்டம் என்ற பெயரிலும் பொது இடங்களில பல்வேறு வாய் கூசுகிற அளவுக்கு தன்னுடைய உரைகளை பேசுவது, பேட்டி கொடுக்கின்ற நிலைமை அவர்.",
-          "hook": "நிர்மல் குமார் விமர்சனம்",
-          "search_phrase": "Udhayanithi Stalin",
-          "views": null,
-          "likes": null,
-          "error": "ConfigError: Channel 'trichy360students': environment variable 'YT_CLIENT_ID_TRICHY360STUDENTS' (from 'destination.client_id_secret') is not set",
-          "has_synthetic_voice": false,
-          "main_url": "https://www.youtube.com/watch?v=1tP5Vg0DhbE",
-          "crossposts": {},
-          "source_handle": "@rajtecinfotamil"
         }
       ],
       "crosspost": {
@@ -1662,6 +1662,30 @@
         }
       },
       "failures": [
+        {
+          "kind": "upload",
+          "subject": "Hindu Religious and Charitable Endowments Department report",
+          "error": "ConfigError: Channel 'trichy360students': environment variable 'YT_CLIENT_ID_TRICHY360STUDENTS' (from 'destination.client_id_secret') is not set",
+          "at_local": "02 Jan 2027, 3:30 AM"
+        },
+        {
+          "kind": "upload",
+          "subject": "குடிக்க தண்ணி இல்ல! | TVK Vijay விவாதம்",
+          "error": "ConfigError: Channel 'trichy360students': environment variable 'YT_CLIENT_ID_TRICHY360STUDENTS' (from 'destination.client_id_secret') is not set",
+          "at_local": "02 Jan 2027, 3:29 AM"
+        },
+        {
+          "kind": "video",
+          "subject": "#cmvijay #cmjosephvijay #thalapathy #tvk #tamiltrending #jananayagan #vijay #tamilshorts #dmk",
+          "error": "TI0C3cNljVI @19s: ConfigError: Channel 'trichy360students': environment variable 'YT_CLIENT_ID_TRICHY360STUDENTS' (from 'destination.client_id_secret') is not set",
+          "at_local": "02 Jan 2027, 3:28 AM"
+        },
+        {
+          "kind": "video",
+          "subject": "#cmvijay #cmjosephvijay #thalapathy #tvk #tamiltrending #jananayagan #vijay #tamilshorts #dmk",
+          "error": "iQUbptwzb-E @71s: ConfigError: Channel 'trichy360students': environment variable 'YT_CLIENT_ID_TRICHY360STUDENTS' (from 'destination.client_id_secret') is not set",
+          "at_local": "02 Jan 2027, 3:28 AM"
+        },
         {
           "kind": "upload",
           "subject": "Perungulam Panchayat corruption allegation: உண்மையான ஆதாரம்",
@@ -1757,41 +1781,11 @@
           "subject": "CM vijay coalition cabinet குறித்து நீங்கள் அறிந்ததா?",
           "error": "ConfigError: Channel 'trichy360students': environment variable 'YT_CLIENT_ID_TRICHY360STUDENTS' (from 'destination.client_id_secret') is not set",
           "at_local": "01 Jan 2027, 1:02 AM"
-        },
-        {
-          "kind": "upload",
-          "subject": "2026 TVK Vijay: எப்படி ஆட்சி அமைந்தது?",
-          "error": "ConfigError: Channel 'trichy360students': environment variable 'YT_CLIENT_ID_TRICHY360STUDENTS' (from 'destination.client_id_secret') is not set",
-          "at_local": "01 Jan 2027, 1:01 AM"
-        },
-        {
-          "kind": "upload",
-          "subject": "10 வருஷமா வீடு இல்லையா? | TVK Vetri Veeduthittam",
-          "error": "ConfigError: Channel 'trichy360students': environment variable 'YT_CLIENT_ID_TRICHY360STUDENTS' (from 'destination.client_id_secret') is not set",
-          "at_local": "01 Jan 2027, 12:59 AM"
-        },
-        {
-          "kind": "video",
-          "subject": "#cmvijay #cmjosephvijay #thalapathy #tvk #tamiltrending #jananayagan #vijay #tamilshorts #dmk",
-          "error": "FetchError: Whisper returned an empty transcript",
-          "at_local": "01 Jan 2027, 12:59 AM"
-        },
-        {
-          "kind": "video",
-          "subject": "#cmvijay #cmjosephvijay #thalapathy #tvk #tamiltrending #jananayagan #vijay #tamilshorts #dmk",
-          "error": "kwdYeSOSw_M @0s: ConfigError: Channel 'trichy360students': environment variable 'YT_CLIENT_ID_TRICHY360STUDENTS' (from 'destination.client_id_secret') is not set; kwdYeSOSw_M @38s: ConfigError: Channel 'trichy360students': environment variable 'YT_CLIENT_ID_TRICHY360STUDENTS' (from 'destination.client_id_secret') is not set",
-          "at_local": "01 Jan 2027, 12:59 AM"
         }
       ]
     }
   ],
   "chart_7d": [
-    {
-      "date": "2026-12-26",
-      "label": "Sat",
-      "uploads": 1,
-      "views": 61
-    },
     {
       "date": "2026-12-27",
       "label": "Sun",
@@ -1827,9 +1821,186 @@
       "label": "Fri",
       "uploads": 3,
       "views": 0
+    },
+    {
+      "date": "2027-01-02",
+      "label": "Sat",
+      "uploads": 2,
+      "views": 0
     }
   ],
   "runs": [
+    {
+      "id": 160,
+      "channel": "trichy360students",
+      "dry_run": false,
+      "started_at": "2027-01-01T21:58:09Z",
+      "started_local": "02 Jan 2027, 3:28 AM",
+      "duration_sec": 127.0,
+      "outcome": "failed",
+      "new_videos": 5,
+      "shorts_made": 0,
+      "shorts_uploaded": 0,
+      "error": "iQUbptwzb-E @71s: ConfigError: Channel 'trichy360students': environment variable 'YT_CLIENT_ID_TRICHY360STUDENTS' (from 'destination.client_id_secret') is not set; TI0C3cNljVI @19s: ConfigError: Channel 'trichy360students': environment variable 'YT_CLIENT_ID_TRICHY360STUDENTS' (from 'destination.client_id_secret') is not set; oPdpLPpi0-0: skipped - no eligible 30-60s clip starting and ending on a complete sentence with an exact transcript quote; upload skipped with warning; UNWIzKb32YM: skipped - no eligible 30-60s clip starting and ending on a complete sentence with an exact transcript quote; upload skipped with warning; iQUbptwzb-E @41s: upload blocked after regenerate - glossary/spelling/hook gate: hook gate: spoken hook scored 38 (WEAK) - needs WORKABLE >= 55; weakest STAKES: name what it costs them to keep doing it the current way; o_mG7w6i3X0: skipped - no eligible 30-60s clip starting and ending on a complete sentence with an exact transcript quote; upload skipped with warning",
+      "clips": [
+        {
+          "clip_id": 127,
+          "video_id": "iQUbptwzb-E",
+          "format": "question_hook",
+          "style": "news_clean",
+          "title": "குடிக்க தண்ணி இல்ல! | TVK Vijay விவாதம்",
+          "publish_at": "2027-01-02T03:30:00Z",
+          "file": "/data/shorts/repo/output/trichy360students/2027-01-02/iQUbptwzb-E_71_question_hook.mp4",
+          "status": "failed",
+          "youtube_video_id": null,
+          "error": "ConfigError: Channel 'trichy360students': environment variable 'YT_CLIENT_ID_TRICHY360STUDENTS' (from 'destination.client_id_secret') is not set",
+          "start": 71.5,
+          "end": 112.72,
+          "length_sec": 41.22,
+          "quote": ">> அதாவது இது கிட்டத்தட்ட 15 ஆண்டு காலத்துல இங்க யாரும் முறைப்படி எந்த வேலையும் செய்யல. எல்லாரும் வந்துருக்காங்க மாறி மாறி இருந்துருக்காங்க. >> யாரு யாரும் செய்யல சார். யாரும் செய்யல 15 வருஷமா. நீங்க வந்து இன்னைக்கு பாலிடிக்ஸ்க்கு வந்துருக்கீங்க சார். அதனால நீங்க யாரும் செய்யல. >> இல்ல இல்ல நான் ஆதாரம் இல்லாம பேச மாட்டேன். ஏன்னா இதுக்கு முன்ன ஆண்டவங்க முறைப்படி குடிக்க தண்ணி இல்ல. பெருகுளத்துல குடிக்க தண்ணி இருக்கா? இப்பமே எல்லா ஊரும் எல்லா வேலையும் >> குடிக்க தண்ணி இல்ல. தண்ணி இல்ல. யாராவது தண்ணி இல்லன்னு சொன்னா >> இல்ல இல்ல அது என்ன கேக்குறேன். ஆபீஸ்க்கு ரெண்டு குடத்தோட மேடம் வந்தாங்க. அது உங்களுக்கு தகவல் தெரியலையா? ஏய் மேடம் அது அதிகாரிங்க. என் பஞ்சாயத்துல இருக்கு தகவல் தெரியலையா?",
+          "corrected_text": {
+            "spoken_hook": "ஏன் நீங்கள் 15 ஆண்டுகளில் இந்த வேலையை இழக்கிறீர்கள்?",
+            "on_screen_hook": "15 வருஷ வேலை",
+            "commentary": "15 ஆண்டுகளாக அடிப்படை வசதிகள் செய்யப்படவில்லை என்று அதிகாரிகளிடம் மக்கள் கடும் வாக்குவாதம் செய்கின்றனர். குடிநீர் உள்ளிட்ட பிரச்சனைகள் குறித்து இந்த வீடியோவில் தெளிவாக விவாதிக்கப்பட்டுள்ளது.",
+            "title": "குடிக்க தண்ணி இல்ல! | TVK Vijay விவாதம்",
+            "description": "TVK Vijay அரசியல் களத்தில் 15 ஆண்டு கால அடிப்படை வசதிகள் பற்றிய விவாதம்.\nகுடிக்க தண்ணி கூட இல்லையா என்று அதிகாரிகளிடம் மக்கள் கேள்வி கேட்கும் காட்சி.\n\n15 வருடங்களாக பஞ்சாயத்தில் எந்த அடிப்படை வேலையும் செய்யவில்லை என்று அதிகாரிகளுடன் மக்கள் வாக்குவாதம் செய்கின்றனர். குடிநீர் பிரச்சனை மற்றும் சாக்கடை பிரச்சனைகள் குறித்து மக்கள் எழுப்பும் கேள்விகள் வைரலாகிறது.\n\n▶ Watch the full video: https://www.youtube.com/watch?v=iQUbptwzb-E\nCredit: @rajtecinfotamil - watch the full video on the original channel.\n\n#shorts #TVK #Vijay #TamilNews #tamileducation\n"
+          },
+          "proofread_changes": [],
+          "hook_verdict": 69,
+          "hook_ok": true,
+          "warnings": []
+        },
+        {
+          "video_id": "iQUbptwzb-E",
+          "style": "news_clean",
+          "format": "commentary_intro",
+          "start": 41.639,
+          "end": 71.87,
+          "title": "ஃபண்ட் முறைகேடு என்ன? TVK Vijay கேள்வி",
+          "status": "blocked",
+          "status_detail": "gate",
+          "error": null,
+          "warning": "iQUbptwzb-E @41s: upload blocked after regenerate - glossary/spelling/hook gate: hook gate: spoken hook scored 38 (WEAK) - needs WORKABLE >= 55; weakest STAKES: name what it costs them to keep doing it the current way",
+          "warnings": [
+            "iQUbptwzb-E @41s: upload blocked after regenerate - glossary/spelling/hook gate: hook gate: spoken hook scored 38 (WEAK) - needs WORKABLE >= 55; weakest STAKES: name what it costs them to keep doing it the current way"
+          ],
+          "proofread_changes": [],
+          "corrected_text": {
+            "spoken_hook": ">> பாதி பாதி நோய் எதுக்கு வரும்னு உங்களுக்கே தெரியும்.",
+            "on_screen_hook": "ஃபண்ட் முறைகேடு?",
+            "commentary": "சாக்கடை பிரச்சனை மற்றும் ஃபண்ட் பயன்பாடு குறித்து பொதுமக்கள் அதிகாரிகளிடம் கேள்வி எழுப்பும் பரபரப்பான காட்சி இது. இந்த விவாதத்தில் மக்கள் எழுப்பும் முக்கிய கேள்விகளை தெரிந்து கொள்ளுங்கள்.",
+            "title": "ஃபண்ட் முறைகேடு என்ன? TVK Vijay கேள்வி",
+            "description": "TVK Vijay கலந்துகொண்ட கூட்டத்தில் சாக்கடை பிரச்சனை மற்றும் ஃபண்ட் குறித்து பொதுமக்கள் கேள்வி.\nஅதிகாரிகளிடம் நேரடியாக கேள்வி எழுப்பிய இந்த விவாதத்தில் என்ன நடந்தது என்பதை பாருங்கள்.\n\nசாக்கடை பிரச்சனை மற்றும் ஃபண்ட் முறைகேடு குறித்து பொதுமக்கள் அதிகாரிகளிடம் கேள்வி எழுப்புகின்றனர். MLA ஃபண்ட் மற்றும் ஜெனரல் ஃபண்ட் செலவுகள் குறித்து இந்த விவாதம் தொடர்கிறது. முழு விவரங்களை அறிய வீடியோவை தொடர்ந்து பாருங்கள்.\n\n▶ Watch the full video: https://www.youtube.com/watch?v=iQUbptwzb-E\nCredit: @rajtecinfotamil - watch the full video on the original channel.\nAI voice was used for the opening hook in this Short.\n\n#shorts #TVKVijay #Thalapathy #TamilTrending #tamilnews\n"
+          }
+        },
+        {
+          "clip_id": 128,
+          "video_id": "TI0C3cNljVI",
+          "format": "commentary_intro",
+          "style": "news_clean",
+          "title": "Hindu Religious and Charitable Endowments Department report",
+          "publish_at": "2027-01-02T03:30:00Z",
+          "file": "/data/shorts/repo/output/trichy360students/2027-01-02/TI0C3cNljVI_19_commentary_intro.mp4",
+          "status": "failed",
+          "youtube_video_id": null,
+          "error": "ConfigError: Channel 'trichy360students': environment variable 'YT_CLIENT_ID_TRICHY360STUDENTS' (from 'destination.client_id_secret') is not set",
+          "start": 19.959,
+          "end": 60.119,
+          "length_sec": 53.65,
+          "quote": "காவேக்க அரசு ஆட்சி [இசை] பொறுப்பேற்ற பின் இதுவரை 768 திருக்கோயில்களில் குடமுழுக்கு நடைபெற்று உள்ளதாகவும் மேலும் 1186 [இசை] திருக்கோயில்களுக்கு திருப்பணி மேற்கொள்ள அனுமதி வழங்கப்பட்டு உள்ளதாகவும் இந்து சமய அறநிலையத்துறை தெரிவித்துள்ளது. மேலும் திருக்கோயில்களுக்கு சொந்தமான அசையா சொத்துக்களை முறையாக பராமரித்து குத்தகை [இசை] மற்றும் வாடகை உள்ளிட்ட வருவாய் இனங்களை சீரமைத்ததன் மூலம் இதுவரை 312.25 [இசை] கோடி ரூபாய் வருவாய் ஈட்டப்பட்டு உள்ளதாகவும் 264 கோடி ரூபாய் மதிப்பிலான [இசை] கோயில் சொத்துக்கள் மீட்கப்பட்டு உள்ளதாகவும் அறநிலையத்துறை வெளியிட்டுள்ள [இசை] அறிக்கையில் தெரிவிக்கப்பட்டுள்ளது.",
+          "corrected_text": {
+            "spoken_hook": "ஏன் நீங்கள் 264 கோடி ரூபாய் கோயில் சொத்துக்களை இழக்கிறீர்கள்?",
+            "on_screen_hook": "768 குடமுழுக்கு",
+            "commentary": "இந்து சமய அறநிலையத்துறை வெளியிட்டுள்ள புதிய அறிக்கையின் முக்கிய விவரங்களை இக்காணொளி விளக்குகிறது. கோயில்களில் குடமுழுக்கு மற்றும் சொத்து மீட்பு குறித்த புள்ளிவிவரங்களை மாணவர்கள் மற்றும் பொதுமக்கள் அறிந்து கொள்ளலாம்.",
+            "title": "Hindu Religious and Charitable Endowments Department report",
+            "description": "Hindu Religious and Charitable Endowments Department report பற்றிய முழுமையான விவரங்கள் இங்கே.\n768 கோயில்களில் குடமுழுக்கு மற்றும் 264 கோடி ரூபாய் சொத்துக்கள் மீட்பு பற்றிய புள்ளிவிவரங்கள்.\n\nஇந்து சமய அறநிலையத்துறை வெளியிட்ட அறிக்கையின்படி, 768 திருக்கோயில்களில் குடமுழுக்கு நடைபெற்றுள்ளது. மேலும் 264 கோடி ரூபாய் மதிப்பிலான கோயில் சொத்துக்கள் மீட்கப்பட்டுள்ளதாக தெரிவிக்கப்பட்டுள்ளது.\n\n▶ Watch the full video: https://www.youtube.com/watch?v=TI0C3cNljVI\nCredit: @rajtecinfotamil - watch the full video on the original channel.\nAI voice was used for the opening hook in this Short.\n\n#shorts #TamilNadu #HinduReligiousEndowments #Temple #TNNews\n"
+          },
+          "proofread_changes": [],
+          "hook_verdict": 65,
+          "hook_ok": true,
+          "warnings": []
+        }
+      ]
+    },
+    {
+      "id": 159,
+      "channel": "savukku",
+      "dry_run": false,
+      "started_at": "2027-01-01T21:56:21Z",
+      "started_local": "02 Jan 2027, 3:26 AM",
+      "duration_sec": 108.0,
+      "outcome": "ok",
+      "new_videos": 0,
+      "shorts_made": 1,
+      "shorts_uploaded": 1,
+      "error": "XGH3sIoTaY0: skipped - no eligible 30-60s clip starting and ending on a complete sentence with an exact transcript quote (104.9-141.7s: quote is not an exact substring of the transcript; 232.2-283.4s: quote starts mid-sentence or mid-word; 525.9-579.6s: quote is not an exact substring of the transcript; 747.4-780.8s: quote is not an exact substring of the transcript); upload skipped with warning; TFjzEmpDGSQ @0s: upload blocked after regenerate - glossary/spelling/hook gate: hook gate: spoken hook scored 52 (WEAK) - needs WORKABLE >= 55; weakest SPECIFICITY: swap one adjective for a number, a name or a date",
+      "clips": [
+        {
+          "clip_id": 126,
+          "video_id": "PauWumlB6i0",
+          "format": "question_hook",
+          "style": "arasiyal_poster",
+          "title": "ரீல்ஸ் போட ரூ.2 லட்சம் வழங்குவது முறையா?",
+          "publish_at": "2027-01-02T06:30:00Z",
+          "file": "/data/shorts/repo/output/savukku/2027-01-02/PauWumlB6i0_43_question_hook.mp4",
+          "status": "scheduled",
+          "youtube_video_id": "56aGeM1-o7U",
+          "error": null,
+          "start": 43.25,
+          "end": 90.92,
+          "length_sec": 47.67,
+          "quote": "எதிலிருந்து இந்த பணம் கொடுக்கப்படுகிறது என்று பார்த்தால், தொகுதி மேம்பாட்டு நிதியிலிருந்து இந்த பணம் கொடுக்கப்படுகிறது. தொகுதி மேம்பாட்டு நிதி எதற்கு என்றால், தொகுதியை மேம்படுத்த. >> அதுலதான் தெரு விளக்கு, அந்த தெருவுல ரோடு போடுறது எல்லாம். >> எல்லாமே ஸ்கூல் கட்டலாம், பில்டிங்ஸ் கட்டலாம், ரோடு போடலாம், குளம் வெட்டலாம், மராமத்து வேலைகளை பண்ணலாம். இதற்காகத்தான் அந்த பணம். சோ, சம்பந்தப்பட்ட மக்கள் பிரதிநிதி அந்த ப்ரோபோசல கலெக்டர்ட்ட அனுப்புவாரு. கலெக்டர் ஓகே, இத சாங்க்ஷன் பண்ணலாம் சார் அப்படின்ட்டு அவரு சாங்க்ஷன் பண்ண உடனே அது ஒரு கான்ட்ராக்டருக்கு வேலையாக கொடுக்கப்படும். அதுலதான் கமிஷன் வாங்கிப்பாங்க வழக்கமா. எப்படியாவது ஒரு வேலையாவது நடக்கும். ஒரு பள்ளிக்கூடம் கட்டுறாங்க, ஒரு ரோடு போடுறாங்க, ஒரு வாட்டர் டேங்க் கட்டுறாங்கன்னு வச்சுக்க. இதுக்கெல்லாம் ப்ராஜெக்ட் ரிப்போர்ட் வேணும், பில் வவுச்சர் ரெடி பண்ணனும், ஒர்க் நடக்குதான்னு இன்ஸ்பெக்ட் பண்ணனும். இந்த வேலைகளை முழுக்க முழுக்க செயல்படுத்துவது அரசுத்துறைகள்.",
+          "corrected_text": {
+            "spoken_hook": "ஏன் நீங்கள் 2 லட்சம் ரூபாய் தவறு செய்கிறீர்கள்?",
+            "on_screen_hook": "ரீல்ஸ் போட ரூ.2 லட்சம் வழங்குவது சரியா?",
+            "commentary": "தொகுதி மேம்பாட்டு நிதியிலிருந்து ரீல்ஸ் போடுவதற்கு பணம் கொடுக்கப்படுவது குறித்து இந்த கிளிப் விவரிக்கிறது. மக்கள் பணத்தை எப்படி முறைகேடு செய்கிறார்கள் என்பதை இதில் தெரிந்து கொள்ளலாம்.",
+            "title": "ரீல்ஸ் போட ரூ.2 லட்சம் வழங்குவது முறையா?",
+            "description": "Savukku Media analysis on Tamil Nadu politics and constituency development fund usage.\nஏன் தொகுதி மேம்பாட்டு நிதியிலிருந்து ரீல்ஸ் போட பணம் கொடுக்கப்படுகிறது?\n\nதொகுதி மேம்பாட்டு நிதியை எதற்காகப் பயன்படுத்த வேண்டும் என்பதைப் பற்றியும், அதில் நடக்கும் முறைகேடுகள் குறித்தும் Savukku Media சேனலில் அலசப்படுகிறது.\n\n▶ Watch the full video: https://www.youtube.com/watch?v=PauWumlB6i0\nCredit: @savukkumedianetwork (Savukku Media Network) - watch the full video on the main channel.\n\n#shorts #SavukkuShankar #TamilNaduPolitics #TamilNews #SavukkuMedia\n"
+          },
+          "proofread_changes": [],
+          "hook_verdict": 65,
+          "hook_ok": true,
+          "warnings": []
+        },
+        {
+          "video_id": "TFjzEmpDGSQ",
+          "style": "arasiyal_poster",
+          "format": "commentary_intro",
+          "start": 0.0,
+          "end": 42.923,
+          "title": "உதயநிதி ஸ்டாலின் பேச்சில் தவறு ஏன்?",
+          "status": "blocked",
+          "status_detail": "gate",
+          "error": null,
+          "warning": "TFjzEmpDGSQ @0s: upload blocked after regenerate - glossary/spelling/hook gate: hook gate: spoken hook scored 52 (WEAK) - needs WORKABLE >= 55; weakest SPECIFICITY: swap one adjective for a number, a name or a date",
+          "warnings": [
+            "TFjzEmpDGSQ @0s: upload blocked after regenerate - glossary/spelling/hook gate: hook gate: spoken hook scored 52 (WEAK) - needs WORKABLE >= 55; weakest SPECIFICITY: swap one adjective for a number, a name or a date"
+          ],
+          "proofread_changes": [],
+          "corrected_text": {
+            "spoken_hook": "உதயநிதி விவகாரத்தில் நீங்கள் ஏன் தவறு செய்கிறீர்கள்?",
+            "on_screen_hook": "உதயநிதி விவகாரம்\nதிமுக எதிர்காலம் என்ன?",
+            "commentary": "உதயநிதியின் சர்ச்சை பேச்சு மற்றும் அவரது பி.ஏ செந்தில் குறித்து சவுக்கு சங்கர் கடுமையாக விமர்சிக்கிறார். கட்சியை எதை நோக்கி கொண்டு செல்கிறார்கள் என்பதை ஸ்டாலின் புரிந்து கொள்ள வேண்டும் என்பதை இந்த வீடியோவில் விளக்குகிறார்.",
+            "title": "உதயநிதி ஸ்டாலின் பேச்சில் தவறு ஏன்?",
+            "description": "உதயநிதி ஸ்டாலின் பேச்சு மற்றும் அவரது பி.ஏ செந்தில் குறித்து சவுக்கு சங்கர் விமர்சனம்.\nதிமுக கட்சி எதை நோக்கி போகிறது என்று ஸ்டாலின் யோசிக்க வேண்டும்.\n\nஉதயநிதி ஸ்டாலின் மேடைகளில் பேசும் விதம் மற்றும் அவரது பி.ஏ செந்தில் குறித்து சவுக்கு சங்கர் கடுமையாக விமர்சிக்கிறார். அடிப்படை புத்தியை மாற்றாவிட்டால் கட்சி என்னவாகும் என்று கேள்வி எழுப்புகிறார்.\n\n▶ Watch the full video: https://www.youtube.com/watch?v=TFjzEmpDGSQ\nCredit: @savukkumedianetwork (Savukku Media Network) - watch the full video on the main channel.\nAI voice was used for the opening hook in this Short.\n\n#shorts #SavukkuShankar #UdhayanidhiStalin #TamilNaduPolitics #DMK\n"
+          }
+        }
+      ]
+    },
+    {
+      "id": 158,
+      "channel": "pdoggspeaks",
+      "dry_run": false,
+      "started_at": "2027-01-01T21:56:21Z",
+      "started_local": "02 Jan 2027, 3:26 AM",
+      "duration_sec": 0.0,
+      "outcome": "idle",
+      "new_videos": 0,
+      "shorts_made": 0,
+      "shorts_uploaded": 0,
+      "error": null,
+      "clips": []
+    },
     {
       "id": 157,
       "channel": "trichy360students",
@@ -3428,188 +3599,41 @@
           "warnings": []
         }
       ]
-    },
-    {
-      "id": 135,
-      "channel": "savukku",
-      "dry_run": false,
-      "started_at": "2026-12-30T18:58:55Z",
-      "started_local": "31 Dec 2026, 12:28 AM",
-      "duration_sec": 116.0,
-      "outcome": "ok",
-      "new_videos": 2,
-      "shorts_made": 2,
-      "shorts_uploaded": 2,
-      "error": null,
-      "clips": [
-        {
-          "clip_id": 93,
-          "video_id": "5nVGWyayVx8",
-          "format": "hook_card",
-          "style": "arasiyal_poster",
-          "title": "23 அதிகாரிகளை பைபாஸ் செய்த Siddique நியமனம்!",
-          "publish_at": "2026-12-31T06:30:00Z",
-          "file": "/data/shorts/repo/output/savukku/2026-12-31/5nVGWyayVx8_16_commentary_intro.mp4",
-          "status": "scheduled",
-          "youtube_video_id": "ymYW3D6I9Yo",
-          "error": null,
-          "start": 16.749,
-          "end": 67.078,
-          "length_sec": 50.329,
-          "quote": "இந்த சர்வீஸ்ல ஐஏஎஸ் ஆகட்டும், ஐபிஎஸ் ஆகட்டும் இந்த சீனியாரிட்டின்றது ரொம்ப ரொம்ப முக்கியம். கடந்த காலங்களில் இது போன்ற சிக்கல் நடந்திருக்கிறது. நிதித்துறை செயலாளராக திரு உதயச்சந்திரன் அவர்கள் இருந்தபோது அவர்தான் கவர்மெண்ட்டே நடத்துனாருன்னு உங்களுக்கு தெரியும். அவரு நம்ம நம்மதான் கவர்மெண்ட்ட நடத்துறோம்ன்ற கித்தாப்புல இவரை விட சீனியர் ஆபீசர்ஸ் இருப்பாங்கல்ல அவங்க எல்லாம் போன் பண்ணி ஆபீஸ்க்கு மீட்டிங்க்கு வாங்கன்றது. அவிங்க நீ யாரு என்ன மீட்டிங் கூப்பிடுறது? நான் பேர் சொல்ல விரும்பல. நீ யாரு? வர முடியாது. ஒண்ணுமே பண்ண முடியாது. அண்ட் டிபார்ட்மெண்டல் செக்ரட்டரிஸ்க்கு இன்ஸ்ட்ரக்ஷன் ஏதாவது கம்யூனிகேட் பண்ணனும்னா த்ரூ சீஃப் செக்ரட்டரி தான் சொல்லுவாங்க. இன்னைக்கு திரு சாய்குமார் கிட்ட இன்ஸ்ட்ரக்ஷன் சொன்னோம்னா அவரு கூப்பிட்டு சொல்றாரு ஏம்பா இத பண்ணுப்பா அப்படின்றாரு. அவர்கள் அதை செய்வாங்க. இவரு 23 பேரை பைபாஸ் பண்ணிட்டு வந்திருக்காரு. சித்திக்கி. கூப்பிட்டு இந்த மாதிரிங்க சிஎம் ஆபீஸ்ல இந்த மாதிரி ஒரு விஷயம் சொன்னாங்க அதை செய்யுங்கன்னு சொன்னா ரைட் ரைட் வை. அப்படின்னு வச்சிருவாங்க. செய்ய மாட்டாங்க.",
-          "corrected_text": {
-            "spoken_hook": "ஏன் நீங்கள் 23 அதிகாரிகளை இழக்க தவறிவிட்டீர்கள்?",
-            "on_screen_hook": "23 அதிகாரிகளை பைபாஸ் செய்த சித்திக் நியமனம்!",
-            "commentary": "ஐஏஎஸ் மற்றும் ஐபிஎஸ் நியமனங்களில் சீனியாரிட்டி எத்தகைய சிக்கல்களை உருவாக்குகிறது என்பதை இந்த காணொளி விளக்குகிறது. 23 அதிகாரிகளை பைபாஸ் செய்து நியமிக்கப்பட்ட சித்திக் விவகாரத்தில் மூத்த அதிகாரிகளின் அதிருப்தியை இதில் பார்க்கலாம்.",
-            "title": "23 அதிகாரிகளை பைபாஸ் செய்த Siddique நியமனம்!",
-            "description": "Siddique IAS நியமனம் மற்றும் சீனியாரிட்டி விவகாரத்தில் மூத்த அதிகாரிகளின் அதிருப்தி அலசல்.\n23 அதிகாரிகளை பைபாஸ் செய்து நியமிக்கப்பட்டதால் அரசுத்துறையில் ஏற்பட்டியுள்ள சிக்கல் என்ன?\n\nஐஏஎஸ் மற்றும் ஐபிஎஸ் துறைகளில் சீனியாரிட்டியின் முக்கியத்துவம் குறித்தும், Siddique நியமனத்தால் மூத்த அதிகாரிகளிடம் ஏற்படும் அதிருப்தி குறித்தும் Savukku Shankar விவரிக்கிறார். மேலும் அறிய முழு காணொளியைக் காணுங்கள்.\n\n▶ Watch the full video: https://www.youtube.com/watch?v=5nVGWyayVx8\nCredit: @savukkumedianetwork (Savukku Media Network) - watch the full video on the main channel.\nAI voice was used for the opening hook in this Short.\n\n#shorts #SavukkuShankar #TamilNaduPolitics #DMK #TamilNews\n"
-          },
-          "proofread_changes": [],
-          "hook_verdict": 65,
-          "hook_ok": true,
-          "warnings": []
-        },
-        {
-          "clip_id": 94,
-          "video_id": "-Tzh6ltI1uk",
-          "format": "hook_card",
-          "style": "arasiyal_poster",
-          "title": "தமிழ்நாடு GST வருவாய் சரிவு | 50,000 கோடி முடக்கம் ஏன்?",
-          "publish_at": "2026-12-31T13:30:00Z",
-          "file": "/data/shorts/repo/output/savukku/2026-12-31/-Tzh6ltI1uk_0_commentary_intro.mp4",
-          "status": "scheduled",
-          "youtube_video_id": "L7tKpRv_djU",
-          "error": null,
-          "start": 0.02,
-          "end": 41.35,
-          "length_sec": 41.33,
-          "quote": "கரஸ்பாண்டிங் பீரியட்ல தெலுங்கானா 14% வளர்ச்சி ஜிஎஸ்டி, கேரளா 12%, கர்நாடகா 9%, ஆந்திரா 6%, தமிழ்நாடு மட்டும் -4%. இது நாம் ஏற்கனவே விவாதித்த விஷயத்தோட நீட்சி தான் இது. 57,000 கோடி கேப்பிடல் எக்ஸ்பெண்டிச்சர்ல 50,000 கோடிய நீங்க அப்படியே பதுக்கி வச்சிட்டீங்கன்னா, அந்த 50,000 கோடி சந்தைக்கு வரல. இன்னைக்கு அந்த 50,000 கோடி உங்ககிட்ட இருக்கு. அந்த 50,000 கோடி வெளியில வந்திருந்துச்சுன்னா, எலக்ட்ரிக் ஒயர் விக்கிறவன்ட்ட போயிருக்கணும், சிமெண்ட் வியாபாரி கிட்ட போயிருக்கும், செங்கல் விக்கிறவன்ட்ட போயிருக்கும், மணல் விக்கிறவன்ட்ட போயிருக்கும், கம்பி விக்கிறவன்ட்ட போயிருக்கும், தொழிலாளிக்கு கூலியா போயிருக்கும். இவ்வளவு இடங்களில் இந்த பணம் சந்தைக்கு வந்திருக்கும். ஒவ்வொரு தரப்பும் போய் மார்க்கெட்ல செலவு பண்ணுவாங்க. அதுதான் வரி வருவாயை ஏத்தும்.",
-          "corrected_text": {
-            "spoken_hook": "ஏன் நீங்கள் -4% ஜிஎஸ்டி வீழ்ச்சியை இழக்கிறீர்கள்?",
-            "on_screen_hook": "தெலுங்கானா 14% வளர்ச்சி, தமிழ்நாடு -4% சரிவு ஏன்?",
-            "commentary": "மக்களவையில் பதிவு செய்யப்பட்ட ஜிஎஸ்டி சரிவு பற்றிய அதிர்ச்சி தரும் புள்ளிவிவரங்களை இந்த காணொளி விளக்குகிறது. மூலதன செலவு முடக்கப்பட்டதன் பின்னணியில் உள்ள பொருளாதார காரணங்களை இதில் தெரிந்து கொள்ளலாம்.",
-            "title": "தமிழ்நாடு GST வருவாய் சரிவு | 50,000 கோடி முடக்கம் ஏன்?",
-            "description": "தமிழ்நாடு GST வரி வருவாய் -4% சரிந்தது ஏன் என்பதன் அதிர்ச்சி தரும் புள்ளிவிவரங்கள்.\nமக்களவையில் வெளியான தகவல்களும் மூலதன செலவு முடக்கப்பட்டதற்கான காரணமும்.\n\nதெலுங்கானா, கேரளா போன்ற மாநிலங்களுடன் ஒப்பிடும்போது தமிழ்நாட்டின் ஜிஎஸ்டி வருவாய் -4% சரிந்துள்ளது. 50,000 கோடி மூலதன செலவு தொகை சந்தைக்கு வராததே இந்த பொருளாதார சரிவுக்கான காரணம் என்பதை மக்களவை புள்ளிவிவரங்களுடன் விளக்குகிறது இந்த வீடியோ.\n\n▶ Watch the full video: https://www.youtube.com/watch?v=-Tzh6ltI1uk\nCredit: @savukkumedianetwork (Savukku Media Network) - watch the full video on the main channel.\nAI voice was used for the opening hook in this Short.\n\n#shorts #SavukkuShankar #TamilNaduPolitics #TamilNews #SavukkuMedia\n"
-          },
-          "proofread_changes": [],
-          "hook_verdict": 65,
-          "hook_ok": true,
-          "warnings": []
-        }
-      ]
-    },
-    {
-      "id": 134,
-      "channel": "pdoggspeaks",
-      "dry_run": false,
-      "started_at": "2026-12-30T18:58:54Z",
-      "started_local": "31 Dec 2026, 12:28 AM",
-      "duration_sec": 1.0,
-      "outcome": "idle",
-      "new_videos": 0,
-      "shorts_made": 0,
-      "shorts_uploaded": 0,
-      "error": null,
-      "clips": []
-    },
-    {
-      "id": 133,
-      "channel": "trichy360students",
-      "dry_run": false,
-      "started_at": "2026-12-30T14:40:34Z",
-      "started_local": "30 Dec 2026, 8:10 PM",
-      "duration_sec": 187.0,
-      "outcome": "failed",
-      "new_videos": 1,
-      "shorts_made": 0,
-      "shorts_uploaded": 0,
-      "error": "9yn3IUuMFrw @61s: ConfigError: Channel 'trichy360students': environment variable 'YT_CLIENT_ID_TRICHY360STUDENTS' (from 'destination.client_id_secret') is not set; 9yn3IUuMFrw @27s: ConfigError: Channel 'trichy360students': environment variable 'YT_CLIENT_ID_TRICHY360STUDENTS' (from 'destination.client_id_secret') is not set; oUWoKQ-NC88 @62s: ConfigError: Channel 'trichy360students': environment variable 'YT_CLIENT_ID_TRICHY360STUDENTS' (from 'destination.client_id_secret') is not set",
-      "clips": [
-        {
-          "clip_id": 90,
-          "video_id": "9yn3IUuMFrw",
-          "format": "question_hook",
-          "style": "news_clean",
-          "title": "Vijayakanth Rajini Kamal Nadigar Sangam: கடன் அடைத்த கதை!",
-          "publish_at": "2026-12-31T03:30:00Z",
-          "file": "/data/shorts/repo/output/trichy360students/2026-12-30/9yn3IUuMFrw_61_question_hook.mp4",
-          "status": "failed",
-          "youtube_video_id": null,
-          "error": "ConfigError: Channel 'trichy360students': environment variable 'YT_CLIENT_ID_TRICHY360STUDENTS' (from 'destination.client_id_secret') is not set",
-          "start": 61.493,
-          "end": 95.207,
-          "length_sec": 33.714,
-          "quote": "நேரா ரஜினி சார் பாஷா ஷூட்டிங்ல இருந்தாரு. நானும் கூட போயிருந்தேன். அண்ணே நம்ம வந்து விழா எடுக்குறோம்னா நடிகர் சங்க கடன் அடைக்கிறதுக்கு நீங்களும் வரணும்னு. அப்படியா? வரணுமான்னாரு. ஆமாண்ணா நீங்க வரணும்னா ஓகே அப்படின்ட்டாரு. கமலஹாசன் வீட்டுக்கு போனோம். அப்புறம் ஓகேன்ட்டாரு. எல்லா ஆர்டிஸ்ட்டையும் அழைச்சுக்கிட்டு தனி பிளைட் எல்லாருக்கும். எல்லாரையும் ஒரே பிளைட்ல அழைச்சிட்டு போயிட்டு ஃபங்ஷன் நடத்தி, அடுத்து சாமுவேல் மலேசியா மந்திரி தான் இருந்தாரு. அவங்க வைஃப் ருக்மணி அம்மா இவ்வளவு தூரம் சம்பாதிக்கிறீங்க, கடன் சங்கம் அடைக்க முடியலன்னு கிண்டலா பண்ணது. அடுத்து சாமுவேல் வைஃப் ருக்மணி அம்மான்னு இவ்வளவு சம்பாதிக்கிறீங்க, ஏன் உங்களால நடத்த முடியலையான்னு கேக்குறான். நடத்தி நடத்தி அதுல ஏமாத்த பாத்தானுங்க. பெரிய பிரச்சனை வந்து ஒரு கோடி 70 லட்சம் ரூபா கலெக்ட் ஆச்சு. அதை கொண்டு வந்து வச்சு நடிகர் சங்கத்தை மீட்டு கையில கொடுத்தான். அப்பா வரண்டாப்பா.",
-          "corrected_text": {
-            "spoken_hook": "ஏன் நீங்கள் ஒரு கோடி 70 லட்சம் இழக்கக் கூடாது?",
-            "on_screen_hook": "நடிகர் சங்கம் மீட்பு!",
-            "commentary": "நடிகர் சங்க கடனை அடைக்க விஜயகாந்த் எப்படி ரஜினி மற்றும் கமலை தனி விமானத்தில் அழைத்துச் சென்று ஒரு கோடி எழுபது லட்சம் ரூபாய் வசூலித்தார் என்பதை தியாகு விளக்குகிறார். இந்த சுவாரஸ்யமான பின்னணி தகவலை இக் கிளிப் மூலம் தெரிந்து கொள்ளுங்கள்.",
-            "title": "Vijayakanth Rajini Kamal Nadigar Sangam: கடன் அடைத்த கதை!",
-            "description": "Vijayakanth, Rajini மற்றும் Kamal Haasan இணைந்து Nadigar Sangam கடனை அடைத்த வரலாறு.\nமலேசியாவில் நடந்த நட்சத்திர கலை விழா மற்றும் திரைக்கு பின்னால் நடந்த சுவாரஸ்யமான உண்மை.\n\nவிஜயகாந்த் முயற்சியால் நடிகர் சங்க கடன் அடைக்க ரஜினி மற்றும் கமல் எப்படி உதவினார்கள் என்பதை நடிகர் தியாகு விவரிக்கிறார். மலேசியாவில் நடந்த கலை விழாவும் 1 கோடியே 70 லட்சம் ரூபாய் வசூலும் பற்றி இதில் பேசப்படுகிறது.\n\n▶ Watch the full video: https://www.youtube.com/watch?v=9yn3IUuMFrw\nCredit: @jeyasdo - watch the full video on the original channel.\n\n#shorts #Vijayakanth #Rajinikanth #KamalHaasan #NadigarSangam\n"
-          },
-          "proofread_changes": [],
-          "hook_verdict": 65,
-          "hook_ok": true,
-          "warnings": []
-        },
-        {
-          "clip_id": 91,
-          "video_id": "9yn3IUuMFrw",
-          "format": "commentary_intro",
-          "style": "news_clean",
-          "title": "Nadigar Sangam history: விஜயகாந்த் எப்படி மீட்டார்?",
-          "publish_at": "2026-12-31T03:30:00Z",
-          "file": "/data/shorts/repo/output/trichy360students/2026-12-30/9yn3IUuMFrw_27_commentary_intro.mp4",
-          "status": "failed",
-          "youtube_video_id": null,
-          "error": "ConfigError: Channel 'trichy360students': environment variable 'YT_CLIENT_ID_TRICHY360STUDENTS' (from 'destination.client_id_secret') is not set",
-          "start": 27.279,
-          "end": 61.863,
-          "length_sec": 45.574,
-          "quote": "தலைவர் ஆனவுடனே எம்ஜிஆர் வாங்கி கொடுத்த இடம். இந்த இடம் எம்ஜிஆர் வாங்கி கொடுத்த இடம். 16 கிரவுண்டோ, 17 கிரவுண்டோ அது எனக்கு தெரியல. நடிகர் சங்கத்தை கட்டுனது நடிகர் திலகம் சிவாஜி கணேசன் அவர்கள். ஒரு 17 லோன் வாங்கி ஸ்டேட் பேங்க் ஆப் இந்தியால லோன் வாங்கி அது கட்டுனது. கட்டுன உடனே பல அரசியல் உள்ளார புகுந்துச்சு. எஸ் எஸ் ராஜேந்திரன், ஐசரி வேலன் இப்படி எல்லாம் உள்ளார வந்துருச்சு. இதுல கடன் வந்து கரண்ட் பில்லே 11 லட்சம் ரூபாய் கட்டல. இதுக்கு நடுவுல பாத்தீங்கன்னா விஜயகாந்த் போனான். என்னடா இப்படி இருக்க? ஏதாவது பண்ணனும்டா நம்மன்னு சொல்லிட்டு பாரின்ல போய் ஒரு சிங்கப்பூர், மலேசியால போய் விழா எடுப்போம். நட்சத்திர கலை விழா எடுப்போம். நீயே ரஜினி, கமல் வரணும். எல்லா நடிகர்களும் வரணும். பிச்சிப்புடும் பிச்சி அப்படின்ட்டான்.",
-          "corrected_text": {
-            "spoken_hook": "ஏன் நீங்கள் 17 லோனை நினைத்து ஆபத்தை இழக்கப் போகிறீர்கள்?",
-            "on_screen_hook": "11 லட்சம் கடன்",
-            "commentary": "நடிகர் சங்க வரலாற்றில் எம்ஜிஆர் மற்றும் சிவாஜி பங்களிப்பை தியாகு விவரிக்கிறார். நடிகர் சங்கக் கடனை அடைக்க விஜயகாந்த் எடுத்த முயற்சிகளைப் பற்றி இப்படத்தில் அறியலாம்.",
-            "title": "Nadigar Sangam history: விஜயகாந்த் எப்படி மீட்டார்?",
-            "description": "Nadigar Sangam history குறித்து நடிகர் தியாகு பகிர்ந்த சுவாரஸ்யமான தகவல்.\nஎம்ஜிஆர், சிவாஜி மற்றும் விஜயகாந்த் பற்றிய முழு வரலாறு இதோ!\n\nஎம்ஜிஆர் வாங்கி கொடுத்த இடம் மற்றும் சிவாஜி கணேசன் கட்டிய தென்னிந்திய நடிகர் சங்கத்தின் பின்னணியை தியாகு விளக்குகிறார். கடன் பிரச்சனையை தீர்க்க விஜயகாந்த் நட்சத்திர கலை விழா நடத்திய வரலாற்றை இதில் காணலாம்.\n\n▶ Watch the full video: https://www.youtube.com/watch?v=9yn3IUuMFrw\nCredit: @jeyasdo - watch the full video on the original channel.\nAI voice was used for the opening hook in this Short.\n\n#shorts #NadigarSangam #Vijayakanth #SivajiGanesan #MGR\n"
-          },
-          "proofread_changes": [],
-          "hook_verdict": 65,
-          "hook_ok": true,
-          "warnings": []
-        },
-        {
-          "clip_id": 92,
-          "video_id": "oUWoKQ-NC88",
-          "format": "hook_card",
-          "style": "news_clean",
-          "title": "Edappadi Palaniswami ADMK politics: வாக்கு வங்கியை இழந்தது",
-          "publish_at": "2026-12-31T03:30:00Z",
-          "file": "/data/shorts/repo/output/trichy360students/2026-12-30/oUWoKQ-NC88_62_hook_card.mp4",
-          "status": "failed",
-          "youtube_video_id": null,
-          "error": "ConfigError: Channel 'trichy360students': environment variable 'YT_CLIENT_ID_TRICHY360STUDENTS' (from 'destination.client_id_secret') is not set",
-          "start": 62.017,
-          "end": 96.61,
-          "length_sec": 34.593,
-          "quote": "உங்களை விட்டு நீங்க போனவங்க தானங்க அதிகம். இந்த நீங்க தலைவரா பொறுப்பேத்த பிறகு கட்சியில இருந்து எவ்வளவு பேர் போனாங்க? ஜெயலலிதாவை விடவா நீங்கள் பெரிய தலைவர்? தன்னை மிக கடுமையாக விமர்சித்தவர்களை கூட அவர் தன்னுடன் சேர்த்துக் கொண்டார். நீங்க எல்லாரையும் வெளியில அனுப்புனீங்க. ஓபிஎஸ், செங்கோட்டையன், ஜெயசித்ரா பிரபாகரன், மனோஜ் பாண்டியன், வைத்திலிங்கம், அன்வர் ராஜா இன்னைக்கு எல்லாரையும் வெளியில அனுப்பிட்டு கடைசில நீங்க என்ன சாதிச்சீங்க? கட்சியை கொண்டு போய் திமுக கிட்ட அடகு வச்சீங்க. அவ்வளவுதான். உங்க வாக்கு வங்கி விஜய் கிட்ட போயிடுச்சு. டிவிகே, டிஎம்கேன்றது தான் தமிழ்நாடு அரசியல். ஏடிஎம் கே எங்க? நம்ம யாராவது பேசுறோமா? பொதுக்குழுன்றதுனால பேசுறோம். இல்லாட்டி இதை பத்தி பேசுறோமா? திமுகவுக்கும் தாவேகாவுக்கும் தான் இன்னைக்கு போட்டி. நீங்க எங்க இருக்கீங்க களத்துல? இல்லவே இல்லையே. கட்சியும் உங்களை விட்டு போயிடுச்சு. தலைவர்களும் உங்களை விட்டு போயிட்டாங்க. ஆகவே மிக பலவீனமான நிலையில் தான் அதிமுக இருக்கிறது.",
-          "corrected_text": {
-            "spoken_hook": "என்ன தவறு செய்து உங்கள் வாக்கு வங்கியை இழக்கிறீர்கள்?",
-            "on_screen_hook": "யார் காரணம்?",
-            "commentary": "ஜெயலலிதாவைத் தொடர்ந்து அதிமுகவில் ஏற்பட்ட சரிவு மற்றும் தலைவர்களின் விலகல் குறித்து இக்கட்டுரையில் விவாதிக்கப்படுகிறது. எடப்பாடி பழனிசாமியின் அரசியல் நடவடிக்கைகள் மற்றும் கட்சியின் தற்போதைய பலவீனமான நிலையை தெளிவுபடுத்துகிறது.",
-            "title": "Edappadi Palaniswami ADMK politics: வாக்கு வங்கியை இழந்தது",
-            "description": "Edappadi Palaniswami ADMK politics நிலவரம் என்னவென்று இந்த காணொளியில் பாருங்கள்.\nஅதிமுகவை விட்டு தலைவர்கள் சென்றதும் வாக்கு வங்கி குறைந்ததும் ஏன்?\n\nஅதிமுகவில் இருந்து விலகிய தலைவர்களையும் கட்சியின் தற்போதைய பலவீனமான நிலையையும் விமர்சிக்கும் பகுதி. வாக்கு வங்கி சரிந்ததற்கான காரணங்களை தெளிவுபடுத்துகிறது.\n\n▶ Watch the full video: https://www.youtube.com/watch?v=oUWoKQ-NC88\nCredit: @jeyasdo - watch the full video on the original channel.\nAI voice was used for the opening hook in this Short.\n\n#shorts #ADMK #EdappadiPalaniswami #TamilNaduPolitics #TVK\n"
-          },
-          "proofread_changes": [],
-          "hook_verdict": 55,
-          "hook_ok": true,
-          "warnings": []
-        }
-      ]
     }
   ],
   "failures": [
+    {
+      "kind": "upload",
+      "channel": "trichy360students",
+      "subject": "Hindu Religious and Charitable Endowments Department report",
+      "error": "ConfigError: Channel 'trichy360students': environment variable 'YT_CLIENT_ID_TRICHY360STUDENTS' (from 'destination.client_id_secret') is not set",
+      "at": "2027-01-01T22:00:06Z",
+      "at_local": "02 Jan 2027, 3:30 AM"
+    },
+    {
+      "kind": "upload",
+      "channel": "trichy360students",
+      "subject": "குடிக்க தண்ணி இல்ல! | TVK Vijay விவாதம்",
+      "error": "ConfigError: Channel 'trichy360students': environment variable 'YT_CLIENT_ID_TRICHY360STUDENTS' (from 'destination.client_id_secret') is not set",
+      "at": "2027-01-01T21:59:02Z",
+      "at_local": "02 Jan 2027, 3:29 AM"
+    },
+    {
+      "kind": "video",
+      "channel": "trichy360students",
+      "subject": "#cmvijay #cmjosephvijay #thalapathy #tvk #tamiltrending #jananayagan #vijay #tamilshorts #dmk",
+      "error": "TI0C3cNljVI @19s: ConfigError: Channel 'trichy360students': environment variable 'YT_CLIENT_ID_TRICHY360STUDENTS' (from 'destination.client_id_secret') is not set",
+      "at": "2027-01-01T21:58:09Z",
+      "at_local": "02 Jan 2027, 3:28 AM"
+    },
+    {
+      "kind": "video",
+      "channel": "trichy360students",
+      "subject": "#cmvijay #cmjosephvijay #thalapathy #tvk #tamiltrending #jananayagan #vijay #tamilshorts #dmk",
+      "error": "iQUbptwzb-E @71s: ConfigError: Channel 'trichy360students': environment variable 'YT_CLIENT_ID_TRICHY360STUDENTS' (from 'destination.client_id_secret') is not set",
+      "at": "2027-01-01T21:58:09Z",
+      "at_local": "02 Jan 2027, 3:28 AM"
+    },
     {
       "kind": "upload",
       "channel": "trichy360students",
@@ -3737,54 +3761,22 @@
       "error": "ConfigError: Channel 'trichy360students': environment variable 'YT_CLIENT_ID_TRICHY360STUDENTS' (from 'destination.client_id_secret') is not set",
       "at": "2026-12-31T19:32:32Z",
       "at_local": "01 Jan 2027, 1:02 AM"
-    },
-    {
-      "kind": "upload",
-      "channel": "trichy360students",
-      "subject": "2026 TVK Vijay: எப்படி ஆட்சி அமைந்தது?",
-      "error": "ConfigError: Channel 'trichy360students': environment variable 'YT_CLIENT_ID_TRICHY360STUDENTS' (from 'destination.client_id_secret') is not set",
-      "at": "2026-12-31T19:31:48Z",
-      "at_local": "01 Jan 2027, 1:01 AM"
-    },
-    {
-      "kind": "upload",
-      "channel": "trichy360students",
-      "subject": "10 வருஷமா வீடு இல்லையா? | TVK Vetri Veeduthittam",
-      "error": "ConfigError: Channel 'trichy360students': environment variable 'YT_CLIENT_ID_TRICHY360STUDENTS' (from 'destination.client_id_secret') is not set",
-      "at": "2026-12-31T19:29:52Z",
-      "at_local": "01 Jan 2027, 12:59 AM"
-    },
-    {
-      "kind": "video",
-      "channel": "trichy360students",
-      "subject": "#cmvijay #cmjosephvijay #thalapathy #tvk #tamiltrending #jananayagan #vijay #tamilshorts #dmk",
-      "error": "FetchError: Whisper returned an empty transcript",
-      "at": "2026-12-31T19:29:07Z",
-      "at_local": "01 Jan 2027, 12:59 AM"
-    },
-    {
-      "kind": "video",
-      "channel": "trichy360students",
-      "subject": "#cmvijay #cmjosephvijay #thalapathy #tvk #tamiltrending #jananayagan #vijay #tamilshorts #dmk",
-      "error": "kwdYeSOSw_M @0s: ConfigError: Channel 'trichy360students': environment variable 'YT_CLIENT_ID_TRICHY360STUDENTS' (from 'destination.client_id_secret') is not set; kwdYeSOSw_M @38s: ConfigError: Channel 'trichy360students': environment variable 'YT_CLIENT_ID_TRICHY360STUDENTS' (from 'destination.client_id_secret') is not set",
-      "at": "2026-12-31T19:29:07Z",
-      "at_local": "01 Jan 2027, 12:59 AM"
     }
   ],
   "quota": [
     {
       "day": "2027-01-01",
       "project": "youtube",
-      "used": 3200,
+      "used": 4800,
       "limit": 10000,
-      "remaining": 6800
+      "remaining": 5200
     },
     {
       "day": "2027-01-01",
       "project": "youtube",
-      "used": 3200,
+      "used": 4800,
       "limit": 10000,
-      "remaining": 6800
+      "remaining": 5200
     },
     {
       "day": "2027-01-01",
@@ -3817,28 +3809,106 @@
     }
   ],
   "latest_run": {
-    "id": 157,
+    "id": 160,
     "channel": "trichy360students",
     "dry_run": false,
-    "started_at": "2027-01-01T15:17:27Z",
-    "started_local": "01 Jan 2027, 8:47 PM",
-    "duration_sec": 0.0,
-    "outcome": "idle",
-    "new_videos": 0,
+    "started_at": "2027-01-01T21:58:09Z",
+    "started_local": "02 Jan 2027, 3:28 AM",
+    "duration_sec": 127.0,
+    "outcome": "failed",
+    "new_videos": 5,
     "shorts_made": 0,
     "shorts_uploaded": 0,
-    "error": null,
-    "clips": []
+    "error": "iQUbptwzb-E @71s: ConfigError: Channel 'trichy360students': environment variable 'YT_CLIENT_ID_TRICHY360STUDENTS' (from 'destination.client_id_secret') is not set; TI0C3cNljVI @19s: ConfigError: Channel 'trichy360students': environment variable 'YT_CLIENT_ID_TRICHY360STUDENTS' (from 'destination.client_id_secret') is not set; oPdpLPpi0-0: skipped - no eligible 30-60s clip starting and ending on a complete sentence with an exact transcript quote; upload skipped with warning; UNWIzKb32YM: skipped - no eligible 30-60s clip starting and ending on a complete sentence with an exact transcript quote; upload skipped with warning; iQUbptwzb-E @41s: upload blocked after regenerate - glossary/spelling/hook gate: hook gate: spoken hook scored 38 (WEAK) - needs WORKABLE >= 55; weakest STAKES: name what it costs them to keep doing it the current way; o_mG7w6i3X0: skipped - no eligible 30-60s clip starting and ending on a complete sentence with an exact transcript quote; upload skipped with warning",
+    "clips": [
+      {
+        "clip_id": 127,
+        "video_id": "iQUbptwzb-E",
+        "format": "question_hook",
+        "style": "news_clean",
+        "title": "குடிக்க தண்ணி இல்ல! | TVK Vijay விவாதம்",
+        "publish_at": "2027-01-02T03:30:00Z",
+        "file": "/data/shorts/repo/output/trichy360students/2027-01-02/iQUbptwzb-E_71_question_hook.mp4",
+        "status": "failed",
+        "youtube_video_id": null,
+        "error": "ConfigError: Channel 'trichy360students': environment variable 'YT_CLIENT_ID_TRICHY360STUDENTS' (from 'destination.client_id_secret') is not set",
+        "start": 71.5,
+        "end": 112.72,
+        "length_sec": 41.22,
+        "quote": ">> அதாவது இது கிட்டத்தட்ட 15 ஆண்டு காலத்துல இங்க யாரும் முறைப்படி எந்த வேலையும் செய்யல. எல்லாரும் வந்துருக்காங்க மாறி மாறி இருந்துருக்காங்க. >> யாரு யாரும் செய்யல சார். யாரும் செய்யல 15 வருஷமா. நீங்க வந்து இன்னைக்கு பாலிடிக்ஸ்க்கு வந்துருக்கீங்க சார். அதனால நீங்க யாரும் செய்யல. >> இல்ல இல்ல நான் ஆதாரம் இல்லாம பேச மாட்டேன். ஏன்னா இதுக்கு முன்ன ஆண்டவங்க முறைப்படி குடிக்க தண்ணி இல்ல. பெருகுளத்துல குடிக்க தண்ணி இருக்கா? இப்பமே எல்லா ஊரும் எல்லா வேலையும் >> குடிக்க தண்ணி இல்ல. தண்ணி இல்ல. யாராவது தண்ணி இல்லன்னு சொன்னா >> இல்ல இல்ல அது என்ன கேக்குறேன். ஆபீஸ்க்கு ரெண்டு குடத்தோட மேடம் வந்தாங்க. அது உங்களுக்கு தகவல் தெரியலையா? ஏய் மேடம் அது அதிகாரிங்க. என் பஞ்சாயத்துல இருக்கு தகவல் தெரியலையா?",
+        "corrected_text": {
+          "spoken_hook": "ஏன் நீங்கள் 15 ஆண்டுகளில் இந்த வேலையை இழக்கிறீர்கள்?",
+          "on_screen_hook": "15 வருஷ வேலை",
+          "commentary": "15 ஆண்டுகளாக அடிப்படை வசதிகள் செய்யப்படவில்லை என்று அதிகாரிகளிடம் மக்கள் கடும் வாக்குவாதம் செய்கின்றனர். குடிநீர் உள்ளிட்ட பிரச்சனைகள் குறித்து இந்த வீடியோவில் தெளிவாக விவாதிக்கப்பட்டுள்ளது.",
+          "title": "குடிக்க தண்ணி இல்ல! | TVK Vijay விவாதம்",
+          "description": "TVK Vijay அரசியல் களத்தில் 15 ஆண்டு கால அடிப்படை வசதிகள் பற்றிய விவாதம்.\nகுடிக்க தண்ணி கூட இல்லையா என்று அதிகாரிகளிடம் மக்கள் கேள்வி கேட்கும் காட்சி.\n\n15 வருடங்களாக பஞ்சாயத்தில் எந்த அடிப்படை வேலையும் செய்யவில்லை என்று அதிகாரிகளுடன் மக்கள் வாக்குவாதம் செய்கின்றனர். குடிநீர் பிரச்சனை மற்றும் சாக்கடை பிரச்சனைகள் குறித்து மக்கள் எழுப்பும் கேள்விகள் வைரலாகிறது.\n\n▶ Watch the full video: https://www.youtube.com/watch?v=iQUbptwzb-E\nCredit: @rajtecinfotamil - watch the full video on the original channel.\n\n#shorts #TVK #Vijay #TamilNews #tamileducation\n"
+        },
+        "proofread_changes": [],
+        "hook_verdict": 69,
+        "hook_ok": true,
+        "warnings": []
+      },
+      {
+        "video_id": "iQUbptwzb-E",
+        "style": "news_clean",
+        "format": "commentary_intro",
+        "start": 41.639,
+        "end": 71.87,
+        "title": "ஃபண்ட் முறைகேடு என்ன? TVK Vijay கேள்வி",
+        "status": "blocked",
+        "status_detail": "gate",
+        "error": null,
+        "warning": "iQUbptwzb-E @41s: upload blocked after regenerate - glossary/spelling/hook gate: hook gate: spoken hook scored 38 (WEAK) - needs WORKABLE >= 55; weakest STAKES: name what it costs them to keep doing it the current way",
+        "warnings": [
+          "iQUbptwzb-E @41s: upload blocked after regenerate - glossary/spelling/hook gate: hook gate: spoken hook scored 38 (WEAK) - needs WORKABLE >= 55; weakest STAKES: name what it costs them to keep doing it the current way"
+        ],
+        "proofread_changes": [],
+        "corrected_text": {
+          "spoken_hook": ">> பாதி பாதி நோய் எதுக்கு வரும்னு உங்களுக்கே தெரியும்.",
+          "on_screen_hook": "ஃபண்ட் முறைகேடு?",
+          "commentary": "சாக்கடை பிரச்சனை மற்றும் ஃபண்ட் பயன்பாடு குறித்து பொதுமக்கள் அதிகாரிகளிடம் கேள்வி எழுப்பும் பரபரப்பான காட்சி இது. இந்த விவாதத்தில் மக்கள் எழுப்பும் முக்கிய கேள்விகளை தெரிந்து கொள்ளுங்கள்.",
+          "title": "ஃபண்ட் முறைகேடு என்ன? TVK Vijay கேள்வி",
+          "description": "TVK Vijay கலந்துகொண்ட கூட்டத்தில் சாக்கடை பிரச்சனை மற்றும் ஃபண்ட் குறித்து பொதுமக்கள் கேள்வி.\nஅதிகாரிகளிடம் நேரடியாக கேள்வி எழுப்பிய இந்த விவாதத்தில் என்ன நடந்தது என்பதை பாருங்கள்.\n\nசாக்கடை பிரச்சனை மற்றும் ஃபண்ட் முறைகேடு குறித்து பொதுமக்கள் அதிகாரிகளிடம் கேள்வி எழுப்புகின்றனர். MLA ஃபண்ட் மற்றும் ஜெனரல் ஃபண்ட் செலவுகள் குறித்து இந்த விவாதம் தொடர்கிறது. முழு விவரங்களை அறிய வீடியோவை தொடர்ந்து பாருங்கள்.\n\n▶ Watch the full video: https://www.youtube.com/watch?v=iQUbptwzb-E\nCredit: @rajtecinfotamil - watch the full video on the original channel.\nAI voice was used for the opening hook in this Short.\n\n#shorts #TVKVijay #Thalapathy #TamilTrending #tamilnews\n"
+        }
+      },
+      {
+        "clip_id": 128,
+        "video_id": "TI0C3cNljVI",
+        "format": "commentary_intro",
+        "style": "news_clean",
+        "title": "Hindu Religious and Charitable Endowments Department report",
+        "publish_at": "2027-01-02T03:30:00Z",
+        "file": "/data/shorts/repo/output/trichy360students/2027-01-02/TI0C3cNljVI_19_commentary_intro.mp4",
+        "status": "failed",
+        "youtube_video_id": null,
+        "error": "ConfigError: Channel 'trichy360students': environment variable 'YT_CLIENT_ID_TRICHY360STUDENTS' (from 'destination.client_id_secret') is not set",
+        "start": 19.959,
+        "end": 60.119,
+        "length_sec": 53.65,
+        "quote": "காவேக்க அரசு ஆட்சி [இசை] பொறுப்பேற்ற பின் இதுவரை 768 திருக்கோயில்களில் குடமுழுக்கு நடைபெற்று உள்ளதாகவும் மேலும் 1186 [இசை] திருக்கோயில்களுக்கு திருப்பணி மேற்கொள்ள அனுமதி வழங்கப்பட்டு உள்ளதாகவும் இந்து சமய அறநிலையத்துறை தெரிவித்துள்ளது. மேலும் திருக்கோயில்களுக்கு சொந்தமான அசையா சொத்துக்களை முறையாக பராமரித்து குத்தகை [இசை] மற்றும் வாடகை உள்ளிட்ட வருவாய் இனங்களை சீரமைத்ததன் மூலம் இதுவரை 312.25 [இசை] கோடி ரூபாய் வருவாய் ஈட்டப்பட்டு உள்ளதாகவும் 264 கோடி ரூபாய் மதிப்பிலான [இசை] கோயில் சொத்துக்கள் மீட்கப்பட்டு உள்ளதாகவும் அறநிலையத்துறை வெளியிட்டுள்ள [இசை] அறிக்கையில் தெரிவிக்கப்பட்டுள்ளது.",
+        "corrected_text": {
+          "spoken_hook": "ஏன் நீங்கள் 264 கோடி ரூபாய் கோயில் சொத்துக்களை இழக்கிறீர்கள்?",
+          "on_screen_hook": "768 குடமுழுக்கு",
+          "commentary": "இந்து சமய அறநிலையத்துறை வெளியிட்டுள்ள புதிய அறிக்கையின் முக்கிய விவரங்களை இக்காணொளி விளக்குகிறது. கோயில்களில் குடமுழுக்கு மற்றும் சொத்து மீட்பு குறித்த புள்ளிவிவரங்களை மாணவர்கள் மற்றும் பொதுமக்கள் அறிந்து கொள்ளலாம்.",
+          "title": "Hindu Religious and Charitable Endowments Department report",
+          "description": "Hindu Religious and Charitable Endowments Department report பற்றிய முழுமையான விவரங்கள் இங்கே.\n768 கோயில்களில் குடமுழுக்கு மற்றும் 264 கோடி ரூபாய் சொத்துக்கள் மீட்பு பற்றிய புள்ளிவிவரங்கள்.\n\nஇந்து சமய அறநிலையத்துறை வெளியிட்ட அறிக்கையின்படி, 768 திருக்கோயில்களில் குடமுழுக்கு நடைபெற்றுள்ளது. மேலும் 264 கோடி ரூபாய் மதிப்பிலான கோயில் சொத்துக்கள் மீட்கப்பட்டுள்ளதாக தெரிவிக்கப்பட்டுள்ளது.\n\n▶ Watch the full video: https://www.youtube.com/watch?v=TI0C3cNljVI\nCredit: @rajtecinfotamil - watch the full video on the original channel.\nAI voice was used for the opening hook in this Short.\n\n#shorts #TamilNadu #HinduReligiousEndowments #Temple #TNNews\n"
+        },
+        "proofread_changes": [],
+        "hook_verdict": 65,
+        "hook_ok": true,
+        "warnings": []
+      }
+    ]
   },
   "weekly": {
-    "period_start": "2026-12-25T15:16:13Z",
-    "period_end": "2027-01-01T15:16:13Z",
+    "period_start": "2026-12-25T21:56:18Z",
+    "period_end": "2027-01-01T21:56:18Z",
     "uploads": 21,
     "views": 58791,
     "likes": 647,
-    "failures": 163,
-    "runs": 79,
-    "actions_minutes": 161.2,
+    "failures": 167,
+    "runs": 78,
+    "actions_minutes": 163.1,
     "channels": [
       {
         "name": "pdoggspeaks",
@@ -3847,8 +3917,8 @@
         "views": 841,
         "likes": 6,
         "failures": 1,
-        "runs": 29,
-        "actions_minutes": 13.2,
+        "runs": 28,
+        "actions_minutes": 12.8,
         "top": [
           {
             "title": "Why India's T20 bowling isn't settled yet | IND vs SL",
@@ -3877,8 +3947,8 @@
         "views": 57950,
         "likes": 641,
         "failures": 0,
-        "runs": 29,
-        "actions_minutes": 22.5,
+        "runs": 28,
+        "actions_minutes": 22.9,
         "top": [
           {
             "title": "தமிழ்நாடு ஜிஎஸ்டி வருவாய் இழப்புக்கு யார் பொறுப்பு?",
@@ -3906,13 +3976,41 @@
         "uploads": 0,
         "views": 0,
         "likes": 0,
-        "failures": 162,
-        "runs": 21,
-        "actions_minutes": 125.4,
+        "failures": 166,
+        "runs": 22,
+        "actions_minutes": 127.5,
         "top": []
       }
     ],
     "failure_items": [
+      {
+        "kind": "upload",
+        "channel": "trichy360students",
+        "subject": "Hindu Religious and Charitable Endowments Department report",
+        "error": "ConfigError: Channel 'trichy360students': environment variable 'YT_CLIENT_ID_TRICHY360STUDENTS' (from 'destination.client_id_secret') is not set",
+        "at": "2027-01-01T22:00:06Z"
+      },
+      {
+        "kind": "upload",
+        "channel": "trichy360students",
+        "subject": "குடிக்க தண்ணி இல்ல! | TVK Vijay விவாதம்",
+        "error": "ConfigError: Channel 'trichy360students': environment variable 'YT_CLIENT_ID_TRICHY360STUDENTS' (from 'destination.client_id_secret') is not set",
+        "at": "2027-01-01T21:59:02Z"
+      },
+      {
+        "kind": "video",
+        "channel": "trichy360students",
+        "subject": "#cmvijay #cmjosephvijay #thalapathy #tvk #tamiltrending #jananayagan #vijay #tamilshorts #dmk",
+        "error": "TI0C3cNljVI @19s: ConfigError: Channel 'trichy360students': environment variable 'YT_CLIENT_ID_TRICHY360STUDENTS' (from 'destination.client_id_secret') is not set",
+        "at": "2027-01-01T21:58:09Z"
+      },
+      {
+        "kind": "video",
+        "channel": "trichy360students",
+        "subject": "#cmvijay #cmjosephvijay #thalapathy #tvk #tamiltrending #jananayagan #vijay #tamilshorts #dmk",
+        "error": "iQUbptwzb-E @71s: ConfigError: Channel 'trichy360students': environment variable 'YT_CLIENT_ID_TRICHY360STUDENTS' (from 'destination.client_id_secret') is not set",
+        "at": "2027-01-01T21:58:09Z"
+      },
       {
         "kind": "upload",
         "channel": "trichy360students",
@@ -3989,34 +4087,6 @@
         "subject": "#cmvijay #cmjosephvijay #thalapathy #tvk #tamiltrending #jananayagan #vijay #tamilshorts #dmk",
         "error": "FetchError: Whisper returned an empty transcript",
         "at": "2027-01-01T12:10:46Z"
-      },
-      {
-        "kind": "video",
-        "channel": "trichy360students",
-        "subject": "#cmvijay #cmjosephvijay #thalapathy #tvk #tamiltrending #jananayagan #vijay #tamilshorts #dmk",
-        "error": "K2hVzgfm9Ms @0s: ConfigError: Channel 'trichy360students': environment variable 'YT_CLIENT_ID_TRICHY360STUDENTS' (from 'destination.client_id_secret') is not set",
-        "at": "2027-01-01T12:10:46Z"
-      },
-      {
-        "kind": "video",
-        "channel": "trichy360students",
-        "subject": "#cmvijay #cmjosephvijay #thalapathy #tvk #tamiltrending #jananayagan #vijay #tamilshorts #dmk",
-        "error": "qpeB7-a2Yb0 @16s: ConfigError: Channel 'trichy360students': environment variable 'YT_CLIENT_ID_TRICHY360STUDENTS' (from 'destination.client_id_secret') is not set",
-        "at": "2027-01-01T12:10:46Z"
-      },
-      {
-        "kind": "upload",
-        "channel": "trichy360students",
-        "subject": "அமைச்சர்கள் மீது Markandeyan speech பேசியது சரியா?",
-        "error": "ConfigError: Channel 'trichy360students': environment variable 'YT_CLIENT_ID_TRICHY360STUDENTS' (from 'destination.client_id_secret') is not set",
-        "at": "2027-01-01T01:13:04Z"
-      },
-      {
-        "kind": "video",
-        "channel": "trichy360students",
-        "subject": "#cmvijay #cmjosephvijay #thalapathy #tvk #tamiltrending #jananayagan #vijay #tamilshorts #dmk",
-        "error": "wz_hJs49_jY @0s: ConfigError: Channel 'trichy360students': environment variable 'YT_CLIENT_ID_TRICHY360STUDENTS' (from 'destination.client_id_secret') is not set",
-        "at": "2027-01-01T01:09:46Z"
       }
     ]
   },
