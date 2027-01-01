@@ -1,23 +1,23 @@
 # Weekly report - Auto Shorts
 
-Period: 2026-12-25T12:06:51Z -> 2027-01-01T12:06:51Z
+Period: 2026-12-25T15:16:13Z -> 2027-01-01T15:16:13Z
 
 | Metric | Value |
 |---|---|
-| Shorts uploaded | 20 |
-| Views | 64017 |
-| Likes | 694 |
-| Failures | 164 |
-| Workflow runs | 78 |
-| GitHub Actions minutes used | 163.6 |
+| Shorts uploaded | 21 |
+| Views | 58791 |
+| Likes | 647 |
+| Failures | 163 |
+| Workflow runs | 79 |
+| GitHub Actions minutes used | 161.2 |
 
 ## Channels
 
 | Channel | Uploads | Views | Likes | Failures | Runs | Actions minutes |
 |---|---:|---:|---:|---:|---:|---:|
-| Pdoggspeaks Shorts (`pdoggspeaks`) | 8 | 841 | 6 | 2 | 29 | 15.6 |
-| Savukku Vagayara (`savukku`) | 12 | 63176 | 688 | 0 | 29 | 22.5 |
-| Trichy360Students (`trichy360students`) | 0 | 0 | 0 | 162 | 20 | 125.4 |
+| Pdoggspeaks Shorts (`pdoggspeaks`) | 9 | 841 | 6 | 1 | 29 | 13.2 |
+| Savukku Vagayara (`savukku`) | 12 | 57950 | 641 | 0 | 29 | 22.5 |
+| Trichy360Students (`trichy360students`) | 0 | 0 | 0 | 162 | 21 | 125.4 |
 
 ## Top Shorts this week
 
@@ -26,7 +26,7 @@ Period: 2026-12-25T12:06:51Z -> 2027-01-01T12:06:51Z
 - `pdoggspeaks` Ben Stokes IPL auction KKR: Why he gives his life - 61 views - https://youtube.com/shorts/iHoJtxXI3r8
 - `savukku` தமிழ்நாடு ஜிஎஸ்டி வருவாய் இழப்புக்கு யார் பொறுப்பு? - 33808 views - https://youtube.com/shorts/zOb1IkXtzSc
 - `savukku` Arun IPS உச்ச நீதிமன்ற மனு: என்ன நடக்கிறது? - 5296 views - https://youtube.com/shorts/OmPUTMityp8
-- `savukku` 234 வீடுகள் இடிப்பு: அமல்ராஜ் தந்த விளக்கம் என்ன? - 5226 views - https://youtube.com/shorts/R6tsrgiUsHA
+- `savukku` 20 நிமிட ரகசிய சந்திப்பு | Savukku Shankar - 4636 views - https://youtube.com/shorts/pRIrzF4UG1U
 
 ## Failures this week
 
